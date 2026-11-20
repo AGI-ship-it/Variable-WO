@@ -9,38 +9,30 @@ import {
   FluentProvider,
   OverlayDrawer,
   Toaster,
-  ToolbarButton,
   makeStyles,
   teamsDarkTheme,
   tokens,
   webLightTheme,
   type Theme,
 } from '@fluentui/react-components';
-import { Activity as ActivityIcon, Building, Hammer, LayoutDashboard, ReceiptText, Target, Users, Wrench } from 'lucide-react';
+import { Activity as ActivityIcon, LayoutDashboard, Wrench } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AccountsView, useAccounts } from './components/AccountsView';
 import { ActivityView } from './components/ActivityView';
 import { CommandBar } from './components/CommandBar';
-import { ContactsView } from './components/ContactsView';
-import { DealsView } from './components/DealsView';
-import { OpportunityForm } from './components/forms/OpportunityForm';
-import { NewDealDialog } from './components/NewDealDialog';
 import { NewRequestDialog } from './components/requests/NewRequestDialog';
-import { InvoicesView, WorkOrdersView } from './components/requests/OperationsViews';
 import { RequestForm } from './components/requests/RequestForm';
 import { RequestsView } from './components/requests/RequestsView';
 import { VwoDashboard } from './components/requests/VwoDashboard';
 import { Sidebar, type NavLink, type NavSection } from './components/shell/Sidebar';
 import { TopBar, type SearchHit } from './components/shell/TopBar';
 import { PageHeader } from './components/ui';
-import { exportCsv } from './lib/csv';
 import { TOASTER_ID, useNotify } from './lib/toast';
 import type { TabKey } from './lib/vr';
 import { CrmProvider, useCrm } from './state/CrmContext';
 import type { VRStage } from './types/crm';
 
-type Page = 'dashboard' | 'requests' | 'deals' | 'accounts' | 'contacts' | 'workorders' | 'invoices' | 'activity';
-type RecordRef = { kind: 'request' | 'deal'; id: string; tab?: TabKey };
+type Page = 'dashboard' | 'requests' | 'activity';
+type RecordRef = { kind: 'request'; id: string; tab?: TabKey };
 
 const THEME_KEY = 'm365-crm-prototype:theme';
 
@@ -91,8 +83,7 @@ function useIsNarrow() {
 
 function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
   const s = useStyles();
-  const { deals, contacts, activities, requests, resetDemo } = useCrm();
-  const accounts = useAccounts();
+  const { activities, requests, resetDemo } = useCrm();
   const notify = useNotify();
   const isNarrow = useIsNarrow();
 
@@ -103,7 +94,6 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
   const [recent, setRecent] = useState<RecordRef[]>([]);
   const [stageFilter, setStageFilter] = useState<VRStage | null>(null);
   const [newRequestOpen, setNewRequestOpen] = useState(false);
-  const [newDealOpen, setNewDealOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
 
   const open = useCallback((ref: RecordRef) => {
@@ -112,8 +102,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
     setMobileNav(false);
   }, []);
   const openRequest = useCallback((id: string, tab?: TabKey) => open({ kind: 'request', id, tab }), [open]);
-  const openDeal = useCallback((id: string) => open({ kind: 'deal', id }), [open]);
-  const openAny = (id: string) => (id.startsWith('vr-') ? openRequest(id) : openDeal(id));
+  const openAny = (id: string) => { if (requests.some((r) => r.id === id)) openRequest(id); };
 
   const go = (p: Page) => {
     setPage(p);
@@ -124,9 +113,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
 
   const label = (id: string): NavLink | null => {
     const r = requests.find((x) => x.id === id);
-    if (r) return { key: `rec:${id}`, label: `${r.ref} · ${r.client}`, sub: r.title };
-    const d = deals.find((x) => x.id === id);
-    return d ? { key: `rec:${id}`, label: d.title, sub: d.company } : null;
+    return r ? { key: `rec:${id}`, label: `${r.ref} · ${r.client}`, sub: r.title } : null;
   };
 
   const liveRequests = requests.filter((r) => !r.consolidatedInto);
@@ -136,18 +123,11 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
     ] },
     { title: 'Sales', items: [
       { key: 'requests', label: 'Leads', icon: <Wrench />, count: liveRequests.filter((r) => r.invoice.status !== 'Posted').length },
-      { key: 'deals', label: 'Opportunities', icon: <Target />, count: deals.filter((d) => d.stage !== 'Closed Won').length },
-      { key: 'accounts', label: 'Accounts', icon: <Building /> },
-      { key: 'contacts', label: 'Contacts', icon: <Users /> },
-    ] },
-    { title: 'Operations', items: [
-      { key: 'workorders', label: 'Work orders', icon: <Hammer />, count: liveRequests.filter((r) => (r.stage === 'Job code' || r.workOrder.number) && !r.workOrder.completedOn).length },
-      { key: 'invoices', label: 'Invoices', icon: <ReceiptText />, count: liveRequests.filter((r) => r.workOrder.completedOn && !r.invoice.number).length },
     ] },
     { title: 'My work', items: [{ key: 'activity', label: 'Activities', icon: <ActivityIcon /> }] },
   ];
   // While a record is open, highlight its list in the sidebar.
-  const active = openRecord ? (openRecord.kind === 'request' ? 'requests' : 'deals') : page;
+  const active = openRecord ? 'requests' : page;
 
   const search = useCallback(
     (q: string): SearchHit[] => {
@@ -156,25 +136,12 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
       return [
         ...requests.filter((r) => has(r.ref, r.leadId, r.client, r.site, r.location, r.contract, r.title, r.quote.number, r.po.number, r.workOrder.number, r.invoice.number)).slice(0, 6)
           .map((r) => ({ key: r.id, group: 'Leads', title: `${r.ref} · ${r.client}`, sub: `${r.stage} · ${r.site} · ${r.title}`, icon: <Wrench />, run: () => openRequest(r.id) })),
-        ...deals.filter((d) => has(d.title, d.company, d.contactName)).slice(0, 4)
-          .map((d) => ({ key: d.id, group: 'Opportunities', title: d.title, sub: `${d.company} · ${d.stage}`, icon: <Target />, run: () => openDeal(d.id) })),
-        ...contacts.filter((c) => has(c.name, c.company, c.email, c.phone)).slice(0, 4)
-          .map((c) => ({ key: c.id, group: 'Contacts', title: c.name, sub: `${c.role}, ${c.company}`, icon: <Users />, run: () => go('contacts') })),
       ];
     },
-    [requests, deals, contacts, openRequest, openDeal], // eslint-disable-line react-hooks/exhaustive-deps
+    [requests, openRequest],
   );
 
   const notifications = useMemo(() => [...activities].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 8), [activities]);
-
-  const exportBtn = (name: string, rows: Record<string, string | number>[]) => (
-    <ToolbarButton
-     
-      onClick={() => { exportCsv(`${name}.csv`, rows); notify('Exported to Excel', `${rows.length} rows saved as CSV.`); }}
-    >
-      Export to Excel
-    </ToolbarButton>
-  );
 
   const sidebar = (inDrawer: boolean) => (
     <Sidebar
@@ -201,7 +168,6 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
         onToggleTheme={onToggleTheme}
         onOpenNav={() => setMobileNav(true)}
         onNewRequest={() => setNewRequestOpen(true)}
-        onNewOpportunity={() => setNewDealOpen(true)}
         onReset={() => setResetOpen(true)}
         search={search}
         notifications={notifications}
@@ -220,9 +186,6 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
           {openRecord?.kind === 'request' && (
             <RequestForm requestId={openRecord.id} initialTab={openRecord.tab} onClose={() => setOpenRecord(null)} onOpen={openRequest} onNew={() => setNewRequestOpen(true)} />
           )}
-          {openRecord?.kind === 'deal' && (
-            <OpportunityForm dealId={openRecord.id} onClose={() => setOpenRecord(null)} onNewDeal={() => setNewDealOpen(true)} />
-          )}
 
           {!openRecord && page === 'dashboard' && (
             <VwoDashboard onOpen={openRequest} onNew={() => setNewRequestOpen(true)} />
@@ -230,37 +193,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
           {!openRecord && page === 'requests' && (
             <RequestsView stageFilter={stageFilter} onClearStageFilter={() => setStageFilter(null)} onOpen={openRequest} onNew={() => setNewRequestOpen(true)} onBack={back} />
           )}
-          {!openRecord && page === 'workorders' && <WorkOrdersView onOpen={openRequest} onBack={back} />}
-          {!openRecord && page === 'invoices' && <InvoicesView onOpen={openRequest} onBack={back} />}
 
-          {!openRecord && page === 'deals' && (
-            <>
-              <CommandBar onBack={back} shareLabel="Open opportunities">
-                <ToolbarButton onClick={() => setNewDealOpen(true)}>New opportunity</ToolbarButton>
-                {exportBtn('Opportunities', deals.map((d) => ({ Title: d.title, Company: d.company, Contact: d.contactName, Stage: d.stage, Value: d.value, 'Close Date': d.closeDate, Owner: d.owner })))}
-              </CommandBar>
-              <PageHeader title="Opportunities" count={`${deals.length} opportunities`} />
-              <DealsView onOpenDeal={openDeal} onNew={() => setNewDealOpen(true)} />
-            </>
-          )}
-          {!openRecord && page === 'accounts' && (
-            <>
-              <CommandBar onBack={back} shareLabel="Accounts">
-                {exportBtn('Accounts', accounts.map((a) => ({ Account: a.name, 'Open requests': a.openRequests, 'Open opportunities': a.openOpps, Contacts: a.contacts, Owner: a.owner })))}
-              </CommandBar>
-              <PageHeader title="Accounts" count={`${accounts.length} accounts`} />
-              <AccountsView />
-            </>
-          )}
-          {!openRecord && page === 'contacts' && (
-            <>
-              <CommandBar onBack={back} shareLabel="Contacts">
-                {exportBtn('Contacts', contacts.map((c) => ({ Name: c.name, Role: c.role, Company: c.company, Email: c.email, Phone: c.phone, Status: c.status })))}
-              </CommandBar>
-              <PageHeader title="Contacts" count={`${contacts.length} contacts`} />
-              <ContactsView onOpenDeal={openDeal} />
-            </>
-          )}
           {!openRecord && page === 'activity' && (
             <>
               <CommandBar onBack={back} shareLabel="Activities" />
@@ -278,15 +211,6 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
           setNewRequestOpen(false);
           notify(r.duplicateOfRef ? 'Lead created · possible duplicate' : 'Lead created', r.duplicateOfRef ? `${r.ref} may duplicate ${r.duplicateOfRef} at ${r.site}.` : `${r.ref} · ${r.client}`, { intent: r.duplicateOfRef ? 'warning' : 'success' });
           openRequest(r.id);
-        }}
-      />
-      <NewDealDialog
-        open={newDealOpen}
-        onOpenChange={setNewDealOpen}
-        onCreated={(deal) => {
-          setNewDealOpen(false);
-          notify('Opportunity created', `${deal.title} · ${deal.company}`);
-          openDeal(deal.id);
         }}
       />
       <Dialog open={resetOpen} onOpenChange={(_, d) => setResetOpen(d.open)}>

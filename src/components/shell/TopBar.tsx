@@ -118,7 +118,6 @@ interface Props {
   onToggleTheme: () => void;
   onOpenNav: () => void;
   onNewRequest: () => void;
-  onNewOpportunity: () => void;
   onReset: () => void;
   search: (q: string) => SearchHit[];
   notifications: Activity[];
@@ -126,7 +125,7 @@ interface Props {
   onHome: () => void;
 }
 
-export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewRequest, onNewOpportunity, onReset, search, notifications, onOpenRecord, onHome }: Props) {
+export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewRequest, onReset, search, notifications, onOpenRecord, onHome }: Props) {
   const s = useStyles();
   const notify = useNotify();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -250,7 +249,6 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewReques
           <MenuPopover>
             <MenuList>
               <MenuItem icon={<Wrench />} onClick={onNewRequest}>Lead</MenuItem>
-              <MenuItem icon={<Target />} onClick={onNewOpportunity}>Opportunity</MenuItem>
             </MenuList>
           </MenuPopover>
         </Menu>
