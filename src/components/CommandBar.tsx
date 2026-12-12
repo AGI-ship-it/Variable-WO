@@ -10,7 +10,7 @@ import {
   makeStyles,
   tokens,
 } from '@fluentui/react-components';
-import { ArrowLeft, Ellipsis, Link2, Mail, MessagesSquare, Share2 } from 'lucide-react';
+import { ArrowLeft, Ellipsis, Link2, Mail, MessagesSquare, RefreshCw, Share2 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { TEAMS_CHANNEL } from '../data/mockM365Data';
 import { useNotify } from '../lib/toast';
@@ -29,7 +29,7 @@ const useStyles = makeStyles({
     backgroundColor: tokens.colorNeutralBackground1,
     '@media (max-width: 768px)': { margin: `0 calc(${tokens.spacingHorizontalM} * -1)`, paddingLeft: tokens.spacingHorizontalS, paddingRight: tokens.spacingHorizontalS },
   },
-  toolbar: { flex: 1, minWidth: 0, overflowX: "auto", flexWrap: "nowrap", padding: 0, "& button": { whiteSpace: "nowrap", flexShrink: 0 } },
+  toolbar: { flex: 1, minWidth: 0, overflowX: "auto", flexWrap: "nowrap", padding: 0, "& button": { whiteSpace: "nowrap", flexShrink: 0, fontSize: "12px", fontWeight: tokens.fontWeightRegular } },
 });
 
 interface Props {
@@ -74,7 +74,7 @@ export function CommandBar({ onBack, children, shareLabel }: Props) {
           </>
         )}
         {children}
-        <ToolbarButton onClick={refresh} disabled={refreshing}>
+        <ToolbarButton icon={<RefreshCw />} onClick={refresh} disabled={refreshing}>
           {refreshing ? 'Refreshing…' : 'Refresh'}
         </ToolbarButton>
         <Menu positioning="below-end">

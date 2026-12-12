@@ -4,60 +4,60 @@ import {
   Caption1,
   Link,
   MessageBar,
-  MessageBarActions,
   MessageBarBody,
-  MessageBarTitle,
+  ProgressBar,
+  Tab,
   Popover,
   PopoverSurface,
   PopoverTrigger,
-  ProgressBar,
-  Tab,
   TabList,
-  Text,
   ToolbarButton,
-  ToolbarDivider,
   makeStyles,
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { Building2, Check, Circle, CircleCheck, FolderOpen, ListChecks, Mail, MessagesSquare, Wrench } from 'lucide-react';
+import { FlaskConical, Calculator, Check, ChevronLeft, ChevronRight, FolderOpen, HardHat, Inbox, Lock, Mail, MessagesSquare, ReceiptText, Wrench } from 'lucide-react';
+import type { ReactElement } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CURRENT_USER, SITE_SUPERVISORS, TEAMS_CHANNEL } from '../../data/mockM365Data';
-import { formatAED, formatRelative } from '../../lib/format';
+import { CURRENT_USER } from '../../data/mockM365Data';
 import { useNotify } from '../../lib/toast';
-import { STAGE_NOTES, gate, stagePatch, initials, isClosed, requestValue, runReminder, stageIndex, type NextAction, type TabKey } from '../../lib/vr';
+import { gate, gateComplete, stagePatch, initials, isClosed, runReminder, stageIndex, type NextAction, type TabKey } from '../../lib/vr';
 import { useCrm } from '../../state/CrmContext';
 import { VR_STAGES, type DealStage, type EmailThread, type VRStage, type VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
-import { AssignDialog, UnsavedDialog } from '../forms/FormParts';
+import { gateSim, type SimResult } from '../../lib/simulate';
+import { UnsavedDialog } from '../forms/FormParts';
 import { OutlookEmailDialog } from '../OutlookEmailDialog';
 import { SharePointDialog } from '../SharePointDialog';
 import { Chip, Mono } from '../ui';
 import { LogActivityDrawer } from './LogActivityDrawer';
 import { RequestRelated, RequestSide } from './RequestPanel';
 import {
-  ApprovalsTab,
   DetailsTab,
-  InvoiceTab,
-  PoTab,
   PricingTab,
   SurveyTab,
-  WorkOrderTab,
   toDetailsDraft,
   type DetailsDraft,
   type Update,
 } from './RequestTabs';
+import { PoTab } from './PoJobCode';
 
-const TABS: { key: TabKey; label: string }[] = [
-  { key: 'details', label: 'Details' },
-  { key: 'survey', label: 'Site survey' },
-  { key: 'pricing', label: 'Pricing' },
-  { key: 'approvals', label: 'Approvals' },
-  { key: 'po', label: 'PO' },
-  { key: 'workorder', label: 'Work order' },
-  { key: 'invoice', label: 'Invoice' },
-];
-const TAB_LABEL = Object.fromEntries(TABS.map((t) => [t.key, t.label])) as Record<TabKey, string>;
+/** Tab opened by default when a lead moves into each stage. */
+const STAGE_TAB: Record<VRStage, TabKey> = {
+  New: 'details', 'Site survey': 'survey', 'Pricing & Quotation': 'pricing',
+  'PO & job code': 'po',
+};
+/** Icon and one-line summary of each stage, shown on the stage track. */
+const STAGE_META: Record<VRStage, { icon: ReactElement; hint: string }> = {
+  New: { icon: <Inbox size={17} />, hint: 'Request and lead' },
+  'Site survey': { icon: <HardHat size={17} />, hint: 'Photos, findings, report' },
+  'Pricing & Quotation': { icon: <Calculator size={17} />, hint: 'Price, approve, send' },
+  'PO & job code': { icon: <ReceiptText size={17} />, hint: 'Client PO, Finance check' },
+};
+/** Stage at which each tab first appears; tabs for later stages stay hidden. */
+const TAB_FROM: Partial<Record<TabKey, VRStage>> = {
+  details: 'New', survey: 'Site survey', pricing: 'Pricing & Quotation', po: 'PO & job code',
+};
 
 const useStyles = makeStyles({
   stack: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },
@@ -65,20 +65,25 @@ const useStyles = makeStyles({
   sticky: { position: 'sticky', top: 0, zIndex: 20, paddingTop: tokens.spacingVerticalL, backgroundColor: 'var(--page-bg)' },
   stuckCard: { boxShadow: tokens.shadow8 },
   headerStuck: { paddingTop: '10px', paddingBottom: '10px' },
-  nameStuck: { fontSize: '18px', lineHeight: '24px' },
+  nameStuck: { fontSize: '16px', lineHeight: '22px' },
   hideStuck: { display: 'none' },
-  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '12px', border: `1px solid ${tokens.colorNeutralStroke2}` },
+  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '12px', border: '1px solid #ECECEC', boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
   // Header
-  header: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalL, padding: '20px 24px', flexWrap: 'wrap' },
+  header: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalL, padding: '12px 20px', flexWrap: 'wrap' },
+  clientAvatar: {
+    width: '40px', height: '40px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    background: 'linear-gradient(135deg, #E0A458 0%, #C17F3A 100%)', color: '#fff', fontSize: '14px', fontWeight: tokens.fontWeightSemibold,
+  },
+  clientAvatarStuck: { width: '32px', height: '32px', fontSize: '12px' },
   identity: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flex: '1 1 0', minWidth: '280px' },
   idText: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, flex: 1 },
   nameRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'nowrap', minWidth: 0, '@media (max-width: 900px)': { flexWrap: 'wrap' } },
-  name: { fontSize: '22px', lineHeight: '28px', fontWeight: tokens.fontWeightSemibold, margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  name: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, color: '#1B1B1B', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   badge: {
     flexShrink: 0, whiteSpace: 'nowrap',
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 10px', borderRadius: '8px',
-    backgroundColor: tokens.colorNeutralBackground3, color: tokens.colorNeutralForeground2,
-    fontSize: '12px', fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.06em', textTransform: 'uppercase',
+    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 10px', borderRadius: '999px',
+    backgroundColor: '#E8ECF2', color: '#1B2433',
+    fontSize: '11px', fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.06em', textTransform: 'uppercase',
   },
   chip: {
     flexShrink: 0, whiteSpace: 'nowrap',
@@ -87,60 +92,100 @@ const useStyles = makeStyles({
   },
   scope: { color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   facts: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', flexShrink: 0 },
-  fact: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '0 16px', borderLeft: `1px solid ${tokens.colorNeutralStroke2}`, ':first-child': { borderLeft: 'none' } },
-  factValue: { fontWeight: tokens.fontWeightSemibold, fontSize: tokens.fontSizeBase300 },
-  factLabel: { color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase200 },
+  fact: { display: 'flex', flexDirection: 'column', gap: '1px', padding: '0 16px', borderLeft: `1px solid ${tokens.colorNeutralStroke2}`, ':first-child': { borderLeft: 'none' } },
+  factValue: { fontWeight: tokens.fontWeightSemibold, fontSize: '13px', lineHeight: '18px', color: '#1B1B1B' },
+  factLabel: { color: '#616161', fontSize: '12px', lineHeight: '16px' },
   owner: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS },
-  topTabs: { padding: '0 16px', borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
+  topTabs: { padding: '0 12px', borderTop: `1px solid ${tokens.colorNeutralStroke2}`, '& .fui-Tab': { paddingTop: '8px', paddingBottom: '8px' }, '& .fui-Tab__content': { fontSize: '14px' } },
   // Layout
   layout: {
     display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', gap: tokens.spacingHorizontalXL, alignItems: 'start',
     '@media (max-width: 1240px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
   },
   mainCard: { padding: '24px', display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL, minWidth: 0 },
-  // Stepper
-  stepper: { display: 'flex', alignItems: 'flex-start', overflowX: 'auto', paddingBottom: '8px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}` },
+  // Stage track: one card per stage; the stage on screen is the raised card
+  stepper: {
+    display: 'grid', gridTemplateColumns: 'repeat(4, minmax(150px, 1fr))', gap: '6px', padding: '6px',
+    borderRadius: '16px', backgroundColor: '#F3F4F6', overflowX: 'auto',
+  },
   step: {
-    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', flex: '1 1 0', minWidth: '78px', position: 'relative',
-    background: 'none', border: 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', padding: '4px 2px 8px',
+    position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '10px', textAlign: 'left', minWidth: 0,
+    padding: '12px 14px 14px', borderRadius: '11px', border: '1px solid transparent', backgroundColor: 'transparent',
+    cursor: 'pointer', font: 'inherit', color: 'inherit', outline: 'none',
+    transitionProperty: 'background-color, box-shadow', transitionDuration: '150ms',
+    ':hover': { backgroundColor: 'rgba(255, 255, 255, 0.65)' },
+    ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '-2px' },
   },
-  stepLine: { position: 'absolute', top: '22px', left: 'calc(-50% + 22px)', right: 'calc(50% + 22px)', height: '3px', backgroundColor: tokens.colorNeutralStroke2, borderRadius: '2px' },
-  stepLineDone: { backgroundColor: tokens.colorStatusSuccessBackground3 },
+  stepViewing: {
+    backgroundColor: '#FFFFFF', border: '1px solid #E3E5E9', boxShadow: '0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px rgba(16, 24, 40, 0.07)',
+    ':hover': { backgroundColor: '#FFFFFF' },
+  },
+  stepLocked: { cursor: 'default', ':hover': { backgroundColor: 'transparent' } },
+  stepTop: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' },
   dot: {
-    width: '36px', height: '36px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1,
-    fontWeight: tokens.fontWeightSemibold, fontSize: tokens.fontSizeBase300,
-    border: `2px solid ${tokens.colorNeutralStroke1}`, backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground3,
+    width: '34px', height: '34px', borderRadius: '10px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxSizing: 'border-box',
+    border: '1px solid #DDE0E5', backgroundColor: '#FFFFFF', color: '#8A8F98',
   },
-  dotDone: { border: 'none', backgroundColor: tokens.colorStatusSuccessBackground3, color: '#fff' },
-  dotActive: { border: 'none', backgroundColor: tokens.colorNeutralForeground1, color: tokens.colorNeutralBackground1, boxShadow: `0 0 0 4px ${tokens.colorNeutralBackground1}, 0 0 0 6px ${tokens.colorNeutralStroke1}` },
-  stepLabel: { fontSize: '12px', lineHeight: '15px', textAlign: 'center', color: tokens.colorNeutralForeground3 },
-  stepLabelDone: { color: tokens.colorStatusSuccessForeground1, fontWeight: tokens.fontWeightSemibold },
-  stepLabelActive: { color: tokens.colorNeutralForeground1, fontWeight: tokens.fontWeightBold },
-  flyout: { display: 'flex', flexDirection: 'column', gap: '6px', width: '260px' },
-  flyItem: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: tokens.fontSizeBase200 },
+  dotDone: { border: '1px solid #DDF1E3', backgroundColor: '#DDF1E3', color: '#2E7D4F' },
+  dotActive: { border: '1px solid #1B2433', backgroundColor: '#1B2433', color: '#FFFFFF' },
+  stepState: {
+    display: 'inline-flex', alignItems: 'center', gap: '4px', height: '20px', padding: '0 8px', borderRadius: '999px',
+    fontSize: '11px', fontWeight: tokens.fontWeightSemibold, whiteSpace: 'nowrap', backgroundColor: '#E7E9ED', color: '#6B7280',
+  },
+  stepStateDone: { backgroundColor: '#E7F4EA', color: '#2E7D4F' },
+  stepStateActive: { backgroundColor: '#1B2433', color: '#FFFFFF' },
+  stepText: { display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0 },
+  stepNo: { fontSize: '10px', lineHeight: '14px', fontWeight: tokens.fontWeightBold, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A8F98' },
+  stepLabel: { fontSize: '14px', lineHeight: '19px', fontWeight: tokens.fontWeightSemibold, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  stepLabelDone: { color: '#1B1B1B' },
+  stepLabelActive: { color: '#1B1B1B' },
+  stepHint: { fontSize: '12px', lineHeight: '16px', color: '#8A8F98', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  stepBar: { display: 'block', height: '3px', borderRadius: '999px', backgroundColor: '#E1E4E8', overflow: 'hidden' },
+  stepFill: { display: 'block', height: '100%', borderRadius: '999px', backgroundColor: '#1B2433', transitionProperty: 'width', transitionDuration: '250ms' },
+  stepFillDone: { backgroundColor: '#5B9E70' },
+  pop: { display: 'flex', flexDirection: 'column', gap: '4px', width: '470px', maxWidth: '90vw', padding: '12px 14px', borderRadius: '8px', '& .fui-ProgressBar': { backgroundColor: '#E0E0E0' } },
+  popSub: { fontSize: '12px', color: '#707070', marginBottom: '2px' },
+  tip: { display: 'flex', flexDirection: 'column', gap: '6px', maxWidth: '280px', padding: '2px 0' },
+  tipTitle: { fontSize: '13px', fontWeight: tokens.fontWeightSemibold },
+  tipItem: { display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '12px', lineHeight: '16px', '& svg': { flexShrink: 0, marginTop: '1px' } },
+  screenHead: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', paddingTop: '4px' },
+  screenTitle: { fontSize: '18px', fontWeight: tokens.fontWeightBold, color: '#1B1B1B' },
+  screenNote: { fontSize: '12px', color: '#4D8C61', fontWeight: tokens.fontWeightSemibold },
+  wizard: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingTop: '16px', marginTop: '4px', borderTop: '1px solid #E0E0E0' },
+  wizRight: { display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
+  wizBtn: { height: '36px', borderRadius: '6px', fontSize: '15px', fontWeight: tokens.fontWeightSemibold },
   // Tabs + action row
-  subTabs: { borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, overflowX: 'auto' },
+  subTabs: {
+    borderBottom: '1px solid #E0E0E0', overflowX: 'auto',
+    '& .fui-Tab': { padding: '12px 16px' },
+    '& .fui-Tab__content': { fontSize: '15px', fontWeight: tokens.fontWeightMedium, color: '#424242' },
+    '& .fui-Tab[aria-selected="true"] .fui-Tab__content': { color: '#1B2433', fontWeight: tokens.fontWeightSemibold },
+    '& .fui-Tab[aria-selected="true"]::after': { backgroundColor: '#1B2433', height: '3px' },
+  },
   actionRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'wrap' },
-  actionTitle: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: tokens.fontSizeBase400, fontWeight: tokens.fontWeightSemibold, flex: 1, minWidth: 0 },
+  actionTitle: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '16px', fontWeight: tokens.fontWeightMedium, color: '#424242', flex: 1, minWidth: 0 },
   // Shared dark action button: compact, used for Log activity and Move to…
+  logBtn: { height: '32px', minHeight: '32px', fontSize: '13px', fontWeight: tokens.fontWeightSemibold, padding: '0 14px', borderRadius: '6px' },
   darkBtn: {
-    height: '34px', minWidth: 'auto', padding: '0 14px', borderRadius: '8px', fontSize: '14px', fontWeight: tokens.fontWeightSemibold,
-    backgroundColor: tokens.colorNeutralForeground1, color: tokens.colorNeutralBackground1, border: 'none',
-    ':hover': { backgroundColor: tokens.colorNeutralForeground2, color: tokens.colorNeutralBackground1 },
-    ':hover:active': { backgroundColor: tokens.colorNeutralForeground1, color: tokens.colorNeutralBackground1 },
+    height: '36px', minWidth: 'auto', padding: '0 16px', borderRadius: '6px', fontSize: '15px', fontWeight: tokens.fontWeightSemibold,
+    backgroundColor: '#1B2433', color: '#FFFFFF', border: 'none',
+    ':hover': { backgroundColor: '#2B3647', color: '#FFFFFF' },
+    ':hover:active': { backgroundColor: '#111827', color: '#FFFFFF' },
   },
   // Gate box
-  gate: { backgroundColor: tokens.colorNeutralBackground3, borderRadius: '10px', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '10px' },
+  gate: { backgroundColor: '#FAFAFA', borderRadius: '8px', padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: '4px', '& .fui-ProgressBar': { backgroundColor: '#E0E0E0' } },
+  gateBar: { '& .fui-ProgressBar__bar': { backgroundColor: '#5B9E70' } },
   gateHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM },
-  gateTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: tokens.fontSizeBase300 },
-  gateCount: { fontWeight: tokens.fontWeightSemibold, fontVariantNumeric: 'tabular-nums' },
-  gateItem: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, minHeight: '32px' },
+  gateTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: '13px', color: '#1B1B1B' },
+  gateCount: { fontWeight: tokens.fontWeightSemibold, fontSize: '12px', color: '#424242', fontVariantNumeric: 'tabular-nums' },
+  gateItem: { display: 'flex', alignItems: 'center', gap: '8px', minHeight: '24px' },
+  simLink: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '1px 6px', border: 'none', borderRadius: '4px', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '11px', color: '#0F6CBD', whiteSpace: 'nowrap', ':hover': { backgroundColor: '#EBF3FC' } },
   box: {
-    width: '18px', height: '18px', borderRadius: '4px', border: `1.5px solid ${tokens.colorNeutralStroke1}`, backgroundColor: tokens.colorNeutralBackground1,
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '13px',
+    width: '14px', height: '14px', borderRadius: '3px', border: '1.5px solid #D1D1D1', backgroundColor: '#FFFFFF',
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '10px',
   },
-  boxDone: { backgroundColor: tokens.colorStatusSuccessBackground3, border: 'none', color: '#fff' },
-  gateLabel: { flex: 1, fontSize: tokens.fontSizeBase300 },
+  boxDone: { backgroundColor: '#5B9E70', border: 'none', color: '#fff' },
+  gateLabel: { flex: 1, fontSize: '13px', color: '#242424' },
   gateLabelDone: { color: tokens.colorNeutralForeground3, textDecorationLine: 'line-through' },
   gateFoot: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, flexWrap: 'wrap', paddingTop: '4px' },
   muted: { color: tokens.colorNeutralForeground3 },
@@ -157,9 +202,9 @@ function requestThread(r: VariableRequest): EmailThread {
   const h = (n: number) => new Date(Date.now() - n * 3600_000).toISOString();
   const quote = r.quote.number ?? 'our quote';
   const [ask, reply, follow] =
-    stageIndex(r.stage) < stageIndex('Quote sent')
+    !r.quote.sentOn
       ? [`Please can your team look at the following at ${r.site}: ${r.title.toLowerCase()}. It is affecting operations and we would like a price this week.`, `Thank you. Our site supervisor ${r.supervisor} will survey and we will send a priced quote once approved internally.`, `Noted, thank you. Please copy our facilities team on the quote.`]
-      : stageIndex(r.stage) < stageIndex('PO received')
+      : !r.po.number
         ? [`We have received ${quote}. Finance is raising the PO; can you confirm the validity date?`, `${quote} is valid for ${r.quote.validDays} days from issue. Please send the PO to this address and we will create the job code on receipt.`, `PO request is with procurement. Expect it within a few working days.`]
         : [`PO ${r.po.number ?? ''} is attached for ${r.ref}. Please confirm the start date with the site team.`, `Thank you, PO received and matched. ${r.supervisor} will confirm the start date shortly.`, `Great, thanks. Please send the invoice to accounts payable once complete.`];
   return {
@@ -173,26 +218,37 @@ function requestThread(r: VariableRequest): EmailThread {
 }
 
 const EMAIL_STAGE = (r: VariableRequest): DealStage =>
-  stageIndex(r.stage) < stageIndex('Quote sent') ? 'Qualified' : stageIndex(r.stage) < stageIndex('PO received') ? 'Proposal Sent' : 'Closed Won';
+  !r.quote.sentOn ? 'Qualified' : !r.po.number ? 'Proposal Sent' : 'Closed Won';
 
 interface Props {
   requestId: string;
   initialTab?: TabKey;
   onClose: () => void;
   onOpen: (id: string, tab?: TabKey) => void;
-  onNew: () => void;
+  /** Cancel returns to the dashboard */
+  onCancel: () => void;
 }
 
-export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: Props) {
+export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }: Props) {
   const s = useStyles();
-  const { requests, activities, contracts, updateRequest, logActivity } = useCrm();
+  const { requests, activities, contracts, updateRequest, updateContract, logActivity } = useCrm();
   const notify = useNotify();
   const r = requests.find((x) => x.id === requestId);
-  const bannerRef = useRef<HTMLDivElement>(null);
 
-  const [tab, setTab] = useState<TabKey>(initialTab ?? 'details');
+  // One stepper: the screen shown is a stage up to the current one. Users can go back to look, but not jump ahead.
+  const startIdx = (tk?: TabKey) => {
+    if (!r) return 0;
+    const cur = stageIndex(r.stage);
+    const f = tk ? TAB_FROM[tk] : undefined;
+    return f ? Math.min(stageIndex(f), cur) : cur;
+  };
+  const [viewIdx, setViewIdx] = useState(() => startIdx(initialTab));
+  const curIdx = r ? stageIndex(r.stage) : 0;
+  const shownIdx = Math.min(viewIdx, curIdx);
+  const shownStage = VR_STAGES[shownIdx];
+  const tab: TabKey = STAGE_TAB[shownStage];
+  const setTab = (tk: TabKey) => setViewIdx(startIdx(tk));
   const [draft, setDraft] = useState<DetailsDraft | null>(r ? toDetailsDraft(r) : null);
-  const [assignOpen, setAssignOpen] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
   const [spOpen, setSpOpen] = useState(false);
   const [pendingLeave, setPendingLeave] = useState<null | (() => void)>(null);
@@ -223,9 +279,12 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
 
   useEffect(() => {
     if (r) setDraft(toDetailsDraft(r));
-    setTab(initialTab ?? 'details');
+    setViewIdx(startIdx(initialTab));
     setView('main');
   }, [requestId, initialTab]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // When the lead moves on (Next, or the last approval sending the quote), show the new stage's screen.
+  useEffect(() => { if (r) setViewIdx(stageIndex(r.stage)); }, [r?.stage]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const thread = useMemo(() => (r ? requestThread(r) : undefined), [r?.id, r?.stage]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -240,8 +299,6 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
   const dirty = changed.length > 0;
   const g = gate(r);
   const doneCount = g.items.filter((i) => i.done).length;
-  const value = requestValue(r);
-  const dup = r.duplicateOfRef ? requests.find((x) => x.ref === r.duplicateOfRef) : undefined;
   const contract = contracts.find((c) => c.code === r.contract);
   const audit = activities.filter((a) => a.dealId === r.id).sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 
@@ -252,6 +309,13 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
     notify('Saved', r.ref);
     return true;
   };
+  const applySim = (res: SimResult) => {
+    const [head, ...rest] = res.logs;
+    if (res.contract) updateContract(res.contract.code, res.contract.changes);
+    update(res.patch, head);
+    rest.forEach((l) => logActivity(r.id, l.type, l.summary, l.actor));
+    notify(res.toast, res.body);
+  };
   const guard = (next: () => void) => (dirty ? setPendingLeave(() => next) : next());
 
   const moveTo = (target: VRStage) => {
@@ -259,14 +323,14 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
     if (!res) return;
     if (dirty && !save()) return;
     update(res.patch, { summary: res.summary, type: res.type });
+    setViewIdx(stageIndex(target));
     notify(`Moved to ${target}`, r.ref);
   };
-  const advance = () => { if (g.next) moveTo(g.next); };
+  const advance = () => { if (g.next && gateComplete(r)) moveTo(g.next); };
 
   const runAction = (a: NextAction) => {
     if (a.kind === 'gate') { if (a.tab) setTab(a.tab); return; }
     if (a.kind === 'advance') { advance(); return; }
-    if (a.kind === 'duplicate') { bannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (a.kind === 'done') return;
     const res = runReminder(r, a.kind);
     if (!res) return;
@@ -274,58 +338,26 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
     notify(res.toast, r.ref, { media: res.type === 'Outlook Email' ? <Mail style={{ color: '#0F6CBD' }} /> : <MessagesSquare style={{ color: '#5B5FC7' }} /> });
   };
 
-  // Duplicate handling: merge the less-advanced request into the more-advanced one.
-  const resolveDuplicate = (how: 'merge' | 'dismiss') => {
-    if (!dup) return;
-    if (how === 'dismiss') {
-      update({ duplicateOfRef: undefined }, `Marked as not a duplicate of ${dup.ref}.`);
-      if (dup.duplicateOfRef === r.ref) updateRequest(dup.id, { duplicateOfRef: undefined }, `Marked as not a duplicate of ${r.ref}.`);
-      notify('Duplicate flag cleared');
-      return;
-    }
-    const keep = stageIndex(dup.stage) > stageIndex(r.stage) ? dup : r;
-    const drop = keep === r ? dup : r;
-    updateRequest(drop.id, { consolidatedInto: keep.ref, duplicateOfRef: undefined }, `Consolidated into ${keep.ref}. This request is closed.`);
-    updateRequest(keep.id, { duplicateOfRef: undefined, description: `${keep.description}\n\nConsolidated ${drop.ref} (${drop.channel.toLowerCase()}): ${drop.title}.`.trim() }, `Consolidated ${drop.ref} raised via ${drop.channel.toLowerCase()} into this request.`);
-    notify('Requests consolidated', `${drop.ref} merged into ${keep.ref}.`);
-    if (keep !== r) onOpen(keep.id);
-  };
-
-  const mergeLabel = dup && stageIndex(dup.stage) > stageIndex(r.stage) ? `Merge this into ${dup.ref}` : dup ? `Consolidate ${dup.ref} into this request` : '';
-
-  const pingTeams = () => {
-    logActivity(r.id, 'Teams Message', `Posted request update to ${TEAMS_CHANNEL}: ${r.ref} ${r.client} is at ${r.stage}${value ? ` (${formatAED(value)})` : ''}.`);
-    notify(`Posted deal update to ${TEAMS_CHANNEL} in Microsoft Teams`, `${r.ref} · ${r.client}`, { media: <MessagesSquare style={{ color: '#5B5FC7' }} /> });
-  };
   const goTab = (t: TabKey) => { setView('main'); setTab(t); };
   const current = stageIndex(r.stage);
-  const nextOpen = g.items.find((i) => !i.done);
-  const actionTitle = nextOpen ? nextOpen.label : g.next ? `Ready to move to ${g.next}` : isClosed(r) ? 'Request closed' : 'Post the invoice to close';
 
   return (
     <>
       <CommandBar onBack={() => guard(onClose)} shareLabel={`Request ${r.ref}`}>
-        <ToolbarButton onClick={() => guard(onNew)}>New lead</ToolbarButton>
         <ToolbarButton disabled={!dirty} onClick={save}>Save</ToolbarButton>
-        <ToolbarButton onClick={() => setAssignOpen(true)}>Assign</ToolbarButton>
-        <ToolbarDivider />
-        <ToolbarButton onClick={() => setEmailOpen(true)}>Log Outlook Email</ToolbarButton>
-        <ToolbarButton onClick={pingTeams}>Ping Sales Channel in Teams</ToolbarButton>
-        <ToolbarButton onClick={() => setSpOpen(true)}>Open SharePoint Folder</ToolbarButton>
       </CommandBar>
 
       <div className={s.stack}>
-        {/* Header: identity on the left, key facts on the right, Main / Related Records below */}
+        {/* Header: identity on the left, key facts on the right, Main / Related Records & Logs below */}
         <div ref={stickyRef} className={s.sticky}>
         <section className={mergeClasses(s.card, stuck && s.stuckCard)} aria-label="Request header">
           <div className={mergeClasses(s.header, stuck && s.headerStuck)}>
             <div className={s.identity}>
-              <Avatar name={r.client} initials={initials(r.client)} color="colorful" size={stuck ? 40 : 48} />
+              <span className={mergeClasses(s.clientAvatar, stuck && s.clientAvatarStuck)} aria-hidden>{initials(r.client)}</span>
               <div className={s.idText}>
                 <div className={s.nameRow}>
                   <h1 className={mergeClasses(s.name, stuck && s.nameStuck)} title={r.client}>{r.client}</h1>
-                  <span className={s.badge}><Wrench style={{ fontSize: 13 }} />Variable WO</span>
-                  <span className={s.chip}><Building2 style={{ fontSize: 14 }} />{r.requestType}</span>
+                  <span className={s.badge} title={r.requestType}><Wrench size={13} />Variable WO</span>
                   {dirty && <Chip tone="warn" dot>Unsaved changes</Chip>}
                 </div>
               </div>
@@ -341,7 +373,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
               </div>
               <div className={s.fact}>
                 <span className={s.owner}>
-                  <Avatar name={r.supervisor} size={stuck ? 32 : 40} color="colorful" badge={{ status: 'available' }} />
+                  <Avatar name={r.supervisor} size={stuck ? 28 : 36} color="neutral" badge={{ status: 'available', size: 'extra-small' }} />
                   <span style={{ display: 'flex', flexDirection: 'column' }}>
                     <span className={s.factValue}>{r.supervisor}</span>
                     <span className={s.factLabel} title="Site supervisor">Owner</span>
@@ -352,38 +384,10 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
           </div>
           <TabList className={s.topTabs} selectedValue={view} onTabSelect={(_, d) => setView(d.value as 'main' | 'related')}>
             <Tab value="main">Main</Tab>
-            <Tab value="related">Related Records</Tab>
+            <Tab value="related">Log</Tab>
           </TabList>
         </section>
         </div>
-
-        {r.consolidatedInto && (
-          <MessageBar intent="info">
-            <MessageBarBody>
-              <MessageBarTitle>Consolidated</MessageBarTitle>
-              This request was merged into {r.consolidatedInto} and is closed.
-            </MessageBarBody>
-            <MessageBarActions>
-              <Button onClick={() => { const k = requests.find((x) => x.ref === r.consolidatedInto); if (k) onOpen(k.id); }}>Open {r.consolidatedInto}</Button>
-            </MessageBarActions>
-          </MessageBar>
-        )}
-
-        {dup && (
-          <div ref={bannerRef}>
-            <MessageBar intent="warning" layout="multiline">
-              <MessageBarBody>
-                <MessageBarTitle>Possible duplicate request at this site</MessageBarTitle>
-                {dup.ref} was raised via the {dup.channel.toLowerCase()} {formatRelative(dup.createdOn)} at {dup.site}: “{dup.title}”.
-              </MessageBarBody>
-              <MessageBarActions>
-                <Button onClick={() => onOpen(dup.id)}>Open {dup.ref}</Button>
-                <Button appearance="primary" onClick={() => resolveDuplicate('merge')}>{mergeLabel}</Button>
-                <Button onClick={() => resolveDuplicate('dismiss')}>Not a duplicate</Button>
-              </MessageBarActions>
-            </MessageBar>
-          </div>
-        )}
 
         {view === 'main' ? (
           <div className={s.layout}>
@@ -395,86 +399,93 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
                   const active = !isClosed(r) && i === current;
                   const items = gate({ ...r, stage: st }).items;
                   return (
-                    <Popover key={st} positioning="below" withArrow>
+                    <Popover key={st} openOnHover mouseLeaveDelay={300} withArrow positioning="below">
                       <PopoverTrigger disableButtonEnhancement>
-                        <button className={s.step} aria-current={active ? 'step' : undefined} aria-label={`${i + 1}. ${st}${done ? ', done' : active ? ', current stage' : ''}`}>
-                          {i > 0 && <span className={mergeClasses(s.stepLine, i <= current && s.stepLineDone)} />}
-                          <span className={mergeClasses(s.dot, done && s.dotDone, active && s.dotActive)}>{done ? <Check strokeWidth={3} /> : i + 1}</span>
-                          <span className={mergeClasses(s.stepLabel, done && s.stepLabelDone, active && s.stepLabelActive)}>{st}</span>
+                        <button
+                          type="button"
+                          className={mergeClasses(s.step, i === shownIdx && s.stepViewing, i > curIdx && s.stepLocked)}
+                          aria-current={active ? 'step' : undefined}
+                          aria-disabled={i > curIdx || undefined}
+                          aria-label={`${i + 1}. ${st}${done ? ', done' : active ? ', current stage' : ', not started'}`}
+                          onClick={() => { if (i <= curIdx) setViewIdx(i); }}
+                        >
+                          <span className={s.stepTop}>
+                            <span className={mergeClasses(s.dot, done && s.dotDone, active && s.dotActive)}>{done ? <Check size={17} strokeWidth={3} /> : STAGE_META[st].icon}</span>
+                            <span className={mergeClasses(s.stepState, done && s.stepStateDone, active && s.stepStateActive)}>
+                              {done ? 'Done' : active ? 'In progress' : i === current + 1 ? 'Up next' : <><Lock size={10} />Locked</>}
+                            </span>
+                          </span>
+                          <span className={s.stepText}>
+                            <span className={s.stepNo}>Step {i + 1}</span>
+                            <span className={mergeClasses(s.stepLabel, done && s.stepLabelDone, active && s.stepLabelActive)}>{st}</span>
+                            <span className={s.stepHint}>{done ? 'Completed' : active ? `${doneCount} of ${g.items.length} check${g.items.length === 1 ? '' : 's'} done` : STAGE_META[st].hint}</span>
+                          </span>
+                          <span className={s.stepBar} aria-hidden>
+                            <span className={mergeClasses(s.stepFill, done && s.stepFillDone)} style={{ width: done ? '100%' : active && g.items.length ? `${(doneCount / g.items.length) * 100}%` : '0%' }} />
+                          </span>
                         </button>
                       </PopoverTrigger>
-                      <PopoverSurface>
-                        <div className={s.flyout}>
-                          <Text weight="semibold">{i + 1}. {st}</Text>
-                          <Caption1 className={s.muted}>{STAGE_NOTES[st]}</Caption1>
-                          {items.map((it) => (
-                            <span key={it.id} className={s.flyItem}>
-                              {done || it.done ? <CircleCheck style={{ color: tokens.colorStatusSuccessForeground1 }} /> : <Circle style={{ color: tokens.colorNeutralForeground4 }} />}
-                              {it.label}
-                            </span>
-                          ))}
-                          {st !== r.stage ? (
-                            <Button size="small" appearance="primary" style={{ marginTop: 6 }} onClick={() => moveTo(st)}>
-                              {i < current ? `Move back to ${st}` : `Move to ${st}`}
-                            </Button>
-                          ) : (
-                            <Caption1 className={s.muted} style={{ marginTop: 4 }}>Current stage</Caption1>
-                          )}
+                      <PopoverSurface className={s.pop}>
+                        {/* The stage's checklist: live, with actions and simulations, for the current stage */}
+                        <div className={s.gateHead}>
+                          <span className={s.gateTitle}>{i + 1}. {st}{active ? '' : done ? ' · done' : ' · not started'}</span>
+                          {active && <span className={s.gateCount}>{doneCount} / {g.items.length}</span>}
                         </div>
+                        {active && <span className={s.popSub}>{g.next ? `Complete to move to ${g.next}` : 'Complete to close the request'}</span>}
+                        {active && <ProgressBar thickness="medium" className={s.gateBar} value={g.items.length ? doneCount / g.items.length : 1} />}
+                        {(active ? g.items : items).map((it) => {
+                          const ok = done || it.done;
+                          const sim = active && !ok ? gateSim(r, contract, it.id) : null;
+                          return (
+                            <div key={it.id} className={s.gateItem}>
+                              <span className={mergeClasses(s.box, ok && s.boxDone)} aria-hidden>{ok && <Check strokeWidth={3} />}</span>
+                              <span className={mergeClasses(s.gateLabel, ok && s.gateLabelDone)}>{it.label}</span>
+                              {active && !ok && it.action ? (
+                                <Button size="small" onClick={() => { const a = it.action!.run(r); update(a.patch, a.audit); notify(it.action!.label === 'Create lead' ? 'Lead created in D365' : 'Confirmed', r.ref); }}>{it.action.label}</Button>
+                              ) : null}
+                              {sim && (
+                                <button type="button" className={s.simLink} title="Simulate" onClick={() => applySim(sim.run())}>
+                                  <FlaskConical size={11} />Simulate: {sim.label}
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
                       </PopoverSurface>
                     </Popover>
                   );
                 })}
               </nav>
 
-              <TabList className={s.subTabs} selectedValue={tab} onTabSelect={(_, d) => setTab(d.value as TabKey)}>
-                {TABS.map((t) => <Tab key={t.key} value={t.key}>{t.label}</Tab>)}
-              </TabList>
-
-              {/* Next step + log activity */}
-              <div className={s.actionRow}>
-                <span className={s.actionTitle}><ListChecks style={{ fontSize: 20 }} />{actionTitle}</span>
-                <Button className={s.darkBtn} onClick={() => setLogOpen(true)}>Log activity</Button>
+              <div className={s.screenHead}>
+                <span className={s.screenTitle}>{shownStage === 'New' ? 'Request details' : shownStage}</span>
+                <Button className={mergeClasses(s.darkBtn, s.logBtn)} style={{ marginLeft: 'auto' }} size="small" onClick={() => setLogOpen(true)}>Log activity</Button>
               </div>
 
-              {/* Gate checklist */}
-              <section className={s.gate} aria-label="Gate checklist">
-                <div className={s.gateHead}>
-                  <span className={s.gateTitle}>{g.next ? `Complete to move to ${g.next}` : 'Complete to close the request'}</span>
-                  <span className={s.gateCount}>{doneCount} / {g.items.length}</span>
-                </div>
-                <ProgressBar value={g.items.length ? doneCount / g.items.length : 1} thickness="medium" color={doneCount === g.items.length ? 'success' : 'brand'} />
-                {g.items.map((i) => (
-                  <div key={i.id} className={s.gateItem}>
-                    <span className={mergeClasses(s.box, i.done && s.boxDone)} aria-hidden>{i.done && <Check strokeWidth={3} />}</span>
-                    <span className={mergeClasses(s.gateLabel, i.done && s.gateLabelDone)}>{i.label}</span>
-                    {!i.done && i.action ? (
-                      <Button size="small" onClick={() => { const a = i.action!.run(r); update(a.patch, a.audit); notify(i.action!.label === 'Create lead' ? 'Lead created in D365' : 'Confirmed', r.ref); }}>{i.action.label}</Button>
-                    ) : !i.done && i.tab ? (
-                      <Link onClick={() => setTab(i.tab!)}>Open {TAB_LABEL[i.tab]}</Link>
-                    ) : null}
-                  </div>
-                ))}
-                <div className={s.gateFoot}>
-                  <Caption1 className={s.muted}>{STAGE_NOTES[r.stage]}</Caption1>
-                  {g.next && (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                      {doneCount < g.items.length && <Caption1 className={s.muted}>{g.items.length - doneCount} open · you can still move on</Caption1>}
-                      <Button className={s.darkBtn} onClick={advance}>Move to {g.next}</Button>
-                    </span>
-                  )}
-                </div>
-              </section>
-
               {tab === 'details' && (
-                <DetailsTab r={r} contract={contract} draft={draft} setDraft={setDraft} dirty={dirty} onSave={save} onDiscard={() => setDraft(saved)} onAssign={() => setAssignOpen(true)} />
+                <DetailsTab r={r} contract={contract} draft={draft} setDraft={setDraft} dirty={dirty} onSave={save} onDiscard={() => setDraft(saved)} />
               )}
               {tab === 'survey' && <SurveyTab r={r} update={update} notify={toast} />}
-              {tab === 'pricing' && <PricingTab r={r} update={update} notify={toast} />}
-              {tab === 'approvals' && <ApprovalsTab r={r} update={update} notify={toast} />}
-              {tab === 'po' && <PoTab r={r} update={update} notify={toast} />}
-              {tab === 'workorder' && <WorkOrderTab r={r} contract={contract} update={update} notify={toast} />}
-              {tab === 'invoice' && <InvoiceTab r={r} contract={contract} update={update} notify={toast} />}
+              {tab === 'pricing' && <PricingTab r={r} contract={contract} update={update} notify={toast} />}
+              {tab === 'po' && <PoTab r={r} contract={contract} update={update} notify={toast} />}
+
+              {/* Wizard controls: Cancel goes to the dashboard; Next moves on only when the checks are done */}
+              <div className={s.wizard}>
+                <Button className={s.wizBtn} onClick={() => guard(onCancel)}>Cancel</Button>
+                <span className={s.wizRight}>
+                  {shownIdx === curIdx && g.next && doneCount < g.items.length && (
+                    <Caption1 className={s.muted}>{g.items.length - doneCount} open item{g.items.length - doneCount === 1 ? '' : 's'} before {g.next}</Caption1>
+                  )}
+                  <Button className={s.wizBtn} icon={<ChevronLeft size={16} />} disabled={shownIdx === 0} onClick={() => setViewIdx(shownIdx - 1)}>Back</Button>
+                  {shownIdx < curIdx ? (
+                    <Button className={s.darkBtn} icon={<ChevronRight size={16} />} iconPosition="after" onClick={() => setViewIdx(shownIdx + 1)}>Next</Button>
+                  ) : g.next ? (
+                    <Button className={s.darkBtn} icon={<ChevronRight size={16} />} iconPosition="after" disabled={doneCount < g.items.length} onClick={advance}>Next: {g.next}</Button>
+                  ) : (
+                    <Button className={s.darkBtn} disabled={!isClosed(r)} onClick={() => guard(onCancel)}>{isClosed(r) ? 'Done · back to dashboard' : 'Waiting for the PO'}</Button>
+                  )}
+                </span>
+              </div>
             </section>
 
             <RequestSide r={r} contract={contract} onAction={runAction} onGoTab={goTab} />
@@ -487,18 +498,6 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onNew }: P
       </div>
 
       <LogActivityDrawer r={r} open={logOpen} onOpenChange={setLogOpen} onAttachOutlook={() => setEmailOpen(true)} onOpenRequest={(id) => onOpen(id)} />
-      <AssignDialog
-        title="Assign site supervisor"
-        people={SITE_SUPERVISORS}
-        open={assignOpen}
-        onOpenChange={setAssignOpen}
-        current={r.supervisor}
-        onAssign={(supervisor) => {
-          update({ supervisor, assignedOn: new Date().toISOString() }, `Owner changed to site supervisor ${supervisor}.`);
-          setAssignOpen(false);
-          notify('Supervisor assigned', supervisor);
-        }}
-      />
       <UnsavedDialog
         open={!!pendingLeave}
         onCancel={() => setPendingLeave(null)}

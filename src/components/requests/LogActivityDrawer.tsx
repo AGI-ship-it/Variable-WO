@@ -17,7 +17,8 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { X } from 'lucide-react';
+import { DateInput } from '../DateInput';
+import { ChevronDown, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PEOPLE, SHAREPOINT_FILES, SITE_SUPERVISORS, TEAMS_CHANNEL } from '../../data/mockM365Data';
 import { formatDate } from '../../lib/format';
@@ -50,8 +51,8 @@ const GROUPS: { title: string; items: { key: Kind; label: string }[] }[] = [
 ];
 
 const STAGE_WORD: Record<VRStage, string> = {
-  New: 'request', Consolidated: 'survey', Priced: 'pricing', Approved: 'approval', 'Quote sent': 'quote',
-  'PO received': 'PO', 'Job code': 'job code', 'In progress': 'work', Invoiced: 'invoice',
+  New: 'request', 'Site survey': 'survey', 'Pricing & Quotation': 'quote',
+  'PO & job code': 'PO',
 };
 
 const useStyles = makeStyles({
@@ -222,13 +223,13 @@ export function LogActivityDrawer({ r, open, onOpenChange, onAttachOutlook, onOp
               <Field label="Follow-up note" required>
                 <Textarea appearance="filled-darker" rows={4} value={note} placeholder={`This note will appear as an alert to ${r.supervisor.split(' ')[0]}…`} onChange={(_, d) => setNote(d.value)} />
               </Field>
-              <Field label="Follow up on"><Input type="date" value={date} onChange={(_, d) => setDate(d.value)} /></Field>
+              <Field label="Follow up on"><DateInput appearance="filled-darker" value={date} onChange={(dv) => setDate(dv)} /></Field>
             </>
           )}
           {kind === 'transfer' && (
             <>
               <Field label="New owner (site supervisor)" required>
-                <Dropdown placeholder="Select a site supervisor" value={owner} selectedOptions={owner ? [owner] : []} onOptionSelect={(_, d) => setOwner(d.optionValue ?? '')}>
+                <Dropdown expandIcon={<ChevronDown size={16} />} appearance="filled-darker" placeholder="Select a site supervisor" value={owner} selectedOptions={owner ? [owner] : []} onOptionSelect={(_, d) => setOwner(d.optionValue ?? '')}>
                   {SITE_SUPERVISORS.filter((p) => p.name !== r.supervisor).map((p) => <Option key={p.name} value={p.name} text={p.name}>{p.name} · {p.title}</Option>)}
                 </Dropdown>
               </Field>
@@ -250,7 +251,7 @@ export function LogActivityDrawer({ r, open, onOpenChange, onAttachOutlook, onOp
           {kind === 'call' && (
             <>
               <Field label="Outcome">
-                <Dropdown value={outcome} selectedOptions={[outcome]} onOptionSelect={(_, d) => setOutcome(d.optionValue ?? 'Reached')}>
+                <Dropdown expandIcon={<ChevronDown size={16} />} appearance="filled-darker" value={outcome} selectedOptions={[outcome]} onOptionSelect={(_, d) => setOutcome(d.optionValue ?? 'Reached')}>
                   {['Reached', 'No answer', 'Asked to call back', 'Left a voicemail'].map((o) => <Option key={o} value={o}>{o}</Option>)}
                 </Dropdown>
               </Field>
@@ -261,7 +262,7 @@ export function LogActivityDrawer({ r, open, onOpenChange, onAttachOutlook, onOp
           )}
           {kind === 'email' && (
             <>
-              <Field label={`To: ${contact}`}><Input value={subject} onChange={(_, d) => setSubject(d.value)} aria-label="Subject" /></Field>
+              <Field label={`To: ${contact}`}><Input appearance="filled-darker" value={subject} onChange={(_, d) => setSubject(d.value)} aria-label="Subject" /></Field>
               <Field label="Message" required>
                 <Textarea appearance="filled-darker" rows={5} value={note} placeholder={`Dear ${contact.split(' ')[0]},…`} onChange={(_, d) => setNote(d.value)} />
               </Field>
@@ -270,7 +271,7 @@ export function LogActivityDrawer({ r, open, onOpenChange, onAttachOutlook, onOp
           )}
           {kind === 'visit' && (
             <>
-              <Field label="Visit date"><Input type="date" value={date} onChange={(_, d) => setDate(d.value)} /></Field>
+              <Field label="Visit date"><DateInput appearance="filled-darker" value={date} onChange={(dv) => setDate(dv)} /></Field>
               <Field label="What was checked on site?" required>
                 <Textarea appearance="filled-darker" rows={4} value={note} placeholder="Findings, access, photos taken…" onChange={(_, d) => setNote(d.value)} />
               </Field>

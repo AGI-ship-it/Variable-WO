@@ -3,6 +3,12 @@ import {
   Caption1,
   Checkbox,
   Input,
+  Dialog,
+  DialogActions,
+  DialogBody,
+  DialogContent,
+  DialogSurface,
+  DialogTitle,
   Menu,
   MenuItemRadio,
   MenuList,
@@ -19,12 +25,13 @@ import {
   TableHeaderCell,
   TableRow,
   ToolbarButton,
+  ToolbarDivider,
   makeStyles,
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { ChevronLeft, ChevronRight, CopyCheck, ExternalLink, FileSpreadsheet, Search, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { ArrowDownWideNarrow, ChevronLeft, ChevronRight, Copy, FileSpreadsheet, ListFilter, Pin, PinOff, Plus, Search, SquareArrowOutUpRight, Trash2, Upload, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { exportCsv } from '../../lib/csv';
 import { formatAED, formatAEDCompact, formatDate } from '../../lib/format';
@@ -33,39 +40,93 @@ import { reminders, requestValue, slaState, stageIndex } from '../../lib/vr';
 import { useCrm } from '../../state/CrmContext';
 import type { VRChannel, VRRequestType, VRStage, VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
-import { Chip, Mono, PageHeader, PersonAvatar, Pills, SlaChip, StageChip, useListTableStyles } from '../ui';
+import { Chip, Mono, PageHeader, Pills, SlaChip, useListTableStyles } from '../ui';
 
-export type RequestGroup = 'all' | 'triage' | 'approval' | 'po' | 'delivery' | 'invoiced';
+export type RequestGroup = 'all' | 'triage' | 'approval' | 'po';
 
 const GROUPS: Record<RequestGroup, { label: string; stages: VRStage[] }> = {
   all: { label: 'All', stages: [] },
-  triage: { label: 'New', stages: ['New', 'Consolidated'] },
-  approval: { label: 'Pricing & approval', stages: ['Priced', 'Approved'] },
-  po: { label: 'Awaiting PO', stages: ['Quote sent'] },
-  delivery: { label: 'Delivery', stages: ['PO received', 'Job code', 'In progress'] },
-  invoiced: { label: 'Invoiced', stages: ['Invoiced'] },
+  triage: { label: 'New', stages: ['New', 'Site survey'] },
+  approval: { label: 'Pricing & approval', stages: ['Pricing & Quotation'] },
+  po: { label: 'PO & job code', stages: ['PO & job code'] },
 };
 
 type SortKey = 'urgency' | 'newest' | 'oldest' | 'value';
 const SORTS: Record<SortKey, string> = { urgency: 'SLA urgency', newest: 'Newest first', oldest: 'Oldest first', value: 'Value: high to low' };
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 25;
+
+/** Soft stage pills, like the Dynamics status reasons. */
+const STAGE_PILL: Record<VRStage, { bg: string; fg: string }> = {
+  New: { bg: '#EEF0F3', fg: '#1B2433' },
+  'Site survey': { bg: '#EAF4FB', fg: '#0F5A8C' },
+  'Pricing & Quotation': { bg: '#F1F7EC', fg: '#4D7A2E' },
+  'PO & job code': { bg: '#FBF3E6', fg: '#8A5A00' },
+};
+const AVATAR_BG = ['#8B7CF6', '#6E8EEA', '#D9944F', '#D46A6A', '#5FAE8C', '#4EA6A1', '#B77FD6'];
+const avatarBg = (seed: string) => AVATAR_BG[[...seed].reduce((n, c) => n + c.charCodeAt(0), 0) % AVATAR_BG.length];
+const initials = (name: string) => name.replace(/[^A-Za-z\s]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 
 const useStyles = makeStyles({
+  // Full-width list: runs to the edges of the page like a D365 grid, header row on a light grey band.
+  // Command bar, heading, tabs and tools stay put while the rows scroll; the column header sticks just under them.
+  stickyTop: {
+    position: 'sticky', top: 0, zIndex: 3, backgroundColor: tokens.colorNeutralBackground1,
+    marginLeft: `calc(-1 * ${tokens.spacingHorizontalXXL})`, marginRight: `calc(-1 * ${tokens.spacingHorizontalXXL})`,
+    paddingLeft: tokens.spacingHorizontalXXL, paddingRight: tokens.spacingHorizontalXXL,
+  },
+  bleed: {
+    overflowX: 'visible',
+    '& thead th': { position: 'sticky', top: 'var(--lead-head-top, 0px)', zIndex: 2, backgroundColor: '#FAFAFA', boxShadow: `inset 0 -1px 0 #EAEAEA` },
+    marginLeft: `calc(-1 * ${tokens.spacingHorizontalXXL})`, marginRight: `calc(-1 * ${tokens.spacingHorizontalXXL})`,
+    borderRadius: 0, borderLeft: 'none', borderRight: 'none',
+    '& thead tr': { backgroundColor: '#FAFAFA' },
+    '& th:first-child, & td:first-child': { paddingLeft: tokens.spacingHorizontalXXL },
+    '& th:last-child, & td:last-child': { paddingRight: tokens.spacingHorizontalXXL },
+    '& > div:last-child': { paddingLeft: tokens.spacingHorizontalXXL, paddingRight: tokens.spacingHorizontalXXL },
+  },
   searchInput: { width: '240px' },
   filterPop: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '220px' },
   filterSection: { marginTop: tokens.spacingVerticalS },
   pager: { marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '2px' },
   muted: { color: tokens.colorNeutralForeground3 },
-  dup: { color: tokens.colorStatusWarningForeground1, display: 'inline-flex', marginLeft: '6px', verticalAlign: 'middle' },
   stageFilter: { display: 'inline-flex', alignItems: 'center', gap: '4px' },
-  checkCol: { width: '44px' },
+  checkCol: { width: '68px' },
   oneLine: { display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   scopeCell: { display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 },
   scopeText: { fontWeight: tokens.fontWeightRegular, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   clientCell: { display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 },
-  row: { height: '48px', fontSize: '13px', '& td': { fontSize: '13px' } },
-  leadId: { fontSize: '13px', fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground1 },
+  row: { height: '46px', fontSize: '13px', '& td': { fontSize: '13px' }, ':hover .copy-btn': { opacity: 1 } },
+  th: { backgroundColor: '#FAFAFA', fontSize: '12px', letterSpacing: '0.08em', color: '#616161' },
+  toolBtn: {
+    height: '32px', minWidth: '32px', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: '#242424',
+    border: '1px solid #E0E0E0', backgroundColor: '#FFFFFF', '& .fui-Button__icon': { marginRight: '6px', color: '#424242', fontSize: '14px' },
+    ':hover': { border: '1px solid #C8C8C8', backgroundColor: '#FAFAFA' },
+  },
+  iconBtn: { padding: 0, width: '32px', borderRadius: '50%', '& .fui-Button__icon': { marginRight: 0 } },
+  newBtn: {
+    backgroundColor: '#1B2433', color: '#FFFFFF', border: 'none', fontWeight: tokens.fontWeightRegular, padding: '0 14px', boxShadow: '0 1px 2px rgba(27,36,51,0.2)',
+    '& .fui-Button__icon': { color: '#FFFFFF', marginRight: '6px' },
+    ':hover': { backgroundColor: '#2B3647', color: '#FFFFFF' }, ':hover:active': { backgroundColor: '#111827', color: '#FFFFFF' },
+  },
+  lead: { display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 },
+  avatar: { width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontSize: '11px', fontWeight: 600 },
+  danger: { color: '#C4314B', ':hover': { color: '#A4262C' }, '& svg': { color: '#C4314B' } },
+  dangerBtn: { backgroundColor: '#C4314B', color: '#FFFFFF', border: 'none', ':hover': { backgroundColor: '#A4262C', color: '#FFFFFF' }, ':hover:active': { backgroundColor: '#8E1F25', color: '#FFFFFF' } },
+  pinMark: { flexShrink: 0, color: '#8A8A8A', transform: 'rotate(30deg)' },
+  clientName: { minWidth: 0, color: '#424242', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  leadName: { minWidth: 0, fontSize: '13px', fontWeight: 600, color: '#1B1B1B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  idCell: { display: 'inline-flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap', '& .copy-btn': { opacity: 0 } },
+  copy: { minWidth: '24px', color: '#616161' },
+  source: { display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0, color: '#242424' },
+  srcTile: { width: '18px', height: '18px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontSize: '10px', fontWeight: 700 },
+  cellText: { color: '#242424' },
+  stage: { display: 'inline-block', padding: '3px 10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' },
+  openBtn: {
+    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 8px', border: 'none', borderRadius: '6px', backgroundColor: 'transparent', cursor: 'pointer',
+    font: 'inherit', fontSize: '13px', color: '#424242', ':hover': { backgroundColor: '#EEF0F3', color: '#1B2433' },
+  },
+  leadId: { fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: '#424242', whiteSpace: 'nowrap', letterSpacing: 0 },
 });
 
 interface Props {
@@ -79,7 +140,8 @@ interface Props {
 export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, onBack }: Props) {
   const s = useStyles();
   const t = useListTableStyles();
-  const { requests } = useCrm();
+  const { requests, pinned, setPinned, deleteRequests } = useCrm();
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const notify = useNotify();
 
   const [group, setGroup] = useState<RequestGroup>('all');
@@ -95,7 +157,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
 
   useEffect(() => { setPage(1); }, [group, query, channels, types, supervisors, breachedOnly, stageFilter]);
 
-  const active = requests.filter((r) => !r.consolidatedInto);
+  const active = requests;
   const inGroup = (r: VariableRequest, g: RequestGroup) => g === 'all' || GROUPS[g].stages.includes(r.stage);
 
   const rows = useMemo(() => {
@@ -136,6 +198,21 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
     return n;
   };
 
+  const pinnedSet = new Set(pinned);
+  const allPinned = selected.size > 0 && [...selected].every((id) => pinnedSet.has(id));
+  const pinSelected = (pin: boolean) => {
+    setPinned([...selected], pin);
+    notify(pin ? `Pinned ${selected.size} lead${selected.size === 1 ? '' : 's'}` : `Unpinned ${selected.size} lead${selected.size === 1 ? '' : 's'}`, pin ? 'They are in Pinned in the sidebar.' : undefined);
+    setSelected(new Set());
+  };
+  const deleteSelected = () => {
+    const n = selected.size;
+    deleteRequests([...selected]);
+    setSelected(new Set());
+    setConfirmDelete(false);
+    notify(`Deleted ${n} lead${n === 1 ? '' : 's'}`);
+  };
+
   const doExport = () => {
     const src = selected.size ? rows.filter((r) => selected.has(r.id)) : rows;
     exportCsv('Variable_Requests.csv', src.map((r) => ({
@@ -147,12 +224,54 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
     notify('Exported to Excel', `${src.length} requests saved as CSV.`, { media: <FileSpreadsheet style={{ color: '#107C41' }} /> });
   };
 
+  // Height of the sticky top block, so the column header can stick right under it.
+  const topRef = useRef<HTMLDivElement>(null);
+  const [topH, setTopH] = useState(0);
+  useEffect(() => {
+    const el = topRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setTopH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <>
+      <div ref={topRef} className={s.stickyTop}>
       <CommandBar onBack={onBack} shareLabel="Active leads">
-        <ToolbarButton onClick={onNew}>New lead</ToolbarButton>
-        <ToolbarButton onClick={doExport}>{selected.size ? `Export ${selected.size} selected` : 'Export to Excel'}</ToolbarButton>
+        <ToolbarButton icon={<Plus />} onClick={onNew}>New lead</ToolbarButton>
+        <ToolbarButton icon={<Upload />} onClick={() => notify('Import leads', 'Simulated: upload an Excel sheet of leads.', { intent: 'info' })}>Import</ToolbarButton>
+        <ToolbarButton icon={<FileSpreadsheet />} onClick={doExport}>{selected.size ? `Export (${selected.size})` : 'Export to Excel'}</ToolbarButton>
+        {selected.size > 0 && (
+          <>
+            <ToolbarDivider />
+            {allPinned ? (
+              <ToolbarButton icon={<PinOff />} onClick={() => pinSelected(false)}>Unpin ({selected.size})</ToolbarButton>
+            ) : (
+              <ToolbarButton icon={<Pin />} onClick={() => pinSelected(true)}>Pin ({selected.size})</ToolbarButton>
+            )}
+            <ToolbarButton className={s.danger} icon={<Trash2 />} onClick={() => setConfirmDelete(true)}>Delete ({selected.size})</ToolbarButton>
+            <ToolbarButton icon={<X />} onClick={() => setSelected(new Set())}>Clear</ToolbarButton>
+          </>
+        )}
       </CommandBar>
+
+      <Dialog open={confirmDelete} onOpenChange={(_, d) => setConfirmDelete(d.open)}>
+        <DialogSurface style={{ maxWidth: 440 }}>
+          <DialogBody>
+            <DialogTitle>Delete {selected.size} lead{selected.size === 1 ? '' : 's'}?</DialogTitle>
+            <DialogContent>
+              {rows.filter((r) => selected.has(r.id)).slice(0, 5).map((r) => <div key={r.id}><b>{r.leadId ?? r.ref}</b> · {r.title}</div>)}
+              {selected.size > 5 && <div>and {selected.size - 5} more</div>}
+              <p style={{ marginBottom: 0 }}>Their quotes, survey and activity log are removed too. Reset demo data brings them back.</p>
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={() => setConfirmDelete(false)}>Cancel</Button>
+              <Button className={s.dangerBtn} onClick={deleteSelected}>Delete</Button>
+            </DialogActions>
+          </DialogBody>
+        </DialogSurface>
+      </Dialog>
 
       <PageHeader title={stageFilter ? `Leads at ${stageFilter}` : 'Active Leads'} count={`${rows.length} lead${rows.length === 1 ? '' : 's'}`} />
 
@@ -172,7 +291,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
         )}
         <div className={t.tools}>
           {searchOpen || query ? (
-            <Input
+            <Input appearance="filled-darker"
               className={s.searchInput}
               autoFocus
               placeholder="Filter by keyword"
@@ -183,11 +302,11 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
               onBlur={() => !query && setSearchOpen(false)}
             />
           ) : (
-            <Button icon={<Search />} aria-label="Filter by keyword" onClick={() => setSearchOpen(true)} />
+            <Button className={mergeClasses(s.toolBtn, s.iconBtn)} icon={<Search size={15} />} aria-label="Filter by keyword" onClick={() => setSearchOpen(true)} />
           )}
           <Popover positioning="below-end">
             <PopoverTrigger disableButtonEnhancement>
-              <Button>Filter{filterCount ? ` (${filterCount})` : ''}</Button>
+              <Button className={s.toolBtn} icon={<ListFilter size={16} />}>Filter{filterCount ? ` (${filterCount})` : ''}</Button>
             </PopoverTrigger>
             <PopoverSurface>
               <div className={s.filterPop}>
@@ -207,7 +326,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
           </Popover>
           <Menu checkedValues={{ sort: [sort] }} onCheckedValueChange={(_, d) => setSort(d.checkedItems[0] as SortKey)}>
             <MenuTrigger disableButtonEnhancement>
-              <Button>Sort</Button>
+              <Button className={s.toolBtn} icon={<ArrowDownWideNarrow size={16} />}>Sort</Button>
             </MenuTrigger>
             <MenuPopover>
               <MenuList>
@@ -215,12 +334,14 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
               </MenuList>
             </MenuPopover>
           </Menu>
-          <Button appearance="primary" onClick={onNew}>New lead</Button>
+          <Button className={mergeClasses(s.toolBtn, s.newBtn)} icon={<Plus size={15} />} onClick={onNew}>New lead</Button>
         </div>
       </div>
 
-      <div className={t.wrap}>
-        <Table className={t.table} aria-label="Leads" style={{ minWidth: 1080, tableLayout: 'fixed' }}>
+      </div>
+
+      <div className={mergeClasses(t.wrap, s.bleed)} style={{ ['--lead-head-top' as string]: `${topH}px` }}>
+        <Table className={t.table} aria-label="Leads" style={{ minWidth: 1000, tableLayout: 'fixed' }}>
           <TableHeader>
             <TableRow>
               <TableHeaderCell className={mergeClasses(t.th, s.checkCol)}>
@@ -234,16 +355,15 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
                   })}
                 />
               </TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 132 }}>Lead</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: '14%' }}>Client</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: '24%' }}>Request</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 112 }}>Channel</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: '13%' }}>Site</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 92 }}>Value</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 112 }}>SLA</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 118 }}>Stage</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 118 }}>Owner</TableHeaderCell>
-              <TableHeaderCell className={t.th} style={{ width: 44 }}><span className="visually-hidden">Open</span></TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)}>Title</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 190 }}>Client</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 138 }}>Lead ID</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 116 }}>Source</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 86 }}>Value</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 112 }}>SLA</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 150 }}>Stage</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 94 }}>Owner</TableHeaderCell>
+              <TableHeaderCell className={mergeClasses(t.th, s.th)} style={{ width: 48 }}><span className="visually-hidden">Open</span></TableHeaderCell>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -256,35 +376,46 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
                     <Checkbox aria-label={`Select ${r.ref}`} checked={selected.has(r.id)} onChange={() => setSelected((x) => toggle(x, r.id))} />
                   </TableCell>
                   <TableCell>
-                    <Mono className={mergeClasses(s.oneLine, s.leadId)}><span title={`Request ${r.ref}`}>{r.leadId ?? r.ref}</span></Mono>
-                  </TableCell>
-                  <TableCell>
-                    <span className={s.clientCell} title={r.client}>
-                      <span className={s.oneLine}>{r.client.replace(/\s+(LLC|L\.L\.C\.|Ltd\.?)$/i, '')}</span>
+                    <span className={s.lead} title={`${r.title} · ${r.site}`}>
+                      <span className={s.leadName}>{r.title}</span>
+                      {pinnedSet.has(r.id) && <Pin size={13} className={s.pinMark} aria-label="Pinned" />}
                     </span>
                   </TableCell>
                   <TableCell>
-                    <span className={s.scopeCell} title={r.title}>
-                      <span className={s.scopeText}>{r.title}</span>
-                      {r.duplicateOfRef && <span className={s.dup} title={`Possible duplicate of ${r.duplicateOfRef}`}><CopyCheck /></span>}
+                    <span className={s.lead} title={r.client}>
+                      <span className={s.avatar} style={{ background: avatarBg(r.client) }}>{initials(r.client)}</span>
+                      <span className={s.clientName}>{r.client}</span>
                     </span>
                   </TableCell>
                   <TableCell>
-                    <span className={s.oneLine}>{r.channel === 'Site app' ? 'Site team app' : 'Client form'}</span>
+                    <span className={s.idCell}>
+                      <Mono className={s.leadId}><span title={`Request ${r.ref}`}>{r.leadId ?? r.ref}</span></Mono>
+                      <Button
+                        className={mergeClasses(s.copy, 'copy-btn')}
+                        size="small"
+                        appearance="transparent"
+                        icon={<Copy size={14} />}
+                        aria-label={`Copy ${r.leadId ?? r.ref}`}
+                        onClick={(e) => { e.stopPropagation(); void navigator.clipboard?.writeText(r.leadId ?? r.ref); notify('Copied', r.leadId ?? r.ref); }}
+                      />
+                    </span>
                   </TableCell>
-                  <TableCell><span className={s.oneLine} title={r.site}>{r.site}</span></TableCell>
-                  <TableCell><span className={s.oneLine} title={value ? formatAED(value) : 'Not priced'}>{value ? formatAEDCompact(value) : <span className={s.muted}>—</span>}</span></TableCell>
+                  <TableCell>
+                    <span className={s.source}>
+                      <span className={s.srcTile} style={r.channel === 'Site app' ? { backgroundColor: '#2E7D4F' } : { backgroundColor: '#1B2433' }}>{r.channel === 'Site app' ? 'S' : 'C'}</span>
+                      <span className={s.oneLine}>{r.channel === 'Site app' ? 'Site app' : 'Client form'}</span>
+                    </span>
+                  </TableCell>
+                  <TableCell><span className={mergeClasses(s.oneLine, s.cellText)} title={value ? formatAED(value) : 'Not priced'}>{value ? formatAEDCompact(value) : <span className={s.muted}>—</span>}</span></TableCell>
                   <TableCell><SlaChip label={sla.label} tone={sla.tone} /></TableCell>
-                  <TableCell><StageChip stage={r.stage} /></TableCell>
-                  <TableCell><PersonAvatar name={r.supervisor} label={`${r.supervisor.split(' ')[0]} ${r.supervisor.split(' ').slice(-1)[0][0]}.`} /></TableCell>
                   <TableCell>
-                    <Button
-                      size="small"
-                      appearance="subtle"
-                      icon={<ExternalLink />}
-                      aria-label={`Open ${r.ref}`}
-                      onClick={(e) => { e.stopPropagation(); onOpen(r.id); }}
-                    />
+                    <span className={s.stage} style={{ backgroundColor: STAGE_PILL[r.stage].bg, color: STAGE_PILL[r.stage].fg }}>{r.stage}</span>
+                  </TableCell>
+                  <TableCell><span className={mergeClasses(s.oneLine, s.cellText)}>{`${r.supervisor.split(' ')[0]} ${r.supervisor.split(' ').slice(-1)[0][0]}.`}</span></TableCell>
+                  <TableCell>
+                    <button type="button" className={s.openBtn} aria-label={`Open ${r.ref}`} title="Open" onClick={(e) => { e.stopPropagation(); onOpen(r.id); }}>
+                      <SquareArrowOutUpRight size={16} />
+                    </button>
                   </TableCell>
                 </TableRow>
               );
@@ -301,7 +432,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
           </div>
         </div>
       </div>
-      <Caption1 className={s.muted} style={{ display: 'block', marginTop: 8 }}>
+      <Caption1 className={s.muted} style={{ display: 'block', marginTop: 10 }}>
         Created dates range {rows.length ? `${formatDate(rows.reduce((m, r) => (r.createdOn < m ? r.createdOn : m), rows[0].createdOn))} to ${formatDate(rows.reduce((m, r) => (r.createdOn > m ? r.createdOn : m), rows[0].createdOn))}` : 'n/a'}. Value excludes VAT.
       </Caption1>
     </>

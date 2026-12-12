@@ -15,7 +15,7 @@ import {
   webLightTheme,
   type Theme,
 } from '@fluentui/react-components';
-import { Activity as ActivityIcon, LayoutDashboard, Wrench } from 'lucide-react';
+import { LayoutDashboard, Wrench } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityView } from './components/ActivityView';
 import { CommandBar } from './components/CommandBar';
@@ -55,7 +55,6 @@ const lightTheme: Theme = {
 };
 const darkTheme: Theme = { ...teamsDarkTheme, ...FONTS, borderRadiusMedium: '8px' };
 const NARROW_QUERY = '(max-width: 768px)';
-const PINNED_IDS = ['vr-00431', 'vr-00398'];
 
 const useStyles = makeStyles({
   app: { height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' },
@@ -68,6 +67,12 @@ const useStyles = makeStyles({
     '@media (max-width: 768px)': { padding: `0 ${tokens.spacingHorizontalM} ${tokens.spacingVerticalXL}` },
   },
   drawer: { width: '280px' },
+  // The record page slides in from the right when it opens.
+  slideIn: {
+    animationName: { from: { opacity: 0, transform: 'translateX(48px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+    animationDuration: '320ms', animationTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)', animationFillMode: 'backwards',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+  },
 });
 
 function useIsNarrow() {
@@ -83,7 +88,7 @@ function useIsNarrow() {
 
 function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
   const s = useStyles();
-  const { activities, requests, resetDemo } = useCrm();
+  const { activities, requests, pinned, resetDemo } = useCrm();
   const notify = useNotify();
   const isNarrow = useIsNarrow();
 
@@ -116,7 +121,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
     return r ? { key: `rec:${id}`, label: `${r.ref} · ${r.client}`, sub: r.title } : null;
   };
 
-  const liveRequests = requests.filter((r) => !r.consolidatedInto);
+  const liveRequests = requests;
   const sections: NavSection[] = [
     { top: true, items: [
       { key: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard /> },
@@ -124,7 +129,6 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
     { title: 'Sales', items: [
       { key: 'requests', label: 'Leads', icon: <Wrench />, count: liveRequests.filter((r) => r.invoice.status !== 'Posted').length },
     ] },
-    { title: 'My work', items: [{ key: 'activity', label: 'Activities', icon: <ActivityIcon /> }] },
   ];
   // While a record is open, highlight its list in the sidebar.
   const active = openRecord ? 'requests' : page;
@@ -152,7 +156,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
       active={active}
       onSelect={(k) => go(k as Page)}
       recent={recent.map((r) => label(r.id)).filter((x): x is NavLink => !!x)}
-      pinned={PINNED_IDS.map(label).filter((x): x is NavLink => !!x)}
+      pinned={pinned.map(label).filter((x): x is NavLink => !!x)}
       onOpenLink={(k) => openAny(k.slice(4))}
       onHome={() => go('dashboard')}
     />
@@ -167,7 +171,6 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         onOpenNav={() => setMobileNav(true)}
-        onNewRequest={() => setNewRequestOpen(true)}
         onReset={() => setResetOpen(true)}
         search={search}
         notifications={notifications}
@@ -184,7 +187,9 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
 
         <main className={s.main}>
           {openRecord?.kind === 'request' && (
-            <RequestForm requestId={openRecord.id} initialTab={openRecord.tab} onClose={() => setOpenRecord(null)} onOpen={openRequest} onNew={() => setNewRequestOpen(true)} />
+            <div className={s.slideIn} key={openRecord.id}>
+              <RequestForm requestId={openRecord.id} initialTab={openRecord.tab} onClose={() => setOpenRecord(null)} onOpen={openRequest} onCancel={() => { setOpenRecord(null); setPage('dashboard'); }} />
+            </div>
           )}
 
           {!openRecord && page === 'dashboard' && (
@@ -209,7 +214,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
         onOpenChange={setNewRequestOpen}
         onCreated={(r) => {
           setNewRequestOpen(false);
-          notify(r.duplicateOfRef ? 'Lead created · possible duplicate' : 'Lead created', r.duplicateOfRef ? `${r.ref} may duplicate ${r.duplicateOfRef} at ${r.site}.` : `${r.ref} · ${r.client}`, { intent: r.duplicateOfRef ? 'warning' : 'success' });
+          notify('Lead created', `${r.ref} · ${r.client}`, { intent: 'success' });
           openRequest(r.id);
         }}
       />

@@ -91,17 +91,12 @@ export interface SharePointFile {
 
 // ── AGFS variable work orders (agreed to-be process, Workshop 2, 12 Nov 2026) ─
 
-/** The 9-stage variable WO process. G1 and G2 sit under "Approved"; G3 is the job code check. */
+/** The variable WO process: four steps, ending when the job code is active. */
 export const VR_STAGES = [
   'New',
-  'Consolidated',
-  'Priced',
-  'Approved',
-  'Quote sent',
-  'PO received',
-  'Job code',
-  'In progress',
-  'Invoiced',
+  'Site survey',
+  'Pricing & Quotation',
+  'PO & job code',
 ] as const;
 export type VRStage = (typeof VR_STAGES)[number];
 
@@ -117,24 +112,45 @@ export interface Approval {
   query?: string;
 }
 
-/** Where a price comes from: schedule of rates, D365 item master, or an attached vendor quote (new item). */
-export type PriceSource = 'sor' | 'im' | 'ven';
-export type PriceCategory = 'Equipment' | 'Materials' | 'Labour' | 'Services';
+export type PriceCategory = 'Services' | 'Materials' | 'Subcontractor';
 
+/** A site survey photo, resized in the browser and kept with the request. */
+export interface SurveyPhoto {
+  id: string;
+  name: string;
+  /** data: URL (JPEG or SVG placeholder) */
+  url: string;
+  addedOn: string;
+}
+
+/** A pricing option for the request. Several drafts can exist; one is quoted. */
+export interface Proposal {
+  id: string;
+  /** Running number on the request: Proposal 01, 02… */
+  no: number;
+  name: string;
+  note?: string;
+  lines: PricingLine[];
+  createdOn: string;
+  archived?: boolean;
+}
+
+/** One quote line, picked by item code from the D365 item master. */
 export interface PricingLine {
   id: string;
   cat: PriceCategory;
+  /** Item code in the D365 item master, e.g. SRV-1001 */
+  code: string;
+  /** Item name, filled in from the item code */
+  name: string;
+  /** Item description, filled in from the item code */
   desc: string;
   qty: number;
   unit: string;
-  /** AGFS unit cost */
+  /** Unit cost price (AED) */
   cost: number;
-  /** Unit price from the schedule of rates; otherwise cost × (1 + markup) */
-  sell?: number;
-  markup?: number;
-  src: PriceSource;
-  /** e.g. "Schedule of rates 2026 · LAB-H-003" or "Vendor quote VQ-8812 (Gulf Cooling)" */
-  ref: string;
+  /** Unit selling price (AED) */
+  sell: number;
 }
 
 /** A client contract with its variation job code in D365 Project Operations. */
@@ -181,17 +197,23 @@ export interface VariableRequest {
   lastActivity: string;
   /** Contract and client code confirmed by the variation coordinator */
   contractMatched: boolean;
-  duplicateOfRef?: string;
-  duplicateFlaggedOn?: string;
-  consolidatedInto?: string;
+  /** When the project manager confirmed the request details (step 1). */
+  confirmedOn?: string;
+  /** Photos attached when the request was raised */
+  attachments?: SurveyPhoto[];
   /** Extra scope raised from another request's work order */
   raisedFromRef?: string;
-  survey: { booked?: string; date?: string; surveyor?: string; notes: string; photos: number; completed: boolean };
-  pricing: { lines: PricingLine[]; submittedBy?: string; belowFloorReason?: string };
+  /** photos is the count; photoFiles holds the uploaded images (resized data URLs) when there are any */
+  survey: { booked?: string; date?: string; surveyor?: string; notes: string; photos: number; photoFiles?: SurveyPhoto[]; report?: string; completed: boolean };
+  /**
+   * Pricing works in proposals: options for the same scope (e.g. repair vs replace). `lines` always mirrors the
+   * open proposal (activeId), so totals, margin, gates and the quote read one place. One proposal becomes the quote.
+   */
+  pricing: { lines: PricingLine[]; submittedBy?: string; belowFloorReason?: string; proposals?: Proposal[]; activeId?: string };
   approvals: { g1: Approval; g2: Approval };
   quote: { number?: string; generatedOn?: string; sentOn?: string; validDays: number; reminderSentOn?: string };
   po: { type: 'single' | 'monthly'; number?: string; value?: number; receivedOn?: string; attached: boolean; mismatchRaised?: boolean };
-  jobCode: { checked: boolean; method?: G3Method; budgetAfter?: number; checkedOn?: string };
+  jobCode: { checked: boolean; method?: G3Method; budgetAfter?: number; topUp?: number; checkedOn?: string };
   workOrder: { number?: string; createdOn?: string; progress: number; completedOn?: string; photos: number; clientSignOff: boolean; extraScopeRef?: string };
   invoice: { number?: string; raisedOn?: string; amount?: number; status: 'Not raised' | 'Raised' | 'Posted'; postedBy?: string };
   /** Follow-ups after completion until the invoice is raised: every 3 working days, escalating after 2 */

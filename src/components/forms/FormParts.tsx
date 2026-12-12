@@ -11,8 +11,6 @@ import {
   Popover,
   PopoverSurface,
   PopoverTrigger,
-  Radio,
-  RadioGroup,
   Subtitle2,
   Text,
   Textarea,
@@ -22,7 +20,7 @@ import {
 } from '@fluentui/react-components';
 import { Check, Circle, CircleCheck, FileSpreadsheet, FileText, FileType } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { OWNERS, SHAREPOINT_FILES } from '../../data/mockM365Data';
+import { SHAREPOINT_FILES } from '../../data/mockM365Data';
 import { formatRelative } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
 import { useCrm } from '../../state/CrmContext';
@@ -231,7 +229,7 @@ export function TimelineCard({ recordId }: { recordId: string }) {
   return (
     <FormSection title="Timeline">
       <div className={s.noteRow}>
-        <Textarea
+        <Textarea appearance="filled-darker"
           className={s.fullWidth}
           placeholder="Enter a note…"
           value={note}
@@ -305,30 +303,6 @@ export function RelatedContacts({ company }: { company: string }) {
         </div>
       )}
     </FormSection>
-  );
-}
-
-export function AssignDialog({
-  open, onOpenChange, current, onAssign, people = OWNERS, title = "Assign record",
-}: { open: boolean; onOpenChange: (o: boolean) => void; current: string; onAssign: (owner: string) => void; people?: { name: string; title: string }[]; title?: string }) {
-  const [owner, setOwner] = useState(current);
-  return (
-    <Dialog open={open} onOpenChange={(_, d) => { onOpenChange(d.open); if (d.open) setOwner(current); }}>
-      <DialogSurface>
-        <DialogBody>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogContent>
-            <RadioGroup value={owner} onChange={(_, d) => setOwner(d.value)} aria-label="Owner">
-              {people.map((o) => <Radio key={o.name} value={o.name} label={`${o.name} · ${o.title}`} />)}
-            </RadioGroup>
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button appearance="primary" disabled={owner === current} onClick={() => onAssign(owner)}>Assign</Button>
-          </DialogActions>
-        </DialogBody>
-      </DialogSurface>
-    </Dialog>
   );
 }
 

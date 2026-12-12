@@ -58,7 +58,7 @@ const useStyles = makeStyles({
     ':hover': { backgroundColor: tokens.colorNeutralForeground1 },
   },
   pillCount: { opacity: 0.7, fontWeight: tokens.fontWeightRegular },
-  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: tokens.borderRadiusLarge, border: `1px solid ${tokens.colorNeutralStroke2}` },
+  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: tokens.borderRadiusLarge, border: '1px solid #ECECEC', boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
   cardHead: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalL} 0` },
   cardTitle: { fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightSemibold },
   cardBody: { padding: tokens.spacingHorizontalL },
@@ -76,14 +76,9 @@ export function Chip({ tone = 'neutral', dot, children }: { tone?: Tone; dot?: b
 
 const STAGE_TONE: Record<VRStage, Tone> = {
   New: 'neutral',
-  Consolidated: 'neutral',
-  Priced: 'info',
-  Approved: 'brand',
-  'Quote sent': 'warn',
-  'PO received': 'info',
-  'Job code': 'info',
-  'In progress': 'brand',
-  Invoiced: 'good',
+  'Site survey': 'neutral',
+  'Pricing & Quotation': 'info',
+  'PO & job code': 'good',
 };
 export const StageChip = ({ stage }: { stage: VRStage }) => <Chip tone={STAGE_TONE[stage]}>{stage}</Chip>;
 export const SlaChip = ({ label, tone }: { label: string; tone: Tone }) => <Chip tone={tone} dot>{label}</Chip>;
@@ -204,8 +199,15 @@ export function KeyValue({ label, children }: { label: string; children: ReactNo
 }
 
 /** Table look shared by list pages: uppercase headers, roomy rows, tinted breached rows. */
+/** Border colour for list tables: outline, row dividers and footer. */
+const LIST_BORDER = '#EAEAEA';
+
 export const useListTableStyles = makeStyles({
-  wrap: { overflowX: 'auto', backgroundColor: tokens.colorNeutralBackground1, borderRadius: tokens.borderRadiusLarge, border: `1px solid ${tokens.colorNeutralStroke2}` },
+  wrap: {
+    overflowX: 'auto', backgroundColor: tokens.colorNeutralBackground1, borderRadius: tokens.borderRadiusLarge, border: `1px solid ${LIST_BORDER}`,
+    '& thead tr, & tbody tr': { borderBottom: `1px solid ${LIST_BORDER}` },
+    '& tbody tr:last-child': { borderBottom: 'none' },
+  },
   table: { minWidth: '1100px' },
   th: {
     textTransform: 'uppercase',
@@ -224,7 +226,7 @@ export const useListTableStyles = makeStyles({
   sub: { color: tokens.colorNeutralForeground3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '320px' },
   open: { display: 'inline-flex', alignItems: 'center', gap: '6px', color: tokens.colorNeutralForeground2, whiteSpace: 'nowrap' },
   empty: { padding: tokens.spacingVerticalXXL, textAlign: 'center', color: tokens.colorNeutralForeground3 },
-  footer: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`, borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
+  footer: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`, borderTop: `1px solid ${LIST_BORDER}` },
   toolbar: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, flexWrap: 'wrap', marginBottom: tokens.spacingVerticalM },
   tools: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, marginLeft: 'auto', flexWrap: 'wrap' },
 });

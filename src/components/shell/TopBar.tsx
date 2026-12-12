@@ -18,7 +18,7 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { Bell, FileSpreadsheet, FolderOpen, Grip, Mail, Menu as MenuIcon, MessagesSquare, Moon, Plus, RotateCcw, Search, Settings, Sun, Target, Users, Wrench } from 'lucide-react';
+import { Bell, CircleHelp, FileSpreadsheet, FolderOpen, Grip, Mail, Menu as MenuIcon, MessagesSquare, Moon, RotateCcw, Search, Settings, Sun, Target, Users } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { CURRENT_USER } from '../../data/mockM365Data';
 import { formatRelative } from '../../lib/format';
@@ -27,6 +27,7 @@ import type { Activity } from '../../types/crm';
 import { ActivityIcon } from '../badges';
 
 export const NAVY = '#0f1c36';
+
 
 export interface SearchHit {
   key: string;
@@ -46,6 +47,7 @@ const useStyles = makeStyles({
     flexShrink: 0,
     padding: `0 ${tokens.spacingHorizontalM}`,
     backgroundColor: NAVY,
+    backgroundImage: 'linear-gradient(90deg, #111723 0%, #1B2433 100%)',
     color: '#fff',
   },
   btn: {
@@ -57,15 +59,16 @@ const useStyles = makeStyles({
     ':hover:active': { color: '#fff', backgroundColor: 'rgba(255,255,255,0.18)' },
   },
   homeLink: { border: 'none', backgroundColor: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer', borderRadius: tokens.borderRadiusMedium, padding: '2px 4px', ':hover': { backgroundColor: 'rgba(255,255,255,0.1)' }, ':focus-visible': { outline: '2px solid #fff' } },
-  app: { fontWeight: tokens.fontWeightSemibold, fontSize: tokens.fontSizeBase400, whiteSpace: 'nowrap', color: '#fff' },
+  app: { fontWeight: tokens.fontWeightSemibold, fontSize: '17px', whiteSpace: 'nowrap', color: '#fff', letterSpacing: '-0.01em' },
   area: {
     color: 'rgba(255,255,255,0.85)', whiteSpace: 'nowrap', paddingLeft: tokens.spacingHorizontalM,
     borderLeft: '1px solid rgba(255,255,255,0.3)', '@media (max-width: 900px)': { display: 'none' },
   },
   searchWrap: { position: 'relative', flex: '1 1 520px', maxWidth: '560px', marginLeft: tokens.spacingHorizontalL, minWidth: 0, '@media (max-width: 600px)': { marginLeft: 0 } },
   search: {
-    display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, height: '34px', padding: `0 ${tokens.spacingHorizontalM}`,
-    borderRadius: tokens.borderRadiusLarge, backgroundColor: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.16)',
+    display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, padding: `0 ${tokens.spacingHorizontalM}`,
+    borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.08)', height: '36px',
+    ':hover': { backgroundColor: 'rgba(255,255,255,0.13)' },
     ':focus-within': { backgroundColor: '#fff', color: tokens.colorNeutralForeground1, border: '1px solid #fff' },
   },
   input: {
@@ -74,7 +77,7 @@ const useStyles = makeStyles({
     ':focus::placeholder': { color: tokens.colorNeutralForeground4 },
   },
   kbd: {
-    fontSize: '11px', lineHeight: '16px', padding: '0 6px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.35)', opacity: 0.85,
+    fontSize: '12px', lineHeight: '18px', minWidth: '20px', textAlign: 'center', padding: '0 5px', borderRadius: '5px', border: '1px solid rgba(255,255,255,0.45)', opacity: 0.9,
     '@media (max-width: 600px)': { display: 'none' },
   },
   results: {
@@ -90,7 +93,19 @@ const useStyles = makeStyles({
   hitActive: { backgroundColor: tokens.colorSubtleBackgroundHover },
   hitText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   muted: { color: tokens.colorNeutralForeground3 },
-  right: { display: 'flex', alignItems: 'center', gap: '2px', marginLeft: 'auto' },
+  right: { display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto' },
+  lang: { display: 'flex', alignItems: 'center', gap: '10px', margin: '0 10px 0 20px', '@media (max-width: 1100px)': { display: 'none' } },
+  langBtn: {
+    border: 'none', background: 'none', padding: '4px 0', cursor: 'pointer', font: 'inherit', fontSize: '15px', color: 'rgba(255,255,255,0.75)',
+    borderBottom: '2px solid transparent', ':hover': { color: '#fff' },
+  },
+  langOn: { color: '#fff', fontWeight: tokens.fontWeightSemibold, borderBottom: '2px solid #fff' },
+  langSep: { width: '1px', height: '18px', backgroundColor: 'rgba(255,255,255,0.3)' },
+  me: {
+    width: '34px', height: '34px', borderRadius: '50%', border: 'none', padding: 0, cursor: 'pointer', marginLeft: '4px',
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#3A4456', color: '#fff', font: 'inherit', fontSize: '13px', fontWeight: tokens.fontWeightSemibold,
+    ':hover': { backgroundColor: '#4A5568' },
+  },
   hideNarrow: { '@media (max-width: 600px)': { display: 'none' } },
   bellWrap: { position: 'relative', display: 'inline-flex' },
   bellCount: { position: 'absolute', top: '2px', right: '0', pointerEvents: 'none' },
@@ -117,7 +132,6 @@ interface Props {
   isDark: boolean;
   onToggleTheme: () => void;
   onOpenNav: () => void;
-  onNewRequest: () => void;
   onReset: () => void;
   search: (q: string) => SearchHit[];
   notifications: Activity[];
@@ -125,13 +139,14 @@ interface Props {
   onHome: () => void;
 }
 
-export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewRequest, onReset, search, notifications, onOpenRecord, onHome }: Props) {
+export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, search, notifications, onOpenRecord, onHome }: Props) {
   const s = useStyles();
   const notify = useNotify();
   const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState('');
   const [focused, setFocused] = useState(false);
   const [cursor, setCursor] = useState(0);
+  const [lang, setLang] = useState<'en' | 'ar'>('en');
   const hits = useMemo(() => (q.trim().length >= 2 ? search(q.trim()) : []), [q, search]);
   const unread = notifications.filter((a) => Date.now() - new Date(a.timestamp).getTime() < 24 * 3600_000).length;
 
@@ -183,7 +198,7 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewReques
         </PopoverSurface>
       </Popover>
       <button type="button" className={mergeClasses(s.homeLink, isNarrow && s.hideNarrow)} onClick={onHome} aria-label="Go to the dashboard">
-        <Text className={s.app}>Sales Leads CRM</Text>
+        <Text className={s.app}>Dynamics 365</Text>
       </button>
       <Text className={s.area}>AGFS Variable Work Orders</Text>
 
@@ -193,7 +208,7 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewReques
           <input
             ref={inputRef}
             className={s.input}
-            placeholder={isNarrow ? 'Search' : 'Search requests, sites, contracts, REQ / LEAD / QUO / PO / WO / INV…'}
+            placeholder={isNarrow ? 'Search' : 'Search leads, sites, contracts, quote, PO…'}
             aria-label="Search"
             role="combobox"
             aria-expanded={focused && hits.length > 0}
@@ -242,16 +257,12 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewReques
       </div>
 
       <div className={s.right}>
-        <Menu positioning="below-end">
-          <MenuTrigger disableButtonEnhancement>
-            <Tooltip content="New" relationship="label"><Button appearance="transparent" className={mergeClasses(s.btn, s.hideNarrow)} icon={<Plus />} /></Tooltip>
-          </MenuTrigger>
-          <MenuPopover>
-            <MenuList>
-              <MenuItem icon={<Wrench />} onClick={onNewRequest}>Lead</MenuItem>
-            </MenuList>
-          </MenuPopover>
-        </Menu>
+        {/* Language */}
+        <span className={s.lang} role="group" aria-label="Language">
+          <button type="button" className={mergeClasses(s.langBtn, lang === 'en' && s.langOn)} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
+          <span className={s.langSep} aria-hidden />
+          <button type="button" lang="ar" className={mergeClasses(s.langBtn, lang === 'ar' && s.langOn)} aria-pressed={lang === 'ar'} onClick={() => { setLang('ar'); notify('العربية', 'Simulated: the Arabic layout is not part of this prototype.', { intent: 'info' }); }}>العربية</button>
+        </span>
 
         <Popover positioning="below-end">
           <PopoverTrigger disableButtonEnhancement>
@@ -289,9 +300,13 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onNewReques
           </MenuPopover>
         </Menu>
 
+        <Tooltip content="Help" relationship="label">
+          <Button appearance="transparent" className={mergeClasses(s.btn, s.hideNarrow)} icon={<CircleHelp />} onClick={() => notify('Help', 'Simulated: opens the user guide.', { intent: 'info' })} />
+        </Tooltip>
+
         <Popover positioning="below-end">
           <PopoverTrigger disableButtonEnhancement>
-            <Button appearance="transparent" className={s.avatarBtn} aria-label={`Signed in as ${CURRENT_USER.name}`} icon={<Avatar name={CURRENT_USER.name} size={32} color="brand" />} />
+            <button type="button" className={s.me} aria-label={`Signed in as ${CURRENT_USER.name}`}>{CURRENT_USER.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</button>
           </PopoverTrigger>
           <PopoverSurface>
             <div className={s.profile}>

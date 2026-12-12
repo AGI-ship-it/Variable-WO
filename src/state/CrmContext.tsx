@@ -11,16 +11,18 @@ import {
   SEED_REQUESTS,
 } from '../data/mockM365Data';
 import { formatCurrency } from '../lib/format';
-import type { Activity, ActivityType, Contact, Contract, Deal, DealStage, VariableRequest } from '../types/crm';
+import { VR_STAGES, type Activity, type ActivityType, type Contact, type Contract, type Deal, type DealStage, type SurveyPhoto, type VariableRequest } from '../types/crm';
 
-/** v3: AGFS variable work orders (Workshop 2 process) with contracts. */
-const STORAGE_KEY = 'm365-crm-prototype:v3';
+/** v4: AGFS variable work orders (Workshop 2 process) with contracts. */
+const STORAGE_KEY = 'm365-crm-prototype:v17';
 
 interface CrmState {
   deals: Deal[];
   contacts: Contact[];
   activities: Activity[];
   requests: VariableRequest[];
+  /** Record ids pinned to the sidebar */
+  pinned: string[];
   contracts: Contract[];
 }
 
@@ -31,12 +33,16 @@ type Action =
   | { type: 'updateRequest'; id: string; changes: Partial<VariableRequest>; activity?: Activity }
   | { type: 'updateContract'; code: string; changes: Partial<Contract> }
   | { type: 'logActivity'; activity: Activity }
+  | { type: 'deleteRequests'; ids: string[] }
+  | { type: 'setPinned'; ids: string[]; pin: boolean }
+  | { type: 'shiftClock'; days: number }
   | { type: 'reset' };
 
 const seedState = (): CrmState => ({
   deals: structuredClone(SEED_DEALS),
   contacts: structuredClone(SEED_CONTACTS),
   activities: structuredClone([...SEED_ACTIVITIES, ...SEED_REQUEST_ACTIVITIES]),
+  pinned: ['vr-00431', 'vr-00398'],
   requests: structuredClone(SEED_REQUESTS),
   contracts: structuredClone(SEED_CONTRACTS),
 });
@@ -51,12 +57,15 @@ function loadState(): CrmState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<CrmState>;
-      if ([parsed.deals, parsed.contacts, parsed.activities, parsed.requests, parsed.contracts].every(Array.isArray)) {
-        // Intake is automated: every request has its D365 lead and a matched contract.
+      // Saved data from another prototype version (different stages or fields) is ignored, not loaded.
+      const shapeOk = Array.isArray(parsed.requests) && parsed.requests.every((r) => VR_STAGES.includes(r.stage) && !!r.workOrder && !!r.invoice && !!r.survey && (r.pricing?.lines ?? []).every((l) => !!l.code && l.sell != null));
+      if (shapeOk && [parsed.deals, parsed.contacts, parsed.activities, parsed.requests, parsed.contracts].every(Array.isArray)) {
+        // Every request has a matched contract. Requests past New also have their D365 lead;
+        // at New the lead is created from step 1 of the checklist.
         const state = parsed as CrmState;
         let next = nextLeadNumber(state.requests);
         state.requests = state.requests.map((r) =>
-          r.leadId && r.contractMatched ? r : { ...r, leadId: r.leadId ?? leadId(r.ref, next++), contractMatched: true },
+          (r.leadId || r.stage === 'New') && r.contractMatched ? r : { ...r, leadId: r.leadId ?? (r.stage === 'New' ? undefined : leadId(r.ref, next++)), contractMatched: true },
         );
         return state;
       }
@@ -85,6 +94,19 @@ function reducer(state: CrmState, action: Action): CrmState {
         requests: state.requests.map((r) => (r.id === action.id ? { ...r, ...action.changes } : r)),
         activities: action.activity ? [action.activity, ...state.activities] : state.activities,
       };
+    case 'deleteRequests': {
+      const gone = new Set(action.ids);
+      return {
+        ...state,
+        requests: state.requests.filter((r) => !gone.has(r.id)),
+        activities: state.activities.filter((a) => !gone.has(a.dealId)),
+        pinned: state.pinned.filter((id) => !gone.has(id)),
+      };
+    }
+    case 'setPinned': {
+      const rest = state.pinned.filter((id) => !action.ids.includes(id));
+      return { ...state, pinned: action.pin ? [...rest, ...action.ids] : rest };
+    }
     case 'updateContract':
       return { ...state, contracts: state.contracts.map((c) => (c.code === action.code ? { ...c, ...action.changes } : c)) };
     case 'logActivity': {
@@ -95,6 +117,18 @@ function reducer(state: CrmState, action: Action): CrmState {
         requests: state.requests.map((r) => (r.id === dealId ? { ...r, lastActivity: timestamp } : r)),
         activities: [action.activity, ...state.activities],
       };
+    }
+    case 'shiftClock': {
+      // Moving the clock forward = every stored date moves back by the same amount.
+      const ms = action.days * 86400_000;
+      const iso = /^\d{4}-\d{2}-\d{2}T/;
+      const shift = <T,>(v: T): T => {
+        if (typeof v === 'string') return (iso.test(v) ? new Date(new Date(v).getTime() - ms).toISOString() : v) as T;
+        if (Array.isArray(v)) return v.map(shift) as T;
+        if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shift(x)])) as T;
+        return v;
+      };
+      return { ...state, requests: shift(state.requests), activities: shift(state.activities) };
     }
     case 'reset':
       return seedState();
@@ -115,7 +149,7 @@ const entry = (recordId: string, summary: string, type: ActivityType = 'Note', t
 
 export type NewRequestInput = Pick<VariableRequest, 'title' | 'description' | 'client' | 'site' | 'location' | 'contract' | 'channel' | 'requestType' | 'requestedBy' | 'neededBy' | 'supervisor' | 'raisedFromRef'> & {
   /** Photos attached on the client form or site app. */
-  attachments?: number;
+  attachments?: SurveyPhoto[];
 };
 
 interface CrmApi extends CrmState {
@@ -124,10 +158,14 @@ interface CrmApi extends CrmState {
   moveStage: (id: string, stage: DealStage) => void;
   addRequest: (input: NewRequestInput) => VariableRequest;
   /** Update a request and append an audit-trail entry. */
-  updateRequest: (id: string, changes: Partial<VariableRequest>, audit?: string | { summary: string; type: ActivityType }) => void;
+  updateRequest: (id: string, changes: Partial<VariableRequest>, audit?: string | { summary: string; type: ActivityType; actor?: string }) => void;
   updateContract: (code: string, changes: Partial<Contract>) => void;
+  deleteRequests: (ids: string[]) => void;
+  setPinned: (ids: string[], pin: boolean) => void;
   logActivity: (recordId: string, type: ActivityType, summary: string, actor?: string) => void;
   resetDemo: () => void;
+  /** Simulation: move the prototype's clock forward by some days. */
+  shiftClock: (days: number) => void;
 }
 
 const CrmContext = createContext<CrmApi | null>(null);
@@ -171,28 +209,17 @@ export function CrmProvider({ children }: { children: ReactNode }) {
       const yy = String(new Date().getFullYear()).slice(-2);
       const max = state.requests.reduce((m, r) => Math.max(m, Number(r.ref.slice(-5)) || 0), 0);
       const ref = `REQ-${yy}-${String(max + 1).padStart(5, '0')}`;
-      // Flag a possible duplicate: another open request at the same site and location
-      // (a client and a site team may raise the same job through the two channels).
-      const norm = (s?: string) => (s ?? '').trim().toLowerCase();
-      const dup = input.raisedFromRef
-        ? undefined
-        : state.requests.find((r) =>
-            norm(r.site) === norm(input.site) &&
-            (!input.location || !r.location || norm(r.location) === norm(input.location)) &&
-            r.stage !== 'Invoiced' && !r.consolidatedInto);
       const request: VariableRequest = {
         ...input,
+        attachments: attachments?.length ? attachments : undefined,
         id: `vr-${ref.slice(-5)}-${Math.random().toString(36).slice(2, 5)}`,
         ref,
         createdOn: now,
         assignedOn: now,
         lastActivity: now,
         stage: 'New',
-        // Power Automate creates the D365 lead pre-filled from the request and matches the contract.
-        leadId: leadId(ref, nextLeadNumber(state.requests)),
+        // The contract is matched automatically; the D365 lead is created from step 1 of the checklist.
         contractMatched: true,
-        duplicateOfRef: dup?.ref,
-        duplicateFlaggedOn: dup ? now : undefined,
         survey: { notes: '', photos: 0, completed: false },
         pricing: { lines: [] },
         approvals: { g1: { status: 'Not requested', approver: APPROVERS.g1 }, g2: { status: 'Not requested', approver: APPROVERS.g2 } },
@@ -208,11 +235,10 @@ export function CrmProvider({ children }: { children: ReactNode }) {
         request,
         activity: entry(
           request.id,
-          `Request ${ref} raised through the ${input.channel === 'Site app' ? 'site team app' : 'client request form'} and assigned to ${input.supervisor}.` +
-            ` Lead created in D365, pre-filled from the request; contract ${input.contract} matched.` +
-            (attachments ? ` ${attachments} photo${attachments === 1 ? '' : 's'} attached.` : '') +
-            (input.raisedFromRef ? ` Extra scope raised from ${input.raisedFromRef}.` : '') +
-            (dup ? ` Possible duplicate of ${dup.ref}.` : ''),
+          `Request ${ref} raised in D365 by ${input.requestedBy.split(' · ')[0]} and assigned to ${input.supervisor}.` +
+            ` Lead created, contract ${input.contract} matched.` +
+            (attachments?.length ? ` ${attachments.length} photo${attachments.length === 1 ? '' : 's'} attached.` : '') +
+            (input.raisedFromRef ? ` Extra scope raised from ${input.raisedFromRef}.` : ''),
         ),
       });
       return request;
@@ -222,9 +248,12 @@ export function CrmProvider({ children }: { children: ReactNode }) {
 
   const updateRequest = useCallback<CrmApi['updateRequest']>((id, changes, audit) => {
     const now = new Date().toISOString();
-    const a = typeof audit === 'string' ? { summary: audit, type: 'Note' as ActivityType } : audit;
-    dispatch({ type: 'updateRequest', id, changes: { ...changes, lastActivity: now }, activity: a ? entry(id, a.summary, a.type, now) : undefined });
+    const a = typeof audit === 'string' ? { summary: audit, type: 'Note' as ActivityType, actor: undefined } : audit;
+    dispatch({ type: 'updateRequest', id, changes: { ...changes, lastActivity: now }, activity: a ? entry(id, a.summary, a.type, now, a.actor) : undefined });
   }, []);
+
+  const deleteRequests = useCallback<CrmApi['deleteRequests']>((ids) => dispatch({ type: 'deleteRequests', ids }), []);
+  const setPinned = useCallback<CrmApi['setPinned']>((ids, pin) => dispatch({ type: 'setPinned', ids, pin }), []);
 
   const logActivity = useCallback<CrmApi['logActivity']>((recordId, type, summary, actor = CURRENT_USER.name) => {
     dispatch({ type: 'logActivity', activity: entry(recordId, summary, type, new Date().toISOString(), actor) });
@@ -233,10 +262,11 @@ export function CrmProvider({ children }: { children: ReactNode }) {
   const updateContract = useCallback<CrmApi['updateContract']>((code, changes) => dispatch({ type: 'updateContract', code, changes }), []);
 
   const resetDemo = useCallback(() => dispatch({ type: 'reset' }), []);
+  const shiftClock = useCallback((days: number) => dispatch({ type: 'shiftClock', days }), []);
 
   const api = useMemo<CrmApi>(
-    () => ({ ...state, addDeal, updateDeal, moveStage, addRequest, updateRequest, updateContract, logActivity, resetDemo }),
-    [state, addDeal, updateDeal, moveStage, addRequest, updateRequest, updateContract, logActivity, resetDemo],
+    () => ({ ...state, addDeal, updateDeal, moveStage, addRequest, updateRequest, updateContract, deleteRequests, setPinned, logActivity, resetDemo, shiftClock }),
+    [state, addDeal, updateDeal, moveStage, addRequest, updateRequest, updateContract, deleteRequests, setPinned, logActivity, resetDemo, shiftClock],
   );
 
   return <CrmContext.Provider value={api}>{children}</CrmContext.Provider>;
