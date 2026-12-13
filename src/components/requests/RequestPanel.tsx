@@ -1,5 +1,5 @@
 import { Button, Caption1, Textarea, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { Bot, ClipboardList, FileText, Hammer, KeyRound, RefreshCw, Target, Wrench } from 'lucide-react';
+import { ClipboardList, FileText, Hammer, Info, KeyRound, RefreshCw, Target, Wrench } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { formatDateTime } from '../../lib/format';
 import {
@@ -35,7 +35,8 @@ const useStyles = makeStyles({
   slaBoxValue: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '20px' },
   refresh: { minWidth: '20px', width: '20px', height: '20px', padding: 0, color: ds.neutral600, ':hover': { color: ds.neutral600 }, '& .fui-Button__icon': { width: '12px', height: '12px', fontSize: '12px' }, '& svg': { width: '12px', height: '12px' } },
   cardHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: tokens.spacingVerticalM, '& h3': { margin: 0 } },
-  timersHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', margin: '16px 0 10px' },
+  timersHead: { display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '4px', margin: '16px 0 10px' },
+  timersInfo: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', padding: 0, border: 'none', borderRadius: '6px', backgroundColor: 'transparent', color: ds.neutral600, cursor: 'help', ':hover': { backgroundColor: ds.neutral200, color: ds.neutral1000 }, ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '1px' } },
   timersTitle: { fontSize: '14px', lineHeight: '20px', fontWeight: tokens.fontWeightRegular },
   updated: { display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: tokens.colorNeutralForeground3, textAlign: 'right' },
   timers: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '10px' },
@@ -44,14 +45,9 @@ const useStyles = makeStyles({
   timerText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   timerName: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '20px' },
   timerCount: { fontSize: '13px', lineHeight: '18px', color: tokens.colorNeutralForeground3, fontVariantNumeric: 'tabular-nums' },
-  note: {
-    display: 'flex', gap: '10px', alignItems: 'flex-start', marginTop: '12px', padding: '12px 14px', borderRadius: '12px',
-    backgroundColor: ds.magenta50, color: ds.neutral800, fontStyle: 'italic', fontSize: '13px', lineHeight: '20px',
-    borderTop: `2px solid ${ds.neutral1000}`,
-  },
   listTitle: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral600, margin: '16px 0 8px', paddingTop: '14px', borderTop: `1px solid ${ds.neutral300}` },
   slaList: { margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', lineHeight: '18px' },
-  slaChip: { display: 'inline-block', marginLeft: '6px', padding: '1px 10px', borderRadius: '999px', backgroundColor: ds.magenta50, color: ds.neutral1000, fontWeight: tokens.fontWeightSemibold, fontSize: '12px', lineHeight: '20px', whiteSpace: 'nowrap' },
+  slaChip: { display: 'inline-block', marginLeft: '6px', padding: '1px 10px', borderRadius: '999px', backgroundColor: ds.neutral200, color: ds.neutral800, fontWeight: tokens.fontWeightSemibold, fontSize: '12px', lineHeight: '20px', whiteSpace: 'nowrap' },
   // Related records
   chain: { display: 'flex', flexDirection: 'column' },
   chainRow: {
@@ -158,6 +154,9 @@ function SlaCard({ r }: { r: VariableRequest }) {
       </div>
       <div className={s.timersHead}>
         <span className={s.timersTitle}>SLA timers</span>
+        <Tooltip content="Timers clear when the action is logged. Follow-ups escalate to the site manager after two." relationship="description" withArrow>
+          <button type="button" className={s.timersInfo} aria-label="About SLA timers"><Info size={15} /></button>
+        </Tooltip>
       </div>
       {timers.length ? (
         <div className={s.timers}>
@@ -182,10 +181,6 @@ function SlaCard({ r }: { r: VariableRequest }) {
       ) : (
         <span className={s.body}>No timers running at this stage.</span>
       )}
-      <div className={s.note}>
-        <Bot size={17} style={{ flexShrink: 0, marginTop: 1, color: ds.neutral1000 }} />
-        <span>Timers clear when the action is logged. Follow-ups escalate to the site manager after two.</span>
-      </div>
       <div className={s.listTitle}>List of SLA</div>
       <ol className={s.slaList}>
         {slaList(r).map((x) => (

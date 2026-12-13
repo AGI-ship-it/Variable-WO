@@ -20,7 +20,7 @@ import {
   tokens,
 } from '@fluentui/react-components';
 import { DateInput } from '../DateInput';
-import { Building2, ClipboardList, MapPin, UserRound, RotateCw, HardHat, LayoutList, Package, Wrench, ChevronDown, Circle, CircleCheck, CircleExclamationPoint, FileText, MessagesSquare, Plus, Trash, X } from 'lucide-react';
+import { Building2, ClipboardList, MapPin, UserRound, RotateCw, HardHat, LayoutList, Package, Wrench, ChevronDown, Circle, CircleCheck, CircleExclamationPoint, MessagesSquare, Plus, Trash, X } from 'lucide-react';
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { MARGIN_FLOOR, PEOPLE, ITEM_MASTER, SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { formatAED, formatDate } from '../../lib/format';
@@ -68,8 +68,6 @@ export const useTabStyles = makeStyles({
   groupIcon: { width: '24px', height: '24px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.neutral1000 },
   actions: { display: 'flex', gap: tokens.spacingHorizontalS, flexWrap: 'wrap', alignItems: 'center', marginTop: tokens.spacingVerticalM },
   muted: { color: tokens.colorNeutralForeground3 },
-  sectionTitle: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, fontWeight: tokens.fontWeightSemibold, margin: `${tokens.spacingVerticalXL} 0 ${tokens.spacingVerticalS}` },
-  firstTitle: { marginTop: 0 },
   tiles: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: tokens.spacingHorizontalM, marginBottom: tokens.spacingVerticalL, '@media (max-width: 800px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
   tile: { border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', borderRadius: tokens.borderRadiusLarge, padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`, display: 'flex', flexDirection: 'column', gap: '2px' },
   tileValue: { fontSize: tokens.fontSizeBase500, fontWeight: tokens.fontWeightSemibold, lineHeight: tokens.lineHeightBase500 },
@@ -267,70 +265,7 @@ const usePricingStyles = makeStyles({
   submitNote: { fontSize: '13px', color: tokens.colorNeutralForeground2 },
 });
 
-/** Contract summary on the Details tab: name and status, job codes, variation budget. */
-function ContractCard({ contract: c, jobCode }: { contract: Contract; jobCode?: string }) {
-  const s = useContractStyles();
-  const active = new Date(c.end) >= new Date();
-  const used = c.varBudget ? Math.min(1, c.varUsed / c.varBudget) : 0;
-  const left = c.varBudget - c.varUsed;
-  return (
-    <div className={s.card}>
-      <div className={s.head}>
-        <div className={s.titleCol}>
-          <span className={s.name}>{c.name}</span>
-          <Mono className={s.code}>{c.code}</Mono>
-        </div>
-        <Chip tone={active ? 'good' : 'bad'} dot>{active ? `Active to ${formatDate(c.end)}` : `Ended ${formatDate(c.end)}`}</Chip>
-      </div>
-      <div className={s.grid}>
-        <div className={s.cell}>
-          <span className={s.label}>Parent job code</span>
-          <Mono className={s.value}>{c.parentJob}</Mono>
-        </div>
-        <div className={s.cell}>
-          <span className={s.label}>Variation job code</span>
-          {jobCode ? <Mono className={s.value}>{jobCode}</Mono> : <span className={s.none}>Created when the PO is attached</span>}
-        </div>
-        <div className={s.cell}>
-          <span className={s.label}>Variation budget</span>
-          {c.varExists && c.varBudget ? (
-            <>
-              <span className={s.value}>{formatAED(c.varUsed)} <span className={s.of}>of {formatAED(c.varBudget)}</span></span>
-              <span className={s.bar} aria-hidden><span className={s.fill} style={{ width: `${used * 100}%`, backgroundColor: used > 0.85 ? tokens.colorStatusDangerForeground1 : used > 0.6 ? tokens.colorStatusWarningForeground1 : tokens.colorStatusSuccessForeground1 }} /></span>
-              <span className={s.of}>{formatAED(left)} left</span>
-            </>
-          ) : <span className={s.none}>Not set</span>}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const useContractStyles = makeStyles({
-  card: { border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', borderRadius: '12px', overflow: 'hidden' },
-  head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', padding: '12px 16px', borderBottom: `1px solid ${tokens.colorNeutralStroke3}` },
-  titleCol: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 },
-  name: { fontSize: '14px', fontWeight: tokens.fontWeightSemibold },
-  code: { color: tokens.colorNeutralForeground3 },
-  grid: {
-    display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', backgroundColor: tokens.colorNeutralBackground2,
-    '@media (max-width: 700px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
-  cell: { display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px 16px', minWidth: 0, borderRight: `1px solid ${tokens.colorNeutralStroke3}`, ':last-child': { borderRight: 'none' } },
-  label: { fontSize: '11px', fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.06em', textTransform: 'uppercase', color: tokens.colorNeutralForeground3 },
-  value: { fontSize: '13px', fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground1 },
-  of: { fontSize: '12px', fontWeight: tokens.fontWeightRegular, color: tokens.colorNeutralForeground3 },
-  none: { fontSize: '13px', color: tokens.colorNeutralForeground3 },
-  bar: { display: 'block', height: '4px', borderRadius: '2px', backgroundColor: tokens.colorNeutralBackground5, overflow: 'hidden', marginTop: '2px' },
-  fill: { display: 'block', height: '100%', borderRadius: '2px' },
-});
-
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
-
-function SectionTitle({ icon, children, first }: { icon: ReactNode; children: ReactNode; first?: boolean }) {
-  const s = useTabStyles();
-  return <div className={mergeClasses(s.sectionTitle, first && s.firstTitle)}>{icon}{children}</div>;
-}
 
 export function Check2({ state, children }: { state: 'ok' | 'warn' | 'wait'; children: ReactNode }) {
   const s = useTabStyles();
@@ -435,12 +370,6 @@ export function DetailsTab({ r, contract, draft, setDraft, dirty, onSave, onDisc
           </div>
         </section>
       </div>
-      {contract && (
-        <>
-          <SectionTitle icon={<FileText />}>Contract</SectionTitle>
-          <ContractCard contract={contract} jobCode={r.jobCode.checked ? r.jobCode.code ?? contract.varJob : undefined} />
-        </>
-      )}
       <div className={s.actions}>
         <Button appearance="primary" disabled={!dirty} onClick={onSave}>Save changes</Button>
         <Button disabled={!dirty} onClick={onDiscard}>Discard changes</Button>

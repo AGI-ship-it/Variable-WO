@@ -49,7 +49,7 @@ const seedState = (): CrmState => ({
   deals: structuredClone(SEED_DEALS),
   contacts: structuredClone(SEED_CONTACTS),
   activities: structuredClone([...SEED_ACTIVITIES, ...SEED_REQUEST_ACTIVITIES]),
-  pinned: ['vr-00431', 'vr-00398'],
+  pinned: [...DEFAULT_PINNED],
   requests: withLeads(structuredClone(SEED_REQUESTS)),
   contracts: structuredClone(SEED_CONTRACTS),
 });
@@ -58,6 +58,10 @@ const seedState = (): CrmState => ({
 const nextLeadNumber = (requests: VariableRequest[]) =>
   requests.reduce((m, r) => Math.max(m, Number(r.leadId?.split('-')[2] ?? 0)), 0) + 1;
 const leadId = (ref: string, n: number) => `LEAD-${ref.split('-')[1]}-${String(n).padStart(5, '0')}`;
+
+/** One sample lead pinned per stage, in stage order: New, Survey & Qualify, Pricing & Quotation, PO & Job Code. */
+const DEFAULT_PINNED = ['vr-00438', 'vr-00405', 'vr-00431', 'vr-00448'];
+const OLD_DEFAULT_PINNED = ['vr-00431', 'vr-00398'];
 
 function loadState(): CrmState {
   try {
@@ -72,6 +76,8 @@ function loadState(): CrmState {
         // Every request has a matched contract and its D365 lead, created automatically.
         const state = parsed as CrmState;
         state.requests = withLeads(state.requests);
+        // Saved before the one-per-stage pins: if the pins were never changed, move to the new set.
+        if (Array.isArray(state.pinned) && state.pinned.join() === OLD_DEFAULT_PINNED.join()) state.pinned = [...DEFAULT_PINNED];
         // Sample survey photos used to be drawn placeholders: swap them for the stock photos.
         state.requests.forEach((r) => {
           const files = r.survey.photoFiles;

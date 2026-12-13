@@ -1,6 +1,6 @@
 /** Step 4: record the client PO, check it against the quote, and see the job code Finance opens. */
 import { Button, Field, Input, Spinner, Popover, PopoverSurface, PopoverTrigger, Textarea, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { ArrowRight, BellRing, ChevronDown, ChevronUp, Check, CircleCheck, Clock3, FileText, FileUp, Info, Copy, KeyRound, Mail, ReceiptText, RotateCw, ScanText, ShieldCheck, Sparkles, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react';
+import { ArrowRight, BellRing, ChevronDown, ChevronUp, Check, CircleCheck, Clock3, FileText, FileUp, Info, Copy, KeyRound, Mail, ReceiptText, RotateCw, ShieldCheck, Sparkles, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { DIRHAM, formatAED, formatDate } from '../../lib/format';
 import { briefOf, estimatePoChance, photoForAi, readClientPo, toBase64, useAi, type PoReading } from '../../lib/copilot';
@@ -15,6 +15,7 @@ import { QuotePreview } from './QuotePreview';
 import { AiButton, AiPanel, useCopilotStyles } from './Copilot';
 import type { Notify, Update } from './RequestTabs';
 import { ds } from '../../design/colors';
+import { Confetti, prefersReducedMotion } from '../Confetti';
 
 const NAVY = ds.neutral1000;
 const GREEN = ds.green800;
@@ -123,6 +124,20 @@ const useStyles = makeStyles({
   bellTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
   bellSent: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: ds.green800 },
   recordBtn: { width: '100%', height: '40px' },
+  // While recording: keep the dark look rather than the grey disabled one
+  recordBusy: { ':disabled': { backgroundColor: ds.purple800, color: ds.white, opacity: 0.92 }, '&.fui-Button:disabled': { backgroundColor: ds.purple800, color: ds.white } },
+  recordDone: { '&.fui-Button:disabled': { backgroundColor: ds.green600, color: ds.white, opacity: 1 }, transitionProperty: 'background-color', transitionDuration: '200ms' },
+  recordSpin: { '& .fui-Spinner__spinnerTail': { color: ds.white } },
+  // The job code section slides in, and its tile glows once, when the job code has just been made
+  jobIn: { animationName: { from: { opacity: 0, transform: 'translateY(12px) scale(0.98)' }, to: { opacity: 1, transform: 'none' } }, animationDuration: '450ms', animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+  jobFresh: {
+    animationName: {
+      '0%': { transform: 'scale(0.9)', boxShadow: `0 0 0 0 ${ds.green600}66` },
+      '45%': { transform: 'scale(1.04)', boxShadow: `0 0 0 8px ${ds.green600}22` },
+      '100%': { transform: 'scale(1)', boxShadow: `0 0 0 0 ${ds.green600}00` },
+    },
+    animationDuration: '900ms', animationDelay: '150ms', animationFillMode: 'both', animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  },
   key: { display: 'inline-flex', alignItems: 'center', gap: '6px' },
   swatch: { width: '10px', height: '10px', borderRadius: '3px', flexShrink: 0 },
 
@@ -254,9 +269,37 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
   };
 
   // Recording the PO hands over to Finance, who open the variation job code. The user only sees it active.
-  const record = () => {
+  // Recording plays a short sequence: the button steps through the work, then confetti and the new job code pops in.
+  const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
+  const [burst, setBurst] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [fresh, setFresh] = useState(false);
+  const jobRef = useRef<HTMLElement>(null);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
+  const record = (e?: { currentTarget: HTMLElement }) => {
     const n = num.trim();
-    if (!n || !file) return;
+    if (!n || !file || step) return;
+    const btn = e?.currentTarget ?? null; // saved now: React clears currentTarget after the click
+    if (prefersReducedMotion()) { commit(n); return; }
+    setStep(1);
+    timers.current.push(
+      window.setTimeout(() => setStep(2), 700),
+      // Done: the button says so and confetti pops around it, then the page moves on to the job code
+      window.setTimeout(() => {
+        setStep(3);
+        const now = btn?.getBoundingClientRect();
+        if (now) setBurst({ x: now.left + now.width / 2, y: now.top + now.height / 2, w: now.width, h: now.height });
+      }, 1400),
+      window.setTimeout(() => {
+        setStep(0);
+        commit(n);
+        setFresh(true);
+        window.setTimeout(() => jobRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+        timers.current.push(window.setTimeout(() => setFresh(false), 2600));
+      }, 2200),
+    );
+  };
+  const commit = (n: string) => {
     const res = receivePo(r, contract, { number: n, value: poValue || value }, 'manual');
     const [head, ...rest] = res.logs;
     if (res.contract) updateContract(res.contract.code, res.contract.changes);
@@ -273,13 +316,6 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
 
   const missing = [!num.trim() && 'the PO number', !poValue && 'the PO value', !file && "the client's PO"].filter(Boolean) as string[];
 
-  const matchText = match.status === 'match'
-    ? `The PO value matches ${r.quote.number ?? 'the quote'}: ${formatAED(value)} before VAT.`
-    : match.status === 'none'
-      ? 'Enter the PO value to compare it with the quote.'
-      : match.pct > 0.5
-        ? `The PO value (${formatAED(poValue)}) is far ${match.status} ${r.quote.number ?? 'the quote'} (${formatAED(value)}). Check the value you entered.`
-        : `The PO is ${formatAED(match.diff)} ${match.status} ${r.quote.number ?? 'the quote'} (${Math.round(match.pct * 100) || '<1'}%). Commercial confirms the difference with the client.`;
 
   // Budget bar: before recording it is a forecast; afterwards the contract already includes this PO.
   return (
@@ -470,48 +506,24 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
             )}
             <input ref={fileRef} type="file" hidden accept=".pdf,application/pdf,image/*" aria-label="Client PO file" onChange={(e) => { void readFile(e.target.files?.[0]); e.target.value = ''; }} />
 
-            {canRecord && !reading && (file || !!num.trim()) && (
-              <div className={s.ai} aria-live="polite" aria-label="Varia checks">
-                <span className={s.aiHead}>
-                  <ShieldCheck size={18} color={ds.purple600} />Checks before you record
-                  <span className={s.aiNote}>Against {r.quote.number ?? 'the quote'}</span>
-                </span>
-                <span className={s.aiRow}>
-                  <span className={s.aiIcon}>{match.status === 'match' ? <CircleCheck size={16} color={GREEN} /> : <TriangleAlert size={16} color={AMBER} />}</span>
-                  <span><span className={s.aiKey}>Value. </span>{matchText}</span>
-                </span>
-                {r.quote.sentOn && (
-                  <span className={s.aiRow}>
-                    <span className={s.aiIcon}>{expired ? <TriangleAlert size={16} color={AMBER} /> : <CircleCheck size={16} color={GREEN} />}</span>
-                    <span><span className={s.aiKey}>Validity. </span>{expired
-                      ? `The quote expired${expiry ? ` on ${formatDate(expiry)}` : ''}. Confirm the price still stands before you record the PO.`
-                      : `The PO is inside the quote validity${expiry ? `, which runs to ${formatDate(expiry)}` : ''}.`}</span>
-                  </span>
-                )}
-                {read?.isPo && (read.quoteRef || read.date) && (
-                  <span className={s.aiRow}>
-                    <span className={s.aiIcon}><ScanText size={16} color={ds.purple600} /></span>
-                    <span><span className={s.aiKey}>Read from the PO. </span>{[read.poNumber && `PO ${read.poNumber}`, read.date && `dated ${formatDate(read.date)}`, read.quoteRef && `refers to ${read.quoteRef}`].filter(Boolean).join(', ')}.</span>
-                  </span>
-                )}
-                {read?.notes.map((n, i) => (
-                  <span key={i} className={s.aiRow}>
-                    <span className={s.aiIcon}><TriangleAlert size={16} color={AMBER} /></span>
-                    <span><span className={s.aiKey}>Check. </span>{n}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <Button className={mergeClasses(s.dark, s.recordBtn)} disabled={!canRecord || reading || missing.length > 0} onClick={record}>Record PO &amp; Generate Job Code</Button>
+            <Button
+              className={mergeClasses(s.dark, s.recordBtn, step > 0 && s.recordBusy, step === 3 && s.recordDone)}
+              disabled={!canRecord || reading || missing.length > 0 || step > 0}
+              icon={step === 3 ? <CircleCheck size={16} /> : step > 0 ? <Spinner size="extra-tiny" className={s.recordSpin} /> : undefined}
+              onClick={(e) => record(e)}
+              aria-live="polite"
+            >
+              {step === 1 ? 'Recording the PO…' : step === 2 ? 'Generating the job code…' : step === 3 ? 'Job code generated' : <>Record PO &amp; Generate Job Code</>}
+            </Button>
           </>
         )}
         </div>
       </section>
 
       {/* Job code, PO value and budget: only once the PO is recorded */}
+      {burst && <Confetti x={burst.x} y={burst.y} width={burst.w} height={burst.h} count={60} onDone={() => setBurst(null)} />}
       {recorded && (
-      <section className={s.card} aria-label="Job code">
+      <section ref={jobRef} className={mergeClasses(s.card, fresh && s.jobIn)} aria-label="Job code">
         <div className={s.head}>
           <span className={mergeClasses(s.headIcon, r.jobCode.checked && s.headIconOk)}><KeyRound size={18} /></span>
           <span className={s.headText}>
@@ -520,7 +532,7 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
           </span>
         </div>
         <div className={mergeClasses(s.strip, s.jobStrip)}>
-          <div className={s.fact}>
+          <div className={mergeClasses(s.fact, fresh && s.jobFresh)}>
             <span className={s.factLabel}>Job code</span>
             {/* Generated only once the PO is recorded with the document attached */}
             <span className={s.factValue}>{r.jobCode.checked ? <Mono>{r.jobCode.code ?? contract?.varJob ?? '—'}</Mono> : '—'}</span>
