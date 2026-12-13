@@ -43,6 +43,7 @@ import type { VRChannel, VRRequestType, VRStage, VariableRequest } from '../../t
 import { CommandBar } from '../CommandBar';
 import { Chip, Mono, PageHeader, Pills, SlaChip, useListTableStyles } from '../ui';
 import { ds } from '../../design/colors';
+import { SECONDARY } from '../../design/secondaryButton';
 
 export type RequestGroup = 'all' | 'triage' | 'approval' | 'po';
 
@@ -98,9 +99,9 @@ const useStyles = makeStyles({
   row: { height: '46px', fontSize: '13px', '& td': { fontSize: '13px' }, ':hover .copy-btn': { opacity: 1 } },
   th: { backgroundColor: ds.neutral200, fontSize: '12px', letterSpacing: '0.08em', color: ds.neutral600 },
   toolBtn: {
-    height: '32px', minWidth: '32px', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: ds.neutral1000,
-    border: `1px solid ${ds.neutral400}`, backgroundColor: ds.white, '& .fui-Button__icon': { marginRight: '6px', color: ds.neutral800, fontSize: '14px' },
-    ':hover': { border: `1px solid ${ds.neutral400}`, backgroundColor: ds.neutral200 },
+    height: '32px', minWidth: '32px', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: tokens.fontWeightRegular,
+    ...SECONDARY,
+    '& .fui-Button__icon': { marginRight: '6px', fontSize: '14px', color: 'inherit' },
   },
   iconBtn: { padding: 0, width: '32px', borderRadius: '50%', '& .fui-Button__icon': { marginRight: 0 } },
   newBtn: {

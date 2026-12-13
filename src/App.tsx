@@ -31,6 +31,7 @@ import type { TabKey } from './lib/vr';
 import { CrmProvider, useCrm } from './state/CrmContext';
 import type { VRStage } from './types/crm';
 import { ds } from './design/colors';
+import { secondaryButtonHooks } from './design/secondaryButton';
 
 type Page = 'dashboard' | 'requests' | 'activity';
 type RecordRef = { kind: 'request'; id: string; tab?: TabKey };
@@ -304,7 +305,10 @@ export default function App() {
   return (
     // Layout classes live on an inner div: FluentProvider copies its className onto
     // portal mount nodes, which would turn every popover/toast layer into a full-screen overlay.
-    <FluentProvider theme={isDark ? darkTheme : lightTheme}>
+    <FluentProvider
+      theme={isDark ? darkTheme : lightTheme}
+      customStyleHooks_unstable={secondaryButtonHooks(isDark)}
+    >
       <div className={s.app} style={{ backgroundColor: isDark ? tokens.colorNeutralBackground2 : ds.white, ['--page-bg' as string]: isDark ? tokens.colorNeutralBackground2 : ds.white }}>
         <CrmProvider>
           <Shell isDark={isDark} onToggleTheme={() => setIsDark((v) => !v)} />

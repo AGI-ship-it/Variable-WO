@@ -28,6 +28,7 @@ import { Mono } from '../ui';
 import { approverNames, PILL, quoteState, validityText, type QuoteState } from './QuoteCard';
 import { downloadQuote, QuotePreview } from './QuotePreview';
 import { ds } from '../../design/colors';
+import { SECONDARY } from '../../design/secondaryButton';
 
 type Update = (patch: Partial<VariableRequest>, audit?: string | { summary: string; type: import('../../types/crm').ActivityType }) => void;
 type Notify = (title: string, body?: string) => void;
@@ -54,7 +55,7 @@ const asProposal = (r: VariableRequest, p: Proposal, quoted: boolean): VariableR
 const useStyles = makeStyles({
   panel: { display: 'flex', flexDirection: 'column', gap: '14px', padding: '18px', borderRadius: '12px', backgroundColor: ds.neutral200 },
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', minHeight: '32px' },
-  newBtn: { height: '32px', minWidth: 'auto', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, backgroundColor: ds.white, color: ds.neutral1000, border: `1px solid ${ds.neutral400}`, ':hover': { backgroundColor: ds.white, color: ds.neutral1000, border: `1px solid ${ds.neutral600}` }, ':hover:active': { backgroundColor: ds.neutral200, color: ds.neutral1000 } },
+  newBtn: { height: '32px', minWidth: 'auto', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, ...SECONDARY },
   title: { fontSize: '15px', fontWeight: 600, color: ds.neutral1000 },
   sub: { fontSize: '13px', color: ds.neutral600, marginTop: '2px' },
   titleSub: { fontSize: '13px', fontWeight: 400, color: ds.neutral600, marginLeft: '4px' },
@@ -148,7 +149,7 @@ const useStyles = makeStyles({
   chip: { padding: '3px 9px', borderRadius: '6px', backgroundColor: ds.neutral200, fontSize: '12px', fontWeight: 500, color: ds.neutral800 },
   bottom: { display: 'flex', flexDirection: 'column', gap: '10px', marginTop: 'auto', paddingTop: '4px' },
   acts: { display: 'grid', gridAutoFlow: 'column', gridAutoColumns: 'minmax(0, 1fr)', gap: '10px' },
-  act: { minWidth: 0, width: '100%', maxWidth: 'none', '&.fui-Button': { width: '100%', maxWidth: 'none' }, height: '46px', padding: 0, flexShrink: 0, borderRadius: '12px', border: `1px solid ${ds.neutral300}`, backgroundColor: ds.white, color: ds.neutral1000, boxShadow: '0 1px 3px rgba(24,24,27,0.06)', ':hover': { border: `1px solid ${ds.neutral400}`, backgroundColor: ds.neutral50 } },
+  act: { minWidth: 0, width: '100%', maxWidth: 'none', '&.fui-Button': { width: '100%', maxWidth: 'none' }, height: '46px', padding: 0, flexShrink: 0, borderRadius: '12px', boxShadow: '0 1px 3px rgba(24,24,27,0.06)', ...SECONDARY },
   primary: { width: '100%', height: '40px', borderRadius: '12px', fontSize: '13px', padding: '0 12px', ':disabled': { backgroundColor: ds.purple50, color: ds.neutral600 } },
   why: { fontSize: '11.5px', color: tokens.colorStatusDangerForeground1, textAlign: 'center', marginTop: '-4px' },
   banner: { display: 'block', minHeight: '40px', padding: '10px 12px', boxSizing: 'border-box', borderRadius: '10px', fontSize: '12.5px', lineHeight: '20px', fontWeight: 600, textAlign: 'center', textWrap: 'balance', '& > svg': { display: 'inline-block', verticalAlign: '-3px', marginRight: '6px' } },

@@ -1,4 +1,5 @@
 import { makeStyles } from '@fluentui/react-components';
+import { useEffect, useState } from 'react';
 import { isClosed } from '../../lib/vr';
 import type { VariableRequest } from '../../types/crm';
 import { ds } from '../../design/colors';
@@ -62,6 +63,32 @@ const TONES: Record<Tone, { from: string; to: string; text: string }> = {
   purple: { from: ds.purple400, to: ds.purple600, text: ds.purple600 },
 };
 
+// The arc fills from empty, and the number counts up, each time the dashboard opens.
+const DURATION = 1100;
+const FILL = 'sla-gauge-fill';
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function useCountUp(to: number) {
+  const [n, setN] = useState(() => (reducedMotion() ? to : 0));
+  useEffect(() => {
+    if (reducedMotion()) { setN(to); return; }
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / DURATION);
+      setN(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return n;
+}
+
+function Pct({ value, color, className }: { value: number; color: string; className: string }) {
+  return <span className={className} style={{ color }}>{useCountUp(value)}%</span>;
+}
+
 function Gauge({ id, pct, tone }: { id: string; pct: number; tone: Tone }) {
   const t = TONES[tone];
   const r = 46;
@@ -76,7 +103,8 @@ function Gauge({ id, pct, tone }: { id: string; pct: number; tone: Tone }) {
       </defs>
       <path d={`M 8 54 A ${r} ${r} 0 0 1 100 54`} fill="none" stroke={ds.neutral300} strokeWidth="9" strokeLinecap="round" />
       <path d={`M 8 54 A ${r} ${r} 0 0 1 100 54`} fill="none" stroke={`url(#g-${id})`} strokeWidth="9" strokeLinecap="round"
-        strokeDasharray={`${(len * Math.max(0.01, pct / 100)).toFixed(1)} ${len.toFixed(1)}`} />
+        strokeDasharray={`${len.toFixed(1)} ${len.toFixed(1)}`}
+        style={{ strokeDashoffset: len * (1 - Math.max(0.01, pct / 100)), animation: `${FILL} ${DURATION}ms cubic-bezier(0.22, 1, 0.36, 1) both`, ['--len' as string]: len }} />
     </svg>
   );
 }
@@ -94,7 +122,7 @@ export function SlaPerformance({ requests }: { requests: VariableRequest[] }) {
             <span className={s.label}>{m.label}</span>
             <div className={s.gauge} role="img" aria-label={`${m.label}: ${pct}% against a target of ${m.target}%`}>
               <Gauge id={m.key} pct={pct} tone={m.tone} />
-              <span className={s.value} style={{ color: TONES[m.tone].text }}>{pct}%</span>
+              <Pct className={s.value} color={TONES[m.tone].text} value={pct} />
             </div>
             <span className={s.caption}>Target {m.target}%</span>
           </div>

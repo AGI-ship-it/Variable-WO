@@ -11,6 +11,7 @@ import {
   SEED_REQUESTS,
 } from '../data/mockM365Data';
 import { formatCurrency } from '../lib/format';
+import { placeholderPhoto } from '../lib/photos';
 import { VR_STAGES, type Activity, type ActivityType, type Contact, type Contract, type Deal, type DealStage, type SurveyPhoto, type VariableRequest } from '../types/crm';
 
 /** v4: AGFS variable work orders (Workshop 2 process) with contracts. */
@@ -71,6 +72,13 @@ function loadState(): CrmState {
         // Every request has a matched contract and its D365 lead, created automatically.
         const state = parsed as CrmState;
         state.requests = withLeads(state.requests);
+        // Sample survey photos used to be drawn placeholders: swap them for the stock photos.
+        state.requests.forEach((r) => {
+          const files = r.survey.photoFiles;
+          if (files?.some((f) => f.url.startsWith('data:image/svg'))) {
+            r.survey.photoFiles = files.map((f, i) => (f.url.startsWith('data:image/svg') ? { ...placeholderPhoto(r.title, i, f.addedOn), id: f.id, name: f.name } : f));
+          }
+        });
         // Billed variations were added later: fill them in from the seed for contracts saved before.
         state.contracts = state.contracts.map((c) => (c.billed ? c : { ...c, billed: SEED_CONTRACTS.find((x) => x.code === c.code)?.billed ?? { count: 0, value: 0 } }));
         return state;

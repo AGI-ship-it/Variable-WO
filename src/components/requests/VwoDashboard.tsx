@@ -35,6 +35,7 @@ import type { VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
 import { Chip, Mono, type Tone } from '../ui';
 import { ds } from '../../design/colors';
+import { SECONDARY } from '../../design/secondaryButton';
 
 /** Light grey used for dashboard groupings on the white page. */
 const GROUP_BG = ds.neutral200; // soft grey behind the dashboard's card groups
@@ -46,7 +47,7 @@ const useStyles = makeStyles({
   page: { display: 'flex', flexDirection: 'column', gap: '20px', paddingTop: '24px' },
   // Header
   heroActs: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
-  refresh: { minWidth: '36px', width: '36px', height: '36px', padding: 0, borderRadius: '10px', border: `1px solid ${ds.neutral300}`, color: ds.neutral800, ':hover': { backgroundColor: ds.neutral200, color: ds.neutral1000 } },
+  refresh: { minWidth: '36px', width: '36px', height: '36px', padding: 0, borderRadius: '10px', ...SECONDARY },
   hero: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' },
   hello: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, margin: 0 },
   wave: {

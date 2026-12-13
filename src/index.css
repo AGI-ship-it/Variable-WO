@@ -68,3 +68,11 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.75; flex-shrink: 0; }
 
 /* Checkboxes: rounded corners, primary dark (Purple 800) when ticked */
 .fui-FluentProvider .fui-Checkbox__indicator { border-radius: 5px; }
+
+/* SLA gauges on the dashboard: the arc fills from empty (length set per arc in --len) */
+@keyframes sla-gauge-fill {
+  from { stroke-dashoffset: var(--len); }
+}
+@media (prefers-reduced-motion: reduce) {
+  path[style*='sla-gauge-fill'] { animation: none !important; }
+}

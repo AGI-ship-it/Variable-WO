@@ -22,30 +22,34 @@ export function resizeImage(file: File, max = 960, quality = 0.72): Promise<stri
   });
 }
 
-const SCENES = [
-  { label: 'Overview', sky: ['#1DCEDA', '#8AEDF4'], ground: '#71717A', accent: '#FFAD41' },
-  { label: 'Close-up', sky: ['#71717A', '#D4D4D8'], ground: '#71717A', accent: '#FF9411' },
-  { label: 'Access route', sky: ['#1DCEDA', '#DFF8FA'], ground: '#71717A', accent: '#00829B' },
-  { label: 'Nameplate', sky: ['#71717A', '#71717A'], ground: '#3F3F46', accent: '#D4D4D8' },
-  { label: 'Surrounding area', sky: ['#1DCEDA', '#DFF8FA'], ground: '#71717A', accent: '#71717A' },
-  { label: 'Measurements', sky: ['#00829B', '#8AEDF4'], ground: '#71717A', accent: '#FF9411' },
-];
+// Sample site photos (CC0 / public domain, from Wikimedia Commons; see public/survey/CREDITS.md).
+const PHOTOS = {
+  pipes: 'pipes-corroded', ceiling: 'ceiling-water-stain', cooling: 'rooftop-cooling', lift: 'lift-doors', electrical: 'wall-electrical',
+  alarm: 'fire-alarm-bell', sprinkler: 'sprinkler-head', stair: 'stair-core', landing: 'stair-landing', boxing: 'ceiling-boxing',
+} as const;
+type PhotoKey = keyof typeof PHOTOS;
 
-/** A stand-in "site photo" for the sample data: a simple drawn scene with a caption. */
+// Which photos suit a job, by words in its title. The first match wins; the rest fill in after.
+const TOPICS: [RegExp, PhotoKey[]][] = [
+  [/fire|riser|sprinkler|penetration/i, ['sprinkler', 'boxing', 'alarm', 'pipes']],
+  [/chiller|chw|ahu|\bac\b|air con|cooling|package/i, ['cooling', 'pipes', 'boxing', 'electrical']],
+  [/leak|water|drain|valve|corrod|pipe/i, ['ceiling', 'pipes', 'boxing', 'cooling']],
+  [/paint|stair|wall|handrail|reception/i, ['stair', 'landing', 'lift', 'ceiling']],
+  [/lift|lobby|light|led/i, ['lift', 'boxing', 'landing', 'electrical']],
+  [/cctv|charger|electr|nurse|panel|barrier/i, ['electrical', 'boxing', 'lift', 'landing']],
+];
+const ALL = Object.keys(PHOTOS) as PhotoKey[];
+
+function photoOrder(title: string): PhotoKey[] {
+  const first = TOPICS.find(([re]) => re.test(title))?.[1] ?? [];
+  return [...first, ...ALL.filter((k) => !first.includes(k))];
+}
+
+/** A stand-in site photo for the sample data, chosen to suit the job. */
 export function placeholderPhoto(title: string, i: number, addedOn: string): SurveyPhoto {
-  const sc = SCENES[i % SCENES.length];
-  const caption = `${sc.label} · ${title}`.replace(/&/g, 'and').replace(/[<>"]/g, '').slice(0, 48);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc.sky[0]}"/><stop offset="1" stop-color="${sc.sky[1]}"/></linearGradient></defs>
-<rect width="640" height="480" fill="url(#g)"/>
-<rect x="0" y="${300 + (i % 3) * 12}" width="640" height="200" fill="${sc.ground}"/>
-<rect x="${60 + (i * 37) % 120}" y="120" width="${220 + (i * 23) % 80}" height="${190 - (i % 3) * 12}" fill="${sc.accent}" opacity="0.9"/>
-<rect x="${360 - (i * 19) % 60}" y="170" width="170" height="${140 - (i % 3) * 12}" fill="#FFFFFF" opacity="0.35"/>
-<rect x="${100 + (i * 37) % 120}" y="160" width="60" height="40" fill="#18181B" opacity="0.25"/>
-<rect x="0" y="424" width="640" height="56" fill="#18181B" opacity="0.45"/>
-<text x="20" y="459" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#FFFFFF">${caption}</text>
-</svg>`;
-  return { id: `ph-${i}`, name: `IMG_${String(4100 + i * 7).padStart(4, '0')}.jpg`, url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, addedOn };
+  const order = photoOrder(title);
+  const key = order[i % order.length];
+  return { id: `ph-${i}`, name: `IMG_${String(4100 + i * 7).padStart(4, '0')}.jpg`, url: `/survey/${PHOTOS[key]}.jpg`, addedOn };
 }
 
 export const placeholderPhotos = (title: string, n: number, addedOn: string) => Array.from({ length: n }, (_, i) => placeholderPhoto(title, i, addedOn));
