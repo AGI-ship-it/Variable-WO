@@ -5,16 +5,17 @@ import { formatDate } from '../../lib/format';
 import { buildQuotePdf } from '../../lib/quotePdf';
 import type { Contract, VariableRequest } from '../../types/crm';
 import { Chip } from '../ui';
+import { ds } from '../../design/colors';
 
 const useStyles = makeStyles({
   surface: { width: 'min(920px, 96vw)', maxWidth: 'none', height: '88vh', padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' },
   body: { display: 'flex', flexDirection: 'column', height: '100%', gap: 0 },
   head: { display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 16px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}` },
   title: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', fontWeight: 600, margin: 0 },
-  sub: { fontSize: '12px', color: '#707070' },
+  sub: { fontSize: '12px', color: ds.neutral600 },
   right: { marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' },
-  frame: { flex: 1, width: '100%', border: 'none', backgroundColor: '#525659' },
-  dark: { backgroundColor: '#1B2433', color: '#fff', ':hover': { backgroundColor: '#2B3647', color: '#fff' } },
+  frame: { flex: 1, width: '100%', border: 'none', backgroundColor: ds.neutral800 },
+  dark: { backgroundColor: ds.purple800, color: '#fff', ':hover': { backgroundColor: ds.purple1000, color: '#fff' } },
 });
 
 /** Shared by the Pricing and PO screens: download the client quotation PDF. */

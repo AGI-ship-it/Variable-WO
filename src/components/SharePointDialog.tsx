@@ -26,17 +26,18 @@ import { SHAREPOINT_FILES } from '../data/mockM365Data';
 import { formatRelative } from '../lib/format';
 import type { ReactElement } from 'react';
 import type { SharePointFile } from '../types/crm';
+import { ds } from '../design/colors';
 
 const FILE_ICON: Record<SharePointFile['kind'], { icon: ReactElement; color: string }> = {
-  word: { icon: <FileText />, color: '#185ABD' },
-  pdf: { icon: <FileType />, color: '#C43E1C' },
-  excel: { icon: <FileSpreadsheet />, color: '#107C41' },
+  word: { icon: <FileText />, color: ds.teal600 },
+  pdf: { icon: <FileType />, color: ds.orange600 },
+  excel: { icon: <FileSpreadsheet />, color: ds.green800 },
 };
 
 const useStyles = makeStyles({
   surface: { maxWidth: '760px', width: 'calc(100vw - 32px)' },
   titleRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS },
-  spIcon: { color: '#038387', fontSize: '22px' },
+  spIcon: { color: ds.teal800, fontSize: '22px' },
   breadcrumb: { marginBottom: tokens.spacingVerticalS },
   fileIcon: { fontSize: '20px' },
   muted: { color: tokens.colorNeutralForeground3 },

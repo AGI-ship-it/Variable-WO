@@ -1,5 +1,5 @@
 /**
- * Copilot help for site survey findings. Simulated: simple rules on the text,
+ * Varia help for site survey findings. Simulated: simple rules on the text,
  * no model is called. A real build would send the findings, the request and
  * the photo captions to Azure OpenAI and return the same shapes.
  */

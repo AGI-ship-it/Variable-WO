@@ -3,8 +3,8 @@
  * stage gates, approvals, margin floor, quote reminder at n − 2 days, follow-ups after completion,
  * status groups and next best action. Pure functions so every screen shares one source of truth.
  */
-import { MARGIN_FLOOR, unitPrice } from '../data/mockM365Data';
-import { VR_STAGES, type ActivityType, type Contract, type PricingLine, type VRStage, type VariableRequest } from '../types/crm';
+import { ITEM_MASTER, MARGIN_FLOOR, unitPrice } from '../data/mockM365Data';
+import { VR_PRIORITIES, VR_STAGES, type ActivityType, type LineSource, type VRPriority, type Contract, type PricingLine, type VRStage, type VariableRequest } from '../types/crm';
 import { formatAED, formatDate } from './format';
 
 export const G2_THRESHOLD = 100_000;
@@ -32,15 +32,15 @@ export const marginOk = (r: VariableRequest) => requestMargin(r) >= MARGIN_FLOOR
 export const needsG2 = (r: VariableRequest) => requestValue(r) > G2_THRESHOLD;
 export const stageIndex = (s: VRStage) => VR_STAGES.indexOf(s);
 export const nextStage = (s: VRStage): VRStage | null => VR_STAGES[stageIndex(s) + 1] ?? null;
-/** PO & job code is the last stage: complete once the client PO is in and Finance has the job code active. */
-export const isClosed = (r: VariableRequest) => r.stage === 'PO & job code' && !!r.po.number && r.jobCode.checked;
+/** PO & Job Code is the last stage: complete once the client PO is in and Finance has the job code active. */
+export const isClosed = (r: VariableRequest) => r.stage === 'PO & Job Code' && !!r.po.number && r.jobCode.checked;
 export const poMatches = (r: VariableRequest) => !!r.po.number && Math.abs((r.po.value ?? 0) - requestValue(r)) < 0.5;
 
 export function valueBand(v: number): string {
   if (v === 0) return 'Not priced';
-  if (v <= 25_000) return 'A · up to AED 25k';
-  if (v <= G2_THRESHOLD) return 'B · AED 25k–100k';
-  return 'C · above AED 100k';
+  if (v <= 25_000) return 'A · up to \u20C3\u202F25k';
+  if (v <= G2_THRESHOLD) return 'B · \u20C3\u202F25k–100k';
+  return 'C · above \u20C3\u202F100k';
 }
 
 export function poStatus(r: VariableRequest): string {
@@ -79,15 +79,11 @@ export const daysFromToday = (iso: string) =>
 
 export const quoteExpiry = (r: VariableRequest) => (r.quote.sentOn ? addDays(r.quote.sentOn, r.quote.validDays) : undefined);
 /** PO reminder: n − 2 days after the quote is sent, where n is the validity in days. */
-export const quoteReminderOn = (r: VariableRequest) => (r.quote.sentOn ? addDays(r.quote.sentOn, r.quote.validDays - 2) : undefined);
 export const quoteExpired = (r: VariableRequest) => {
   const e = quoteExpiry(r);
   return !!e && daysFromToday(e) < 0;
 };
 /** After completion: follow up every 3 working days until the invoice is raised; escalate after 2. */
-export const followUpOn = (r: VariableRequest) =>
-  r.workOrder.completedOn && !r.invoice.number ? addWorkingDays(r.followUps.lastOn ?? r.workOrder.completedOn, 3) : undefined;
-export const followUpEscalated = (r: VariableRequest) => !!r.workOrder.completedOn && !r.invoice.number && r.followUps.count >= 2;
 
 // ── G3 job code budget check ──────────────────────────────────────────────────
 export function g3(r: VariableRequest, c?: Contract) {
@@ -113,16 +109,14 @@ export function gate(r: VariableRequest): { next: VRStage | null; items: GateIte
     switch (r.stage) {
       case 'New':
         return [
-          {
-            id: 'lead', label: 'Lead created in D365, pre-filled from the request', done: !!r.leadId,
-            action: { label: 'Create lead', run: (x) => ({ patch: { leadId: ids(x).lead }, audit: `Lead ${ids(x).lead} created in D365, pre-filled from ${x.ref}.` }) },
-          },
+          // The D365 lead is created automatically with the request, so this step is always done.
+          { id: 'lead', label: `Lead ${r.leadId ?? ids(r).lead} created in D365 automatically`, done: true },
           {
             id: 'confirm', label: 'Scope, location and owner confirmed', done: !!r.confirmedOn,
             action: { label: 'Confirm details', run: (x) => ({ patch: { confirmedOn: new Date().toISOString(), contractMatched: true }, audit: `Request details confirmed: ${x.title}, ${x.location || x.site}, owner ${x.supervisor}.` }) },
           },
         ];
-      case 'Site survey':
+      case 'Survey & Qualify':
         return [
           { id: 'survey', label: 'Site survey recorded', done: r.survey.completed, tab: 'survey' },
         ];
@@ -135,7 +129,7 @@ export function gate(r: VariableRequest): { next: VRStage | null; items: GateIte
           ...(needsG2(r) ? [{ id: 'g2', label: 'BD or Commercial approval', done: r.approvals.g2.status === 'Approved', tab: 'pricing' as TabKey }] : []),
           { id: 'sent', label: 'Approved quote sent to the client', done: !!r.quote.sentOn, tab: 'pricing' },
         ];
-      case 'PO & job code':
+      case 'PO & Job Code':
         return [
           { id: 'ponum', label: 'Client PO received and attached', done: !!r.po.number && r.po.attached, tab: 'po' },
           { id: 'jobcode', label: 'Job code active (opened by Finance)', done: r.jobCode.checked, tab: 'po' },
@@ -159,14 +153,14 @@ export function stagePatch(r: VariableRequest, target: VRStage): { patch: Partia
   const patch: Partial<VariableRequest> = { stage: target, stageEnteredOn: now };
   let type: ActivityType = 'Note';
   let summary = forward ? `Stage moved from ${r.stage} to ${target}.` : `Stage moved back from ${r.stage} to ${target}.`;
-  if (forward && stageIndex(target) >= stageIndex('PO & job code') && !r.quote.sentOn && r.quote.number) {
+  if (forward && stageIndex(target) >= stageIndex('PO & Job Code') && !r.quote.sentOn && r.quote.number) {
     patch.quote = { ...r.quote, sentOn: now };
     {
       summary += r.quote.number ? ` Quote ${r.quote.number} sent to the client; PO reminder on day ${r.quote.validDays - 2}.` : '';
       type = 'Outlook Email';
     }
   }
-  if (forward && stageIndex(target) >= stageIndex('PO & job code') && r.po.number && !r.po.receivedOn) patch.po = { ...r.po, receivedOn: now };
+  if (forward && stageIndex(target) >= stageIndex('PO & Job Code') && r.po.number && !r.po.receivedOn) patch.po = { ...r.po, receivedOn: now };
   return { patch, summary, type };
 }
 
@@ -178,58 +172,71 @@ export function advancePatch(r: VariableRequest): { patch: Partial<VariableReque
   const patch: Partial<VariableRequest> = { stage: next, stageEnteredOn: now };
   let summary = `Stage moved from ${r.stage} to ${next}.`;
   let type: ActivityType = 'Note';
-  if (next === 'PO & job code' && !r.quote.sentOn) {
+  if (next === 'PO & Job Code' && !r.quote.sentOn) {
     patch.quote = { ...r.quote, sentOn: now };
     summary = `Quote ${r.quote.number} sent to the client. Validity ${r.quote.validDays} days; PO reminder scheduled for day ${r.quote.validDays - 2}.`;
     type = 'Outlook Email';
   }
-  if (next === 'PO & job code') patch.po = { ...r.po, receivedOn: r.po.receivedOn ?? now };
+  if (next === 'PO & Job Code') patch.po = { ...r.po, receivedOn: r.po.receivedOn ?? now };
   return { patch, summary, type };
 }
 
 // ── Status view groups ────────────────────────────────────────────────────────
-export const STATUS_GROUPS = ['Lead created', 'Quote sent', 'Work in progress', 'Work completed', 'Invoice to be raised', 'Invoiced'] as const;
+/** The app's own flow, New to job code. Work on site and invoicing happen after handover (CAFM, Finance) and are not tracked here. */
+export const STATUS_GROUPS = ['Lead created', 'Being priced', 'Quote sent', 'Job code issued'] as const;
 export type StatusGroup = (typeof STATUS_GROUPS)[number];
 
 /** Where the request sits in the status view, and whether it needs attention. */
 export function statusGroup(r: VariableRequest): { index: number; label: StatusGroup; alert: boolean } {
   const g = (index: number, alert = false) => ({ index, label: STATUS_GROUPS[index], alert });
-  if (r.invoice.number) return g(5);
-  if (r.workOrder.completedOn) return r.po.number ? g(4, true) : g(3, true);
-  if (r.jobCode.checked) return g(2);
-  if (r.quote.sentOn) return g(1, quoteExpired(r));
+  if (r.jobCode.checked) return g(3);
+  if (r.quote.sentOn) return g(2, quoteExpired(r));
+  if (r.stage === 'Pricing & Quotation') return g(1);
   return g(0);
 }
 
+// ── Line source ────────────────────────────────────────────────────────────────
+/** Where a line's price comes from and a one-line reference, e.g. "AGFS rate card 2026 v2 · SRV-1004".
+ *  Lines off the rate card show their mark-up on cost, worked out from the line's own prices. */
+export function lineSource(l: PricingLine): { source: LineSource; note: string } {
+  const it = ITEM_MASTER.find((x) => x.code === l.code);
+  const source = l.source ?? it?.source ?? 'Item master';
+  if (source === 'Off rate card') {
+    const up = l.cost ? Math.round(((l.sell - l.cost) / l.cost) * 100) : 0;
+    return { source, note: `Not on rate card · cost + ${up}%` };
+  }
+  return { source, note: `${l.sourceNote ?? it?.sourceNote ?? 'D365 item master'} · ${l.code}` };
+}
+
 // ── Reminders, SLA and next best action ───────────────────────────────────────
-export type ReminderKind = 'g1' | 'g2' | 'quote' | 'po-mismatch' | 'g3' | 'followup-po' | 'followup-invoice' | 'post-invoice';
+export type ReminderKind = 'quote-sla' | 'g1' | 'g2' | 'quote' | 'po-mismatch' | 'g3';
 
 export interface Reminder {
   kind: ReminderKind;
   label: string;
   due: string;
   escalated?: boolean;
-  /** Who owns it: Commercial for quote reminders, Operations after completion */
+  /** Who owns it */
   owner: string;
 }
+
+/** Quote SLA by priority, in days from when the request came in */
+const QUOTE_SLA_DAYS: Record<VRPriority, number> = { Urgent: 1, High: 2, Normal: 3, Low: 5 };
 
 export function reminders(r: VariableRequest): Reminder[] {
   if (isClosed(r)) return [];
   const out: Reminder[] = [];
   if (r.approvals.g1.status === 'Pending') out.push({ kind: 'g1', label: 'Site manager approval pending', due: addWorkingDays(r.approvals.g1.requestedOn ?? r.lastActivity, 1), owner: 'Site manager' });
   if (needsG2(r) && r.approvals.g2.status === 'Pending') out.push({ kind: 'g2', label: 'BD or Commercial approval pending', due: addWorkingDays(r.approvals.g2.requestedOn ?? r.lastActivity, 2), owner: 'Commercial' });
-  if (r.stage === 'PO & job code' && r.quote.sentOn && !r.po.number && !r.quote.reminderSentOn) {
-    const rem = quoteReminderOn(r);
-    if (rem) out.push({ kind: 'quote', label: quoteExpired(r) ? 'Quote expired with no PO' : `PO reminder, day ${r.quote.validDays - 2} of ${r.quote.validDays}`, due: rem, owner: 'Commercial' });
+  // Quote SLA from the request's priority (24 hours to 5 days), until the quote is sent
+  if (!r.quote.sentOn && r.stage !== 'PO & Job Code') {
+    const p = VR_PRIORITIES.find((x) => x.id === (r.priority ?? 'Normal')) ?? VR_PRIORITIES[2];
+    out.push({ kind: 'quote-sla', label: `Send the quote · ${p.hint}`, due: addDays(r.createdOn, QUOTE_SLA_DAYS[p.id]), owner: 'Commercial' });
   }
-  const fu = followUpOn(r);
-  if (fu) {
-    const esc = followUpEscalated(r);
-    out.push(r.po.number
-      ? { kind: 'followup-invoice', label: esc ? 'Invoice not raised · escalate to site manager' : `Remind site team to raise invoice (follow-up ${r.followUps.count + 1})`, due: fu, escalated: esc, owner: 'Operations' }
-      : { kind: 'followup-po', label: esc ? 'Completed without PO · escalate to site manager' : `Follow up client for missing PO (follow-up ${r.followUps.count + 1})`, due: fu, escalated: esc, owner: 'Operations' });
+  // A sent quote that passed its validity with no PO
+  if (r.stage === 'PO & Job Code' && r.quote.sentOn && !r.po.number && quoteExpired(r)) {
+    out.push({ kind: 'quote', label: 'Quote past validity, no PO', due: quoteExpiry(r)!, owner: 'Commercial' });
   }
-  if (r.invoice.status === 'Raised' && r.invoice.raisedOn) out.push({ kind: 'post-invoice', label: 'Finance to post the invoice in D365 Finance', due: addWorkingDays(r.invoice.raisedOn, 2), owner: 'Finance' });
   return out.sort((a, b) => a.due.localeCompare(b.due));
 }
 
@@ -263,24 +270,16 @@ export interface NextAction {
 const ACTIONS: Record<ReminderKind, (r: VariableRequest) => Omit<NextAction, 'kind' | 'reason'>> = {
   g1: () => ({ title: 'Nudge the site manager to approve', cta: 'Send Teams nudge', channel: 'Teams' }),
   g2: () => ({ title: 'Nudge BD or Commercial to approve', cta: 'Send Teams nudge', channel: 'Teams' }),
-  quote: (r) => (quoteExpired(r)
-    ? { title: 'Quote expired: extend validity or chase the PO', cta: 'Open PO tab', tab: 'po' }
-    : { title: 'Send PO reminder', cta: 'Send PO reminder', channel: 'Outlook' }),
+  'quote-sla': () => ({ title: 'Price the work and send the quote', cta: 'Open Pricing', tab: 'pricing' }),
+  quote: () => ({ title: 'Quote expired: ask the client, then requote or close', cta: 'Open PO tab', tab: 'po' }),
   'po-mismatch': () => ({ title: 'Ask Commercial to resolve the PO mismatch', cta: 'Raise to Commercial', channel: 'Teams' }),
-  g3: () => ({ title: 'Job code budget check', cta: 'Open PO & job code', tab: 'po' }),
-  'followup-po': (r) => (followUpEscalated(r)
-    ? { title: 'Escalate missing PO to the site manager', cta: 'Escalate in Teams', channel: 'Teams' }
-    : { title: 'Follow up the client for the PO', cta: 'Send follow-up', channel: 'Outlook' }),
-  'followup-invoice': (r) => (followUpEscalated(r)
-    ? { title: 'Escalate the missing invoice to the site manager', cta: 'Escalate in Teams', channel: 'Teams' }
-    : { title: 'Remind site team to raise invoice', cta: 'Send Teams reminder', channel: 'Teams' }),
-  'post-invoice': () => ({ title: 'Ask Finance to post the invoice', cta: 'Remind Finance', channel: 'Teams' }),
+  g3: () => ({ title: 'Job code budget check', cta: 'Open PO & Job Code', tab: 'po' }),
 };
 
 export function nextBestAction(r: VariableRequest): NextAction {
   if (isClosed(r)) return { title: 'Nothing to do', reason: 'PO received and the job code is active. This request is complete.', cta: '', kind: 'done' };
   const rs = reminders(r);
-  const top = rs.find((x) => x.escalated) ?? rs[0];
+  const top = rs[0];
   if (top) {
     const d = daysFromToday(top.due);
     const when = d < 0 ? `${-d} day${d === -1 ? '' : 's'} overdue` : d === 0 ? 'due today' : `due ${formatDate(top.due)}`;
@@ -295,19 +294,17 @@ export function nextBestAction(r: VariableRequest): NextAction {
 
 /** Execute a reminder-type action: returns the record patch, an audit entry and a toast. */
 export function runReminder(r: VariableRequest, kind: ReminderKind): { patch?: Partial<VariableRequest>; type: ActivityType; summary: string; toast: string } | null {
-  const now = new Date().toISOString();
-  const esc = followUpEscalated(r);
-  const fu = { followUps: { count: r.followUps.count + 1, lastOn: now } };
   switch (kind) {
     case 'g1':
       return { type: 'Teams Message', summary: `Teams nudge sent to ${r.approvals.g1.approver} to approve ${r.quote.number}.`, toast: 'Teams nudge sent to the site manager' };
     case 'g2':
       return { type: 'Teams Message', summary: `Teams nudge sent to ${r.approvals.g2.approver} to approve ${r.quote.number}.`, toast: 'Teams nudge sent to Commercial' };
     case 'quote':
+      // One PO reminder to the client while the quote is valid (no escalation)
       return {
-        patch: { quote: { ...r.quote, reminderSentOn: now } },
+        patch: { quote: { ...r.quote, reminderSentOn: new Date().toISOString() } },
         type: 'Outlook Email',
-        summary: `PO reminder sent to ${r.requestedBy.split(' · ')[0]}: ${r.quote.number} expires ${formatDate(quoteExpiry(r)!)}, please share the PO.`,
+        summary: `PO reminder emailed to ${r.client} for ${r.quote.number} (${formatAED(requestValue(r))}).`,
         toast: 'PO reminder sent to the client',
       };
     case 'po-mismatch':
@@ -317,22 +314,6 @@ export function runReminder(r: VariableRequest, kind: ReminderKind): { patch?: P
         summary: `PO ${r.po.number} (${formatAED(r.po.value ?? 0)}) does not match ${r.quote.number} (${formatAED(requestValue(r))}). Commercial asked to agree a revised PO or quote with the client.`,
         toast: 'PO mismatch raised to Commercial',
       };
-    case 'followup-po':
-      return {
-        patch: fu,
-        type: esc ? 'Teams Message' : 'Outlook Email',
-        summary: esc ? `Escalated to the site manager: ${r.workOrder.number} completed without a PO after ${r.followUps.count} follow-ups.` : `Follow-up ${r.followUps.count + 1} sent to the client: work completed, PO needed to raise the invoice.`,
-        toast: esc ? 'Escalated to the site manager' : 'Follow-up sent to the client',
-      };
-    case 'followup-invoice':
-      return {
-        patch: fu,
-        type: 'Teams Message',
-        summary: esc ? `Escalated to the site manager: invoice for ${r.ref} not raised after ${r.followUps.count} follow-ups.` : `Follow-up ${r.followUps.count + 1}: ${r.supervisor} reminded to raise the invoice in the Billing Power App.`,
-        toast: esc ? 'Escalated to the site manager' : 'Site team reminded to raise the invoice',
-      };
-    case 'post-invoice':
-      return { type: 'Teams Message', summary: `Finance reminded to post ${r.invoice.number} in D365 Finance.`, toast: 'Finance reminded' };
     default:
       return null;
   }

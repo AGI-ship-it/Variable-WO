@@ -1,115 +1,152 @@
 /** Step 4: record the client PO, check it against the quote, and see the job code Finance opens. */
-import { Button, Caption1, Field, Input, Spinner, Textarea, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { BellRing, Check, CircleCheck, Copy, Gauge, KeyRound, Mail, Paperclip, ReceiptText, RotateCw, ScanText, ShieldCheck, Sparkles, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react';
+import { Button, Field, Input, Spinner, Popover, PopoverSurface, PopoverTrigger, Textarea, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
+import { ArrowRight, BellRing, ChevronDown, ChevronUp, Check, CircleCheck, Clock3, FileText, FileUp, Info, Copy, KeyRound, Mail, ReceiptText, RotateCw, ScanText, ShieldCheck, Sparkles, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { formatAED, formatDate } from '../../lib/format';
+import { DIRHAM, formatAED, formatDate } from '../../lib/format';
 import { briefOf, estimatePoChance, photoForAi, readClientPo, toBase64, useAi, type PoReading } from '../../lib/copilot';
-import { budgetForecast, poMatch, samplePoEmail } from '../../lib/poInsights';
+import { poMatch, samplePoEmail } from '../../lib/poInsights';
 import { consumed, receivePo } from '../../lib/simulate';
-import { daysFromToday, quoteExpired, quoteExpiry, requestValue, runReminder } from '../../lib/vr';
+import { daysFromToday, needsG2, quoteExpired, quoteExpiry, requestValue, runReminder } from '../../lib/vr';
 import { useCrm } from '../../state/CrmContext';
 import type { Contract, VariableRequest } from '../../types/crm';
-import { Mono } from '../ui';
+import { Chip, Mono } from '../ui';
 import { QuoteSummary } from './QuoteCard';
+import { QuotePreview } from './QuotePreview';
 import { AiButton, AiPanel, useCopilotStyles } from './Copilot';
-import { ApprovalsTab, type Notify, type Update } from './RequestTabs';
+import type { Notify, Update } from './RequestTabs';
+import { ds } from '../../design/colors';
 
-const NAVY = '#1B2433';
-const GREEN = '#2E7D4F';
-const AMBER = '#B45309';
+const NAVY = ds.neutral1000;
+const GREEN = ds.green800;
+const AMBER = ds.orange600;
 
 const useStyles = makeStyles({
-  page: { display: 'flex', flexDirection: 'column', gap: '14px' },
+  page: { display: 'flex', flexDirection: 'column', gap: '14px', containerType: 'inline-size' },
+  formCol: { display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 },
 
-  card: { padding: '18px 20px', borderRadius: '12px', border: '1px solid #ECECEC', boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', backgroundColor: tokens.colorNeutralBackground1, display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 },
+  card: { padding: '18px 20px', borderRadius: '12px', border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', backgroundColor: tokens.colorNeutralBackground1, display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 },
   head: { display: 'flex', alignItems: 'flex-start', gap: '12px' },
-  headIcon: { width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#E8ECF2', color: NAVY },
-  headIconOk: { backgroundColor: '#DDF1E3', color: GREEN },
+  headIcon: { width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: NAVY },
+  headIconOk: { backgroundColor: ds.neutral300, color: GREEN },
+  info: {
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', padding: 0, border: 'none', borderRadius: '50%',
+    backgroundColor: 'transparent', color: ds.neutral600, cursor: 'help',
+    ':hover': { color: ds.purple800, backgroundColor: ds.neutral200 },
+    ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '1px' },
+  },
+  titleRow: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' },
+  chanceBtn: { height: '28px', width: '28px', minWidth: '28px', padding: 0, '& .fui-Button__icon': { width: '18px', height: '18px', margin: 0 } },
   headText: { display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: 0 },
-  title: { fontSize: '16px', lineHeight: '22px', fontWeight: tokens.fontWeightBold, color: '#1B1B1B' },
+  title: { fontSize: '16px', lineHeight: '22px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000 },
   sub: { fontSize: '13px', color: tokens.colorNeutralForeground3, lineHeight: '18px' },
-  sys: { flexShrink: 0, fontSize: '11px', fontWeight: 600, color: '#616161', backgroundColor: '#F0F0F0', borderRadius: '4px', padding: '2px 8px', whiteSpace: 'nowrap' },
 
   // Attach the PO document
   drop: {
-    display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', padding: '14px', borderRadius: '10px',
-    border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: '#FAFAFA',
+    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '100%', boxSizing: 'border-box', padding: '26px 16px', borderRadius: '10px', cursor: 'pointer',
+    border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: ds.neutral200, textAlign: 'center',
+    ':hover': { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
+    ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '2px' },
   },
-  dropIcon: { width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#4B3BA8', backgroundImage: 'linear-gradient(135deg, #F7F4FF 0%, #EEF4FF 100%)', border: '1px solid #E4DDFE' },
-  dropText: { display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: '200px' },
-  dropTitle: { fontSize: '13px', fontWeight: 600, color: '#242424' },
-  dropSub: { fontSize: '12px', color: '#707070' },
+  dropOn: { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
+  dropOff: { cursor: 'default', opacity: 0.6, ':hover': { backgroundColor: ds.neutral200, border: `1.5px dashed ${tokens.colorNeutralStroke1}` } },
+  dropIcon: { width: '44px', height: '44px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.neutral1000, marginBottom: '2px' },
+  dropTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
+  dropSub: { fontSize: '12px', color: ds.neutral600 },
+  dropLink: {
+    padding: 0, border: 'none', backgroundColor: 'transparent', font: 'inherit', fontWeight: 600, color: ds.neutral1000, textDecoration: 'underline', cursor: 'pointer',
+    ':disabled': { cursor: 'default' },
+  },
   attach: { flexShrink: 0, height: '36px', borderRadius: '8px', fontWeight: 600 },
-  file: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${tokens.colorNeutralStroke2}` },
-  pdf: { width: '36px', height: '44px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '5px', boxSizing: 'border-box', backgroundColor: '#C4314B', color: '#FFFFFF', fontSize: '9px', fontWeight: 700 },
+  file: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', borderRadius: '12px', backgroundColor: ds.neutral200 },
+  pdf: { width: '36px', height: '44px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '5px', boxSizing: 'border-box', backgroundColor: ds.magenta600, color: ds.white, fontSize: '9px', fontWeight: 700 },
   fileText: { display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 },
-  fileName: { fontSize: '13px', fontWeight: 600, color: '#242424', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  fileMeta: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#707070' },
-  fileAi: { color: '#4B3BA8' },
+  fileName: { fontSize: '13px', fontWeight: 600, color: ds.neutral1000, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  fileMeta: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: ds.neutral600 },
+  fileAi: { color: ds.purple600 },
 
   emailBox: { display: 'flex', flexDirection: 'column', gap: '8px' },
   emailText: { width: '100%', '& textarea': { fontSize: '13px', lineHeight: '19px', minHeight: '120px' } },
 
   // Chance of getting the PO
-  chanceTop: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' },
-  chanceNum: { fontSize: '34px', lineHeight: '38px', fontWeight: 700, color: '#1B1B1B', fontVariantNumeric: 'tabular-nums' },
-  chanceText: { flex: 1, minWidth: '200px', fontSize: '13px', lineHeight: '19px', color: '#242424' },
-  meter: { height: '8px', borderRadius: '999px', backgroundColor: '#E3E3EC', overflow: 'hidden' },
+  chanceCard: { display: 'flex', flexDirection: 'column', borderRadius: '10px', backgroundColor: ds.white, overflow: 'hidden' },
+  chanceTop: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px' },
+  chanceNum: { fontSize: '22px', lineHeight: '26px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', flexShrink: 0 },
+  chanceText: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', lineHeight: '18px', color: ds.neutral1000 },
+  meter: { height: '4px', borderRadius: '999px', backgroundColor: ds.purple100, overflow: 'hidden' },
   meterFill: { display: 'block', height: '100%', borderRadius: '999px' },
-  mailSubject: { fontSize: '13px', fontWeight: 600, color: '#242424' },
+  reasons: { margin: 0, padding: '2px 12px 8px', listStyle: 'none', display: 'flex', flexDirection: 'column' },
+  reason: { display: 'flex', alignItems: 'center', gap: '8px', padding: '5px 0', fontSize: '12.5px', lineHeight: '18px', color: ds.neutral800, borderTop: `1px solid ${ds.purple100}` },
+  nextStep: { display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', backgroundColor: ds.purple50, fontSize: '12.5px', lineHeight: '18px', color: ds.purple800 },
+  mail: { borderRadius: '10px', backgroundColor: ds.white, overflow: 'hidden' },
+  mailHead: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '8px 12px', border: 'none', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12.5px', color: ds.neutral1000, textAlign: 'left', ':hover': { backgroundColor: ds.purple50 }, ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '-2px' } },
+  mailSubject: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  mailBody: { margin: 0, padding: '10px 12px 12px', borderTop: `1px solid ${ds.purple100}`, fontSize: '12.5px', lineHeight: '19px', color: ds.neutral1000, whiteSpace: 'pre-wrap', fontFamily: 'inherit', overflowWrap: 'anywhere' },
 
   grid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 18px', '@media (max-width: 560px)': { gridTemplateColumns: '1fr' } },
 
-  // Copilot checks
-  ai: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '10px', backgroundImage: 'linear-gradient(135deg, #F7F4FF 0%, #EEF4FF 100%)' },
-  aiHead: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontSize: '13px', fontWeight: 600, color: '#3B2F86' },
-  aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: '#6B6B8A' },
-  aiRow: { display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 10px', borderRadius: '8px', backgroundColor: '#FFFFFF', fontSize: '13px', lineHeight: '19px', color: '#242424' },
+  // Varia checks
+  ai: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '10px', backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)` },
+  aiHead: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontSize: '13px', fontWeight: 600, color: ds.purple800 },
+  aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: ds.neutral600 },
+  aiRow: { display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 10px', borderRadius: '8px', backgroundColor: ds.white, fontSize: '13px', lineHeight: '19px', color: ds.neutral1000 },
   aiIcon: { display: 'inline-flex', flexShrink: 0, marginTop: '2px' },
   aiKey: { fontWeight: 600 },
 
   actions: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
   dark: {
-    height: '38px', padding: '0 18px', borderRadius: '8px', fontSize: '14px', fontWeight: tokens.fontWeightSemibold, backgroundColor: NAVY, color: '#FFFFFF', border: 'none',
-    ':hover': { backgroundColor: '#2B3647', color: '#FFFFFF' }, ':hover:active': { backgroundColor: '#111827', color: '#FFFFFF' },
+    height: '38px', padding: '0 18px', borderRadius: '8px', fontSize: '14px', fontWeight: tokens.fontWeightSemibold, backgroundColor: ds.purple800, color: ds.white, border: 'none',
+    ':hover': { backgroundColor: ds.purple1000, color: ds.white }, ':hover:active': { backgroundColor: ds.purple1000, color: ds.white },
     ':disabled': { backgroundColor: tokens.colorNeutralBackgroundDisabled, color: tokens.colorNeutralForegroundDisabled },
   },
   need: { fontSize: '12px', color: tokens.colorNeutralForeground3 },
 
   // Quote validity
-  valid: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '10px', backgroundColor: '#FAFAFA' },
-  validTop: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
-  validText: { flex: 1, minWidth: '180px', fontSize: '13px', fontWeight: 600, color: '#242424' },
-  validSub: { fontSize: '12px', fontWeight: 400, color: '#707070' },
-  bar: { position: 'relative', height: '8px', borderRadius: '999px', backgroundColor: '#E3E3E3' },
+  valid: { display: 'flex', alignItems: 'center', gap: '12px', padding: '6px 6px 6px 12px', borderRadius: '8px', backgroundColor: ds.neutral200 },
+  validText: { flexShrink: 0, fontSize: '12px', fontWeight: 600, color: ds.neutral1000, whiteSpace: 'nowrap' },
+  validSub: { flexShrink: 0, fontSize: '12px', color: ds.neutral600, paddingRight: '6px' },
+  bar: { position: 'relative', flex: 1, minWidth: '60px', height: '6px', borderRadius: '999px', backgroundColor: ds.neutral300 },
   barFill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: '999px', backgroundColor: NAVY },
   barWarn: { backgroundColor: tokens.colorStatusDangerForeground1 },
-  barMark: { position: 'absolute', top: '-4px', width: '3px', height: '16px', borderRadius: '2px', backgroundColor: '#E07A1F' },
-  legend: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', fontSize: '12px', color: '#707070' },
+  barMark: { position: 'absolute', top: '-3px', width: '3px', height: '12px', borderRadius: '2px', backgroundColor: ds.orange600 },
+  legend: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', fontSize: '12px', color: ds.neutral600 },
+  bellBtn: { position: 'relative', overflow: 'visible', minWidth: '28px', width: '28px', height: '28px', padding: 0, borderRadius: '8px', '& .fui-Button__icon': { margin: 0 } },
+  // Days-left badge: green over 7 days, orange 3–7, red under 3 or expired
+  bellDot: {
+    position: 'absolute', top: '-5px', right: '-5px', minWidth: '15px', height: '15px', padding: '0 3px', boxSizing: 'border-box', borderRadius: '999px',
+    fontSize: '9px', lineHeight: '13px', fontWeight: 700, color: ds.white, textAlign: 'center', border: `1.5px solid ${ds.white}`,
+    boxShadow: '0 1px 2px rgba(0,0,0,0.15)', fontVariantNumeric: 'tabular-nums',
+  },
+  bellOk: { backgroundColor: ds.green600 },
+  bellWarn: { backgroundColor: ds.orange600 },
+  bellBad: { backgroundColor: tokens.colorPaletteRedBackground3 },
+  bellPop: { width: '280px', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px' },
+  bellTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
+  bellSent: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: ds.green800 },
+  recordBtn: { width: '100%', height: '40px' },
   key: { display: 'inline-flex', alignItems: 'center', gap: '6px' },
   swatch: { width: '10px', height: '10px', borderRadius: '3px', flexShrink: 0 },
 
   // Facts
-  strip: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '10px', '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
-  fact: { display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px 14px', borderRadius: '10px', backgroundColor: '#F6F7F9', minWidth: 0 },
-  factLabel: { fontSize: '11px', fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.06em', textTransform: 'uppercase', color: tokens.colorNeutralForeground3 },
-  factValue: { fontSize: '16px', fontWeight: tokens.fontWeightBold, color: '#1B1B1B', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+  strip: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '12px', padding: '12px', borderRadius: '14px', backgroundColor: ds.neutral200, '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
+  jobStrip: { gridTemplateColumns: 'minmax(0, 1.35fr) repeat(3, minmax(0, 1fr))', '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
+  fact: { display: 'flex', flexDirection: 'column', gap: '4px', padding: '14px 16px', borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, minWidth: 0 },
+  factLabel: { fontSize: '12px', color: tokens.colorNeutralForeground3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  factValue: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
   factNote: { fontSize: '12px', lineHeight: '16px', color: tokens.colorNeutralForeground3 },
-  good: { color: GREEN, fontWeight: 600 },
-  warn: { color: AMBER, fontWeight: 600 },
+  good: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: ds.neutral1000, fontWeight: 600 },
+  warn: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: ds.neutral1000, fontWeight: 600 },
 
   // Budget
   budget: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '10px', border: `1px solid ${tokens.colorNeutralStroke3}` },
   budgetTop: { display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' },
-  budgetTitle: { flex: 1, minWidth: '180px', fontSize: '13px', fontWeight: 600, color: '#242424' },
-  budgetOf: { fontSize: '12px', color: '#707070', fontVariantNumeric: 'tabular-nums' },
-  stack: { display: 'flex', height: '10px', borderRadius: '999px', overflow: 'hidden', backgroundColor: '#E6E8EC' },
+  budgetTitle: { flex: 1, minWidth: '180px', fontSize: '13px', fontWeight: 600, color: ds.neutral1000 },
+  budgetOf: { fontSize: '12px', color: ds.neutral600, fontVariantNumeric: 'tabular-nums' },
+  stack: { display: 'flex', height: '10px', borderRadius: '999px', overflow: 'hidden', backgroundColor: ds.neutral300 },
   seg: { display: 'block', height: '100%' },
-  status: { display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', lineHeight: '19px', color: '#242424' },
-  when: { marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: '#707070' },
+  status: { display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', lineHeight: '19px', color: ds.neutral1000 },
+  when: { marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: ds.neutral600 },
 });
 
-const SHORT_STRIPES = 'repeating-linear-gradient(135deg, #E07A1F 0 5px, #F3B37A 5px 10px)';
 
 export function PoTab({ r, contract, update, notify }: { r: VariableRequest; contract?: Contract; update: Update; notify: Notify }) {
   const s = useStyles();
@@ -117,21 +154,27 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
   const { updateContract, logActivity, requests } = useCrm();
   const value = requestValue(r);
   const [num, setNum] = useState(r.po.number ?? '');
-  const [val, setVal] = useState(r.po.value != null ? String(r.po.value) : value ? String(value) : '');
+  // Entered first by the user, from the client's PO; Varia then checks them against the document.
+  const [val, setVal] = useState(r.po.value != null ? String(r.po.value) : '');
   const [file, setFile] = useState(!!r.po.attached);
-  // Copilot reads the attached PO (a PDF, a photo, or the email it came in) and fills in the number and value.
+  // Varia reads the attached PO (a PDF, a photo, or the email it came in) and fills in the number and value.
   const po = useAi(readClientPo, `po:${r.id}`);
   const chance = useAi(estimatePoChance, `chance:${r.id}`);
+  const [mailOpen, setMailOpen] = useState(false);
   const reading = po.busy;
   const [readByAi, setReadByAi] = useState(false);
+  /** What the document says where it differs from what was typed */
+  const [docDiff, setDocDiff] = useState('');
   const [docName, setDocName] = useState('');
   const [emailOpen, setEmailOpen] = useState(false);
+  const [dragPo, setDragPo] = useState(false);
   const [email, setEmail] = useState('');
   const [copied, setCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     setNum(r.po.number ?? '');
-    setVal(r.po.value != null ? String(r.po.value) : value ? String(value) : '');
+    setVal(r.po.value != null ? String(r.po.value) : '');
+    setDocDiff('');
     setFile(!!r.po.attached);
     setReadByAi(false);
     setDocName('');
@@ -140,7 +183,7 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
   }, [r.id, r.po.number, r.po.value]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const recorded = !!r.po.number;
-  const canRecord = r.stage === 'PO & job code' && !recorded;
+  const canRecord = r.stage === 'PO & Job Code' && !recorded;
   const expiry = quoteExpiry(r);
   const expired = quoteExpired(r);
   const days = r.quote.validDays;
@@ -150,12 +193,16 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
 
   const poValue = recorded ? r.po.value ?? 0 : Number(val.replace(/[^0-9.]/g, '')) || 0;
   const match = poMatch(value, poValue);
-  const forecast = contract && !r.jobCode.checked && poValue > 0 ? budgetForecast(contract, poValue) : undefined;
 
+  // Fill only what is still empty; where the user typed something else, say what the document shows.
   const fillFrom = (d: PoReading) => {
     if (!d.isPo) return;
-    if (d.poNumber) setNum(d.poNumber);
-    if (d.value) setVal(String(Math.round(d.value * 100) / 100));
+    const docVal = d.value ? Math.round(d.value * 100) / 100 : undefined;
+    const typedVal = Number(val.replace(/[^0-9.]/g, '')) || 0;
+    const diffs: string[] = [];
+    if (d.poNumber) { if (!num.trim()) setNum(d.poNumber); else if (num.trim() !== d.poNumber) diffs.push(`PO number ${d.poNumber}`); }
+    if (docVal) { if (!typedVal) setVal(String(docVal)); else if (Math.abs(typedVal - docVal) > 0.5) diffs.push(formatAED(docVal)); }
+    setDocDiff(diffs.length ? `The document shows ${diffs.join(' and ')} · check what you entered` : '');
     setReadByAi(!!(d.poNumber || d.value));
   };
   const readFile = async (f?: File) => {
@@ -186,10 +233,10 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
     const res = await po.run({ client: r.client, quoteNumber: r.quote.number, quoteValue: value, email: text.slice(0, 8000) });
     if (res.ok) fillFrom(res.data);
   };
-  const detach = () => { setFile(false); setReadByAi(false); setDocName(''); po.clear(); };
+  const detach = () => { setFile(false); setReadByAi(false); setDocName(''); setDocDiff(''); po.clear(); };
   const read = file ? po.data : undefined;
 
-  // Chance of getting the PO: Copilot judges from the quote's age, the reminder and this client's earlier quotes.
+  // Chance of getting the PO: Varia judges from the quote's age, the reminder and this client's earlier quotes.
   const estimate = () => chance.run({
     brief: briefOf(r), contact: r.requestedBy.split(' · ')[0], quoteNumber: r.quote.number ?? 'the quote', value, validDays: days, daysElapsed: elapsed,
     expired, reminderSent: !!r.quote.reminderSentOn, requestType: r.requestType,
@@ -224,43 +271,120 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
     notify(res.toast);
   };
 
-  const missing = [!file && "the client's PO", !num.trim() && 'the PO number'].filter(Boolean) as string[];
+  const missing = [!num.trim() && 'the PO number', !poValue && 'the PO value', !file && "the client's PO"].filter(Boolean) as string[];
 
   const matchText = match.status === 'match'
     ? `The PO value matches ${r.quote.number ?? 'the quote'}: ${formatAED(value)} before VAT.`
     : match.status === 'none'
       ? 'Enter the PO value to compare it with the quote.'
-      : `The PO is ${formatAED(match.diff)} ${match.status} ${r.quote.number ?? 'the quote'} (${(match.pct * 100).toFixed(1)}%). Commercial confirms the difference with the client.`;
-
-  const budgetText = !forecast ? '' : forecast.outcome === 'covered'
-    ? `The variation budget covers this PO: ${formatAED(forecast.available)} available, ${formatAED(forecast.budgetAfter - forecast.usedAfter)} left after.`
-    : forecast.outcome === 'topup'
-      ? `The variation budget is short by ${formatAED(forecast.short)}. Finance tops it up when the PO is recorded.`
-      : 'There is no variation job code on this contract yet. Finance creates it for this PO.';
+      : match.pct > 0.5
+        ? `The PO value (${formatAED(poValue)}) is far ${match.status} ${r.quote.number ?? 'the quote'} (${formatAED(value)}). Check the value you entered.`
+        : `The PO is ${formatAED(match.diff)} ${match.status} ${r.quote.number ?? 'the quote'} (${Math.round(match.pct * 100) || '<1'}%). Commercial confirms the difference with the client.`;
 
   // Budget bar: before recording it is a forecast; afterwards the contract already includes this PO.
-  const after = contract && r.jobCode.checked && contract.varBudget > 0
-    ? { budget: contract.varBudget, other: Math.max(contract.varUsed - (r.po.value ?? 0), 0), po: r.po.value ?? 0, left: Math.max(contract.varBudget - contract.varUsed, 0) }
-    : undefined;
-
   return (
     <div className={s.page}>
-      {r.quote.number && <QuoteSummary r={r} contract={contract} />}
-
-      {/* PO received from the client */}
+      {/* One box end to end: the PO form, the sent quote beside it; Varia and approvals in the top-right corner */}
       <section className={s.card} aria-label="Client PO">
         <div className={s.head}>
           <span className={mergeClasses(s.headIcon, recorded && s.headIconOk)}><ReceiptText size={18} /></span>
           <span className={s.headText}>
-            <span className={s.title}>{recorded ? 'PO received from the client' : 'Waiting for the client PO'}</span>
-            <span className={s.sub}>{recorded ? `Recorded against ${r.quote.number ?? 'the quote'}.` : `Attach the PO the client raised against ${r.quote.number ?? 'the quote'}, or paste the email it came in. Copilot reads the number and value for you to check.`}</span>
+            <span className={s.titleRow}>
+              <span className={s.title}>PO</span>
+              <Tooltip content={recorded ? `Recorded against ${r.quote.number ?? 'the quote'}.` : 'Once you receive the PO from the client, enter the details and attach it.'} relationship="description" withArrow>
+                <button type="button" className={s.info} aria-label="About this step"><Info size={15} /></button>
+              </Tooltip>
+              <Chip tone={recorded ? 'good' : 'warn'} dot>{recorded ? 'Received' : 'Waiting for PO'}</Chip>
+            </span>
           </span>
-          <span className={s.sys}>D365 Finance &amp; Operations</span>
+          {r.quote.number && <QuoteButton r={r} contract={contract} />}
+          <ApprovalsLog r={r} />
+          {/* Bell: days left on the quote; opens the validity and the PO reminder */}
+          {r.quote.sentOn && !recorded && (
+            <Popover withArrow positioning="below-end">
+              <PopoverTrigger disableButtonEnhancement>
+                <Tooltip content={expired ? 'Quote expired' : `${left} day${left === 1 ? '' : 's'} left on the quote`} relationship="label">
+                  <Button className={s.bellBtn} size="small" icon={<BellRing size={16} />}>
+                    <span className={mergeClasses(s.bellDot, expired || left < 3 ? s.bellBad : left <= 7 ? s.bellWarn : s.bellOk)}>{expired ? '!' : left}</span>
+                  </Button>
+                </Tooltip>
+              </PopoverTrigger>
+              <PopoverSurface aria-label="Quote validity" className={s.bellPop}>
+                <span className={s.bellTitle}>{expired ? 'Quote expired, no PO' : `Quote valid until ${expiry ? formatDate(expiry) : '—'}`}</span>
+                <span className={s.validSub}>{expired ? `Expired ${expiry ? formatDate(expiry) : ''}` : `${left} day${left === 1 ? '' : 's'} left · day ${elapsed} of ${days}`}</span>
+                <div className={s.bar} style={{ flex: 'none', margin: '4px 0' }} role="img" aria-label={`Day ${elapsed} of ${days}, PO reminder on day ${Math.max(days - 2, 0)}`}>
+                  <span className={mergeClasses(s.barFill, expired && s.barWarn)} style={{ width: pct100(elapsed) }} />
+                  <span className={s.barMark} style={{ left: `calc(${pct100(days - 2)} - 1px)` }} />
+                </div>
+                <span className={s.validSub}>PO reminder on day {Math.max(days - 2, 0)}</span>
+                {r.stage === 'PO & Job Code' && (r.quote.reminderSentOn
+                  ? <span className={s.bellSent}><Check size={14} />Reminder sent {formatDate(r.quote.reminderSentOn)}</span>
+                  : <Button className={s.dark} icon={<BellRing size={14} />} onClick={remind}>Send PO reminder now</Button>)}
+              </PopoverSurface>
+            </Popover>
+          )}
+          {r.quote.sentOn && !recorded && !chance.data && (
+            <Tooltip content={chance.busy ? 'Estimating…' : 'Estimate the chance of getting the PO'} relationship="label">
+              <AiButton className={s.chanceBtn} busy={chance.busy} busyLabel="" onClick={estimate}>{null}</AiButton>
+            </Tooltip>
+          )}
         </div>
+        {r.quote.sentOn && !recorded && (chance.busy || chance.error || chance.data) && (
+          <AiPanel
+            label="PO chance"
+            title={chance.error ? 'Varia could not estimate the chance' : 'Varia estimate'}
+            note="AI-generated · a judgement, not a forecast model"
+            busy={chance.busy}
+            busyText="Varia is weighing the quote and this client's record…"
+            error={chance.error}
+            onRetry={estimate}
+            onClose={chance.clear}
+          >
+            {chance.data && (() => {
+              const d = chance.data;
+              const tone = d.level === 'likely' ? GREEN : d.level === 'uncertain' ? AMBER : ds.magenta600;
+              return (
+                <>
+                  <div className={s.chanceCard}>
+                    <div className={s.chanceTop}>
+                      <span className={s.chanceNum} style={{ color: tone }}>{d.chance}%</span>
+                      <span className={s.chanceText}>
+                        <span><span className={mergeClasses(c.tag, d.level === 'likely' ? c.tagGood : d.level === 'uncertain' ? c.tagWarn : c.tagBad)} style={{ marginRight: 8 }}>{d.level.charAt(0).toUpperCase() + d.level.slice(1)}</span>{d.headline}</span>
+                        <span className={s.meter} role="img" aria-label={`${d.chance}% chance of a PO`}><span className={s.meterFill} style={{ width: `${d.chance}%`, backgroundColor: tone }} /></span>
+                      </span>
+                    </div>
+                    <ul className={s.reasons}>
+                      {d.reasons.map((x, i) => (
+                        <li key={i} className={s.reason}>{x.effect === 'raises' ? <TrendingUp size={14} color={GREEN} /> : <TrendingDown size={14} color={ds.magenta600} />}{x.text}</li>
+                      ))}
+                    </ul>
+                    <div className={s.nextStep}><ArrowRight size={14} /><span><b>Next step:</b> {d.nextStep}</span></div>
+                  </div>
+                  <div className={s.mail}>
+                    <button type="button" className={s.mailHead} aria-expanded={mailOpen} onClick={() => setMailOpen((o) => !o)}>
+                      <Mail size={14} color={ds.purple600} />
+                      <span className={s.mailSubject}><b>Reminder email:</b> {d.email.subject}</span>
+                      {mailOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    </button>
+                    {mailOpen && <pre className={s.mailBody}>{d.email.body}</pre>}
+                  </div>
+                  <span className={c.actions}>
+                    {r.quote.reminderSentOn
+                      ? <span className={c.muted}>Reminder sent {formatDate(r.quote.reminderSentOn)}</span>
+                      : r.stage === 'PO & Job Code' && <Button appearance="primary" size="small" icon={<BellRing size={14} />} onClick={remind}>Send PO reminder now</Button>}
+                    <Button size="small" icon={copied ? <Check size={14} /> : <Copy size={14} />} onClick={copyEmail}>{copied ? 'Copied' : 'Copy the email'}</Button>
+                    <Button size="small" appearance="subtle" icon={<RotateCw size={13} />} onClick={estimate}>Estimate again</Button>
+                  </span>
+                </>
+              );
+            })()}
+          </AiPanel>
+        )}
+        <div className={s.formCol}>
 
         {recorded ? (
           <>
-            <div className={s.strip} style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+            <div className={s.strip} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
               <div className={s.fact}>
                 <span className={s.factLabel}>Client PO number</span>
                 <span className={s.factValue}><Mono>{r.po.number}</Mono></span>
@@ -275,7 +399,7 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
                 <span className={s.factLabel}>PO value</span>
                 <span className={s.factValue}>{formatAED(r.po.value ?? 0)}</span>
                 <span className={mergeClasses(s.factNote, match.status === 'match' && s.good, (match.status === 'below' || match.status === 'above') && s.warn)}>
-                  {match.status === 'match' ? 'Matches the quote' : match.status === 'none' ? 'Before VAT' : `${formatAED(match.diff)} ${match.status} the quote`}
+                  {match.status === 'match' ? <><CircleCheck size={12} color={GREEN} />Matches the quote</> : match.status === 'none' ? 'Before VAT' : <><TriangleAlert size={12} color={AMBER} />{formatAED(match.diff)} {match.status} the quote</>}
                 </span>
               </div>
             </div>
@@ -289,34 +413,48 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
           </>
         ) : (
           <>
+            {/* 1. The PO number and value, then 2. the PO document */}
+            <div className={s.grid}>
+              <Field label="Client PO number" required><Input appearance="filled-darker" value={num} disabled={!canRecord || reading} placeholder="e.g. 4500771214" onChange={(_, d) => setNum(d.value)} /></Field>
+              <Field label={`PO value before VAT (${DIRHAM})`} required><Input appearance="filled-darker" value={val} disabled={!canRecord || reading} onChange={(_, d) => setVal(d.value)} /></Field>
+            </div>
             {file ? (
               <div className={s.file}>
-                <span className={s.pdf} aria-hidden>PDF</span>
+                <span className={s.pdf} aria-hidden>{fileKind(docName)}</span>
                 <span className={s.fileText}>
                   <span className={s.fileName}>{docName || `PO ${num || 'document'}.pdf`}</span>
                   <span className={mergeClasses(s.fileMeta, (reading || readByAi) && s.fileAi)} aria-live="polite">
-                    {reading ? <><Spinner size="extra-tiny" />Copilot is reading the PO…</>
-                      : po.error ? `${po.error} You can type the PO number and value yourself.`
-                        : read && !read.isPo ? 'Copilot does not think this is a purchase order · check you attached the right file'
-                          : readByAi ? <><Sparkles size={12} />Copilot filled in the number and value · check them against the document</> : "Client's PO attached"}
+                    {reading ? <><Spinner size="extra-tiny" />Varia is reading the PO…</>
+                      : po.error ? "Varia couldn't read this file · check the number and value against it yourself"
+                        : read && !read.isPo ? 'Varia does not think this is a purchase order · check you attached the right file'
+                          : docDiff ? <><TriangleAlert size={12} />{docDiff}</>
+                            : readByAi ? <><Sparkles size={12} />Varia checked the number and value against the document</> : "Client's PO attached"}
                   </span>
                 </span>
                 <Button appearance="subtle" icon={<X size={16} />} aria-label="Remove the PO document" onClick={detach} />
               </div>
             ) : (
               <>
+                {/* Same drop area as Site photos: click or drop the PO; the email is the other way in */}
                 <div
-                  className={s.drop}
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={(e) => { e.preventDefault(); if (canRecord) void readFile(e.dataTransfer.files[0]); }}
+                  className={mergeClasses(s.drop, dragPo && s.dropOn, !canRecord && s.dropOff)}
+                  role="button"
+                  tabIndex={canRecord ? 0 : -1}
+                  aria-label="Attach the client's PO"
+                  aria-disabled={!canRecord}
+                  onClick={() => canRecord && fileRef.current?.click()}
+                  onKeyDown={(e) => { if (canRecord && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fileRef.current?.click(); } }}
+                  onDragOver={(e) => { e.preventDefault(); if (canRecord) setDragPo(true); }}
+                  onDragLeave={() => setDragPo(false)}
+                  onDrop={(e) => { e.preventDefault(); setDragPo(false); if (canRecord) void readFile(e.dataTransfer.files[0]); }}
                 >
-                  <span className={s.dropIcon}><ScanText size={18} /></span>
-                  <span className={s.dropText}>
-                    <span className={s.dropTitle}>Attach the client's PO</span>
-                    <span className={s.dropSub}>Required. A PDF or a photo of the PO, or the email it came in. Copilot reads the PO number and value from it.</span>
+                  <span className={s.dropIcon}><FileUp size={22} /></span>
+                  <span className={s.dropTitle}>Drag the client's PO here, or browse</span>
+                  <span className={s.dropSub}>
+                    PDF or photo. Varia checks the number and value. Or{' '}
+                    <button type="button" className={s.dropLink} disabled={!canRecord} onClick={(e) => { e.stopPropagation(); setEmailOpen((v) => !v); }}>paste the email</button>
+                    {' '}it came in.
                   </span>
-                  <Button className={s.attach} icon={<Mail size={16} />} iconPosition="after" disabled={!canRecord} onClick={() => setEmailOpen((v) => !v)}>Paste the email</Button>
-                  <Button className={s.attach} icon={<Paperclip size={16} />} iconPosition="after" disabled={!canRecord} onClick={() => fileRef.current?.click()}>Attach the client's PO</Button>
                 </div>
                 {emailOpen && (
                   <div className={s.emailBox}>
@@ -332,16 +470,11 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
             )}
             <input ref={fileRef} type="file" hidden accept=".pdf,application/pdf,image/*" aria-label="Client PO file" onChange={(e) => { void readFile(e.target.files?.[0]); e.target.value = ''; }} />
 
-            <div className={s.grid}>
-              <Field label="Client PO number" required><Input appearance="filled-darker" value={num} disabled={!canRecord || reading} placeholder="e.g. 4500771214" onChange={(_, d) => setNum(d.value)} /></Field>
-              <Field label="PO value before VAT (AED)" required><Input appearance="filled-darker" value={val} disabled={!canRecord || reading} onChange={(_, d) => setVal(d.value)} /></Field>
-            </div>
-
             {canRecord && !reading && (file || !!num.trim()) && (
-              <div className={s.ai} aria-live="polite" aria-label="Copilot checks">
+              <div className={s.ai} aria-live="polite" aria-label="Varia checks">
                 <span className={s.aiHead}>
-                  <Sparkles size={15} color="#7C5CFA" />Copilot checks before you record
-                  <span className={s.aiNote}>AI-generated · check against the PO</span>
+                  <ShieldCheck size={18} color={ds.purple600} />Checks before you record
+                  <span className={s.aiNote}>Against {r.quote.number ?? 'the quote'}</span>
                 </span>
                 <span className={s.aiRow}>
                   <span className={s.aiIcon}>{match.status === 'match' ? <CircleCheck size={16} color={GREEN} /> : <TriangleAlert size={16} color={AMBER} />}</span>
@@ -355,15 +488,9 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
                       : `The PO is inside the quote validity${expiry ? `, which runs to ${formatDate(expiry)}` : ''}.`}</span>
                   </span>
                 )}
-                {forecast && (
-                  <span className={s.aiRow}>
-                    <span className={s.aiIcon}>{forecast.outcome === 'covered' ? <CircleCheck size={16} color={GREEN} /> : <TriangleAlert size={16} color={AMBER} />}</span>
-                    <span><span className={s.aiKey}>Budget. </span>{budgetText}</span>
-                  </span>
-                )}
                 {read?.isPo && (read.quoteRef || read.date) && (
                   <span className={s.aiRow}>
-                    <span className={s.aiIcon}><ScanText size={16} color="#4B3BA8" /></span>
+                    <span className={s.aiIcon}><ScanText size={16} color={ds.purple600} /></span>
                     <span><span className={s.aiKey}>Read from the PO. </span>{[read.poNumber && `PO ${read.poNumber}`, read.date && `dated ${formatDate(read.date)}`, read.quoteRef && `refers to ${read.quoteRef}`].filter(Boolean).join(', ')}.</span>
                   </span>
                 )}
@@ -376,112 +503,28 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
               </div>
             )}
 
-            <div className={s.actions}>
-              <Button className={s.dark} disabled={!canRecord || reading || missing.length > 0} onClick={record}>Record PO</Button>
-              {r.stage !== 'PO & job code'
-                ? <Caption1 className={s.need}>Available once the quote is sent.</Caption1>
-                : missing.length > 0 && <span className={s.need}>Add {missing.join(' and ')} to record.</span>}
-            </div>
-
-            {r.quote.sentOn && (
-              <div className={s.valid}>
-                <div className={s.validTop}>
-                  <span className={s.validText}>
-                    {expired ? 'Quote expired with no PO' : `Quote valid until ${expiry ? formatDate(expiry) : '—'} · ${left} day${left === 1 ? '' : 's'} left`}
-                    <span className={s.validSub}> · day {elapsed} of {days}</span>
-                  </span>
-                  {r.stage === 'PO & job code' && (r.quote.reminderSentOn
-                    ? <span className={s.need}>Reminder sent {formatDate(r.quote.reminderSentOn)}</span>
-                    : <Button size="small" icon={<BellRing size={14} />} onClick={remind}>Send PO reminder now</Button>)}
-                </div>
-                <div className={s.bar} role="img" aria-label={`Day ${elapsed} of ${days}`}>
-                  <span className={mergeClasses(s.barFill, expired && s.barWarn)} style={{ width: pct100(elapsed) }} />
-                  <span className={s.barMark} style={{ left: `calc(${pct100(days - 2)} - 1px)` }} title="PO reminder" />
-                </div>
-                <div className={s.legend}>
-                  <span className={s.key}><span className={s.swatch} style={{ backgroundColor: expired ? tokens.colorStatusDangerForeground1 : NAVY }} />Days used</span>
-                  <span className={s.key}><span className={s.swatch} style={{ backgroundColor: '#E07A1F' }} />PO reminder on day {Math.max(days - 2, 0)}</span>
-                </div>
-              </div>
-            )}
+            <Button className={mergeClasses(s.dark, s.recordBtn)} disabled={!canRecord || reading || missing.length > 0} onClick={record}>Record PO &amp; Generate Job Code</Button>
           </>
         )}
+        </div>
       </section>
 
-      {/* Chance of getting the PO, while the quote is out */}
-      {r.quote.sentOn && !recorded && (
-        <section className={s.card} aria-label="Chance of getting the PO">
-          <div className={s.head}>
-            <span className={s.headIcon} style={{ color: '#4B3BA8', backgroundImage: 'linear-gradient(135deg, #F7F4FF 0%, #EEF4FF 100%)' }}><Gauge size={18} /></span>
-            <span className={s.headText}>
-              <span className={s.title}>Chance of getting the PO</span>
-              <span className={s.sub}>Copilot weighs the quote's age, the reminder and this client's earlier quotes, and drafts the reminder email.</span>
-            </span>
-            {!chance.data && <AiButton busy={chance.busy} busyLabel="Estimating…" onClick={estimate}>Estimate the chance</AiButton>}
-          </div>
-          {(chance.busy || chance.error || chance.data) && (
-            <AiPanel
-              label="PO chance"
-              title={chance.error ? 'Copilot could not estimate the chance' : 'Copilot estimate'}
-              note="AI-generated · a judgement, not a forecast model"
-              busy={chance.busy}
-              busyText="Copilot is weighing the quote and this client's record…"
-              error={chance.error}
-              onRetry={estimate}
-              onClose={chance.clear}
-            >
-              {chance.data && (() => {
-                const d = chance.data;
-                const tone = d.level === 'likely' ? GREEN : d.level === 'uncertain' ? AMBER : '#A4262C';
-                return (
-                  <>
-                    <div className={s.chanceTop}>
-                      <span className={s.chanceNum} style={{ color: tone }}>{d.chance}%</span>
-                      <span className={s.chanceText}>
-                        <span className={mergeClasses(c.tag, d.level === 'likely' ? c.tagGood : d.level === 'uncertain' ? c.tagWarn : c.tagBad)} style={{ marginRight: 8 }}>{d.level.charAt(0).toUpperCase() + d.level.slice(1)}</span>
-                        {d.headline}
-                      </span>
-                    </div>
-                    <div className={s.meter} role="img" aria-label={`${d.chance}% chance of a PO`}><span className={s.meterFill} style={{ width: `${d.chance}%`, backgroundColor: tone }} /></div>
-                    {d.reasons.map((x, i) => (
-                      <span key={i} className={c.row}>
-                        <span className={s.aiIcon}>{x.effect === 'raises' ? <TrendingUp size={16} color={GREEN} /> : <TrendingDown size={16} color="#A4262C" />}</span>
-                        <span className={c.rowText}>{x.text}</span>
-                      </span>
-                    ))}
-                    <span className={c.row}><span className={c.rowText}><span className={c.key}>Next step. </span>{d.nextStep}</span></span>
-                    <span className={s.mailSubject}>Reminder email drafted for {r.requestedBy.split(' · ')[0]}: {d.email.subject}</span>
-                    <pre className={c.pre}>{d.email.body}</pre>
-                    <span className={c.actions}>
-                      {r.quote.reminderSentOn
-                        ? <span className={c.muted}>Reminder sent {formatDate(r.quote.reminderSentOn)}</span>
-                        : r.stage === 'PO & job code' && <Button appearance="primary" size="small" icon={<BellRing size={14} />} onClick={remind}>Send PO reminder now</Button>}
-                      <Button size="small" icon={copied ? <Check size={14} /> : <Copy size={14} />} onClick={copyEmail}>{copied ? 'Copied' : 'Copy the email'}</Button>
-                      <Button size="small" appearance="subtle" icon={<RotateCw size={13} />} onClick={estimate}>Estimate again</Button>
-                    </span>
-                  </>
-                );
-              })()}
-            </AiPanel>
-          )}
-        </section>
-      )}
-
-      {/* Job code, PO value and budget */}
+      {/* Job code, PO value and budget: only once the PO is recorded */}
+      {recorded && (
       <section className={s.card} aria-label="Job code">
         <div className={s.head}>
           <span className={mergeClasses(s.headIcon, r.jobCode.checked && s.headIconOk)}><KeyRound size={18} /></span>
           <span className={s.headText}>
             <span className={s.title}>Job code</span>
-            <span className={s.sub}>Finance opens the variation job code once the PO is in. Costs are charged to it, not the parent code.</span>
+            <span className={s.sub}>The variation gets its own job code once the client's PO is attached. Costs are charged to it, not the parent code.</span>
           </span>
-          <span className={s.sys}>D365 Finance &amp; Operations</span>
         </div>
-        <div className={s.strip}>
+        <div className={mergeClasses(s.strip, s.jobStrip)}>
           <div className={s.fact}>
             <span className={s.factLabel}>Job code</span>
-            <span className={s.factValue}><Mono>{contract?.varJob ?? '—'}</Mono></span>
-            <span className={mergeClasses(s.factNote, r.jobCode.checked && s.good)}>{r.jobCode.checked ? 'Active · opened by Finance' : 'Opens when the PO is in'}</span>
+            {/* Generated only once the PO is recorded with the document attached */}
+            <span className={s.factValue}>{r.jobCode.checked ? <Mono>{r.jobCode.code ?? contract?.varJob ?? '—'}</Mono> : '—'}</span>
+            <span className={mergeClasses(s.factNote, r.jobCode.checked && s.good)}>{r.jobCode.checked ? <><CircleCheck size={12} color={GREEN} />Active · opened by Finance</> : 'Created when the PO is attached'}</span>
           </div>
           <div className={s.fact}>
             <span className={s.factLabel}>PO value</span>
@@ -500,67 +543,110 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
           </div>
         </div>
 
-        {forecast && (
-          <div className={s.budget} aria-label="Variation budget forecast">
-            <div className={s.budgetTop}>
-              <span className={s.budgetTitle}>{forecast.outcome === 'create' ? 'Variation budget if this PO is recorded' : 'Variation budget with this PO'}</span>
-              <span className={s.budgetOf}>{formatAED(forecast.usedAfter)} of {formatAED(forecast.budgetAfter)}</span>
-            </div>
-            <div className={s.stack} role="img" aria-label={budgetText}>
-              <span className={s.seg} style={{ width: `${(forecast.used / forecast.budgetAfter) * 100}%`, backgroundColor: NAVY }} />
-              <span className={s.seg} style={{ width: `${((forecast.po - forecast.short) / forecast.budgetAfter) * 100}%`, backgroundColor: '#5B9E70' }} />
-              <span className={s.seg} style={{ width: `${(forecast.short / forecast.budgetAfter) * 100}%`, backgroundImage: SHORT_STRIPES }} />
-            </div>
-            <div className={s.legend}>
-              <span className={s.key}><span className={s.swatch} style={{ backgroundColor: NAVY }} />Already used {formatAED(forecast.used)}</span>
-              <span className={s.key}><span className={s.swatch} style={{ backgroundColor: '#5B9E70' }} />This PO {formatAED(forecast.po)}</span>
-              {forecast.short > 0 && <span className={s.key}><span className={s.swatch} style={{ backgroundImage: SHORT_STRIPES }} />{forecast.outcome === 'create' ? 'New budget' : 'Top-up needed'} {formatAED(forecast.short)}</span>}
-            </div>
-            <span className={s.status}>
-              <span className={s.aiIcon}>{forecast.outcome === 'covered' ? <CircleCheck size={16} color={GREEN} /> : <TriangleAlert size={16} color={AMBER} />}</span>
-              {budgetText}
-            </span>
-          </div>
-        )}
-
-        {after && (
-          <div className={s.budget} aria-label="Variation budget">
-            <div className={s.budgetTop}>
-              <span className={s.budgetTitle}>Variation budget on {contract?.varJob}</span>
-              <span className={s.budgetOf}>{formatAED(after.other + after.po)} of {formatAED(after.budget)}</span>
-            </div>
-            <div className={s.stack} aria-hidden>
-              <span className={s.seg} style={{ width: `${(after.other / after.budget) * 100}%`, backgroundColor: NAVY }} />
-              <span className={s.seg} style={{ width: `${(after.po / after.budget) * 100}%`, backgroundColor: '#5B9E70' }} />
-            </div>
-            <div className={s.legend}>
-              <span className={s.key}><span className={s.swatch} style={{ backgroundColor: NAVY }} />Other POs {formatAED(after.other)}</span>
-              <span className={s.key}><span className={s.swatch} style={{ backgroundColor: '#5B9E70' }} />This PO {formatAED(after.po)}</span>
-              <span className={s.key}><span className={s.swatch} style={{ backgroundColor: '#E6E8EC' }} />Left {formatAED(after.left)}</span>
-            </div>
-          </div>
-        )}
-
         {r.jobCode.checked && (
           <span className={s.status}>
-            <span className={s.aiIcon}><CircleCheck size={16} color="#107C10" /></span>
-            {r.jobCode.method === 'topup-difference'
-              ? `Finance check: budget topped up${r.jobCode.topUp ? ` by ${formatAED(r.jobCode.topUp)}` : ''} to cover the PO.`
-              : r.jobCode.method === 'created'
-                ? 'Finance check: variation job code created for this PO.'
-                : 'Finance check: the job code had budget for this PO.'}
+            <span className={s.aiIcon}><CircleCheck size={16} color={ds.green800} /></span>
+            {`Job code ${r.jobCode.code ?? contract?.varJob ?? ''} created for PO ${r.po.number ?? ''}.`}
             {r.jobCode.checkedOn && <span className={s.when}>{formatDate(r.jobCode.checkedOn)}</span>}
           </span>
         )}
       </section>
+      )}
 
-      <section className={s.card} aria-label="Approvals done">
-        <div className={s.head}>
-          <span className={mergeClasses(s.headIcon, s.headIconOk)}><ShieldCheck size={18} /></span>
-          <span className={s.headText}><span className={s.title}>Approvals done</span></span>
-        </div>
-        <ApprovalsTab r={r} update={update} notify={notify} />
-      </section>
     </div>
   );
+}
+
+// ── Quote: button in the PO card, with the sent quote in a popover ──
+function QuoteButton({ r, contract }: { r: VariableRequest; contract?: Contract }) {
+  const s = useLogStyles();
+  const [open, setOpen] = useState(false);
+  const [preview, setPreview] = useState(false);
+  return (
+    <>
+      <Popover withArrow positioning="below-end" open={open} onOpenChange={(_, d) => setOpen(d.open)}>
+        <PopoverTrigger disableButtonEnhancement>
+          <Button className={s.btn} size="small" icon={<FileText size={15} />}>Quote</Button>
+        </PopoverTrigger>
+        <PopoverSurface aria-label="Quote sent" className={s.quotePop}>
+          <QuoteSummary r={r} contract={contract} compact className={s.quoteBox} onPreview={() => { setOpen(false); setPreview(true); }} />
+        </PopoverSurface>
+      </Popover>
+      <QuotePreview r={r} contract={contract} open={preview} onClose={() => setPreview(false)} />
+    </>
+  );
+}
+
+// ── Approvals log: button in the PO card, with the approval timeline in a popover ──
+const useLogStyles = makeStyles({
+  btn: { flexShrink: 0, height: '28px', minWidth: 'auto', padding: '0 10px', fontSize: '13px', borderRadius: '8px' },
+  quotePop: { width: '320px', padding: 0, overflow: 'hidden', borderRadius: '12px' },
+  quoteBox: { backgroundColor: ds.white, borderRadius: 0 },
+  pop: { width: '340px', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' },
+  popTitle: { fontSize: '14px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral1000 },
+  list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
+  item: {
+    position: 'relative', display: 'grid', gridTemplateColumns: '20px 1fr', gap: '10px', paddingBottom: '12px',
+    '::before': { content: '""', position: 'absolute', left: '9px', top: '20px', bottom: 0, width: '2px', backgroundColor: ds.neutral300 },
+    ':last-child': { paddingBottom: 0 },
+    ':last-child::before': { display: 'none' },
+  },
+  dot: { width: '20px', height: '20px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.neutral200, color: ds.neutral600 },
+  dotOk: { backgroundColor: ds.green50, color: ds.green600 },
+  dotWarn: { backgroundColor: ds.orange50, color: ds.orange800 },
+  text: { display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0, fontSize: '13px', lineHeight: '18px', color: ds.neutral1000 },
+  when: { fontSize: '12px', color: ds.neutral600 },
+});
+
+function ApprovalsLog({ r }: { r: VariableRequest }) {
+  const s = useLogStyles();
+  const g2 = needsG2(r);
+  const gates = [{ a: r.approvals.g1, role: 'Site manager' }, ...(g2 ? [{ a: r.approvals.g2, role: 'BD or Commercial' }] : [])];
+  const done = gates.filter((g) => g.a.status === 'Approved').length;
+  type Ev = { at?: string; text: string; tone: 'ok' | 'warn' | 'neutral' };
+  const events: Ev[] = [
+    { at: r.quote.generatedOn, text: `${r.quote.number ?? 'Quote'} submitted for approval${r.pricing.submittedBy ? ` by ${r.pricing.submittedBy}` : ''}`, tone: 'neutral' },
+    ...gates.flatMap(({ a, role }): Ev[] => {
+      const name = a.approver.split(' · ')[0];
+      return [
+        ...(a.requestedOn ? [{ at: a.requestedOn, text: `Sent to ${name} (${role})`, tone: 'neutral' as const }] : []),
+        a.status === 'Approved' ? { at: a.decidedOn, text: `Approved by ${name}`, tone: 'ok' }
+          : a.status === 'Queried' ? { at: a.decidedOn, text: `Queried by ${name}${a.query ? `: “${a.query}”` : ''}`, tone: 'warn' }
+            : { text: `Waiting for ${name}`, tone: 'warn' },
+      ];
+    }),
+    ...(r.quote.sentOn ? [{ at: r.quote.sentOn, text: 'Quote sent to the client', tone: 'ok' as const }] : []),
+  ]; // in process order: submitted, each approver, sent
+  return (
+    <Popover withArrow positioning="below-end">
+      <PopoverTrigger disableButtonEnhancement>
+        <Button className={s.btn} size="small" icon={<ShieldCheck size={15} />}>Approvals {done}/{gates.length}</Button>
+      </PopoverTrigger>
+      <PopoverSurface aria-label="Approval timeline" className={s.pop}>
+        <span className={s.popTitle}>Approval timeline</span>
+        <ol className={s.list}>
+          {events.map((e, i) => (
+            <li key={i} className={s.item}>
+              <span className={mergeClasses(s.dot, e.tone === 'ok' && s.dotOk, e.tone === 'warn' && s.dotWarn)}>
+                {e.tone === 'ok' ? <Check size={12} /> : e.tone === 'warn' ? <Clock3 size={12} /> : <ArrowRight size={12} />}
+              </span>
+              <span className={s.text}>
+                <span>{e.text}</span>
+                {e.at && <span className={s.when}>{formatDate(e.at)}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </PopoverSurface>
+    </Popover>
+  );
+}
+
+/** The tag on the attached file: PDF, JPG, PNG… from its name. */
+function fileKind(name: string) {
+  const ext = name.split('.').pop()?.toLowerCase() ?? '';
+  if (!name || ext === 'pdf') return 'PDF';
+  if (ext === 'jpeg' || ext === 'jpg') return 'JPG';
+  if (ext === 'eml' || ext === 'msg') return 'EMAIL';
+  return ext.slice(0, 4).toUpperCase() || 'FILE';
 }

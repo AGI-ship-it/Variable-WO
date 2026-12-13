@@ -1,5 +1,5 @@
 import { Button, Caption1, Textarea, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { Bot, ClipboardList, FileText, Hammer, KeyRound, ReceiptText, RefreshCw, Target, Wrench } from 'lucide-react';
+import { Bot, ClipboardList, FileText, Hammer, KeyRound, RefreshCw, Target, Wrench } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { formatDateTime } from '../../lib/format';
 import {
@@ -15,10 +15,11 @@ import {
 import type { Activity, Contract, VariableRequest } from '../../types/crm';
 import { ActivityTimeline } from '../ActivityTimeline';
 import { Chip, Mono, type Tone } from '../ui';
+import { ds } from '../../design/colors';
 
 const useStyles = makeStyles({
   panel: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL, minWidth: 0 },
-  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '14px', border: '1px solid #ECECEC', boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', padding: '20px' },
+  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '14px', border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', padding: '20px' },
   cardTitle: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px', lineHeight: '22px', fontWeight: tokens.fontWeightSemibold, margin: `0 0 ${tokens.spacingVerticalM}` },
   muted: { color: tokens.colorNeutralForeground3 },
   // Snapshot rows: uppercase label, bold value
@@ -29,28 +30,28 @@ const useStyles = makeStyles({
   body: { display: 'block', fontSize: '13px', lineHeight: '18px', color: tokens.colorNeutralForeground3 },
   // SLA
   slaBoxes: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' },
-  slaBox: { border: '1px solid #ECECEC', borderRadius: '12px', padding: '12px 14px', backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #F6F6F6 100%)', boxShadow: '0 1px 2px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', gap: '4px' },
-  slaBoxLabel: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: '#707070' },
+  slaBox: { border: `1px solid ${ds.neutral300}`, borderRadius: '12px', padding: '12px 14px', backgroundImage: `linear-gradient(180deg, ${ds.white} 0%, ${ds.neutral200} 100%)`, boxShadow: '0 1px 2px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', gap: '4px' },
+  slaBoxLabel: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral600 },
   slaBoxValue: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '20px' },
-  refresh: { minWidth: '20px', width: '20px', height: '20px', padding: 0, color: '#8A8A8A', ':hover': { color: '#616161' }, '& .fui-Button__icon': { width: '12px', height: '12px', fontSize: '12px' }, '& svg': { width: '12px', height: '12px' } },
+  refresh: { minWidth: '20px', width: '20px', height: '20px', padding: 0, color: ds.neutral600, ':hover': { color: ds.neutral600 }, '& .fui-Button__icon': { width: '12px', height: '12px', fontSize: '12px' }, '& svg': { width: '12px', height: '12px' } },
   cardHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: tokens.spacingVerticalM, '& h3': { margin: 0 } },
   timersHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', margin: '16px 0 10px' },
   timersTitle: { fontSize: '14px', lineHeight: '20px', fontWeight: tokens.fontWeightRegular },
   updated: { display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: tokens.colorNeutralForeground3, textAlign: 'right' },
   timers: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '10px' },
-  timer: { position: 'relative', display: 'flex', alignItems: 'center', gap: '12px', border: '1px solid #ECECEC', borderRadius: '12px', padding: '12px 14px', minWidth: 0, backgroundColor: '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.03)' },
+  timer: { position: 'relative', display: 'flex', alignItems: 'center', gap: '12px', border: `1px solid ${ds.neutral300}`, borderRadius: '12px', padding: '12px 14px', minWidth: 0, backgroundColor: ds.white, boxShadow: '0 1px 2px rgba(0,0,0,0.03)' },
   timerDot: { position: 'absolute', top: '10px', right: '10px', width: '6px', height: '6px', borderRadius: '50%' },
   timerText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   timerName: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '20px' },
   timerCount: { fontSize: '13px', lineHeight: '18px', color: tokens.colorNeutralForeground3, fontVariantNumeric: 'tabular-nums' },
   note: {
     display: 'flex', gap: '10px', alignItems: 'flex-start', marginTop: '12px', padding: '12px 14px', borderRadius: '12px',
-    backgroundColor: '#EBEEF3', color: '#424242', fontStyle: 'italic', fontSize: '13px', lineHeight: '20px',
-    borderTop: '2px solid #1B2433',
+    backgroundColor: ds.magenta50, color: ds.neutral800, fontStyle: 'italic', fontSize: '13px', lineHeight: '20px',
+    borderTop: `2px solid ${ds.neutral1000}`,
   },
-  listTitle: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: '#707070', margin: '16px 0 8px', paddingTop: '14px', borderTop: '1px solid #ECECEC' },
+  listTitle: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral600, margin: '16px 0 8px', paddingTop: '14px', borderTop: `1px solid ${ds.neutral300}` },
   slaList: { margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', lineHeight: '18px' },
-  slaChip: { display: 'inline-block', marginLeft: '6px', padding: '1px 10px', borderRadius: '999px', backgroundColor: '#EBEEF3', color: '#1B2433', fontWeight: tokens.fontWeightSemibold, fontSize: '12px', lineHeight: '20px', whiteSpace: 'nowrap' },
+  slaChip: { display: 'inline-block', marginLeft: '6px', padding: '1px 10px', borderRadius: '999px', backgroundColor: ds.magenta50, color: ds.neutral1000, fontWeight: tokens.fontWeightSemibold, fontSize: '12px', lineHeight: '20px', whiteSpace: 'nowrap' },
   // Related records
   chain: { display: 'flex', flexDirection: 'column' },
   chainRow: {
@@ -80,8 +81,8 @@ function SnapRow({ label, children }: { label: string; children: ReactNode }) {
 
 // ── SLA timers ────────────────────────────────────────────────────────────────
 const TIMER_NAME: Record<ReminderKind, string> = {
-  g1: 'Site manager approval by', g2: 'Commercial approval by', quote: 'PO reminder on',
-  'po-mismatch': 'Resolve PO by', g3: 'Job code check by', 'followup-po': 'PO follow-up', 'followup-invoice': 'Invoice follow-up', 'post-invoice': 'Post invoice by',
+  'quote-sla': 'Quote due by', g1: 'Site manager approval by', g2: 'Commercial approval by', quote: 'Quote expired on',
+  'po-mismatch': 'Resolve PO by', g3: 'Job code check by',
 };
 
 /** Deadlines are day-based across the app, so a timer runs to the end of its due day. */
@@ -102,7 +103,7 @@ function Ring({ value, color }: { value: number; color: string }) {
   const c = 2 * Math.PI * r;
   return (
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden style={{ flexShrink: 0 }}>
-      <circle cx="20" cy="20" r={r} fill="none" stroke="#E3E3E3" strokeWidth="4" />
+      <circle cx="20" cy="20" r={r} fill="none" stroke={ds.neutral300} strokeWidth="4" />
       <circle cx="20" cy="20" r={r} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"
         strokeDasharray={`${c * Math.min(1, Math.max(0.04, value))} ${c}`} transform="rotate(-90 20 20)" />
     </svg>
@@ -112,15 +113,15 @@ function Ring({ value, color }: { value: number; color: string }) {
 /** SLAs that apply at the current stage, in plain language. */
 function slaList(r: VariableRequest): { text: string; chip: string }[] {
   const i = stageIndex(r.stage);
-  if (i <= stageIndex('Site survey')) return [
+  if (i <= stageIndex('Survey & Qualify')) return [
     { text: 'Record the site survey findings', chip: 'Before pricing starts' },
   ];
   if (i <= stageIndex('Pricing & Quotation')) return [
     { text: 'Price the work and keep margin at or above 15%', chip: 'Before the quote is generated' },
     { text: 'Site manager approval', chip: 'Within 1 working day of submission' },
-    ...(needsG2(r) ? [{ text: 'BD or Commercial approval, above AED 100k', chip: 'Within 2 working days of submission' }] : []),
+    ...(needsG2(r) ? [{ text: 'BD or Commercial approval, above \u20C3\u202F100k', chip: 'Within 2 working days of submission' }] : []),
   ];
-  if (i === stageIndex('PO & job code')) return [
+  if (i === stageIndex('PO & Job Code')) return [
     { text: 'PO reminder to the client if no PO', chip: `Day ${r.quote.validDays - 2} of ${r.quote.validDays} (n − 2)` },
   ];
   return [
@@ -182,7 +183,7 @@ function SlaCard({ r }: { r: VariableRequest }) {
         <span className={s.body}>No timers running at this stage.</span>
       )}
       <div className={s.note}>
-        <Bot size={17} style={{ flexShrink: 0, marginTop: 1, color: '#1B2433' }} />
+        <Bot size={17} style={{ flexShrink: 0, marginTop: 1, color: ds.neutral1000 }} />
         <span>Timers clear when the action is logged. Follow-ups escalate to the site manager after two.</span>
       </div>
       <div className={s.listTitle}>List of SLA</div>
@@ -232,14 +233,13 @@ export function RequestRelated({ r, contract, audit, onGoTab, onAddNote }: Relat
     { tab: 'details', icon: <Target />, label: 'D365 lead', ref: r.leadId, status: r.leadId ? 'Created' : 'Not yet', tone: r.leadId ? 'good' : 'neutral', done: !!r.leadId },
     { tab: 'pricing', icon: <FileText />, label: 'Quote', ref: r.quote.number, status: r.quote.number ? (r.quote.sentOn ? (quoteExpired(r) && !r.po.number ? 'Expired' : 'Sent') : 'In approval') : 'Not generated', tone: !r.quote.number ? 'neutral' : quoteExpired(r) && !r.po.number ? 'bad' : r.quote.sentOn ? 'good' : 'warn', done: !!r.quote.number },
     { tab: 'po', icon: <ClipboardList />, label: r.po.type === 'monthly' ? 'Client PO (monthly)' : 'Client PO', ref: r.po.number, status: r.po.number ? 'Received' : r.workOrder.completedOn ? 'Missing' : 'Awaiting', tone: r.po.number ? 'good' : r.workOrder.completedOn ? 'bad' : 'neutral', done: !!r.po.number },
-    { tab: 'po', icon: <KeyRound />, label: 'Job code', ref: r.jobCode.checked ? contract?.varJob : undefined, status: r.jobCode.checked ? 'Active' : 'Not yet', tone: r.jobCode.checked ? 'good' : 'neutral', done: r.jobCode.checked },
+    { tab: 'po', icon: <KeyRound />, label: 'Job code', ref: r.jobCode.checked ? r.jobCode.code ?? contract?.varJob : undefined, status: r.jobCode.checked ? 'Active' : 'Not yet', tone: r.jobCode.checked ? 'good' : 'neutral', done: r.jobCode.checked },
     { tab: 'workorder', icon: <Hammer />, label: 'Work order · CAFM', ref: r.workOrder.number, status: r.workOrder.completedOn ? 'Completed' : r.workOrder.number ? `${r.workOrder.progress}%` : 'Not raised', tone: r.workOrder.completedOn ? 'good' : r.workOrder.number ? 'info' : 'neutral', done: !!r.workOrder.number },
-    { tab: 'invoice', icon: <ReceiptText />, label: 'Invoice', ref: r.invoice.number, status: r.invoice.status === 'Posted' ? 'Posted' : r.invoice.status === 'Raised' ? 'Raised' : r.workOrder.completedOn ? 'To be raised' : 'Not raised', tone: r.invoice.status === 'Posted' ? 'good' : r.invoice.status === 'Raised' ? 'info' : r.workOrder.completedOn ? 'warn' : 'neutral', done: !!r.invoice.number },
   ];
   return (
     <>
       <section className={s.card} aria-label="Related records">
-        <h3 className={s.cardTitle}>Reference chain <Caption1 className={s.muted} style={{ fontWeight: 400 }}>· one reference from request to invoice</Caption1></h3>
+        <h3 className={s.cardTitle}>Reference chain <Caption1 className={s.muted} style={{ fontWeight: 400 }}>· one reference from request to job code</Caption1></h3>
         <div className={s.chain}>
           {chain.map((c) => (
             <button key={c.label} className={s.chainRow} onClick={() => onGoTab(c.tab)}>

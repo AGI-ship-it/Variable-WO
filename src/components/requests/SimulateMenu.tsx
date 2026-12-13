@@ -1,5 +1,5 @@
 import { Menu, MenuDivider, MenuGroup, MenuGroupHeader, MenuItem, MenuList, MenuPopover, MenuTrigger, ToolbarButton } from '@fluentui/react-components';
-import { Clock, FlaskConical } from 'lucide-react';
+import { Clock, RotateCw } from 'lucide-react';
 import { simGroups, type SimResult } from '../../lib/simulate';
 import { useNotify } from '../../lib/toast';
 import { useCrm } from '../../state/CrmContext';
@@ -30,7 +30,7 @@ export function SimulateMenu({ r, contract }: { r?: VariableRequest; contract?: 
   return (
     <Menu positioning="below-start">
       <MenuTrigger disableButtonEnhancement>
-        <ToolbarButton icon={<FlaskConical size={16} />}>Simulate</ToolbarButton>
+        <ToolbarButton icon={<RotateCw size={16} />}>Simulate</ToolbarButton>
       </MenuTrigger>
       <MenuPopover>
         <MenuList>

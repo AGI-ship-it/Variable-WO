@@ -1,31 +1,32 @@
 import { Input, makeStyles, mergeClasses, Popover, PopoverSurface, PopoverTrigger, tokens, type InputProps } from '@fluentui/react-components';
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { ds } from '../design/colors';
 
-const NAVY = '#1B2433';
+const NAVY = ds.neutral1000;
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const useStyles = makeStyles({
   input: { cursor: 'pointer', '& input': { cursor: 'pointer' } },
-  icon: { color: '#616161', display: 'inline-flex' },
+  icon: { color: ds.neutral600, display: 'inline-flex' },
   surface: { padding: '14px', borderRadius: '12px', width: '272px', boxSizing: 'border-box' },
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' },
-  month: { fontSize: '14px', fontWeight: 600, color: '#1B1B1B' },
+  month: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
   nav: {
-    width: '28px', height: '28px', borderRadius: '8px', border: 'none', background: 'none', cursor: 'pointer', color: '#424242',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', ':hover': { backgroundColor: '#F0F2F5', color: NAVY },
+    width: '28px', height: '28px', borderRadius: '8px', border: 'none', background: 'none', cursor: 'pointer', color: ds.neutral800,
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', ':hover': { backgroundColor: ds.magenta50, color: NAVY },
   },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px', textAlign: 'center' },
-  dow: { fontSize: '11px', fontWeight: 600, color: '#8A8A8A', padding: '4px 0' },
+  dow: { fontSize: '11px', fontWeight: 600, color: ds.neutral600, padding: '4px 0' },
   day: {
-    height: '32px', borderRadius: '8px', border: '1px solid transparent', background: 'none', cursor: 'pointer', font: 'inherit', fontSize: '13px', color: '#242424',
-    ':hover': { backgroundColor: '#EEF1F5' },
+    height: '32px', borderRadius: '8px', border: '1px solid transparent', background: 'none', cursor: 'pointer', font: 'inherit', fontSize: '13px', color: ds.neutral1000,
+    ':hover': { backgroundColor: ds.magenta50 },
     ':focus-visible': { outline: `2px solid ${NAVY}`, outlineOffset: '1px' },
   },
-  out: { color: '#B5B5B5' },
+  out: { color: ds.neutral600 },
   today: { border: `1px solid ${NAVY}`, fontWeight: 600 },
-  selected: { backgroundColor: NAVY, color: '#FFFFFF', fontWeight: 600, ':hover': { backgroundColor: '#2B3647' } },
+  selected: { backgroundColor: ds.purple800, color: ds.white, fontWeight: 600, ':hover': { backgroundColor: ds.purple1000 } },
   foot: { display: 'flex', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: `1px solid ${tokens.colorNeutralStroke3}` },
   link: { border: 'none', background: 'none', cursor: 'pointer', font: 'inherit', fontSize: '13px', fontWeight: 600, color: NAVY, padding: '2px 4px', borderRadius: '4px', ':hover': { textDecoration: 'underline' } },
 });

@@ -15,7 +15,7 @@ import {
   webLightTheme,
   type Theme,
 } from '@fluentui/react-components';
-import { LayoutDashboard, Wrench } from 'lucide-react';
+import { LayoutDashboard, Target } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityView } from './components/ActivityView';
 import { CommandBar } from './components/CommandBar';
@@ -30,6 +30,7 @@ import { TOASTER_ID, useNotify } from './lib/toast';
 import type { TabKey } from './lib/vr';
 import { CrmProvider, useCrm } from './state/CrmContext';
 import type { VRStage } from './types/crm';
+import { ds } from './design/colors';
 
 type Page = 'dashboard' | 'requests' | 'activity';
 type RecordRef = { kind: 'request'; id: string; tab?: TabKey };
@@ -41,16 +42,52 @@ const THEME_KEY = 'm365-crm-prototype:theme';
  * use slightly rounder corners. Dark mode keeps its own brand colour so primary buttons stay visible.
  */
 /** Inter everywhere, including numbers and IDs (no monospace). */
-const INTER = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+const INTER = "'Dirham', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 const FONTS = { fontFamilyBase: INTER, fontFamilyNumeric: INTER, fontFamilyMonospace: INTER };
 
 const lightTheme: Theme = {
   ...webLightTheme,
   ...FONTS,
-  colorBrandBackground: '#242424',
-  colorBrandBackgroundHover: '#3d3d3d',
-  colorBrandBackgroundPressed: '#141414',
-  colorBrandBackgroundSelected: '#2e2e2e',
+  // Primary buttons use Purple 800, the same as the top bar
+  colorBrandBackground: ds.purple800,
+  colorBrandBackgroundHover: ds.purple1000,
+  colorBrandBackgroundPressed: ds.purple1000,
+  colorBrandBackgroundSelected: ds.purple800,
+  // Design system (Mode 1 tokens): purple brand for links, focus and selected states
+  colorBrandForeground1: ds.purple600,
+  colorBrandForeground2: ds.purple800,
+  colorBrandForegroundLink: ds.purple600,
+  colorBrandForegroundLinkHover: ds.purple800,
+  colorBrandForegroundLinkPressed: ds.purple1000,
+  colorBrandStroke1: ds.purple400,
+  colorBrandStroke2: ds.purple200,
+  colorCompoundBrandStroke: ds.purple800,
+  colorCompoundBrandStrokeHover: ds.purple1000,
+  colorCompoundBrandStrokePressed: ds.purple800,
+  colorCompoundBrandForeground1: ds.purple600,
+  colorCompoundBrandBackground: ds.purple800,
+  colorCompoundBrandBackgroundHover: ds.purple1000,
+  colorCompoundBrandBackgroundPressed: ds.purple1000,
+  colorBrandBackground2: ds.purple50,
+  colorNeutralForeground1: ds.neutral1000,
+  colorNeutralForeground2: ds.neutral800,
+  colorNeutralForeground3: ds.neutral600,
+  colorNeutralStroke1: ds.neutral400,
+  colorNeutralStroke2: ds.neutral300,
+  colorNeutralBackground2: ds.neutral200,
+  colorNeutralBackground3: ds.neutral200,
+  colorStrokeFocus2: ds.purple400,
+  colorPaletteRedForeground1: ds.magenta600,
+  colorPaletteRedBorder2: ds.magenta600,
+  colorPaletteGreenForeground1: ds.green600,
+  // No green backgrounds: success states sit on neutral greys, with green text only
+  colorStatusSuccessBackground1: ds.neutral200,
+  colorStatusSuccessBackground2: ds.neutral300,
+  colorStatusSuccessBackground3: ds.green600,
+  colorStatusSuccessBorder1: ds.neutral400,
+  colorPaletteGreenBackground1: ds.neutral200,
+  colorPaletteGreenBackground2: ds.neutral300,
+  colorPaletteLightGreenBackground1: ds.neutral200,
   borderRadiusMedium: '8px',
 };
 const darkTheme: Theme = { ...teamsDarkTheme, ...FONTS, borderRadiusMedium: '8px' };
@@ -88,7 +125,7 @@ function useIsNarrow() {
 
 function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
   const s = useStyles();
-  const { activities, requests, pinned, resetDemo } = useCrm();
+  const { activities, requests, pinned, setPinned, resetDemo } = useCrm();
   const notify = useNotify();
   const isNarrow = useIsNarrow();
 
@@ -118,7 +155,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
 
   const label = (id: string): NavLink | null => {
     const r = requests.find((x) => x.id === id);
-    return r ? { key: `rec:${id}`, label: `${r.ref} · ${r.client}`, sub: r.title } : null;
+    return r ? { key: `rec:${id}`, label: `${r.ref} · ${r.client}`, sub: r.title, client: r.client } : null;
   };
 
   const liveRequests = requests;
@@ -127,7 +164,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
       { key: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard /> },
     ] },
     { title: 'Sales', items: [
-      { key: 'requests', label: 'Leads', icon: <Wrench />, count: liveRequests.filter((r) => r.invoice.status !== 'Posted').length },
+      { key: 'requests', label: 'Leads', icon: <Target />, count: liveRequests.filter((r) => r.invoice.status !== 'Posted').length },
     ] },
   ];
   // While a record is open, highlight its list in the sidebar.
@@ -139,7 +176,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
       const has = (...f: (string | undefined)[]) => f.some((x) => x?.toLowerCase().includes(t));
       return [
         ...requests.filter((r) => has(r.ref, r.leadId, r.client, r.site, r.location, r.contract, r.title, r.quote.number, r.po.number, r.workOrder.number, r.invoice.number)).slice(0, 6)
-          .map((r) => ({ key: r.id, group: 'Leads', title: `${r.ref} · ${r.client}`, sub: `${r.stage} · ${r.site} · ${r.title}`, icon: <Wrench />, run: () => openRequest(r.id) })),
+          .map((r) => ({ key: r.id, group: 'Leads', title: `${r.ref} · ${r.client}`, sub: `${r.stage} · ${r.site} · ${r.title}`, icon: <Target />, run: () => openRequest(r.id) })),
       ];
     },
     [requests, openRequest],
@@ -158,6 +195,7 @@ function Shell({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () =
       recent={recent.map((r) => label(r.id)).filter((x): x is NavLink => !!x)}
       pinned={pinned.map(label).filter((x): x is NavLink => !!x)}
       onOpenLink={(k) => openAny(k.slice(4))}
+      onUnpin={(k) => { setPinned([k.slice(4)], false); }}
       onHome={() => go('dashboard')}
     />
   );
@@ -267,7 +305,7 @@ export default function App() {
     // Layout classes live on an inner div: FluentProvider copies its className onto
     // portal mount nodes, which would turn every popover/toast layer into a full-screen overlay.
     <FluentProvider theme={isDark ? darkTheme : lightTheme}>
-      <div className={s.app} style={{ backgroundColor: isDark ? tokens.colorNeutralBackground2 : '#ffffff', ['--page-bg' as string]: isDark ? tokens.colorNeutralBackground2 : '#ffffff' }}>
+      <div className={s.app} style={{ backgroundColor: isDark ? tokens.colorNeutralBackground2 : ds.white, ['--page-bg' as string]: isDark ? tokens.colorNeutralBackground2 : ds.white }}>
         <CrmProvider>
           <Shell isDark={isDark} onToggleTheme={() => setIsDark((v) => !v)} />
         </CrmProvider>

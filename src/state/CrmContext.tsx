@@ -38,12 +38,18 @@ type Action =
   | { type: 'shiftClock'; days: number }
   | { type: 'reset' };
 
+/** Every request gets its D365 lead automatically; fill in any that are missing. */
+function withLeads(requests: VariableRequest[]): VariableRequest[] {
+  let next = nextLeadNumber(requests);
+  return requests.map((r) => (r.leadId && r.contractMatched ? r : { ...r, leadId: r.leadId ?? leadId(r.ref, next++), contractMatched: true }));
+}
+
 const seedState = (): CrmState => ({
   deals: structuredClone(SEED_DEALS),
   contacts: structuredClone(SEED_CONTACTS),
   activities: structuredClone([...SEED_ACTIVITIES, ...SEED_REQUEST_ACTIVITIES]),
   pinned: ['vr-00431', 'vr-00398'],
-  requests: structuredClone(SEED_REQUESTS),
+  requests: withLeads(structuredClone(SEED_REQUESTS)),
   contracts: structuredClone(SEED_CONTRACTS),
 });
 
@@ -57,16 +63,16 @@ function loadState(): CrmState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<CrmState>;
+      // Stages renamed ("Site survey" → "Survey & Qualify", "PO & job code" → "PO & Job Code"): carry saved leads over.
+      parsed.requests?.forEach((r) => { r.pricing?.proposals?.forEach((p) => { const m = /^Proposal 0*(\d+)$/.exec(p.name); if (m) p.name = `Draft ${Number(m[1])}`; }); if ((r.stage as string) === 'Site survey') r.stage = 'Survey & Qualify'; if ((r.stage as string) === 'PO & job code') r.stage = 'PO & Job Code'; });
       // Saved data from another prototype version (different stages or fields) is ignored, not loaded.
       const shapeOk = Array.isArray(parsed.requests) && parsed.requests.every((r) => VR_STAGES.includes(r.stage) && !!r.workOrder && !!r.invoice && !!r.survey && (r.pricing?.lines ?? []).every((l) => !!l.code && l.sell != null));
       if (shapeOk && [parsed.deals, parsed.contacts, parsed.activities, parsed.requests, parsed.contracts].every(Array.isArray)) {
-        // Every request has a matched contract. Requests past New also have their D365 lead;
-        // at New the lead is created from step 1 of the checklist.
+        // Every request has a matched contract and its D365 lead, created automatically.
         const state = parsed as CrmState;
-        let next = nextLeadNumber(state.requests);
-        state.requests = state.requests.map((r) =>
-          (r.leadId || r.stage === 'New') && r.contractMatched ? r : { ...r, leadId: r.leadId ?? (r.stage === 'New' ? undefined : leadId(r.ref, next++)), contractMatched: true },
-        );
+        state.requests = withLeads(state.requests);
+        // Billed variations were added later: fill them in from the seed for contracts saved before.
+        state.contracts = state.contracts.map((c) => (c.billed ? c : { ...c, billed: SEED_CONTRACTS.find((x) => x.code === c.code)?.billed ?? { count: 0, value: 0 } }));
         return state;
       }
     }
@@ -147,7 +153,9 @@ const entry = (recordId: string, summary: string, type: ActivityType = 'Note', t
   actor,
 });
 
-export type NewRequestInput = Pick<VariableRequest, 'title' | 'description' | 'client' | 'site' | 'location' | 'contract' | 'channel' | 'requestType' | 'requestedBy' | 'neededBy' | 'supervisor' | 'raisedFromRef'> & {
+export type NewRequestInput = Pick<VariableRequest, 'title' | 'description' | 'client' | 'site' | 'location' | 'contract' | 'channel' | 'requestType' | 'requestedBy' | 'neededBy' | 'priority' | 'supervisor' | 'raisedFromRef'> & {
+  /** Who the site survey is assigned to (the owner when not set). */
+  surveyor?: string;
   /** Photos attached on the client form or site app. */
   attachments?: SurveyPhoto[];
 };
@@ -204,7 +212,7 @@ export function CrmProvider({ children }: { children: ReactNode }) {
   );
 
   const addRequest = useCallback<CrmApi['addRequest']>(
-    ({ attachments, ...input }) => {
+    ({ attachments, surveyor, ...input }) => {
       const now = new Date().toISOString();
       const yy = String(new Date().getFullYear()).slice(-2);
       const max = state.requests.reduce((m, r) => Math.max(m, Number(r.ref.slice(-5)) || 0), 0);
@@ -218,9 +226,10 @@ export function CrmProvider({ children }: { children: ReactNode }) {
         assignedOn: now,
         lastActivity: now,
         stage: 'New',
-        // The contract is matched automatically; the D365 lead is created from step 1 of the checklist.
+        // The contract is matched and the D365 lead created automatically.
         contractMatched: true,
-        survey: { notes: '', photos: 0, completed: false },
+        leadId: leadId(ref, nextLeadNumber(state.requests)),
+        survey: { notes: '', photos: 0, completed: false, surveyor },
         pricing: { lines: [] },
         approvals: { g1: { status: 'Not requested', approver: APPROVERS.g1 }, g2: { status: 'Not requested', approver: APPROVERS.g2 } },
         quote: { validDays: QUOTE_DAYS },

@@ -19,11 +19,12 @@ import { getMockEmailThread } from '../data/mockM365Data';
 import { formatDateTime } from '../lib/format';
 import type { EmailContext } from '../data/mockM365Data';
 import type { EmailThread } from '../types/crm';
+import { ds } from '../design/colors';
 
 const useStyles = makeStyles({
   surface: { maxWidth: '680px', width: 'calc(100vw - 32px)' },
   titleRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS },
-  outlookIcon: { color: '#0F6CBD', fontSize: '22px' },
+  outlookIcon: { color: ds.teal600, fontSize: '22px' },
   subject: { display: 'block', marginBottom: tokens.spacingVerticalM },
   thread: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalM, maxHeight: '55vh', overflowY: 'auto', paddingRight: '4px' },
   message: {
@@ -67,7 +68,7 @@ export function OutlookEmailDialog({ deal, open, onOpenChange, onAttach, thread:
               {thread.messages.map((m, i) => (
                 <div key={i} className={s.message}>
                   <div className={s.msgHeader}>
-                    <Avatar name={m.from} size={32} color="colorful" />
+                    <Avatar name={m.from} size={32} color="neutral" />
                     <div className={s.msgFrom}>
                       <Body1><strong>{m.from}</strong> <span className={s.muted}>&lt;{m.fromEmail}&gt;</span></Body1>
                       <Caption1 className={s.muted}>To: {m.to}</Caption1>

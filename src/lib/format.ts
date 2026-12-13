@@ -28,8 +28,14 @@ export function formatRelative(iso: string): string {
 
 const aed = new Intl.NumberFormat('en-AE', { style: 'currency', currency: 'AED', maximumFractionDigits: 0 });
 const aedCompact = new Intl.NumberFormat('en-AE', { style: 'currency', currency: 'AED', notation: 'compact', maximumFractionDigits: 1 });
-export const formatAED = (n: number) => aed.format(n);
-export const formatAEDCompact = (n: number) => aedCompact.format(n);
+/** The UAE dirham sign (U+20C3). The app ships a one-glyph web font for it (public/fonts/dirham-official.woff2), since few fonts have it yet. */
+export const DIRHAM = '\u20C3';
+const toSign = (s: string) => s.replace(/AED\s*/, `${DIRHAM}\u202F`);
+/** Amounts on screen: the dirham sign, e.g. "⃃ 5,510" */
+export const formatAED = (n: number) => toSign(aed.format(n));
+export const formatAEDCompact = (n: number) => toSign(aedCompact.format(n));
+/** Amounts in plain text that leaves the app (PDF, emails, AI prompts): "AED 5,510" */
+export const formatAEDText = (n: number) => aed.format(n);
 
 /** "in 3 days", "today", "2 days overdue" */
 export function formatDue(iso: string): string {

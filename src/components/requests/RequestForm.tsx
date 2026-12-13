@@ -16,12 +16,13 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { FlaskConical, Calculator, Check, ChevronLeft, ChevronRight, FolderOpen, HardHat, Inbox, Lock, Mail, MessagesSquare, ReceiptText, Wrench } from 'lucide-react';
+import { RotateCw, Calculator, Check, ChevronLeft, ChevronRight, FolderOpen, HardHat, Inbox, Lock, Mail, MessagesSquare, ReceiptText, Wrench } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CURRENT_USER } from '../../data/mockM365Data';
 import { useNotify } from '../../lib/toast';
-import { gate, gateComplete, stagePatch, initials, isClosed, runReminder, stageIndex, type NextAction, type TabKey } from '../../lib/vr';
+import { gate, gateComplete, stagePatch, isClosed, runReminder, stageIndex, type NextAction, type TabKey } from '../../lib/vr';
+import { avatarBg, clientInitials } from '../../lib/avatar';
 import { useCrm } from '../../state/CrmContext';
 import { VR_STAGES, type DealStage, type EmailThread, type VRStage, type VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
@@ -41,48 +42,77 @@ import {
   type Update,
 } from './RequestTabs';
 import { PoTab } from './PoJobCode';
+import { LeadCopilot } from './LeadCopilot';
+import { VariaIcon } from './VariaIcon';
+import { ds } from '../../design/colors';
 
 /** Tab opened by default when a lead moves into each stage. */
 const STAGE_TAB: Record<VRStage, TabKey> = {
-  New: 'details', 'Site survey': 'survey', 'Pricing & Quotation': 'pricing',
-  'PO & job code': 'po',
+  New: 'details', 'Survey & Qualify': 'survey', 'Pricing & Quotation': 'pricing',
+  'PO & Job Code': 'po',
 };
 /** Icon and one-line summary of each stage, shown on the stage track. */
 const STAGE_META: Record<VRStage, { icon: ReactElement; hint: string }> = {
   New: { icon: <Inbox size={17} />, hint: 'Request and lead' },
-  'Site survey': { icon: <HardHat size={17} />, hint: 'Photos, findings, report' },
+  'Survey & Qualify': { icon: <HardHat size={17} />, hint: 'Photos, findings, report' },
   'Pricing & Quotation': { icon: <Calculator size={17} />, hint: 'Price, approve, send' },
-  'PO & job code': { icon: <ReceiptText size={17} />, hint: 'Client PO, Finance check' },
+  'PO & Job Code': { icon: <ReceiptText size={17} />, hint: 'Client PO, Finance check' },
 };
 /** Stage at which each tab first appears; tabs for later stages stay hidden. */
 const TAB_FROM: Partial<Record<TabKey, VRStage>> = {
-  details: 'New', survey: 'Site survey', pricing: 'Pricing & Quotation', po: 'PO & job code',
+  details: 'New', survey: 'Survey & Qualify', pricing: 'Pricing & Quotation', po: 'PO & Job Code',
 };
 
 const useStyles = makeStyles({
+  // Floating "Ask Varia" button that opens Varia, the Variable Work Order Copilot, for this lead
+  fabWrap: {
+    position: 'fixed', right: '24px', bottom: '24px', zIndex: 30, display: 'flex', alignItems: 'center', gap: '12px',
+    '@media (max-width: 600px)': { right: '16px' },
+  },
+  // Callout beside the button: shown briefly when a lead opens, and on hover or keyboard focus
+  fabTip: {
+    position: 'relative', padding: '9px 14px', borderRadius: '10px', backgroundColor: ds.neutral1000, color: ds.white,
+    fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', boxShadow: '0 6px 18px rgba(24, 24, 27, 0.22)',
+    opacity: 0, transform: 'translateX(6px)', pointerEvents: 'none',
+    transitionProperty: 'opacity, transform', transitionDuration: '160ms',
+    '::after': { content: '""', position: 'absolute', right: '-5px', top: '50%', width: '10px', height: '10px', marginTop: '-5px', backgroundColor: ds.neutral1000, transform: 'rotate(45deg)' },
+    '@media (max-width: 600px)': { display: 'none' },
+  },
+  fabTipOn: { opacity: 1, transform: 'translateX(0)' },
+  chatFab: {
+    width: '60px', minWidth: '60px', height: '60px', padding: 0, borderRadius: '50%', border: 'none',
+    backgroundColor: 'transparent', boxShadow: '0 8px 24px rgba(65, 2, 102, 0.45)',
+    transitionProperty: 'transform, box-shadow', transitionDuration: '150ms',
+    '& .fui-Button__icon': { width: '60px', height: '60px', fontSize: '60px' },
+    ':hover': { backgroundColor: 'transparent', transform: 'scale(1.06)', boxShadow: '0 10px 28px rgba(65, 2, 102, 0.55)' },
+    ':hover:active': { backgroundColor: 'transparent', transform: 'scale(0.97)' },
+    ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '4px' },
+  },
   stack: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },
   // Sticky header: page-coloured backing so content never shows around the card while scrolling
   sticky: { position: 'sticky', top: 0, zIndex: 20, paddingTop: tokens.spacingVerticalL, backgroundColor: 'var(--page-bg)' },
   stuckCard: { boxShadow: tokens.shadow8 },
   headerStuck: { paddingTop: '10px', paddingBottom: '10px' },
+  subTitle: { fontSize: '13px', lineHeight: '18px', color: ds.neutral600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 },
+  subTitleStuck: { display: 'none' },
   nameStuck: { fontSize: '16px', lineHeight: '22px' },
   hideStuck: { display: 'none' },
-  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '12px', border: '1px solid #ECECEC', boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
+  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '12px', border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
   // Header
   header: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalL, padding: '12px 20px', flexWrap: 'wrap' },
   clientAvatar: {
     width: '40px', height: '40px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-    background: 'linear-gradient(135deg, #E0A458 0%, #C17F3A 100%)', color: '#fff', fontSize: '14px', fontWeight: tokens.fontWeightSemibold,
+    color: '#fff', fontSize: '14px', fontWeight: tokens.fontWeightSemibold,
   },
   clientAvatarStuck: { width: '32px', height: '32px', fontSize: '12px' },
   identity: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flex: '1 1 0', minWidth: '280px' },
   idText: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, flex: 1 },
   nameRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'nowrap', minWidth: 0, '@media (max-width: 900px)': { flexWrap: 'wrap' } },
-  name: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, color: '#1B1B1B', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  name: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral1000, margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   badge: {
     flexShrink: 0, whiteSpace: 'nowrap',
     display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 10px', borderRadius: '999px',
-    backgroundColor: '#E8ECF2', color: '#1B2433',
+    backgroundColor: ds.magenta50, color: ds.neutral1000,
     fontSize: '11px', fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.06em', textTransform: 'uppercase',
   },
   chip: {
@@ -93,8 +123,8 @@ const useStyles = makeStyles({
   scope: { color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   facts: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', flexShrink: 0 },
   fact: { display: 'flex', flexDirection: 'column', gap: '1px', padding: '0 16px', borderLeft: `1px solid ${tokens.colorNeutralStroke2}`, ':first-child': { borderLeft: 'none' } },
-  factValue: { fontWeight: tokens.fontWeightSemibold, fontSize: '13px', lineHeight: '18px', color: '#1B1B1B' },
-  factLabel: { color: '#616161', fontSize: '12px', lineHeight: '16px' },
+  factValue: { fontWeight: tokens.fontWeightSemibold, fontSize: '13px', lineHeight: '18px', color: ds.neutral1000 },
+  factLabel: { color: ds.neutral600, fontSize: '12px', lineHeight: '16px' },
   owner: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS },
   topTabs: { padding: '0 12px', borderTop: `1px solid ${tokens.colorNeutralStroke2}`, '& .fui-Tab': { paddingTop: '8px', paddingBottom: '8px' }, '& .fui-Tab__content': { fontSize: '14px' } },
   // Layout
@@ -106,7 +136,7 @@ const useStyles = makeStyles({
   // Stage track: one card per stage; the stage on screen is the raised card
   stepper: {
     display: 'grid', gridTemplateColumns: 'repeat(4, minmax(150px, 1fr))', gap: '6px', padding: '6px',
-    borderRadius: '16px', backgroundColor: '#F3F4F6', overflowX: 'auto',
+    borderRadius: '16px', backgroundColor: ds.neutral200, overflowX: 'auto',
   },
   step: {
     position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '10px', textAlign: 'left', minWidth: 0,
@@ -117,75 +147,75 @@ const useStyles = makeStyles({
     ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '-2px' },
   },
   stepViewing: {
-    backgroundColor: '#FFFFFF', border: '1px solid #E3E5E9', boxShadow: '0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px rgba(16, 24, 40, 0.07)',
-    ':hover': { backgroundColor: '#FFFFFF' },
+    backgroundColor: ds.white, border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 2px rgba(24, 24, 27, 0.06), 0 6px 16px rgba(24, 24, 27, 0.07)',
+    ':hover': { backgroundColor: ds.white },
   },
   stepLocked: { cursor: 'default', ':hover': { backgroundColor: 'transparent' } },
   stepTop: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' },
   dot: {
     width: '34px', height: '34px', borderRadius: '10px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxSizing: 'border-box',
-    border: '1px solid #DDE0E5', backgroundColor: '#FFFFFF', color: '#8A8F98',
+    border: `1px solid ${ds.neutral400}`, backgroundColor: ds.white, color: ds.neutral600,
   },
-  dotDone: { border: '1px solid #DDF1E3', backgroundColor: '#DDF1E3', color: '#2E7D4F' },
-  dotActive: { border: '1px solid #1B2433', backgroundColor: '#1B2433', color: '#FFFFFF' },
+  dotDone: { border: `1px solid ${ds.green50}`, backgroundColor: ds.green50, color: ds.green800 },
+  dotActive: { border: `1px solid ${ds.purple800}`, backgroundColor: ds.purple800, color: ds.white },
   stepState: {
     display: 'inline-flex', alignItems: 'center', gap: '4px', height: '20px', padding: '0 8px', borderRadius: '999px',
-    fontSize: '11px', fontWeight: tokens.fontWeightSemibold, whiteSpace: 'nowrap', backgroundColor: '#E7E9ED', color: '#6B7280',
+    fontSize: '11px', fontWeight: tokens.fontWeightSemibold, whiteSpace: 'nowrap', backgroundColor: ds.neutral300, color: ds.neutral600,
   },
-  stepStateDone: { backgroundColor: '#E7F4EA', color: '#2E7D4F' },
-  stepStateActive: { backgroundColor: '#1B2433', color: '#FFFFFF' },
+  stepStateDone: { backgroundColor: ds.green50, color: ds.green800 },
+  stepStateActive: { backgroundColor: ds.purple100, color: ds.purple800 },
   stepText: { display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0 },
-  stepNo: { fontSize: '10px', lineHeight: '14px', fontWeight: tokens.fontWeightBold, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A8F98' },
-  stepLabel: { fontSize: '14px', lineHeight: '19px', fontWeight: tokens.fontWeightSemibold, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  stepLabelDone: { color: '#1B1B1B' },
-  stepLabelActive: { color: '#1B1B1B' },
-  stepHint: { fontSize: '12px', lineHeight: '16px', color: '#8A8F98', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  stepBar: { display: 'block', height: '3px', borderRadius: '999px', backgroundColor: '#E1E4E8', overflow: 'hidden' },
-  stepFill: { display: 'block', height: '100%', borderRadius: '999px', backgroundColor: '#1B2433', transitionProperty: 'width', transitionDuration: '250ms' },
-  stepFillDone: { backgroundColor: '#5B9E70' },
-  pop: { display: 'flex', flexDirection: 'column', gap: '4px', width: '470px', maxWidth: '90vw', padding: '12px 14px', borderRadius: '8px', '& .fui-ProgressBar': { backgroundColor: '#E0E0E0' } },
-  popSub: { fontSize: '12px', color: '#707070', marginBottom: '2px' },
+  stepNo: { fontSize: '10px', lineHeight: '14px', fontWeight: tokens.fontWeightBold, letterSpacing: '0.08em', textTransform: 'uppercase', color: ds.neutral600 },
+  stepLabel: { fontSize: '14px', lineHeight: '19px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  stepLabelDone: { color: ds.neutral1000 },
+  stepLabelActive: { color: ds.neutral1000 },
+  stepHint: { fontSize: '12px', lineHeight: '16px', color: ds.neutral600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  stepBar: { display: 'block', height: '3px', borderRadius: '999px', backgroundColor: ds.neutral300, overflow: 'hidden' },
+  stepFill: { display: 'block', height: '100%', borderRadius: '999px', backgroundColor: ds.purple800, transitionProperty: 'width', transitionDuration: '250ms' },
+  stepFillDone: { backgroundColor: ds.green600 },
+  pop: { display: 'flex', flexDirection: 'column', gap: '4px', width: '470px', maxWidth: '90vw', padding: '12px 14px', borderRadius: '8px', '& .fui-ProgressBar': { backgroundColor: ds.neutral400 } },
+  popSub: { fontSize: '12px', color: ds.neutral600, marginBottom: '2px' },
   tip: { display: 'flex', flexDirection: 'column', gap: '6px', maxWidth: '280px', padding: '2px 0' },
   tipTitle: { fontSize: '13px', fontWeight: tokens.fontWeightSemibold },
   tipItem: { display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '12px', lineHeight: '16px', '& svg': { flexShrink: 0, marginTop: '1px' } },
   screenHead: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', paddingTop: '4px' },
-  screenTitle: { fontSize: '18px', fontWeight: tokens.fontWeightBold, color: '#1B1B1B' },
-  screenNote: { fontSize: '12px', color: '#4D8C61', fontWeight: tokens.fontWeightSemibold },
-  wizard: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingTop: '16px', marginTop: '4px', borderTop: '1px solid #E0E0E0' },
+  screenTitle: { fontSize: '18px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000 },
+  screenNote: { fontSize: '12px', color: ds.green600, fontWeight: tokens.fontWeightSemibold },
+  wizard: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingTop: '16px', marginTop: '4px', borderTop: `1px solid ${ds.neutral400}` },
   wizRight: { display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
   wizBtn: { height: '36px', borderRadius: '6px', fontSize: '15px', fontWeight: tokens.fontWeightSemibold },
   // Tabs + action row
   subTabs: {
-    borderBottom: '1px solid #E0E0E0', overflowX: 'auto',
+    borderBottom: `1px solid ${ds.neutral400}`, overflowX: 'auto',
     '& .fui-Tab': { padding: '12px 16px' },
-    '& .fui-Tab__content': { fontSize: '15px', fontWeight: tokens.fontWeightMedium, color: '#424242' },
-    '& .fui-Tab[aria-selected="true"] .fui-Tab__content': { color: '#1B2433', fontWeight: tokens.fontWeightSemibold },
-    '& .fui-Tab[aria-selected="true"]::after': { backgroundColor: '#1B2433', height: '3px' },
+    '& .fui-Tab__content': { fontSize: '15px', fontWeight: tokens.fontWeightMedium, color: ds.neutral800 },
+    '& .fui-Tab[aria-selected="true"] .fui-Tab__content': { color: ds.neutral1000, fontWeight: tokens.fontWeightSemibold },
+    '& .fui-Tab[aria-selected="true"]::after': { backgroundColor: ds.neutral1000, height: '3px' },
   },
   actionRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'wrap' },
-  actionTitle: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '16px', fontWeight: tokens.fontWeightMedium, color: '#424242', flex: 1, minWidth: 0 },
+  actionTitle: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '16px', fontWeight: tokens.fontWeightMedium, color: ds.neutral800, flex: 1, minWidth: 0 },
   // Shared dark action button: compact, used for Log activity and Move to…
   logBtn: { height: '32px', minHeight: '32px', fontSize: '13px', fontWeight: tokens.fontWeightSemibold, padding: '0 14px', borderRadius: '6px' },
   darkBtn: {
     height: '36px', minWidth: 'auto', padding: '0 16px', borderRadius: '6px', fontSize: '15px', fontWeight: tokens.fontWeightSemibold,
-    backgroundColor: '#1B2433', color: '#FFFFFF', border: 'none',
-    ':hover': { backgroundColor: '#2B3647', color: '#FFFFFF' },
-    ':hover:active': { backgroundColor: '#111827', color: '#FFFFFF' },
+    backgroundColor: ds.purple800, color: ds.white, border: 'none',
+    ':hover': { backgroundColor: ds.purple1000, color: ds.white },
+    ':hover:active': { backgroundColor: ds.purple1000, color: ds.white },
   },
   // Gate box
-  gate: { backgroundColor: '#FAFAFA', borderRadius: '8px', padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: '4px', '& .fui-ProgressBar': { backgroundColor: '#E0E0E0' } },
-  gateBar: { '& .fui-ProgressBar__bar': { backgroundColor: '#5B9E70' } },
+  gate: { backgroundColor: ds.neutral200, borderRadius: '8px', padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: '4px', '& .fui-ProgressBar': { backgroundColor: ds.neutral400 } },
+  gateBar: { '& .fui-ProgressBar__bar': { backgroundColor: ds.green600 } },
   gateHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM },
-  gateTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: '13px', color: '#1B1B1B' },
-  gateCount: { fontWeight: tokens.fontWeightSemibold, fontSize: '12px', color: '#424242', fontVariantNumeric: 'tabular-nums' },
+  gateTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: '13px', color: ds.neutral1000 },
+  gateCount: { fontWeight: tokens.fontWeightSemibold, fontSize: '12px', color: ds.neutral800, fontVariantNumeric: 'tabular-nums' },
   gateItem: { display: 'flex', alignItems: 'center', gap: '8px', minHeight: '24px' },
-  simLink: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '1px 6px', border: 'none', borderRadius: '4px', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '11px', color: '#0F6CBD', whiteSpace: 'nowrap', ':hover': { backgroundColor: '#EBF3FC' } },
+  simLink: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '1px 6px', border: 'none', borderRadius: '4px', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '11px', color: ds.teal600, whiteSpace: 'nowrap', ':hover': { backgroundColor: ds.magenta50 } },
   box: {
-    width: '14px', height: '14px', borderRadius: '3px', border: '1.5px solid #D1D1D1', backgroundColor: '#FFFFFF',
+    width: '14px', height: '14px', borderRadius: '3px', border: `1.5px solid ${ds.neutral400}`, backgroundColor: ds.white,
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '10px',
   },
-  boxDone: { backgroundColor: '#5B9E70', border: 'none', color: '#fff' },
-  gateLabel: { flex: 1, fontSize: '13px', color: '#242424' },
+  boxDone: { backgroundColor: ds.neutral800, border: 'none', color: '#fff' },
+  gateLabel: { flex: 1, fontSize: '13px', color: ds.neutral1000 },
   gateLabelDone: { color: tokens.colorNeutralForeground3, textDecorationLine: 'line-through' },
   gateFoot: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, flexWrap: 'wrap', paddingTop: '4px' },
   muted: { color: tokens.colorNeutralForeground3 },
@@ -233,6 +263,10 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
   const s = useStyles();
   const { requests, activities, contracts, updateRequest, updateContract, logActivity } = useCrm();
   const notify = useNotify();
+  const [copilotOpen, setCopilotOpen] = useState(false);
+  const [fabTip, setFabTip] = useState(true);
+  // Introduce the Varia button for a few seconds each time a lead opens.
+  useEffect(() => { setFabTip(true); const t = window.setTimeout(() => setFabTip(false), 4000); return () => window.clearTimeout(t); }, [requestId]);
   const r = requests.find((x) => x.id === requestId);
 
   // One stepper: the screen shown is a stage up to the current one. Users can go back to look, but not jump ahead.
@@ -305,7 +339,8 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
   const save = () => {
     if (!dirty) return true;
     if (!draft.title.trim()) { notify('Cannot save', 'Scope title is required.', { intent: 'error' }); return false; }
-    update({ ...draft }, `Details updated: ${changed.join(', ')}.`);
+    const { surveyor, ...fields } = draft;
+    update({ ...fields, survey: { ...r.survey, surveyor } }, `Details updated: ${changed.join(', ')}.`);
     notify('Saved', r.ref);
     return true;
   };
@@ -335,7 +370,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
     const res = runReminder(r, a.kind);
     if (!res) return;
     update(res.patch ?? {}, { summary: res.summary, type: res.type });
-    notify(res.toast, r.ref, { media: res.type === 'Outlook Email' ? <Mail style={{ color: '#0F6CBD' }} /> : <MessagesSquare style={{ color: '#5B5FC7' }} /> });
+    notify(res.toast, r.ref, { media: res.type === 'Outlook Email' ? <Mail style={{ color: ds.teal600 }} /> : <MessagesSquare style={{ color: ds.purple600 }} /> });
   };
 
   const goTab = (t: TabKey) => { setView('main'); setTab(t); };
@@ -353,13 +388,15 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
         <section className={mergeClasses(s.card, stuck && s.stuckCard)} aria-label="Request header">
           <div className={mergeClasses(s.header, stuck && s.headerStuck)}>
             <div className={s.identity}>
-              <span className={mergeClasses(s.clientAvatar, stuck && s.clientAvatarStuck)} aria-hidden>{initials(r.client)}</span>
+              <span className={mergeClasses(s.clientAvatar, stuck && s.clientAvatarStuck)} style={{ background: avatarBg(r.client) }} aria-hidden>{clientInitials(r.client)}</span>
               <div className={s.idText}>
                 <div className={s.nameRow}>
                   <h1 className={mergeClasses(s.name, stuck && s.nameStuck)} title={r.client}>{r.client}</h1>
                   <span className={s.badge} title={r.requestType}><Wrench size={13} />Variable WO</span>
                   {dirty && <Chip tone="warn" dot>Unsaved changes</Chip>}
                 </div>
+                {/* The work itself, under the client */}
+                <span className={mergeClasses(s.subTitle, stuck && s.subTitleStuck)} title={r.title}>{r.title}</span>
               </div>
             </div>
             <div className={s.facts}>
@@ -445,7 +482,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
                               ) : null}
                               {sim && (
                                 <button type="button" className={s.simLink} title="Simulate" onClick={() => applySim(sim.run())}>
-                                  <FlaskConical size={11} />Simulate: {sim.label}
+                                  <RotateCw size={11} />Simulate: {sim.label}
                                 </button>
                               )}
                             </div>
@@ -498,6 +535,13 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
       </div>
 
       <LogActivityDrawer r={r} open={logOpen} onOpenChange={setLogOpen} onAttachOutlook={() => setEmailOpen(true)} onOpenRequest={(id) => onOpen(id)} />
+      {!copilotOpen && (
+        <div className={s.fabWrap} onMouseEnter={() => setFabTip(true)} onMouseLeave={() => setFabTip(false)}>
+          <span className={mergeClasses(s.fabTip, fabTip && s.fabTipOn)} aria-hidden>Ask Varia</span>
+          <Button className={s.chatFab} icon={<VariaIcon size={60} variant="badge" />} aria-label="Ask Varia" onFocus={() => setFabTip(true)} onBlur={() => setFabTip(false)} onClick={() => { setFabTip(false); setCopilotOpen(true); }} />
+        </div>
+      )}
+      <LeadCopilot key={r.id} r={r} contract={contract} activities={activities} open={copilotOpen} onClose={() => setCopilotOpen(false)} />
       <UnsavedDialog
         open={!!pendingLeave}
         onCancel={() => setPendingLeave(null)}
@@ -512,7 +556,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
         onAttach={(subject) => {
           logActivity(r.id, 'Outlook Email', `Email thread "${subject}" attached from Outlook (3 messages).`);
           setEmailOpen(false);
-          notify('Email attached to request', subject, { media: <Mail style={{ color: '#0F6CBD' }} /> });
+          notify('Email attached to request', subject, { media: <Mail style={{ color: ds.teal600 }} /> });
         }}
       />
       <SharePointDialog
@@ -521,7 +565,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
         onOpenChange={setSpOpen}
         onShareFile={(file) => {
           logActivity(r.id, 'SharePoint Doc', `${file.name} linked from SharePoint folder "Variable WO/${r.ref}".`);
-          notify('Document logged to audit trail', file.name, { media: <FolderOpen style={{ color: '#038387' }} /> });
+          notify('Document logged to audit trail', file.name, { media: <FolderOpen style={{ color: ds.teal800 }} /> });
         }}
       />
     </>

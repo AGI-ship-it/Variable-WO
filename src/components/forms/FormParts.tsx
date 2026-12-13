@@ -25,6 +25,7 @@ import { formatRelative } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
 import { useCrm } from '../../state/CrmContext';
 import { ActivityTimeline } from '../ActivityTimeline';
+import { ds } from '../../design/colors';
 
 export const useFormStyles = makeStyles({
   card: {
@@ -244,7 +245,7 @@ export function TimelineCard({ recordId }: { recordId: string }) {
   );
 }
 
-const FILE_ICON = { word: { icon: <FileText />, color: '#185ABD' }, pdf: { icon: <FileType />, color: '#C43E1C' }, excel: { icon: <FileSpreadsheet />, color: '#107C41' } };
+const FILE_ICON = { word: { icon: <FileText />, color: ds.teal600 }, pdf: { icon: <FileType />, color: ds.orange600 }, excel: { icon: <FileSpreadsheet />, color: ds.green800 } };
 
 /** Related → Documents: the SharePoint files for this record's company. */
 export function RelatedDocuments({ recordId, company }: { recordId: string; company: string }) {

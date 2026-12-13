@@ -3,6 +3,7 @@ import { Caption1, Text, makeStyles, mergeClasses, tokens } from '@fluentui/reac
 import type { ReactNode } from 'react';
 import type { SlaTone } from '../lib/vr';
 import type { VRChannel, VRStage } from '../types/crm';
+import { ds } from '../design/colors';
 
 export type Tone = SlaTone | 'info' | 'brand';
 
@@ -10,7 +11,7 @@ const TONE: Record<Tone, { bg: string; fg: string }> = {
   good: { bg: tokens.colorStatusSuccessBackground1, fg: tokens.colorStatusSuccessForeground1 },
   warn: { bg: tokens.colorStatusWarningBackground1, fg: tokens.colorStatusWarningForeground1 },
   // Soft pink, a step stronger than the row tint so red chips stay visible on highlighted rows
-  bad: { bg: '#FBE3E6', fg: tokens.colorStatusDangerForeground1 },
+  bad: { bg: ds.magenta50, fg: tokens.colorStatusDangerForeground1 },
   info: { bg: tokens.colorBrandBackground2, fg: tokens.colorBrandForeground2 },
   neutral: { bg: tokens.colorNeutralBackground3, fg: tokens.colorNeutralForeground2 },
   brand: { bg: tokens.colorPaletteLavenderBackground2, fg: tokens.colorPaletteLavenderForeground2 },
@@ -58,7 +59,7 @@ const useStyles = makeStyles({
     ':hover': { backgroundColor: tokens.colorNeutralForeground1 },
   },
   pillCount: { opacity: 0.7, fontWeight: tokens.fontWeightRegular },
-  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: tokens.borderRadiusLarge, border: '1px solid #ECECEC', boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
+  card: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: tokens.borderRadiusLarge, border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
   cardHead: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalL} 0` },
   cardTitle: { fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightSemibold },
   cardBody: { padding: tokens.spacingHorizontalL },
@@ -76,21 +77,21 @@ export function Chip({ tone = 'neutral', dot, children }: { tone?: Tone; dot?: b
 
 const STAGE_TONE: Record<VRStage, Tone> = {
   New: 'neutral',
-  'Site survey': 'neutral',
+  'Survey & Qualify': 'neutral',
   'Pricing & Quotation': 'info',
-  'PO & job code': 'good',
+  'PO & Job Code': 'good',
 };
 export const StageChip = ({ stage }: { stage: VRStage }) => <Chip tone={STAGE_TONE[stage]}>{stage}</Chip>;
 export const SlaChip = ({ label, tone }: { label: string; tone: Tone }) => <Chip tone={tone} dot>{label}</Chip>;
 
 /** Soft colour pairs for person avatars; each person always gets the same pair. */
 const AVATAR_TONES = [
-  { bg: '#DCE7FE', fg: '#1E40AF' },
-  { bg: '#FDE7D3', fg: '#9A3412' },
-  { bg: '#D5F2E3', fg: '#065F46' },
-  { bg: '#EBE3FD', fg: '#5B21B6' },
-  { bg: '#FCE1E8', fg: '#9F1239' },
-  { bg: '#D4EFF5', fg: '#155E75' },
+  { bg: ds.magenta50, fg: ds.teal600 },
+  { bg: ds.orange50, fg: ds.orange800 },
+  { bg: ds.neutral200, fg: ds.neutral800 },
+  { bg: ds.purple100, fg: ds.purple600 },
+  { bg: ds.magenta50, fg: ds.magenta800 },
+  { bg: ds.teal200, fg: ds.teal800 },
 ];
 const toneFor = (name: string) => AVATAR_TONES[[...name].reduce((h, c, i) => h + c.charCodeAt(0) * (i + 1), 0) % AVATAR_TONES.length];
 
@@ -123,7 +124,7 @@ export function ChannelBadge({ channel }: { channel: VRChannel }) {
   const site = channel === 'Site app';
   return (
     <span className={s.channel}>
-      <span className={s.channelTile} style={{ backgroundColor: site ? '#038387' : '#0f1c36' }} aria-hidden>{site ? 'S' : 'C'}</span>
+      <span className={s.channelTile} style={{ backgroundColor: site ? ds.teal800 : ds.teal1000 }} aria-hidden>{site ? 'S' : 'C'}</span>
       {channel}
     </span>
   );
@@ -200,7 +201,7 @@ export function KeyValue({ label, children }: { label: string; children: ReactNo
 
 /** Table look shared by list pages: uppercase headers, roomy rows, tinted breached rows. */
 /** Border colour for list tables: outline, row dividers and footer. */
-const LIST_BORDER = '#EAEAEA';
+const LIST_BORDER = ds.neutral300;
 
 export const useListTableStyles = makeStyles({
   wrap: {

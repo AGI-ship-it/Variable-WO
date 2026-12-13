@@ -56,7 +56,7 @@ export const SEED_DEALS: Deal[] = [
   },
   {
     id: 'deal-003',
-    title: 'Copilot Enterprise Pilot',
+    title: 'Varia Enterprise Pilot',
     company: 'Fabrikam Cloud',
     contactName: 'Daniel Okafor',
     contactEmail: 'daniel.okafor@fabrikamcloud.com',
@@ -143,7 +143,7 @@ export const SEED_CONTACTS: Contact[] = [
 
 export const SEED_ACTIVITIES: Activity[] = [
   { id: 'act-001', dealId: 'deal-001', type: 'Outlook Email', summary: 'Marcus sent redlines on the MSA, asking for net-45 payment terms.', timestamp: '2026-11-16T09:42:00', actor: 'Marcus Chen' },
-  { id: 'act-002', dealId: 'deal-003', type: 'Teams Call', summary: 'Copilot pilot scoping call with Daniel and Aisha (42 min). Agreed on 200-seat pilot.', timestamp: '2026-11-15T11:25:00', actor: 'Sarah Jenkins' },
+  { id: 'act-002', dealId: 'deal-003', type: 'Teams Call', summary: 'Varia pilot scoping call with Daniel and Aisha (42 min). Agreed on 200-seat pilot.', timestamp: '2026-11-15T11:25:00', actor: 'Sarah Jenkins' },
   { id: 'act-003', dealId: 'deal-002', type: 'SharePoint Doc', summary: 'Proposal_v2.docx shared with Priya Raman (view access).', timestamp: '2026-11-14T15:10:00', actor: 'Sarah Jenkins' },
   { id: 'act-004', dealId: 'deal-001', type: 'Teams Call', summary: 'Pricing review with Northwind finance team. Discount approval pending.', timestamp: '2026-11-14T10:00:00', actor: 'Sarah Jenkins' },
   { id: 'act-005', dealId: 'deal-004', type: 'Outlook Email', summary: 'Elena confirmed the security questionnaire is with InfoSec for review.', timestamp: '2026-11-13T10:05:00', actor: 'Elena Rossi' },
@@ -249,41 +249,41 @@ export const MARGIN_FLOOR = 0.15;
 export const QUOTE_DAYS = 14;
 
 export const SEED_CONTRACTS: Contract[] = [
-  { code: 'AGC-IFM-2024', name: 'Al Ghurair Centre integrated FM (fixed fee)', client: 'Al Ghurair Properties LLC', clientCode: 'CUST-00142', site: 'Al Ghurair Centre, Deira', end: '2027-12-31', parentJob: 'AGC-IFM-2024-01', varJob: 'AGC-IFM-2024-VAR', varBudget: 200000, varUsed: 152400, varExists: true },
-  { code: 'BJC-IFM-2025', name: 'BurJuman Centre integrated FM', client: 'BurJuman Centre Management LLC', clientCode: 'CUST-00217', site: 'BurJuman Centre', end: '2028-06-30', parentJob: 'BJC-IFM-2025-01', varJob: 'BJC-IFM-2025-VAR', varBudget: 150000, varUsed: 61200, varExists: true },
-  { code: 'SWA-HFM-2025', name: 'Swissôtel Al Ghurair hard FM', client: 'Swissôtel Al Ghurair Dubai', clientCode: 'CUST-00305', site: 'Swissôtel Al Ghurair', end: '2027-03-31', parentJob: 'SWA-HFM-2025-01', varJob: 'SWA-HFM-2025-VAR', varBudget: 80000, varUsed: 74500, varExists: true },
-  { code: 'TWV-IFM-2026', name: 'The Weave integrated FM', client: 'The Weave Owners Association', clientCode: 'CUST-00451', site: 'The Weave, JVC', end: '2029-01-31', parentJob: 'TWV-IFM-2026-01', varJob: 'TWV-IFM-2026-VAR', varBudget: 60000, varUsed: 9800, varExists: true },
-  { code: 'MHT-FM-2025', name: 'Marina Heights Tower FM', client: 'Marina Heights Owners Association', clientCode: 'CUST-00466', site: 'Marina Heights Tower', end: '2028-03-31', parentJob: 'MHT-FM-2025-01', varJob: 'MHT-FM-2025-VAR', varBudget: 90000, varUsed: 21500, varExists: true },
-  { code: 'SMC-HFM-2026', name: 'Al Safa Medical Centre hard FM', client: 'Al Safa Medical Centre', clientCode: 'CUST-00472', site: 'Al Safa Medical Centre', end: '2029-06-30', parentJob: 'SMC-HFM-2026-01', varJob: 'SMC-HFM-2026-VAR', varBudget: 120000, varUsed: 8400, varExists: true },
-  { code: 'CBP-IFM-2025', name: 'Creekside Business Park integrated FM', client: 'Creekside Business Park LLC', clientCode: 'CUST-00419', site: 'Creekside Business Park', end: '2027-09-30', parentJob: 'CBP-IFM-2025-01', varJob: 'CBP-IFM-2025-VAR', varBudget: 70000, varUsed: 33900, varExists: true },
-  { code: 'DAM-FM-2025', name: 'Dar Al Marefa School FM', client: 'Dar Al Marefa Private School', clientCode: 'CUST-00388', site: 'Dar Al Marefa School', end: '2026-12-31', parentJob: 'DAM-FM-2025-01', varJob: 'DAM-FM-2025-VAR', varBudget: 0, varUsed: 0, varExists: false },
+  { code: 'AGC-IFM-2024', name: 'Al Ghurair Centre integrated FM (fixed fee)', client: 'Al Ghurair Properties LLC', clientCode: 'CUST-00142', site: 'Al Ghurair Centre, Deira', end: '2027-12-31', parentJob: 'AGC-IFM-2024-01', varJob: 'AGC-IFM-2024-VAR', varBudget: 200000, varUsed: 152400, varExists: true, billed: { count: 6, value: 152400 } },
+  { code: 'BJC-IFM-2025', name: 'BurJuman Centre integrated FM', client: 'BurJuman Centre Management LLC', clientCode: 'CUST-00217', site: 'BurJuman Centre', end: '2028-06-30', parentJob: 'BJC-IFM-2025-01', varJob: 'BJC-IFM-2025-VAR', varBudget: 150000, varUsed: 61200, varExists: true, billed: { count: 4, value: 61200 } },
+  { code: 'SWA-HFM-2025', name: 'Swissôtel Al Ghurair hard FM', client: 'Swissôtel Al Ghurair Dubai', clientCode: 'CUST-00305', site: 'Swissôtel Al Ghurair', end: '2027-03-31', parentJob: 'SWA-HFM-2025-01', varJob: 'SWA-HFM-2025-VAR', varBudget: 80000, varUsed: 74500, varExists: true, billed: { count: 5, value: 74500 } },
+  { code: 'TWV-IFM-2026', name: 'The Weave integrated FM', client: 'The Weave Owners Association', clientCode: 'CUST-00451', site: 'The Weave, JVC', end: '2029-01-31', parentJob: 'TWV-IFM-2026-01', varJob: 'TWV-IFM-2026-VAR', varBudget: 60000, varUsed: 9800, varExists: true, billed: { count: 1, value: 9800 } },
+  { code: 'MHT-FM-2025', name: 'Marina Heights Tower FM', client: 'Marina Heights Owners Association', clientCode: 'CUST-00466', site: 'Marina Heights Tower', end: '2028-03-31', parentJob: 'MHT-FM-2025-01', varJob: 'MHT-FM-2025-VAR', varBudget: 90000, varUsed: 21500, varExists: true, billed: { count: 3, value: 21500 } },
+  { code: 'SMC-HFM-2026', name: 'Al Safa Medical Centre hard FM', client: 'Al Safa Medical Centre', clientCode: 'CUST-00472', site: 'Al Safa Medical Centre', end: '2029-06-30', parentJob: 'SMC-HFM-2026-01', varJob: 'SMC-HFM-2026-VAR', varBudget: 120000, varUsed: 8400, varExists: true, billed: { count: 1, value: 8400 } },
+  { code: 'CBP-IFM-2025', name: 'Creekside Business Park integrated FM', client: 'Creekside Business Park LLC', clientCode: 'CUST-00419', site: 'Creekside Business Park', end: '2027-09-30', parentJob: 'CBP-IFM-2025-01', varJob: 'CBP-IFM-2025-VAR', varBudget: 70000, varUsed: 33900, varExists: true, billed: { count: 3, value: 33900 } },
+  { code: 'DAM-FM-2025', name: 'Dar Al Marefa School FM', client: 'Dar Al Marefa Private School', clientCode: 'CUST-00388', site: 'Dar Al Marefa School', end: '2026-12-31', parentJob: 'DAM-FM-2025-01', varJob: 'DAM-FM-2025-VAR', varBudget: 0, varUsed: 0, varExists: false, billed: { count: 0, value: 0 } },
 ];
 
 /** D365 item master: services and materials with their default cost and selling price. */
 export const ITEM_MASTER: Omit<PricingLine, 'id' | 'qty'>[] = [
-  { code: 'SRV-1001', cat: 'Services', name: 'HVAC technician', desc: 'HVAC technician, normal hours', unit: 'hr', cost: 62, sell: 105 },
-  { code: 'SRV-1002', cat: 'Services', name: 'Helper', desc: 'Helper, normal hours', unit: 'hr', cost: 27, sell: 45 },
-  { code: 'SRV-1003', cat: 'Services', name: 'Supervision', desc: 'Supervision', unit: 'hr', cost: 88, sell: 140 },
-  { code: 'SRV-1004', cat: 'Services', name: 'Electrician', desc: 'Electrician, normal hours', unit: 'hr', cost: 60, sell: 100 },
-  { code: 'SRV-1005', cat: 'Services', name: 'Painter', desc: 'Painter, normal hours', unit: 'hr', cost: 40, sell: 70 },
-  { code: 'SRV-2001', cat: 'Services', name: 'Removal and disposal', desc: 'Remove and dispose of the old units', unit: 'lot', cost: 1400, sell: 2300 },
-  { code: 'SRV-2002', cat: 'Services', name: 'Test and commission', desc: 'Test and commission', unit: 'lot', cost: 900, sell: 1500 },
-  { code: 'SRV-2003', cat: 'Services', name: 'Roof drain clearing', desc: 'Roof drain clearing and flush', unit: 'nr', cost: 120, sell: 210 },
-  { code: 'SRV-3001', cat: 'Services', name: 'Scaffold tower hire', desc: 'Scaffold tower, mobile', unit: 'day', cost: 380, sell: 620 },
-  { code: 'SUB-5001', cat: 'Subcontractor', name: 'Mobile crane hire', desc: 'Mobile crane 50 t with rigging, 1 day', unit: 'day', cost: 4800, sell: 5520 },
-  { code: 'SUB-5002', cat: 'Subcontractor', name: 'Scaffolding subcontract', desc: 'Erect, inspect and dismantle access scaffold', unit: 'lot', cost: 3200, sell: 3840 },
-  { code: 'SUB-5003', cat: 'Subcontractor', name: 'Fire stopping works', desc: 'Certified fire stopping to service penetrations', unit: 'm²', cost: 180, sell: 225 },
-  { code: 'SUB-5004', cat: 'Subcontractor', name: 'Chiller specialist service', desc: 'OEM specialist visit, diagnostics and report', unit: 'visit', cost: 2600, sell: 3150 },
-  { code: 'MAT-30110', cat: 'Materials', name: 'Duct connections', desc: 'Duct connections, flexible joints and insulation', unit: 'lot', cost: 6200, sell: 7130 },
-  { code: 'MAT-30120', cat: 'Materials', name: 'Isolator and wiring', desc: 'Isolator, cabling and controls wiring', unit: 'lot', cost: 2350, sell: 2703 },
-  { code: 'MAT-51002', cat: 'Materials', name: 'Emulsion paint', desc: 'Emulsion paint, 18 L drum', unit: 'nr', cost: 210, sell: 242 },
-  { code: 'MAT-22040', cat: 'Materials', name: 'LED panel', desc: 'LED panel 600 × 600, 40 W', unit: 'nr', cost: 145, sell: 174 },
-  { code: 'MAT-61120', cat: 'Materials', name: 'CHW butterfly valve', desc: 'CHW butterfly valve DN150', unit: 'nr', cost: 3100, sell: 3565 },
-  { code: 'MAT-70310', cat: 'Materials', name: 'Wayfinding sign brackets', desc: 'Wayfinding sign bracket set', unit: 'nr', cost: 380, sell: 448 },
-  { code: 'MAT-44108', cat: 'Materials', name: 'CCTV dome camera', desc: 'CCTV dome camera, 4 MP', unit: 'nr', cost: 1250, sell: 1475 },
-  { code: 'MAT-38105', cat: 'Materials', name: 'AHU fan motor', desc: 'AHU fan motor, 7.5 kW', unit: 'nr', cost: 6400, sell: 7360 },
-  { code: 'MAT-90015', cat: 'Materials', name: 'Rooftop package AC unit', desc: 'Rooftop package AC unit, 15 TR, R410A', unit: 'nr', cost: 38500, sell: 45430 },
-  { code: 'MAT-80410', cat: 'Materials', name: 'Barrier arm', desc: 'Barrier arm, 4 m aluminium with LED strip', unit: 'nr', cost: 3900, sell: 4212 },
+  { code: 'SRV-1001', cat: 'Services', name: 'HVAC technician', desc: 'HVAC technician, normal hours', unit: 'hr', cost: 62, sell: 105, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-1002', cat: 'Services', name: 'Helper', desc: 'Helper, normal hours', unit: 'hr', cost: 27, sell: 45, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-1003', cat: 'Services', name: 'Supervision', desc: 'Supervision', unit: 'hr', cost: 88, sell: 140, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-1004', cat: 'Services', name: 'Electrician', desc: 'Electrician, normal hours', unit: 'hr', cost: 60, sell: 100, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-1005', cat: 'Services', name: 'Painter', desc: 'Painter, normal hours', unit: 'hr', cost: 40, sell: 70, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-2001', cat: 'Services', name: 'Removal and disposal', desc: 'Remove and dispose of the old units', unit: 'lot', cost: 1400, sell: 2300, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-2002', cat: 'Services', name: 'Test and commission', desc: 'Test and commission', unit: 'lot', cost: 900, sell: 1500, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-2003', cat: 'Services', name: 'Roof drain clearing', desc: 'Roof drain clearing and flush', unit: 'nr', cost: 120, sell: 210, source: 'Rate card', sourceNote: 'AGFS rate card 2026 v2' },
+  { code: 'SRV-3001', cat: 'Services', name: 'Scaffold tower hire', desc: 'Scaffold tower, mobile', unit: 'day', cost: 380, sell: 620, source: 'Framework hire', sourceNote: 'Framework hire rate' },
+  { code: 'SUB-5001', cat: 'Subcontractor', name: 'Mobile crane hire', desc: 'Mobile crane 50 t with rigging, 1 day', unit: 'day', cost: 4800, sell: 5520, source: 'Off rate card', sourceNote: 'Subcontractor quote' },
+  { code: 'SUB-5002', cat: 'Subcontractor', name: 'Scaffolding subcontract', desc: 'Erect, inspect and dismantle access scaffold', unit: 'lot', cost: 3200, sell: 3840, source: 'Off rate card', sourceNote: 'Subcontractor quote' },
+  { code: 'SUB-5003', cat: 'Subcontractor', name: 'Fire stopping works', desc: 'Certified fire stopping to service penetrations', unit: 'm²', cost: 180, sell: 225, source: 'Off rate card', sourceNote: 'Subcontractor quote' },
+  { code: 'SUB-5004', cat: 'Subcontractor', name: 'Chiller specialist service', desc: 'OEM specialist visit, diagnostics and report', unit: 'visit', cost: 2600, sell: 3150, source: 'Off rate card', sourceNote: 'Subcontractor quote' },
+  { code: 'MAT-30110', cat: 'Materials', name: 'Duct connections', desc: 'Duct connections, flexible joints and insulation', unit: 'lot', cost: 6200, sell: 7130, source: 'Item master', sourceNote: 'D365 item master' },
+  { code: 'MAT-30120', cat: 'Materials', name: 'Isolator and wiring', desc: 'Isolator, cabling and controls wiring', unit: 'lot', cost: 2350, sell: 2703, source: 'Item master', sourceNote: 'D365 item master' },
+  { code: 'MAT-51002', cat: 'Materials', name: 'Emulsion paint', desc: 'Emulsion paint, 18 L drum', unit: 'nr', cost: 210, sell: 242, source: 'Item master', sourceNote: 'D365 item master' },
+  { code: 'MAT-22040', cat: 'Materials', name: 'LED panel', desc: 'LED panel 600 × 600, 40 W', unit: 'nr', cost: 145, sell: 174, source: 'Item master', sourceNote: 'D365 item master · last PO price' },
+  { code: 'MAT-61120', cat: 'Materials', name: 'CHW butterfly valve', desc: 'CHW butterfly valve DN150', unit: 'nr', cost: 3100, sell: 3565, source: 'Item master', sourceNote: 'D365 item master' },
+  { code: 'MAT-70310', cat: 'Materials', name: 'Wayfinding sign brackets', desc: 'Wayfinding sign bracket set', unit: 'nr', cost: 380, sell: 448, source: 'Item master', sourceNote: 'D365 item master' },
+  { code: 'MAT-44108', cat: 'Materials', name: 'CCTV dome camera', desc: 'CCTV dome camera, 4 MP', unit: 'nr', cost: 1250, sell: 1475, source: 'Item master', sourceNote: 'D365 item master' },
+  { code: 'MAT-38105', cat: 'Materials', name: 'AHU fan motor', desc: 'AHU fan motor, 7.5 kW', unit: 'nr', cost: 6400, sell: 7360, source: 'Item master', sourceNote: 'D365 item master · last PO price' },
+  { code: 'MAT-90015', cat: 'Materials', name: 'Rooftop package AC unit', desc: 'Rooftop package AC unit, 15 TR, R410A', unit: 'nr', cost: 38500, sell: 45430, source: 'Item master', sourceNote: 'D365 item master · last PO price' },
+  { code: 'MAT-80410', cat: 'Materials', name: 'Barrier arm', desc: 'Barrier arm, 4 m aluminium with LED strip', unit: 'nr', cost: 3900, sell: 4212, source: 'Item master', sourceNote: 'D365 item master' },
 ];
 
 const book = (desc: string, qty: number, i: number): PricingLine => {
@@ -321,7 +321,7 @@ function makeRequest(s: Seed): VariableRequest {
     ...rest,
     // Seeds that were already priced carry that pricing as their one proposal.
     ...(rest.pricing?.lines.length
-      ? { pricing: { ...rest.pricing, activeId: 'P1', proposals: [{ id: 'P1', no: 1, name: 'Proposal 01', lines: rest.pricing.lines, createdOn: ago(Math.max(age - 2, 0)) }] } }
+      ? { pricing: { ...rest.pricing, activeId: 'P1', proposals: [{ id: 'P1', no: 1, name: 'Draft 1', lines: rest.pricing.lines, createdOn: ago(Math.max(age - 2, 0)) }] } }
       : {}),
     // Sample survey photos: drawn placeholders, one per photo counted.
     ...(rest.survey?.photos && !rest.survey.photoFiles
@@ -329,8 +329,6 @@ function makeRequest(s: Seed): VariableRequest {
       : {}),
     // Leads still at New wait for the project manager to confirm the details.
     ...(rest.stage === 'New' ? {} : { confirmedOn: createdOn }),
-    // Leads still at New have no D365 lead yet: step 1 of the checklist creates it.
-    ...(rest.stage === 'New' ? { leadId: undefined } : {}),
     // Finance opens the job code as soon as the client PO is in.
     ...(rest.po?.number && !rest.jobCode ? { jobCode: { checked: true, method: 'covered' as const, checkedOn: rest.po.receivedOn } } : {}),
   };
@@ -382,7 +380,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Faisal Al Marzooqi · Site supervisor', supervisor: 'Faisal Al Marzooqi',
   }),
   makeRequest({
-    ref: 'REQ-26-00412', leadId: 'LEAD-26-00415', age: 26, stage: 'PO & job code', stageEnteredOn: ago(21),
+    ref: 'REQ-26-00412', leadId: 'LEAD-26-00415', age: 26, stage: 'PO & Job Code', stageEnteredOn: ago(21),
     title: 'Repaint stair core 3', description: 'Repaint walls and handrails in stair core 3, ground to level 4, after the water ingress repair.',
     client: 'BurJuman Centre Management LLC', site: 'BurJuman Centre', location: 'stair core 3', contract: 'BJC-IFM-2025',
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Sanjay Pillai · Site supervisor', supervisor: 'Sanjay Pillai',
@@ -392,7 +390,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     quote: { number: 'QUO-26-00340', generatedOn: ago(22), sentOn: ago(21), validDays: QUOTE_DAYS },
   }),
   makeRequest({
-    ref: 'REQ-26-00427', leadId: 'LEAD-26-00410', age: 19, stage: 'PO & job code', stageEnteredOn: ago(2),
+    ref: 'REQ-26-00427', leadId: 'LEAD-26-00410', age: 19, stage: 'PO & Job Code', stageEnteredOn: ago(2),
     title: 'Add CCTV cameras, car park P2', description: 'Security asked for 8 more cameras covering the P2 ramps and pay stations.',
     client: 'BurJuman Centre Management LLC', site: 'BurJuman Centre', location: 'car park P2', contract: 'BJC-IFM-2025',
     channel: 'Client form', requestType: 'Additional service', requestedBy: 'Khalid Al Suwaidi · Facilities manager', supervisor: 'Sanjay Pillai',
@@ -403,7 +401,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     po: { type: 'single', number: '4500770652', value: total(L427), receivedOn: ago(2), attached: true },
   }),
   makeRequest({
-    ref: 'REQ-26-00420', leadId: 'LEAD-26-00405', age: 22, stage: 'PO & job code', stageEnteredOn: ago(1),
+    ref: 'REQ-26-00420', leadId: 'LEAD-26-00405', age: 22, stage: 'PO & Job Code', stageEnteredOn: ago(1),
     title: 'Replace AHU fan motor, Level 3', description: 'AHU-3-02 fan motor burnt out. Temporary cooling from AHU-3-01.',
     client: 'Swissôtel Al Ghurair Dubai', site: 'Swissôtel Al Ghurair', location: 'Level 3 plant room', contract: 'SWA-HFM-2025',
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Hamad Al Ketbi · Site supervisor', supervisor: 'Hamad Al Ketbi',
@@ -414,7 +412,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     po: { type: 'monthly', number: '4500771002', value: total(L420), receivedOn: ago(2), attached: true },
   }),
   makeRequest({
-    ref: 'REQ-26-00416', leadId: 'LEAD-26-00412', age: 30, stage: 'PO & job code', stageEnteredOn: ago(8),
+    ref: 'REQ-26-00416', leadId: 'LEAD-26-00412', age: 30, stage: 'PO & Job Code', stageEnteredOn: ago(8),
     title: 'Replace corridor LED panels, Level 2', description: 'Replace 120 failed fluorescent fittings in the Level 2 service corridors with LED panels.',
     client: 'Al Ghurair Properties LLC', site: 'Al Ghurair Centre, Deira', location: 'Level 2 service corridors', contract: 'AGC-IFM-2024',
     channel: 'Client form', requestType: 'Additional service', requestedBy: 'Khalid Al Suwaidi · Facilities manager', supervisor: 'Faisal Al Marzooqi',
@@ -427,7 +425,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     workOrder: { number: 'WO-26-05530', createdOn: ago(9), progress: 60, photos: 12, clientSignOff: false },
   }),
   makeRequest({
-    ref: 'REQ-26-00398', leadId: 'LEAD-26-00409', age: 40, stage: 'PO & job code', stageEnteredOn: ago(15),
+    ref: 'REQ-26-00398', leadId: 'LEAD-26-00409', age: 40, stage: 'PO & Job Code', stageEnteredOn: ago(15),
     title: 'Replace corroded CHW valve, L2',
     description: 'Corroded DN150 isolation valve on the L2 chilled water riser. Work started on the client\'s email approval before a PO was issued (P6).',
     client: 'Swissôtel Al Ghurair Dubai', site: 'Swissôtel Al Ghurair', location: 'L2 CHW riser', contract: 'SWA-HFM-2025',
@@ -440,7 +438,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     followUps: { count: 2, lastOn: ago(2) },
   }),
   makeRequest({
-    ref: 'REQ-26-00402', leadId: 'LEAD-26-00402', age: 35, stage: 'PO & job code', stageEnteredOn: ago(18),
+    ref: 'REQ-26-00402', leadId: 'LEAD-26-00402', age: 35, stage: 'PO & Job Code', stageEnteredOn: ago(18),
     title: 'Relocate wayfinding signage', description: 'Move 14 wayfinding signs for the new tenant layout on the ground floor.',
     client: 'The Weave Owners Association', site: 'The Weave, JVC', location: 'ground floor', contract: 'TWV-IFM-2026',
     channel: 'Client form', requestType: 'Additional service', requestedBy: 'Khalid Al Suwaidi · Facilities manager', supervisor: 'Noura Al Hammadi',
@@ -454,7 +452,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     followUps: { count: 1, lastOn: ago(5) },
   }),
   makeRequest({
-    ref: 'REQ-26-00405', leadId: 'LEAD-26-00398', age: 4, stage: 'Site survey', stageEnteredOn: ago(3),
+    ref: 'REQ-26-00405', leadId: 'LEAD-26-00398', age: 4, stage: 'Survey & Qualify', stageEnteredOn: ago(3),
     title: 'Clear roof drains before rains', description: 'Clear and flush all roof drains on blocks A to C before the rainy season.',
     client: 'Dar Al Marefa Private School', site: 'Dar Al Marefa School', location: 'roofs, blocks A to C', contract: 'DAM-FM-2025',
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Noura Al Hammadi · Site supervisor', supervisor: 'Noura Al Hammadi',
@@ -469,7 +467,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     pricing: { lines: [] },
   }),
   makeRequest({
-    ref: 'REQ-26-00388', leadId: 'LEAD-26-00381', age: 55, stage: 'PO & job code', stageEnteredOn: ago(14),
+    ref: 'REQ-26-00388', leadId: 'LEAD-26-00381', age: 55, stage: 'PO & Job Code', stageEnteredOn: ago(14),
     title: 'Replace lift lobby lighting', description: 'Replace lift lobby downlights on levels 1 to 4 with LED panels.',
     client: 'Al Ghurair Properties LLC', site: 'Al Ghurair Centre, Deira', location: 'lift lobbies L1 to L4', contract: 'AGC-IFM-2024',
     channel: 'Client form', requestType: 'Additional service', requestedBy: 'Khalid Al Suwaidi · Facilities manager', supervisor: 'Faisal Al Marzooqi',
@@ -502,21 +500,21 @@ export const SEED_REQUESTS: VariableRequest[] = [
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Sanjay Pillai · Site supervisor', supervisor: 'Sanjay Pillai',
   }),
   makeRequest({
-    ref: 'REQ-26-00441', leadId: 'LEAD-26-00426', age: 5, stage: 'Site survey', stageEnteredOn: ago(4),
+    ref: 'REQ-26-00441', leadId: 'LEAD-26-00426', age: 5, stage: 'Survey & Qualify', stageEnteredOn: ago(4),
     title: 'Clear blocked roof drains, Building C', description: 'Ponding on the Building C roof after last week’s rain.',
     client: 'Creekside Business Park LLC', site: 'Creekside Business Park', location: 'Building C roof', contract: 'CBP-IFM-2025',
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Faisal Al Marzooqi · Site supervisor', supervisor: 'Faisal Al Marzooqi',
     survey: { booked: ahead(1), notes: '', photos: 0, completed: false },
   }),
   makeRequest({
-    ref: 'REQ-26-00442', leadId: 'LEAD-26-00427', age: 4, stage: 'Site survey', stageEnteredOn: ago(2),
+    ref: 'REQ-26-00442', leadId: 'LEAD-26-00427', age: 4, stage: 'Survey & Qualify', stageEnteredOn: ago(2),
     title: 'Upgrade nurse call system, Level 1', description: 'Nurse call panels on level 1 are obsolete. Quote to upgrade.',
     client: 'Al Safa Medical Centre', site: 'Al Safa Medical Centre', location: 'level 1 wards', contract: 'SMC-HFM-2026',
     channel: 'Client form', requestType: 'Full project', requestedBy: 'Dr. Leena Haddad · Facilities lead', supervisor: 'Hamad Al Ketbi',
     survey: { booked: ahead(0), notes: '', photos: 0, completed: false },
   }),
   makeRequest({
-    ref: 'REQ-26-00443', leadId: 'LEAD-26-00428', age: 7, stage: 'Site survey', stageEnteredOn: ago(6),
+    ref: 'REQ-26-00443', leadId: 'LEAD-26-00428', age: 7, stage: 'Survey & Qualify', stageEnteredOn: ago(6),
     title: 'Repair façade cladding panel, east side', description: 'One cladding panel on the east façade has come loose at level 9.',
     client: 'Marina Heights Owners Association', site: 'Marina Heights Tower', location: 'east façade, level 9', contract: 'MHT-FM-2025',
     channel: 'Client form', requestType: 'Additional service', requestedBy: 'Omar Siddiqui · Community manager', supervisor: 'Sanjay Pillai',
@@ -540,7 +538,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     pricing: { lines: L446 },
   }),
   makeRequest({
-    ref: 'REQ-26-00447', leadId: 'LEAD-26-00432', age: 18, stage: 'PO & job code', stageEnteredOn: ago(6),
+    ref: 'REQ-26-00447', leadId: 'LEAD-26-00432', age: 18, stage: 'PO & Job Code', stageEnteredOn: ago(6),
     title: 'Clear and flush roof drains, Buildings A and B', description: 'Seasonal roof drain clearing for Buildings A and B.',
     client: 'Creekside Business Park LLC', site: 'Creekside Business Park', location: 'Buildings A and B roofs', contract: 'CBP-IFM-2025',
     channel: 'Site app', requestType: 'Additional service', requestedBy: 'Faisal Al Marzooqi · Site supervisor', supervisor: 'Faisal Al Marzooqi',
@@ -551,7 +549,7 @@ export const SEED_REQUESTS: VariableRequest[] = [
     followUps: { count: 1, lastOn: ago(2) },
   }),
   makeRequest({
-    ref: 'REQ-26-00448', leadId: 'LEAD-26-00433', age: 22, stage: 'PO & job code', stageEnteredOn: ago(9),
+    ref: 'REQ-26-00448', leadId: 'LEAD-26-00433', age: 22, stage: 'PO & Job Code', stageEnteredOn: ago(9),
     title: 'Fire stopping to riser penetrations, Levels 10–14', description: 'Civil defence inspection flagged open penetrations in the service risers.',
     client: 'Marina Heights Owners Association', site: 'Marina Heights Tower', location: 'service risers, L10 to L14', contract: 'MHT-FM-2025',
     channel: 'Client form', requestType: 'Additional service', requestedBy: 'Omar Siddiqui · Community manager', supervisor: 'Sanjay Pillai',
@@ -568,12 +566,12 @@ export const SEED_REQUEST_ACTIVITIES: Activity[] = [
   { id: 'act-v02', dealId: 'vr-00431', type: 'Note', summary: 'Lead LEAD-26-00417 created in D365, pre-filled from REQ-26-00431. Client code CUST-00142 and contract AGC-IFM-2024 matched.', timestamp: ago(6, -0.02), actor: 'Power Automate' },
   { id: 'act-v03', dealId: 'vr-00431', type: 'SharePoint Doc', summary: 'Faisal Al Marzooqi recorded the site survey with 6 photos.', timestamp: ago(5), actor: 'Faisal Al Marzooqi' },
   { id: 'act-v04', dealId: 'vr-00431', type: 'Note', summary: 'Lead LEAD-26-00417 sent to pricing.', timestamp: ago(5, -0.2), actor: 'Sarah Jenkins' },
-  { id: 'act-v05', dealId: 'vr-00431', type: 'Note', summary: 'Arjun Menon submitted quote QUO-26-00352 for approval. Above AED 100,000, so Commercial also approves.', timestamp: ago(3), actor: 'Arjun Menon' },
+  { id: 'act-v05', dealId: 'vr-00431', type: 'Note', summary: 'Arjun Menon submitted quote QUO-26-00352 for approval. Above \u20C3\u202F100,000, so Commercial also approves.', timestamp: ago(3), actor: 'Arjun Menon' },
   { id: 'act-v06', dealId: 'vr-00431', type: 'Teams Message', summary: 'Omar Al Falasi approved QUO-26-00352. Sent to Mariam Al Shamsi (Commercial) to approve.', timestamp: ago(2), actor: 'Omar Al Falasi' },
   { id: 'act-v08', dealId: 'vr-00433', type: 'Note', summary: 'Request raised from the site team app by Faisal Al Marzooqi.', timestamp: ago(1), actor: 'Site team app' },
   { id: 'act-v08b', dealId: 'vr-00433', type: 'Note', summary: 'Lead LEAD-26-00421 created in D365, pre-filled from REQ-26-00433. Client code CUST-00142 and contract AGC-IFM-2024 matched.', timestamp: ago(1, -0.02), actor: 'Power Automate' },
   { id: 'act-v09', dealId: 'vr-00412', type: 'Outlook Email', summary: 'Quote QUO-26-00340 sent to the client. Validity 30 days; PO reminder scheduled for day 28.', timestamp: ago(21), actor: 'Power Automate' },
-  { id: 'act-v10', dealId: 'vr-00427', type: 'SharePoint Doc', summary: 'PO 4500770652 received from the client system. Value is AED 1,250 below the quote.', timestamp: ago(2), actor: 'Sarah Jenkins' },
+  { id: 'act-v10', dealId: 'vr-00427', type: 'SharePoint Doc', summary: 'PO 4500770652 received from the client system. Value is \u20C3\u202F1,250 below the quote.', timestamp: ago(2), actor: 'Sarah Jenkins' },
   { id: 'act-v11', dealId: 'vr-00398', type: 'Outlook Email', summary: 'Follow-up 2 sent to the client: work completed, PO still missing. Escalates to the site manager after this one.', timestamp: ago(2), actor: 'Power Automate' },
   { id: 'act-v12', dealId: 'vr-00402', type: 'Teams Message', summary: 'Follow-up 1: site team reminded to raise the invoice in the Billing Power App.', timestamp: ago(5), actor: 'Power Automate' },
   { id: 'act-v13', dealId: 'vr-00388', type: 'Note', summary: 'Invoice INV-26-01802 raised for the PO value and posted by Rashid Al Nuaimi in D365 Finance.', timestamp: ago(14), actor: 'Rashid Al Nuaimi' },

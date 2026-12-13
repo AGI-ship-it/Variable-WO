@@ -14,6 +14,7 @@ import { ArrowLeft, Ellipsis, Link2, Mail, MessagesSquare, RefreshCw, Share2 } f
 import { useState, type ReactNode } from 'react';
 import { TEAMS_CHANNEL } from '../data/mockM365Data';
 import { useNotify } from '../lib/toast';
+import { ds } from '../design/colors';
 
 const useStyles = makeStyles({
   bar: {
@@ -58,9 +59,9 @@ export function CommandBar({ onBack, children, shareLabel }: Props) {
       navigator.clipboard?.writeText(window.location.href).catch(() => {});
       notify('Link copied', `${shareLabel} link copied to clipboard.`, { intent: 'info' });
     } else if (how === 'teams') {
-      notify(`Shared to ${TEAMS_CHANNEL} in Microsoft Teams`, shareLabel, { media: <MessagesSquare style={{ color: '#5B5FC7' }} /> });
+      notify(`Shared to ${TEAMS_CHANNEL} in Microsoft Teams`, shareLabel, { media: <MessagesSquare style={{ color: ds.purple600 }} /> });
     } else {
-      notify('Outlook draft created', `A link to ${shareLabel} was added to a new email.`, { media: <Mail style={{ color: '#0F6CBD' }} /> });
+      notify('Outlook draft created', `A link to ${shareLabel} was added to a new email.`, { media: <Mail style={{ color: ds.teal600 }} /> });
     }
   };
 

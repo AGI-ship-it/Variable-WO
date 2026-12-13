@@ -51,8 +51,8 @@ const GROUPS: { title: string; items: { key: Kind; label: string }[] }[] = [
 ];
 
 const STAGE_WORD: Record<VRStage, string> = {
-  New: 'request', 'Site survey': 'survey', 'Pricing & Quotation': 'quote',
-  'PO & job code': 'PO',
+  New: 'request', 'Survey & Qualify': 'survey', 'Pricing & Quotation': 'quote',
+  'PO & Job Code': 'PO',
 };
 
 const useStyles = makeStyles({

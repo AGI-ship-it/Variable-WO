@@ -4,13 +4,14 @@ import { useRef, useState, type DragEvent } from 'react';
 import { formatDate } from '../../lib/format';
 import { resizeImage } from '../../lib/photos';
 import type { SurveyPhoto } from '../../types/crm';
+import { ds } from '../../design/colors';
 
 const useStyles = makeStyles({
   wrap: { display: 'flex', flexDirection: 'column', gap: '8px' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: '10px' },
   thumb: {
     position: 'relative', aspectRatio: '4 / 3', borderRadius: '8px', overflow: 'hidden', padding: 0, cursor: 'zoom-in',
-    border: `1px solid ${tokens.colorNeutralStroke2}`, backgroundColor: '#F0F0F0',
+    border: `1px solid ${tokens.colorNeutralStroke2}`, backgroundColor: ds.neutral300,
     width: '100%', display: 'block',
     ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' },
   },
@@ -18,47 +19,47 @@ const useStyles = makeStyles({
   img: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
   remove: {
     position: 'absolute', top: '4px', right: '4px', width: '24px', height: '24px', borderRadius: '50%', border: 'none', padding: 0, cursor: 'pointer',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0, 0, 0, 0.6)', color: '#FFFFFF', opacity: 0,
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0, 0, 0, 0.6)', color: ds.white, opacity: 0,
     transitionProperty: 'opacity', transitionDuration: '120ms',
     ':focus-visible': { opacity: 1 },
   },
   add: {
-    aspectRatio: '4 / 3', borderRadius: '8px', border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: '#FAFAFA', cursor: 'pointer',
+    aspectRatio: '4 / 3', borderRadius: '8px', border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: ds.neutral200, cursor: 'pointer',
     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '6px', font: 'inherit',
-    fontSize: '12px', fontWeight: 600, color: '#424242', textAlign: 'center',
-    ':hover': { backgroundColor: '#F3F5F8', border: '1.5px dashed #1B2433' },
+    fontSize: '12px', fontWeight: 600, color: ds.neutral800, textAlign: 'center',
+    ':hover': { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
   },
   bigDrop: {
     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '100%', padding: '26px 16px', borderRadius: '10px', cursor: 'pointer', font: 'inherit',
-    border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: '#FAFAFA', textAlign: 'center',
-    ':hover': { backgroundColor: '#F3F5F8', border: '1.5px dashed #1B2433' },
+    border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: ds.neutral200, textAlign: 'center',
+    ':hover': { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
   },
-  bigDropOn: { backgroundColor: '#F3F5F8', border: '1.5px dashed #1B2433' },
-  bigIcon: { width: '44px', height: '44px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#E8ECF2', color: '#1B2433', marginBottom: '2px' },
-  bigTitle: { fontSize: '14px', fontWeight: 600, color: '#242424' },
-  bigText: { fontSize: '12px', color: '#707070' },
-  addHint: { fontSize: '11px', fontWeight: 400, color: '#707070' },
-  dragOn: { outline: '2px dashed #1B2433', outlineOffset: '4px', borderRadius: '10px', backgroundColor: '#F3F5F8' },
-  foot: { fontSize: '12px', color: '#707070' },
-  empty: { fontSize: '13px', color: '#707070' },
+  bigDropOn: { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
+  bigIcon: { width: '44px', height: '44px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.neutral1000, marginBottom: '2px' },
+  bigTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
+  bigText: { fontSize: '12px', color: ds.neutral600 },
+  addHint: { fontSize: '11px', fontWeight: 400, color: ds.neutral600 },
+  dragOn: { outline: `2px dashed ${ds.neutral1000}`, outlineOffset: '4px', borderRadius: '10px', backgroundColor: ds.magenta25 },
+  foot: { fontSize: '12px', color: ds.neutral600 },
+  empty: { fontSize: '13px', color: ds.neutral600 },
 
   // Viewer
-  viewer: { width: 'min(920px, 94vw)', maxWidth: 'none', padding: 0, overflow: 'hidden', borderRadius: '12px', backgroundColor: '#111418' },
+  viewer: { width: 'min(920px, 94vw)', maxWidth: 'none', padding: 0, overflow: 'hidden', borderRadius: '12px', backgroundColor: ds.neutral1000 },
   vBody: { display: 'flex', flexDirection: 'column', gap: 0 },
-  vHead: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px 10px 16px', color: '#FFFFFF' },
-  vTitle: { fontSize: '14px', fontWeight: 600, margin: 0, color: '#FFFFFF' },
-  vMeta: { fontSize: '12px', color: '#B0B7C0' },
-  vClose: { marginLeft: 'auto', color: '#FFFFFF' },
-  stage: { position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#000000', height: 'min(70vh, 560px)' },
+  vHead: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px 10px 16px', color: ds.white },
+  vTitle: { fontSize: '14px', fontWeight: 600, margin: 0, color: ds.white },
+  vMeta: { fontSize: '12px', color: ds.neutral600 },
+  vClose: { marginLeft: 'auto', color: ds.white },
+  stage: { position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.neutral1000, height: 'min(70vh, 560px)' },
   big: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block' },
   nav: {
     position: 'absolute', top: '50%', transform: 'translateY(-50%)', width: '40px', height: '40px', borderRadius: '50%', border: 'none', cursor: 'pointer',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255, 255, 255, 0.85)', color: '#1B1B1B',
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255, 255, 255, 0.85)', color: ds.neutral1000,
     ':disabled': { opacity: 0.3, cursor: 'default' },
   },
   strip: { display: 'flex', gap: '6px', padding: '10px 12px', overflowX: 'auto' },
   stripThumb: { width: '64px', height: '48px', flexShrink: 0, borderRadius: '4px', overflow: 'hidden', padding: 0, border: '2px solid transparent', cursor: 'pointer', opacity: 0.6, backgroundColor: 'transparent' },
-  stripOn: { border: '2px solid #FFFFFF', opacity: 1 },
+  stripOn: { border: `2px solid ${ds.white}`, opacity: 1 },
 });
 
 /** Survey photos: upload (pick or drag and drop), thumbnails, and a viewer to click through them. */
@@ -170,7 +171,7 @@ export function SurveyPhotos({ photos, editable, large, onChange, onError }: {
               <div className={s.vHead}>
                 <DialogTitle as="h2" className={s.vTitle}>{cur.name}</DialogTitle>
                 <span className={s.vMeta}>{view + 1} of {photos.length} · added {formatDate(cur.addedOn)}</span>
-                <Button className={s.vClose} appearance="transparent" icon={<X size={18} color="#FFFFFF" />} aria-label="Close" onClick={() => setView(null)} />
+                <Button className={s.vClose} appearance="transparent" icon={<X size={18} color={ds.white} />} aria-label="Close" onClick={() => setView(null)} />
               </div>
               <div className={s.stage}>
                 <img className={s.big} src={cur.url} alt={cur.name} />

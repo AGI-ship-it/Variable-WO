@@ -56,10 +56,10 @@ export function approverReply(r: VariableRequest, who: 'g1' | 'g2', status: 'App
 export function sendQuote(r: VariableRequest): SimResult {
   const t = now();
   return {
-    patch: { quote: { ...r.quote, sentOn: t }, stage: 'PO & job code', stageEnteredOn: t },
+    patch: { quote: { ...r.quote, sentOn: t }, stage: 'PO & Job Code', stageEnteredOn: t },
     logs: [{ summary: `Quote ${r.quote.number} sent to ${PEOPLE.client.name} by email (${formatAED(requestValue(r))} before VAT), valid for ${r.quote.validDays} days. PO reminder on day ${r.quote.validDays - 2}.`, type: 'Outlook Email' }],
     toast: 'Quote sent',
-    body: `${r.quote.number} is with the client. Next: PO & job code.`,
+    body: `${r.quote.number} is with the client. Next: PO & Job Code.`,
   };
 }
 
@@ -89,19 +89,22 @@ export function receivePo(r: VariableRequest, contract: Contract | undefined, po
     const chk = g3({ ...r, po: { ...r.po, value: po.value } }, contract);
     const method = chk.covered ? 'covered' : chk.exists ? 'topup-difference' : 'created';
     const newBudget = chk.exists ? contract.varBudget + chk.short : po.value;
-    contractChange = { code: contract.code, changes: { varExists: true, varBudget: newBudget, varUsed: (chk.exists ? contract.varUsed : 0) + po.value } };
-    patch.jobCode = { checked: true, method, budgetAfter: newBudget, topUp: method === 'topup-difference' ? chk.short : undefined, checkedOn: t };
+    // Each variation gets its own job code under the contract: …-V01, -V02 …
+    const n = (contract.variations ?? contract.billed?.count ?? 0) + 1;
+    const code = `${contract.code}-V${String(n).padStart(2, '0')}`;
+    contractChange = { code: contract.code, changes: { varExists: true, varBudget: newBudget, varUsed: (chk.exists ? contract.varUsed : 0) + po.value, variations: n } };
+    patch.jobCode = { checked: true, code, method, budgetAfter: newBudget, topUp: method === 'topup-difference' ? chk.short : undefined, checkedOn: t };
     logs.push({
       summary: method === 'covered'
-        ? `Finance check: job code ${contract.varJob} has budget for PO ${po.number}. Job code active.`
+        ? `Job code ${code} created for PO ${po.number}. Job code active.`
         : method === 'created'
-          ? `Finance created job code ${contract.varJob} for PO ${po.number}. Job code active.`
-          : `Finance check: job code ${contract.varJob} was short by ${formatAED(chk.short)}. Budget topped up and job code active.`,
+          ? `Finance created job code ${code} for PO ${po.number}. Job code active.`
+          : `Job code ${code} created for PO ${po.number}. Job code active.`,
       type: 'Note',
       actor: PEOPLE.billing.name,
     });
   }
-  return { patch, logs, contract: contractChange, toast: 'PO received', body: contract ? `Job code ${contract.varJob} is active` : undefined };
+  return { patch, logs, contract: contractChange, toast: 'PO received', body: patch.jobCode?.code ? `Job code ${patch.jobCode.code} is active` : undefined };
 }
 
 // ── CAFM job status (shown on the dashboard; the lead flow ends at the job code) ──
@@ -147,7 +150,7 @@ function samplePricing(r: VariableRequest): SimResult {
   const no = ps.reduce((n, x) => Math.max(n, x.no), 0) + 1;
   const proposals = open
     ? ps.map((x) => (x.id === open.id ? { ...x, lines } : x))
-    : [...ps, { id: `P${no}-${Date.now().toString(36)}`, no, name: `Proposal ${String(no).padStart(2, '0')}`, lines, createdOn: now() }];
+    : [...ps, { id: `P${no}-${Date.now().toString(36)}`, no, name: `Draft ${no}`, lines, createdOn: now() }];
   const activeId = open ? open.id : proposals[proposals.length - 1].id;
   return { patch: { pricing: { ...r.pricing, lines, proposals, activeId } }, logs: [{ summary: `Pricing filled from the item master: ${lines.map((l) => l.code).join(', ')}.`, type: 'Note', actor: PEOPLE.pricing.name }], toast: 'Pricing filled', body: `${lines.length} lines` };
 }
@@ -155,7 +158,7 @@ function samplePricing(r: VariableRequest): SimResult {
 /** What can be simulated for this lead right now. */
 export function simGroups(r: VariableRequest, contract: Contract | undefined): SimGroup[] {
   const out: SimGroup[] = [];
-  if (r.stage === 'Site survey' && !r.survey.completed) {
+  if (r.stage === 'Survey & Qualify' && !r.survey.completed) {
     out.push({ title: 'Site team', items: [{ id: 'survey', label: 'Supervisor records the site survey', run: () => surveyDone(r) }] });
   }
   if (r.stage === 'Pricing & Quotation') {
@@ -170,7 +173,7 @@ export function simGroups(r: VariableRequest, contract: Contract | undefined): S
     }
     if (items.length) out.push({ title: 'Approvers (Teams)', items });
   }
-  if (r.stage === 'PO & job code' && !r.po.number) {
+  if (r.stage === 'PO & Job Code' && !r.po.number) {
     const v = requestValue(r);
     const num = () => `45007${String(Math.floor(Math.random() * 1e5)).padStart(5, '0')}`;
     out.push({

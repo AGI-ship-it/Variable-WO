@@ -1,12 +1,12 @@
 /**
- * Copilot without AI: simple rules on the text and numbers the screens send, returning
+ * Varia without AI: simple rules on the text and numbers the screens send, returning
  * the same shapes as the Claude version (server/copilot.ts). Used when no Claude API key
- * is set up, so every Copilot button still gives a useful answer. Nothing here can look
+ * is set up, so every Varia button still gives a useful answer. Nothing here can look
  * at photos or documents; those answers say so.
  */
 import type {
-  AiResult, Brief, BudgetWarning, MarginAdvice, PhotoReading, PoChance, PoReading, PriceSuggestion, SurveyAnswer, Topic, VoiceNote,
-  budgetSchema, marginSchema, photoReadSchema, poChanceSchema, poReadSchema, priceLinesSchema, surveyAskSchema, voiceSchema,
+  AiResult, Brief, CommsDraft, TaskHelp, MarginAdvice, PhotoReading, PoChance, PoReading, PriceSuggestion, SurveyAnswer, Topic, VoiceNote,
+  commsSchema, taskHelpSchema, leadChatSchema, marginSchema, photoReadSchema, poChanceSchema, poReadSchema, priceLinesSchema, surveyAskSchema, voiceSchema,
 } from './copilot.types';
 import type { z } from 'zod';
 import { draftFromRequest, findGaps, sentences, structureFindings, suggestFromPhotos } from './surveyAi';
@@ -50,7 +50,7 @@ export function readPhotos(d: z.infer<typeof photoReadSchema>): AiResult<PhotoRe
 }
 
 export const voiceNote = (_d: z.infer<typeof voiceSchema>): AiResult<VoiceNote> =>
-  ({ ok: false, error: 'Voice notes need AI to turn speech into text. Type the findings instead, then ask Copilot to tidy them.' });
+  ({ ok: false, error: 'Voice notes need AI to turn speech into text. Type the findings instead, then ask Varia to tidy them.' });
 
 // ── Pricing: quote lines ──────────────────────────────────────────────────────
 
@@ -283,30 +283,261 @@ export function marginAdvice(d: z.infer<typeof marginSchema>): AiResult<MarginAd
   });
 }
 
-// ── Dashboard: variation budgets ──────────────────────────────────────────────
+// ── Varia chat ────────────────────────────────────────────────────────
+// Answers the common questions from the lead record (leadCopilot.ts) with fixed templates.
 
-export function budgetWarning(d: z.infer<typeof budgetSchema>): AiResult<BudgetWarning> {
-  const contracts = d.contracts.map((c) => {
-    const left = Math.max(c.budget - c.used, 0);
-    const waiting = c.awaitingPo.filter((q) => q.daysLeft >= 0).reduce((n, q) => n + q.value, 0);
-    const pricing = c.inPricing.reduce((n, q) => n + q.value, 0);
-    const site = c.name;
-    if (!c.exists) {
-      return { code: c.code, risk: 'high' as const, why: `${site} has no variation job code yet${waiting ? `, and ${aed(waiting)} of quotes are waiting for a PO` : ''}.`, action: 'Finance to set up the variation job code and budget.' };
-    }
-    if (waiting > left) {
-      return { code: c.code, risk: 'high' as const, why: `${site}: ${aed(waiting)} of quotes are waiting for a PO, but only ${aed(left)} is left.`, action: `Finance to top up the budget by about ${aed(waiting - left)}.` };
-    }
-    const after = left - waiting - pricing;
-    if (after < 0 || (c.budget > 0 && after < c.budget * 0.15)) {
-      return { code: c.code, risk: 'medium' as const, why: `${site}: ${aed(left)} left; quotes waiting and work in pricing (${aed(waiting + pricing)}) would leave ${after < 0 ? `a gap of ${aed(-after)}` : `only ${aed(after)}`}.`, action: 'Commercial to warn Finance a top-up may be needed soon.' };
-    }
-    return { code: c.code, risk: 'low' as const, why: `${site}: ${aed(left)} left covers the ${aed(waiting + pricing)} in the pipeline.`, action: 'No action needed' };
+interface LeadLine { name: string; code: string; qty: number; unit: string; cost: number; sell: number }
+interface LeadRecord {
+  ref: string; leadId?: string; title: string; description: string; client: string; site: string; location?: string; stage: string;
+  supervisor: string; requestedBy: string; neededBy?: string;
+  survey: { notes: string; completed: boolean; date?: string; surveyor?: string; photos: number; booked?: string };
+  surveyGaps: { section: string; ask: string }[];
+  costDrivers: { label: string; hint: string }[];
+  pricing: { lines: LeadLine[]; proposals?: { name: string; lines: LeadLine[]; archived?: boolean; id: string }[]; activeId?: string };
+  calculated: { valueAED: number; costAED: number; marginOnCost: number };
+  approvals: Record<string, { status: string; approver: string }>;
+  quote: { number?: string; sentOn?: string; validDays: number; reminderSentOn?: string };
+  po: { number?: string; value?: number };
+  jobCode: { checked: boolean };
+  budget: { exists: boolean; available: number; short: number; covered: boolean };
+  contract?: { name: string; code: string };
+  nextAction: { title: string; reason: string };
+}
+
+const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+const who = (s: string) => s.split(' · ')[0];
+const sentencesAbout = (notes: string, re: RegExp) => notes.split(/(?<=[.;])\s+|\n/).map((x) => x.trim()).filter((x) => x && re.test(x));
+const quoteEnds = (r: LeadRecord) => (r.quote.sentOn ? new Date(new Date(r.quote.sentOn).getTime() + r.quote.validDays * 86400_000) : undefined);
+
+function recap(r: LeadRecord) {
+  const lines = [
+    `**${r.title}** for ${r.client} at ${r.site}${r.location ? `, ${r.location}` : ''}.`,
+    '',
+    `- **Stage:** ${r.stage} · owner ${r.supervisor}${r.neededBy ? ` · needed by ${day(r.neededBy)}` : ''}`,
+    `- **Survey:** ${r.survey.completed ? `recorded${r.survey.surveyor ? ` by ${r.survey.surveyor}` : ''}${r.survey.date ? ` on ${day(r.survey.date)}` : ''}, ${plural(r.survey.photos, 'photo')}` : r.survey.booked ? `booked for ${day(r.survey.booked)}` : 'not done yet'}`,
+    `- **Pricing:** ${r.pricing.lines.length ? `${aed(r.calculated.valueAED)} before VAT, ${pc(r.calculated.marginOnCost)} margin on cost, ${plural(r.pricing.lines.length, 'line')}` : 'no lines yet'}`,
+    `- **Quote:** ${r.quote.number ? `${r.quote.number}${r.quote.sentOn ? `, sent ${day(r.quote.sentOn)}` : ', not sent yet'}` : 'not generated yet'}`,
+    `- **PO:** ${r.po.number ? `${r.po.number}${r.po.value ? ` for ${aed(r.po.value)}` : ''}` : 'not received'}`,
+    '',
+    `**Next step:** ${r.nextAction.title}. ${r.nextAction.reason}`,
+  ];
+  return lines.join('\n');
+}
+
+function delays(r: LeadRecord) {
+  const out: string[] = [];
+  for (const g of r.surveyGaps.slice(0, 3)) out.push(`Survey has nothing on **${g.section.toLowerCase()}**: ${g.ask}`);
+  for (const d of r.costDrivers) out.push(`**${d.label}:** ${d.hint}`);
+  for (const [k, a] of Object.entries(r.approvals)) if (a.status === 'Pending' || a.status === 'Queried') out.push(`Approval ${k.toUpperCase()} is **${a.status.toLowerCase()}** with ${a.approver}.`);
+  const ends = quoteEnds(r);
+  if (ends && !r.po.number) {
+    const left = Math.ceil((ends.getTime() - Date.now()) / 86400_000);
+    out.push(left < 0 ? `The quote **expired** on ${day(ends.toISOString())}; it needs reissuing.` : `The quote expires in **${plural(left, 'day')}** and there is no PO yet.`);
+  }
+  if (!r.budget.covered && r.pricing.lines.length) out.push(r.budget.exists ? `The variation budget is short by **${aed(r.budget.short)}**; Finance must top it up before the job code opens.` : 'There is **no variation job code** on this contract yet.');
+  return out.length ? `Things that could delay this job:\n\n${out.map((x) => `- ${x}`).join('\n')}` : 'Nothing in the record points to a delay right now.';
+}
+
+function checklist(r: LeadRecord) {
+  const missing = new Set(r.surveyGaps.map((g) => g.section));
+  const items: [string, string][] = [
+    ['Measurements', 'Sizes, areas or lengths of the work area'],
+    ['Quantities', `Counts of what is being ${/replace|install|repair/i.test(r.title) ? 'replaced, installed or repaired' : 'worked on'}`],
+    ['Access', `Route to the work at ${r.site}${r.location ? `, ${r.location}` : ''}, lifts, keys and escorts`],
+    ['Permits', 'Permit to work, NOC or client approval'],
+    ['Out-of-hours work', 'Whether the work must be at night or at weekends'],
+    ['Safety', 'Work at height, isolations and other hazards'],
+  ];
+  return `Site survey checklist for **${r.title}**:\n\n${items.map(([k, t]) => `- [${missing.has(k) ? ' ' : 'x'}] **${k}:** ${t}`).join('\n')}\n- [${r.survey.photos ? 'x' : ' '}] **Photos:** overview, close-ups and the access route\n\nTicked items already have details in the findings.`;
+}
+
+function pricingReview(r: LeadRecord) {
+  if (!r.pricing.lines.length) return 'No pricing lines are recorded yet. Pricing needs the survey findings first: sizes, counts, access and any out-of-hours or safety needs.';
+  const big = [...r.pricing.lines].sort((a, b) => b.qty * b.cost - a.qty * a.cost)[0];
+  const under = r.pricing.lines.filter((l) => l.cost > 0 && (l.sell - l.cost) / l.cost < 0.15);
+  return [
+    `**${aed(r.calculated.valueAED)}** before VAT, cost ${aed(r.calculated.costAED)}, margin on cost **${pc(r.calculated.marginOnCost)}** (floor 15%).`,
+    '',
+    `- Biggest cost: **${big.name}**, ${pc((big.qty * big.cost) / (r.calculated.costAED || 1))} of the total.`,
+    under.length ? `- Under the 15% floor: ${under.map((l) => l.name).join(', ')}.` : '- Every line is at or above the margin floor.',
+    r.calculated.marginOnCost < 0.15 ? '- The overall margin is **below the floor**, so it needs a reason before approval.' : '',
+  ].filter(Boolean).join('\n');
+}
+
+function compare(r: LeadRecord) {
+  const props = (r.pricing.proposals ?? []).filter((p) => !p.archived);
+  if (props.length < 2) return 'There is only one pricing draft on this lead, so there is nothing to compare yet. Add another draft (for example repair vs replace) to compare.';
+  const rows = props.map((p) => {
+    const value = p.lines.reduce((n, l) => n + l.qty * l.sell, 0);
+    const cost = p.lines.reduce((n, l) => n + l.qty * l.cost, 0);
+    return `| ${p.name}${p.id === r.pricing.activeId ? ' (active)' : ''} | ${aed(value)} | ${cost ? pc((value - cost) / cost) : 'n/a'} | ${p.lines.length} |`;
   });
-  const high = contracts.filter((c) => c.risk === 'high').length;
-  const medium = contracts.filter((c) => c.risk === 'medium').length;
-  const summary = high || medium
-    ? `${high ? `${plural(high, 'contract')} at high risk` : ''}${high && medium ? ' and ' : ''}${medium ? `${plural(medium, 'contract')} to watch` : ''}. Act on the high ones before the next PO arrives.`
-    : 'Every variation budget covers the quotes in the pipeline.';
-  return ok({ summary, contracts });
+  return `| Draft | Price before VAT | Margin | Lines |\n|---|---|---|---|\n${rows.join('\n')}`;
+}
+
+function missedCosts(r: LeadRecord) {
+  const has = (re: RegExp) => r.pricing.lines.some((l) => re.test(l.name));
+  const t = `${r.title} ${r.survey.notes}`;
+  const out: string[] = [];
+  if (!has(/supervision/i)) out.push('**Supervision:** no supervision hours are priced.');
+  if (/height|roof|ceiling|façade|facade|scaffold/i.test(t) && !has(/scaffold|crane/i)) out.push('**Access equipment:** the work is at height but no scaffold or lift is priced.');
+  if (/replace|remove|old/i.test(t) && !has(/removal|disposal/i)) out.push('**Removal and disposal** of the old items.');
+  if (/unit|ac|ahu|chiller|motor|valve|pump/i.test(t) && !has(/test and commission/i)) out.push('**Test and commission** after the work.');
+  if (/night|out of hours|weekend/i.test(r.survey.notes)) out.push('**Out-of-hours uplift:** the survey mentions night or weekend work, and the item rates are normal hours.');
+  if (/permit|noc|civil defen/i.test(r.survey.notes)) out.push('**Permit fees** or authority inspections.');
+  return out.length ? `Costs that may be missing:\n\n${out.map((x) => `- ${x}`).join('\n')}` : 'Nothing obvious is missing from the pricing for this kind of job.';
+}
+
+function email(r: LeadRecord, kind: 'update' | 'po' | 'finance') {
+  const to = who(r.requestedBy);
+  if (kind === 'finance') {
+    return `**Handover to Finance: ${r.ref}${r.leadId ? ` · ${r.leadId}` : ''}**\n\n- Client: ${r.client}, ${r.site}\n- Work: ${r.title}\n- Contract: ${r.contract ? `${r.contract.name} (${r.contract.code})` : 'not matched'}\n- Quote: ${r.quote.number ?? 'not generated'} · ${aed(r.calculated.valueAED)} before VAT\n- Client PO: ${r.po.number ?? 'not received yet'}${r.po.value ? ` · ${aed(r.po.value)}` : ''}\n- Variation budget: ${r.budget.exists ? (r.budget.covered ? `covered (${aed(r.budget.available)} available)` : `short by ${aed(r.budget.short)}`) : 'no job code yet'}\n\nPlease ${r.budget.covered ? 'open the job code' : r.budget.exists ? 'top up the variation budget and open the job code' : 'set up the variation job code'} so the work can start.`;
+  }
+  const subject = kind === 'po' ? `Purchase order for ${r.quote.number ?? 'our quotation'} – ${r.title}` : `Update on ${r.title} – ${r.site}`;
+  const body = kind === 'po'
+    ? `We sent quotation ${r.quote.number ?? ''} for ${r.title} at ${r.site}, at ${aed(r.calculated.valueAED)} before VAT${quoteEnds(r) ? `, valid until ${day(quoteEnds(r)!.toISOString())}` : ''}.\n\nCould you let us know when we can expect the purchase order, so we can book the team?`
+    : `A quick update on ${r.title} at ${r.site}${r.location ? `, ${r.location}` : ''}. The request is now at the **${r.stage}** stage${r.survey.completed ? ', and the site survey is complete' : ''}${r.quote.number ? `. Our quotation is ${r.quote.number}` : ''}.\n\nNext, ${r.nextAction.title.charAt(0).toLowerCase()}${r.nextAction.title.slice(1)}. We will keep you posted.`;
+  return `**Subject:** ${subject}\n\nDear ${to},\n\n${body}\n\nKind regards,  \n${r.supervisor}  \nAGFS`;
+}
+
+export function leadChat(d: z.infer<typeof leadChatSchema>): AiResult<string> {
+  let r: LeadRecord;
+  try { r = JSON.parse(d.context) as LeadRecord; } catch { return { ok: false, error: 'Varia could not read this lead.' }; }
+  const q = d.messages[d.messages.length - 1].content.toLowerCase();
+  if (d.photos?.length) {
+    // Without AI the photos are not looked at: give the usual checks for this job, numbered against the photos.
+    const tips = suggestFromPhotos({ title: r.title, description: r.description, location: r.location }, d.photos.length);
+    return ok(`Without AI I can't look at the ${d.photos.length} photo${d.photos.length === 1 ? '' : 's'}. Check ${d.photos.length === 1 ? 'it' : 'them'} for these points, then write what you see in the survey findings:\n\n` +
+      tips.map((t) => `- **${t.section}:** ${t.text}${t.photos.length ? ` _(photo ${t.photos.join(', ')})_` : ''}${t.ask ? ` ${t.ask}` : ''}`).join('\n') +
+      '\n\nUse **Save to site survey** to add the photos to this lead.');
+  }
+  const reply =
+    /handover|finance/.test(q) ? email(r, 'finance')
+    : /request for the po|\bpo\b.*(draft|email|request)|chase/.test(q) ? email(r, 'po')
+    : /update|message|email|draft a client/.test(q) ? email(r, 'update')
+    : /checklist/.test(q) ? checklist(r)
+    : /missing.*survey|survey.*missing|gaps?/.test(q) ? (r.surveyGaps.length ? `The survey says nothing yet about:\n\n${r.surveyGaps.map((g) => `- **${g.section}:** ${g.ask}`).join('\n')}` : 'Every topic Pricing needs has details in the survey.')
+    : /access|safety|risk/.test(q) ? (() => {
+        const found = sentencesAbout(r.survey.notes, /access|lift|ladder|crane|road|height|harness|isolat|permit|night|safety/i);
+        return `${found.length ? `From the survey:\n\n${found.map((x) => `- ${x}`).join('\n')}` : 'The survey says nothing about access or safety yet.'}${r.costDrivers.length ? `\n\nTo plan for:\n\n${r.costDrivers.map((c) => `- **${c.label}:** ${c.hint}`).join('\n')}` : ''}`;
+      })()
+    : /compare|proposal|draft|option/.test(q) ? compare(r)
+    : /missed|missing cost|forgot/.test(q) ? missedCosts(r)
+    : /pric|margin|cost/.test(q) ? pricingReview(r)
+    : /delay|risk|block/.test(q) ? delays(r)
+    : /next|do now|should i/.test(q) ? `**${r.nextAction.title}.** ${r.nextAction.reason}`
+    : /recap|summar|status|overview/.test(q) ? recap(r)
+    : `Without AI I can answer set questions about this lead: a recap, the next step, what could delay it, survey gaps, a survey checklist, a pricing review, missing costs, a draft comparison, or drafts for a client update, a PO request and a Finance handover.\n\n${recap(r)}`;
+  return ok(reply);
+}
+
+// ── Varia Comms: message drafts ───────────────────────────────────────
+// English templates. Only the facts the user kept as chips go in.
+
+export function draftMessage(d: z.infer<typeof commsSchema>): AiResult<CommsDraft> {
+  let r: LeadRecord;
+  try { r = JSON.parse(d.context) as LeadRecord; } catch { return { ok: false, error: 'Varia could not read this lead.' }; }
+  const fact = (key: string) => d.facts.find((f) => f.key === key)?.value;
+  const wa = d.channel === 'whatsapp';
+  const contact = fact('contact');
+  const site = fact('site');
+  const quote = fact('quote');
+  const stage = fact('stage');
+  const po = fact('po');
+  const next = fact('next');
+  const ends = quoteEnds(r);
+  const value = aed(r.calculated.valueAED);
+  const extra = d.extra.map((x) => x.trim().replace(/\.?$/, '.'));
+  const sign = `${r.supervisor} — AGFS`;
+
+  if (d.purpose === 'finance') {
+    const rows = [`Request: ${r.ref}`, `Work: ${r.title}`, site && `Site: ${site}`, quote && `Quote: ${quote}`, po && `Client PO: ${po}`,
+      `Variation budget: ${r.budget.exists ? (r.budget.covered ? `covered, ${aed(r.budget.available)} available` : `short by ${aed(r.budget.short)}`) : 'no job code yet'}`];
+    const ask = r.budget.covered ? 'Please open the job code so the work can start.' : r.budget.exists ? 'Please top up the budget and open the job code.' : 'Please set up the variation job code.';
+    const body = `${wa ? 'Hi Finance team,' : 'Dear Finance team,'}\n\n${rows.filter(Boolean).map((x) => `• ${x}`).join('\n')}\n\n${[ask, ...extra].join(' ')}\n\nThanks,\n${sign}`;
+    return ok({ subject: wa ? null : `Handover to Finance: ${r.ref} – ${r.title}`, body });
+  }
+
+  const name = contact ?? 'there';
+  const hello = wa ? `Hi ${name},` : `Dear ${name},`;
+  let main: string;
+  let subject: string;
+  if (d.purpose === 'po') {
+    main = `We sent ${quote ? `quotation ${quote.split(' · ')[0]}` : 'our quotation'} for ${r.title}${site ? ` at ${site}` : ''}, at ${value} before VAT${ends ? `, valid until ${day(ends.toISOString())}` : ''}. Could you let us know when we can expect the purchase order, so we can book the team?`;
+    subject = `Purchase order for ${quote?.split(' · ')[0] ?? 'our quotation'} – ${r.title}`;
+  } else {
+    main = `A quick update on ${r.title}${site ? ` at ${site}` : ''}.${stage ? ` It is now at the ${stage} stage` : ''}${r.survey.completed ? ', and the site survey is complete' : ''}${quote ? `. Our quotation is ${quote.split(' · ')[0]}` : ''}.${po ? ` Thank you for PO ${po}.` : ''}\n\n${next ? `Next: ${next.charAt(0).toLowerCase()}${next.slice(1)}. ` : ''}We will keep you posted.`;
+    subject = `Update on ${r.title}${site ? ` – ${site}` : ''}`;
+  }
+  if (wa) main = main.replace(/\n\n/g, '\n');
+  const body = [hello, '', main, ...(extra.length ? ['', extra.join(' ')] : []), '', wa ? 'Thanks,' : 'Kind regards,', sign].join('\n');
+  return ok({ subject: wa ? null : subject, body });
+}
+
+// ── Dashboard: Varia on one Due today item ───────────────────────────────────
+
+const FLOOR = 0.15;
+const first = (name: string) => name.split(/\s+/)[0];
+
+export function taskHelp(d: z.infer<typeof taskHelpSchema>): AiResult<TaskHelp> {
+  let r: LeadRecord;
+  try { r = JSON.parse(d.context) as LeadRecord; } catch { return { ok: false, error: 'Varia could not read this lead.' }; }
+  const value = aed(r.calculated.valueAED);
+  const margin = pc(r.calculated.marginOnCost);
+  const job = `${r.title} at ${r.site}`;
+  const sign = `Thanks,\n${r.supervisor}`;
+
+  if (d.kind === 'quote-sla') {
+    const steps: string[] = [];
+    if (!r.survey.completed) steps.push(r.survey.booked ? `Finish the site survey booked for ${day(r.survey.booked)}.` : 'Book and finish the site survey.');
+    r.surveyGaps.slice(0, 2).forEach((g) => steps.push(`Survey gap, ${g.section.toLowerCase()}: ${g.ask}`));
+    if (!r.pricing.lines.length) steps.push('Price the work: the draft has no items yet. Suggested items can fill it from the survey.');
+    else if (r.calculated.marginOnCost < FLOOR) steps.push(`Margin is ${margin}, under the 15% floor: raise prices or give a reason.`);
+    if (r.pricing.lines.length && !r.quote.number) steps.push('Submit a draft as the quotation.');
+    Object.values(r.approvals).filter((a) => a.status === 'Pending').forEach((a) => steps.push(`Waiting for ${a.approver} to approve.`));
+    if (r.quote.number && !steps.length) steps.push(`Send quote ${r.quote.number} to the client.`);
+    return ok({ summary: `The quote for ${job} is ${d.due}. ${steps.length ? `${plural(steps.length, 'step')} left before it can go out.` : 'Nothing is blocking it.'}`, steps, draft: null });
+  }
+
+  if (d.kind === 'quote') {
+    // Requests raised by our own supervisor go to the client's team instead
+    const raisedByUs = who(r.requestedBy) === r.supervisor;
+    const name = raisedByUs ? `${r.client} team` : who(r.requestedBy);
+    const ends = quoteEnds(r);
+    return ok({
+      summary: `Quote ${r.quote.number ?? ''} for ${value} expired${ends ? ` on ${day(ends.toISOString())}` : ''} with no PO.`.replace('  ', ' '),
+      steps: ['Ask the client if the work is still needed.', 'If yes, submit a draft as a new quotation; if not, close the lead.'],
+      draft: {
+        channel: 'Outlook', to: name, subject: `${r.title}: is the work still needed?`,
+        body: `Dear ${raisedByUs ? name : first(name)},\n\nOur quotation ${r.quote.number ?? ''} for ${job} (${value} before VAT) has now passed its validity without a purchase order.\n\nIs the work still needed? If so, we will send an updated quotation straight away. If not, we will close the request on our side.\n\nKind regards,\n${r.supervisor}\nAGFS`.replace('  ', ' '),
+      },
+    });
+  }
+
+  if (d.kind === 'g1' || d.kind === 'g2') {
+    const a = r.approvals[d.kind];
+    const approver = a?.approver ? who(a.approver) : (d.kind === 'g1' ? 'the site manager' : 'Commercial');
+    return ok({
+      summary: `${approver} has not approved quote ${r.quote.number ?? ''} yet; it is ${d.due}.`.replace('  ', ' '),
+      steps: r.calculated.marginOnCost < FLOOR ? [`Margin is ${margin}, under the 15% floor: the reason given will be checked.`] : [],
+      draft: {
+        channel: 'Teams', to: approver, subject: null,
+        body: `Hi ${first(approver)}, could you approve quote ${r.quote.number ?? ''} for ${job}? It is ${value} before VAT at a ${margin} margin${r.survey.completed ? ', and the site survey is complete' : ''}. The approval is ${d.due}. ${sign}`.replace('  ', ' '),
+      },
+    });
+  }
+
+  if (d.kind === 'po-mismatch') {
+    return ok({
+      summary: `Client PO ${r.po.number ?? ''} (${aed(r.po.value ?? 0)}) does not match quote ${r.quote.number ?? ''} (${value}).`,
+      steps: ['Agree a revised PO or a revised quote with the client before the job code is opened.'],
+      draft: { channel: 'Teams', to: 'Commercial', subject: null, body: `Hi team, PO ${r.po.number ?? ''} for ${job} is ${aed(r.po.value ?? 0)} but quote ${r.quote.number ?? ''} is ${value}. Can you agree a revised PO or quote with the client? ${sign}` },
+    });
+  }
+
+  return ok({
+    summary: `The job code check for ${job} is ${d.due}.`,
+    steps: ['Confirm the client PO and open the variation job code.'],
+    draft: { channel: 'Teams', to: 'Finance', subject: null, body: `Hi Finance, PO ${r.po.number ?? ''} is in for ${job} (${value} before VAT, quote ${r.quote.number ?? ''}). Please open the variation job code so the work can start. ${sign}` },
+  });
 }

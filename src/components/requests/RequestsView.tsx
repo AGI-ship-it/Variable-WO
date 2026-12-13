@@ -30,25 +30,27 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { ArrowDownWideNarrow, ChevronLeft, ChevronRight, Copy, FileSpreadsheet, ListFilter, Pin, PinOff, Plus, Search, SquareArrowOutUpRight, Trash2, Upload, X } from 'lucide-react';
+import { ArrowDownWideNarrow, ChevronLeft, ChevronRight, Copy, FileSpreadsheet, ListFilter, Pin, PinOff, Plus, Search, SquareArrowOutUpRight, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { exportCsv } from '../../lib/csv';
 import { formatAED, formatAEDCompact, formatDate } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
 import { reminders, requestValue, slaState, stageIndex } from '../../lib/vr';
+import { avatarBg, clientInitials } from '../../lib/avatar';
 import { useCrm } from '../../state/CrmContext';
 import type { VRChannel, VRRequestType, VRStage, VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
 import { Chip, Mono, PageHeader, Pills, SlaChip, useListTableStyles } from '../ui';
+import { ds } from '../../design/colors';
 
 export type RequestGroup = 'all' | 'triage' | 'approval' | 'po';
 
 const GROUPS: Record<RequestGroup, { label: string; stages: VRStage[] }> = {
   all: { label: 'All', stages: [] },
-  triage: { label: 'New', stages: ['New', 'Site survey'] },
+  triage: { label: 'New', stages: ['New', 'Survey & Qualify'] },
   approval: { label: 'Pricing & approval', stages: ['Pricing & Quotation'] },
-  po: { label: 'PO & job code', stages: ['PO & job code'] },
+  po: { label: 'PO & Job Code', stages: ['PO & Job Code'] },
 };
 
 type SortKey = 'urgency' | 'newest' | 'oldest' | 'value';
@@ -58,14 +60,11 @@ const PAGE_SIZE = 25;
 
 /** Soft stage pills, like the Dynamics status reasons. */
 const STAGE_PILL: Record<VRStage, { bg: string; fg: string }> = {
-  New: { bg: '#EEF0F3', fg: '#1B2433' },
-  'Site survey': { bg: '#EAF4FB', fg: '#0F5A8C' },
-  'Pricing & Quotation': { bg: '#F1F7EC', fg: '#4D7A2E' },
-  'PO & job code': { bg: '#FBF3E6', fg: '#8A5A00' },
+  New: { bg: ds.magenta50, fg: ds.neutral1000 },
+  'Survey & Qualify': { bg: ds.magenta50, fg: ds.teal800 },
+  'Pricing & Quotation': { bg: ds.neutral300, fg: ds.green800 },
+  'PO & Job Code': { bg: ds.orange50, fg: ds.orange800 },
 };
-const AVATAR_BG = ['#8B7CF6', '#6E8EEA', '#D9944F', '#D46A6A', '#5FAE8C', '#4EA6A1', '#B77FD6'];
-const avatarBg = (seed: string) => AVATAR_BG[[...seed].reduce((n, c) => n + c.charCodeAt(0), 0) % AVATAR_BG.length];
-const initials = (name: string) => name.replace(/[^A-Za-z\s]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 
 const useStyles = makeStyles({
   // Full-width list: runs to the edges of the page like a D365 grid, header row on a light grey band.
@@ -77,10 +76,10 @@ const useStyles = makeStyles({
   },
   bleed: {
     overflowX: 'visible',
-    '& thead th': { position: 'sticky', top: 'var(--lead-head-top, 0px)', zIndex: 2, backgroundColor: '#FAFAFA', boxShadow: `inset 0 -1px 0 #EAEAEA` },
+    '& thead th': { position: 'sticky', top: 'var(--lead-head-top, 0px)', zIndex: 2, backgroundColor: ds.neutral200, boxShadow: `inset 0 -1px 0 ${ds.neutral300}` },
     marginLeft: `calc(-1 * ${tokens.spacingHorizontalXXL})`, marginRight: `calc(-1 * ${tokens.spacingHorizontalXXL})`,
     borderRadius: 0, borderLeft: 'none', borderRight: 'none',
-    '& thead tr': { backgroundColor: '#FAFAFA' },
+    '& thead tr': { backgroundColor: ds.neutral200 },
     '& th:first-child, & td:first-child': { paddingLeft: tokens.spacingHorizontalXXL },
     '& th:last-child, & td:last-child': { paddingRight: tokens.spacingHorizontalXXL },
     '& > div:last-child': { paddingLeft: tokens.spacingHorizontalXXL, paddingRight: tokens.spacingHorizontalXXL },
@@ -97,36 +96,36 @@ const useStyles = makeStyles({
   scopeText: { fontWeight: tokens.fontWeightRegular, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   clientCell: { display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 },
   row: { height: '46px', fontSize: '13px', '& td': { fontSize: '13px' }, ':hover .copy-btn': { opacity: 1 } },
-  th: { backgroundColor: '#FAFAFA', fontSize: '12px', letterSpacing: '0.08em', color: '#616161' },
+  th: { backgroundColor: ds.neutral200, fontSize: '12px', letterSpacing: '0.08em', color: ds.neutral600 },
   toolBtn: {
-    height: '32px', minWidth: '32px', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: '#242424',
-    border: '1px solid #E0E0E0', backgroundColor: '#FFFFFF', '& .fui-Button__icon': { marginRight: '6px', color: '#424242', fontSize: '14px' },
-    ':hover': { border: '1px solid #C8C8C8', backgroundColor: '#FAFAFA' },
+    height: '32px', minWidth: '32px', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: ds.neutral1000,
+    border: `1px solid ${ds.neutral400}`, backgroundColor: ds.white, '& .fui-Button__icon': { marginRight: '6px', color: ds.neutral800, fontSize: '14px' },
+    ':hover': { border: `1px solid ${ds.neutral400}`, backgroundColor: ds.neutral200 },
   },
   iconBtn: { padding: 0, width: '32px', borderRadius: '50%', '& .fui-Button__icon': { marginRight: 0 } },
   newBtn: {
-    backgroundColor: '#1B2433', color: '#FFFFFF', border: 'none', fontWeight: tokens.fontWeightRegular, padding: '0 14px', boxShadow: '0 1px 2px rgba(27,36,51,0.2)',
-    '& .fui-Button__icon': { color: '#FFFFFF', marginRight: '6px' },
-    ':hover': { backgroundColor: '#2B3647', color: '#FFFFFF' }, ':hover:active': { backgroundColor: '#111827', color: '#FFFFFF' },
+    backgroundColor: ds.purple800, color: ds.white, border: 'none', fontWeight: tokens.fontWeightRegular, padding: '0 14px', boxShadow: '0 1px 2px rgba(24,24,27,0.2)',
+    '& .fui-Button__icon': { color: ds.white, marginRight: '6px' },
+    ':hover': { backgroundColor: ds.purple1000, color: ds.white }, ':hover:active': { backgroundColor: ds.purple1000, color: ds.white },
   },
   lead: { display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 },
-  avatar: { width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontSize: '11px', fontWeight: 600 },
-  danger: { color: '#C4314B', ':hover': { color: '#A4262C' }, '& svg': { color: '#C4314B' } },
-  dangerBtn: { backgroundColor: '#C4314B', color: '#FFFFFF', border: 'none', ':hover': { backgroundColor: '#A4262C', color: '#FFFFFF' }, ':hover:active': { backgroundColor: '#8E1F25', color: '#FFFFFF' } },
-  pinMark: { flexShrink: 0, color: '#8A8A8A', transform: 'rotate(30deg)' },
-  clientName: { minWidth: 0, color: '#424242', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  leadName: { minWidth: 0, fontSize: '13px', fontWeight: 600, color: '#1B1B1B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  avatar: { width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: ds.white, fontSize: '11px', fontWeight: 600 },
+  danger: { color: ds.magenta600, ':hover': { color: ds.magenta600 }, '& svg': { color: ds.magenta600 } },
+  dangerBtn: { backgroundColor: ds.magenta600, color: ds.white, border: 'none', ':hover': { backgroundColor: ds.magenta600, color: ds.white }, ':hover:active': { backgroundColor: ds.magenta800, color: ds.white } },
+  pinMark: { flexShrink: 0, color: ds.neutral600, transform: 'rotate(30deg)' },
+  clientName: { minWidth: 0, color: ds.neutral800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  leadName: { minWidth: 0, fontSize: '13px', fontWeight: 600, color: ds.neutral1000, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   idCell: { display: 'inline-flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap', '& .copy-btn': { opacity: 0 } },
-  copy: { minWidth: '24px', color: '#616161' },
-  source: { display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0, color: '#242424' },
-  srcTile: { width: '18px', height: '18px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontSize: '10px', fontWeight: 700 },
-  cellText: { color: '#242424' },
+  copy: { minWidth: '24px', color: ds.neutral600 },
+  source: { display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0, color: ds.neutral1000 },
+  srcTile: { width: '18px', height: '18px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: ds.white, fontSize: '10px', fontWeight: 700 },
+  cellText: { color: ds.neutral1000 },
   stage: { display: 'inline-block', padding: '3px 10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' },
   openBtn: {
     display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 8px', border: 'none', borderRadius: '6px', backgroundColor: 'transparent', cursor: 'pointer',
-    font: 'inherit', fontSize: '13px', color: '#424242', ':hover': { backgroundColor: '#EEF0F3', color: '#1B2433' },
+    font: 'inherit', fontSize: '13px', color: ds.neutral800, ':hover': { backgroundColor: ds.magenta50, color: ds.neutral1000 },
   },
-  leadId: { fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: '#424242', whiteSpace: 'nowrap', letterSpacing: 0 },
+  leadId: { fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: ds.neutral800, whiteSpace: 'nowrap', letterSpacing: 0 },
 });
 
 interface Props {
@@ -221,7 +220,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
       Quote: r.quote.number ?? '', PO: r.po.number ?? '', 'Work Order': r.workOrder.number ?? '', Invoice: r.invoice.number ?? '',
       'Created On': r.createdOn.slice(0, 10),
     })));
-    notify('Exported to Excel', `${src.length} requests saved as CSV.`, { media: <FileSpreadsheet style={{ color: '#107C41' }} /> });
+    notify('Exported to Excel', `${src.length} requests saved as CSV.`, { media: <FileSpreadsheet style={{ color: ds.green800 }} /> });
   };
 
   // Height of the sticky top block, so the column header can stick right under it.
@@ -239,8 +238,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
     <>
       <div ref={topRef} className={s.stickyTop}>
       <CommandBar onBack={onBack} shareLabel="Active leads">
-        <ToolbarButton icon={<Plus />} onClick={onNew}>New lead</ToolbarButton>
-        <ToolbarButton icon={<Upload />} onClick={() => notify('Import leads', 'Simulated: upload an Excel sheet of leads.', { intent: 'info' })}>Import</ToolbarButton>
+        <ToolbarButton appearance="primary" icon={<Plus />} onClick={onNew}>New lead</ToolbarButton>
         <ToolbarButton icon={<FileSpreadsheet />} onClick={doExport}>{selected.size ? `Export (${selected.size})` : 'Export to Excel'}</ToolbarButton>
         {selected.size > 0 && (
           <>
@@ -317,7 +315,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
                 <Subtitle2 className={s.filterSection}>Site supervisor</Subtitle2>
                 {SITE_SUPERVISORS.map((p) => <Checkbox key={p.name} label={p.name} checked={supervisors.has(p.name)} onChange={() => setSupervisors((x) => toggle(x, p.name))} />)}
                 <Subtitle2 className={s.filterSection}>SLA</Subtitle2>
-                <Checkbox label="Breached or escalated only" checked={breachedOnly} onChange={() => setBreachedOnly((v) => !v)} />
+                <Checkbox label="Breached only" checked={breachedOnly} onChange={() => setBreachedOnly((v) => !v)} />
                 <Button className={s.filterSection} size="small" disabled={!filterCount} onClick={() => { setChannels(new Set()); setTypes(new Set()); setSupervisors(new Set()); setBreachedOnly(false); }}>
                   Clear filters
                 </Button>
@@ -383,7 +381,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
                   </TableCell>
                   <TableCell>
                     <span className={s.lead} title={r.client}>
-                      <span className={s.avatar} style={{ background: avatarBg(r.client) }}>{initials(r.client)}</span>
+                      <span className={s.avatar} style={{ background: avatarBg(r.client) }}>{clientInitials(r.client)}</span>
                       <span className={s.clientName}>{r.client}</span>
                     </span>
                   </TableCell>
@@ -402,7 +400,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
                   </TableCell>
                   <TableCell>
                     <span className={s.source}>
-                      <span className={s.srcTile} style={r.channel === 'Site app' ? { backgroundColor: '#2E7D4F' } : { backgroundColor: '#1B2433' }}>{r.channel === 'Site app' ? 'S' : 'C'}</span>
+                      <span className={s.srcTile} style={r.channel === 'Site app' ? { backgroundColor: ds.neutral800 } : { backgroundColor: ds.neutral1000 }}>{r.channel === 'Site app' ? 'S' : 'C'}</span>
                       <span className={s.oneLine}>{r.channel === 'Site app' ? 'Site app' : 'Client form'}</span>
                     </span>
                   </TableCell>

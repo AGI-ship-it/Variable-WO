@@ -1,21 +1,21 @@
 /**
- * The Copilot functions the screens call. Each one posts to /api/copilot, which runs on
+ * The Varia functions the screens call. Each one posts to /api/copilot, which runs on
  * Claude: a Vercel function in production (api/copilot.ts), the Vite dev server locally
  * (vite.config.ts). When no Claude API key is set up, or the API cannot be reached, the
  * answer comes from simple rules instead (copilotRules.ts), with the same shapes.
  */
 import type { z } from 'zod';
 import type {
-  AiResult, BudgetWarning, MarginAdvice, PhotoReading, PoChance, PoReading, PriceSuggestion, SurveyAnswer, VoiceNote,
-  budgetSchema, marginSchema, photoReadSchema, poChanceSchema, poReadSchema, priceLinesSchema, surveyAskSchema, voiceSchema,
+  AiResult, CommsDraft, TaskHelp, MarginAdvice, PhotoReading, PoChance, PoReading, PriceSuggestion, SurveyAnswer, VoiceNote,
+  commsSchema, taskHelpSchema, leadChatSchema, marginSchema, photoReadSchema, poChanceSchema, poReadSchema, priceLinesSchema, surveyAskSchema, voiceSchema,
 } from './copilot.types';
 import * as rules from './copilotRules';
 
-/** Whether the last Copilot answer came from Claude or from the rules; the panel note says which. */
+/** Whether the last Varia answer came from Claude or from the rules; the panel note says which. */
 let mode: 'ai' | 'rules' = 'ai';
 export const copilotMode = () => mode;
 
-/** How long the rule-based Copilot "thinks" before answering, so the loading state is visible. */
+/** How long the rule-based Varia "thinks" before answering, so the loading state is visible. */
 const RULES_DELAY_MS = 1400;
 
 function remote<S extends z.ZodTypeAny, O>(fn: string, fallback: (d: z.infer<S>) => AiResult<O>) {
@@ -43,4 +43,6 @@ export const suggestPriceLines = remote<typeof priceLinesSchema, PriceSuggestion
 export const readClientPo = remote<typeof poReadSchema, PoReading>('readClientPo', rules.readPo);
 export const estimatePoChance = remote<typeof poChanceSchema, PoChance>('estimatePoChance', rules.poChance);
 export const adviseOnMargin = remote<typeof marginSchema, MarginAdvice>('adviseOnMargin', rules.marginAdvice);
-export const warnOnBudgets = remote<typeof budgetSchema, BudgetWarning>('warnOnBudgets', rules.budgetWarning);
+export const askLeadCopilot = remote<typeof leadChatSchema, string>('askLeadCopilot', rules.leadChat);
+export const draftLeadMessage = remote<typeof commsSchema, CommsDraft>('draftLeadMessage', rules.draftMessage);
+export const helpWithTask = remote<typeof taskHelpSchema, TaskHelp>('helpWithTask', rules.taskHelp);

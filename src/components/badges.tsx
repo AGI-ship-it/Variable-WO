@@ -8,14 +8,15 @@ import {
 } from 'lucide-react';
 import type { ReactElement } from 'react';
 import type { ActivityType, ContactStatus, DealStage } from '../types/crm';
+import { ds } from '../design/colors';
 
 /** Brand-adjacent accent per M365 surface. */
 export const ACTIVITY_META: Record<ActivityType, { label: string; color: string; icon: ReactElement }> = {
-  'Outlook Email': { label: 'Outlook', color: '#0F6CBD', icon: <Mail /> },
-  'Teams Call': { label: 'Teams call', color: '#5B5FC7', icon: <PhoneCall /> },
-  'Teams Message': { label: 'Teams', color: '#5B5FC7', icon: <MessagesSquare /> },
-  'SharePoint Doc': { label: 'SharePoint', color: '#038387', icon: <FileText /> },
-  Note: { label: 'Note', color: '#616161', icon: <StickyNote /> },
+  'Outlook Email': { label: 'Outlook', color: ds.teal600, icon: <Mail /> },
+  'Teams Call': { label: 'Teams call', color: ds.purple600, icon: <PhoneCall /> },
+  'Teams Message': { label: 'Teams', color: ds.purple600, icon: <MessagesSquare /> },
+  'SharePoint Doc': { label: 'SharePoint', color: ds.teal800, icon: <FileText /> },
+  Note: { label: 'Note', color: ds.neutral600, icon: <StickyNote /> },
 };
 
 const useStyles = makeStyles({
@@ -68,11 +69,11 @@ export function StageBadge({ stage }: { stage: DealStage }) {
 }
 
 export const STAGE_ACCENT: Record<DealStage, string> = {
-  'New Lead': '#8a8886',
-  Qualified: '#0F6CBD',
-  'Proposal Sent': '#C19C00',
-  Negotiation: '#CA5010',
-  'Closed Won': '#107C10',
+  'New Lead': ds.neutral600,
+  Qualified: ds.teal600,
+  'Proposal Sent': ds.orange600,
+  Negotiation: ds.orange600,
+  'Closed Won': ds.green800,
 };
 
 export function ContactStatusBadge({ status }: { status: ContactStatus }) {

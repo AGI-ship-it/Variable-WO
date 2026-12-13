@@ -25,8 +25,9 @@ import { formatRelative } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
 import type { Activity } from '../../types/crm';
 import { ActivityIcon } from '../badges';
+import { ds } from '../../design/colors';
 
-export const NAVY = '#0f1c36';
+export const NAVY = ds.teal1000;
 
 
 export interface SearchHit {
@@ -46,8 +47,8 @@ const useStyles = makeStyles({
     height: '52px',
     flexShrink: 0,
     padding: `0 ${tokens.spacingHorizontalM}`,
-    backgroundColor: NAVY,
-    backgroundImage: 'linear-gradient(90deg, #111723 0%, #1B2433 100%)',
+    backgroundColor: ds.purple800, // Purple 800 (design system)
+    backgroundImage: 'none',
     color: '#fff',
   },
   btn: {
@@ -94,17 +95,10 @@ const useStyles = makeStyles({
   hitText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   muted: { color: tokens.colorNeutralForeground3 },
   right: { display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto' },
-  lang: { display: 'flex', alignItems: 'center', gap: '10px', margin: '0 10px 0 20px', '@media (max-width: 1100px)': { display: 'none' } },
-  langBtn: {
-    border: 'none', background: 'none', padding: '4px 0', cursor: 'pointer', font: 'inherit', fontSize: '15px', color: 'rgba(255,255,255,0.75)',
-    borderBottom: '2px solid transparent', ':hover': { color: '#fff' },
-  },
-  langOn: { color: '#fff', fontWeight: tokens.fontWeightSemibold, borderBottom: '2px solid #fff' },
-  langSep: { width: '1px', height: '18px', backgroundColor: 'rgba(255,255,255,0.3)' },
   me: {
     width: '34px', height: '34px', borderRadius: '50%', border: 'none', padding: 0, cursor: 'pointer', marginLeft: '4px',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#3A4456', color: '#fff', font: 'inherit', fontSize: '13px', fontWeight: tokens.fontWeightSemibold,
-    ':hover': { backgroundColor: '#4A5568' },
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.teal800, color: '#fff', font: 'inherit', fontSize: '13px', fontWeight: tokens.fontWeightSemibold,
+    ':hover': { backgroundColor: ds.teal800 },
   },
   hideNarrow: { '@media (max-width: 600px)': { display: 'none' } },
   bellWrap: { position: 'relative', display: 'inline-flex' },
@@ -146,7 +140,6 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
   const [q, setQ] = useState('');
   const [focused, setFocused] = useState(false);
   const [cursor, setCursor] = useState(0);
-  const [lang, setLang] = useState<'en' | 'ar'>('en');
   const hits = useMemo(() => (q.trim().length >= 2 ? search(q.trim()) : []), [q, search]);
   const unread = notifications.filter((a) => Date.now() - new Date(a.timestamp).getTime() < 24 * 3600_000).length;
 
@@ -182,12 +175,12 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
           <Text weight="semibold" block style={{ marginBottom: 8 }}>Microsoft 365 apps</Text>
           <div className={s.waffle}>
             {[
-              { name: 'Outlook', icon: <Mail />, color: '#0F6CBD' },
-              { name: 'Teams', icon: <MessagesSquare />, color: '#5B5FC7' },
-              { name: 'SharePoint', icon: <FolderOpen />, color: '#038387' },
-              { name: 'Excel', icon: <FileSpreadsheet />, color: '#107C41' },
+              { name: 'Outlook', icon: <Mail />, color: ds.teal600 },
+              { name: 'Teams', icon: <MessagesSquare />, color: ds.purple600 },
+              { name: 'SharePoint', icon: <FolderOpen />, color: ds.teal800 },
+              { name: 'Excel', icon: <FileSpreadsheet />, color: ds.green800 },
               { name: 'Sales CRM', icon: <Target />, color: NAVY },
-              { name: 'People', icon: <Users />, color: '#C239B3' },
+              { name: 'People', icon: <Users />, color: ds.magenta600 },
             ].map((a) => (
               <button key={a.name} className={s.waffleTile} onClick={() => notify(`Opening ${a.name}`, 'Simulated: this prototype stays on this page.', { intent: 'info' })}>
                 <span style={{ fontSize: 28, color: a.color, display: 'inline-flex' }}>{a.icon}</span>
@@ -257,13 +250,6 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
       </div>
 
       <div className={s.right}>
-        {/* Language */}
-        <span className={s.lang} role="group" aria-label="Language">
-          <button type="button" className={mergeClasses(s.langBtn, lang === 'en' && s.langOn)} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
-          <span className={s.langSep} aria-hidden />
-          <button type="button" lang="ar" className={mergeClasses(s.langBtn, lang === 'ar' && s.langOn)} aria-pressed={lang === 'ar'} onClick={() => { setLang('ar'); notify('العربية', 'Simulated: the Arabic layout is not part of this prototype.', { intent: 'info' }); }}>العربية</button>
-        </span>
-
         <Popover positioning="below-end">
           <PopoverTrigger disableButtonEnhancement>
             <span className={s.bellWrap}>

@@ -23,12 +23,12 @@ export function resizeImage(file: File, max = 960, quality = 0.72): Promise<stri
 }
 
 const SCENES = [
-  { label: 'Overview', sky: ['#9DB4C8', '#D7E1EA'], ground: '#8C8C84', accent: '#C9B79C' },
-  { label: 'Close-up', sky: ['#7F8C8D', '#BDC3C7'], ground: '#6B6B66', accent: '#B5651D' },
-  { label: 'Access route', sky: ['#A9C2D6', '#E4ECF2'], ground: '#9A958C', accent: '#5D6D7E' },
-  { label: 'Nameplate', sky: ['#5D6470', '#8E97A3'], ground: '#4A4F57', accent: '#D4D8DD' },
-  { label: 'Surrounding area', sky: ['#B4C7D6', '#EDF2F6'], ground: '#A39E93', accent: '#7A8B6F' },
-  { label: 'Measurements', sky: ['#8796A5', '#C5CED6'], ground: '#77736B', accent: '#E0B84C' },
+  { label: 'Overview', sky: ['#1DCEDA', '#8AEDF4'], ground: '#71717A', accent: '#FFAD41' },
+  { label: 'Close-up', sky: ['#71717A', '#D4D4D8'], ground: '#71717A', accent: '#FF9411' },
+  { label: 'Access route', sky: ['#1DCEDA', '#DFF8FA'], ground: '#71717A', accent: '#00829B' },
+  { label: 'Nameplate', sky: ['#71717A', '#71717A'], ground: '#3F3F46', accent: '#D4D4D8' },
+  { label: 'Surrounding area', sky: ['#1DCEDA', '#DFF8FA'], ground: '#71717A', accent: '#71717A' },
+  { label: 'Measurements', sky: ['#00829B', '#8AEDF4'], ground: '#71717A', accent: '#FF9411' },
 ];
 
 /** A stand-in "site photo" for the sample data: a simple drawn scene with a caption. */
@@ -41,8 +41,8 @@ export function placeholderPhoto(title: string, i: number, addedOn: string): Sur
 <rect x="0" y="${300 + (i % 3) * 12}" width="640" height="200" fill="${sc.ground}"/>
 <rect x="${60 + (i * 37) % 120}" y="120" width="${220 + (i * 23) % 80}" height="${190 - (i % 3) * 12}" fill="${sc.accent}" opacity="0.9"/>
 <rect x="${360 - (i * 19) % 60}" y="170" width="170" height="${140 - (i % 3) * 12}" fill="#FFFFFF" opacity="0.35"/>
-<rect x="${100 + (i * 37) % 120}" y="160" width="60" height="40" fill="#2B2B2B" opacity="0.25"/>
-<rect x="0" y="424" width="640" height="56" fill="#000000" opacity="0.45"/>
+<rect x="${100 + (i * 37) % 120}" y="160" width="60" height="40" fill="#18181B" opacity="0.25"/>
+<rect x="0" y="424" width="640" height="56" fill="#18181B" opacity="0.45"/>
 <text x="20" y="459" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#FFFFFF">${caption}</text>
 </svg>`;
   return { id: `ph-${i}`, name: `IMG_${String(4100 + i * 7).padStart(4, '0')}.jpg`, url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, addedOn };

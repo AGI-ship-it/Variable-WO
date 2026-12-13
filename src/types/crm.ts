@@ -94,14 +94,22 @@ export interface SharePointFile {
 /** The variable WO process: four steps, ending when the job code is active. */
 export const VR_STAGES = [
   'New',
-  'Site survey',
+  'Survey & Qualify',
   'Pricing & Quotation',
-  'PO & job code',
+  'PO & Job Code',
 ] as const;
 export type VRStage = (typeof VR_STAGES)[number];
 
 export type VRChannel = 'Client form' | 'Site app';
 export type VRRequestType = 'Full project' | 'Additional service';
+/** How fast the client needs a quote. */
+export const VR_PRIORITIES = [
+  { id: 'Urgent', hint: '24-hour quote SLA' },
+  { id: 'High', hint: '48-hour quote SLA' },
+  { id: 'Normal', hint: '3-day quote SLA' },
+  { id: 'Low', hint: '5-day quote SLA' },
+] as const;
+export type VRPriority = (typeof VR_PRIORITIES)[number]['id'];
 export type ApprovalStatus = 'Not requested' | 'Pending' | 'Queried' | 'Approved';
 
 export interface Approval {
@@ -132,10 +140,15 @@ export interface Proposal {
   note?: string;
   lines: PricingLine[];
   createdOn: string;
+  /** When its lines last changed */
+  updatedOn?: string;
   archived?: boolean;
 }
 
 /** One quote line, picked by item code from the D365 item master. */
+/** Where a line's price comes from, as on the AGFS estimate */
+export type LineSource = 'Item master' | 'Rate card' | 'Off rate card' | 'Framework hire';
+
 export interface PricingLine {
   id: string;
   cat: PriceCategory;
@@ -151,6 +164,10 @@ export interface PricingLine {
   cost: number;
   /** Unit selling price (AED) */
   sell: number;
+  /** Price source; older saved lines fall back to the item master entry */
+  source?: LineSource;
+  /** Short reference for the source, e.g. "AGFS rate card 2026 v2" */
+  sourceNote?: string;
 }
 
 /** A client contract with its variation job code in D365 Project Operations. */
@@ -167,6 +184,10 @@ export interface Contract {
   varBudget: number;
   varUsed: number;
   varExists: boolean;
+  /** Earlier variations, each on its own job code (…-V01 to -Vnn), closed and billed */
+  billed: { count: number; value: number };
+  /** Variation job codes issued so far (billed and active); the next PO opens the next one. Defaults to billed.count */
+  variations?: number;
 }
 
 export type G3Method = 'covered' | 'topup-difference' | 'topup-po' | 'created';
@@ -188,6 +209,8 @@ export interface VariableRequest {
   requestType: VRRequestType;
   requestedBy: string;
   neededBy?: string;
+  /** How fast the client needs a quote (Normal when not set) */
+  priority?: VRPriority;
   /** Owner: the site supervisor */
   supervisor: string;
   createdOn: string;
@@ -213,7 +236,8 @@ export interface VariableRequest {
   approvals: { g1: Approval; g2: Approval };
   quote: { number?: string; generatedOn?: string; sentOn?: string; validDays: number; reminderSentOn?: string };
   po: { type: 'single' | 'monthly'; number?: string; value?: number; receivedOn?: string; attached: boolean; mismatchRaised?: boolean };
-  jobCode: { checked: boolean; method?: G3Method; budgetAfter?: number; topUp?: number; checkedOn?: string };
+  /** code: the variation's own job code, created when the PO is attached, e.g. AGC-IFM-2024-V07 */
+  jobCode: { checked: boolean; code?: string; method?: G3Method; budgetAfter?: number; topUp?: number; checkedOn?: string };
   workOrder: { number?: string; createdOn?: string; progress: number; completedOn?: string; photos: number; clientSignOff: boolean; extraScopeRef?: string };
   invoice: { number?: string; raisedOn?: string; amount?: number; status: 'Not raised' | 'Raised' | 'Posted'; postedBy?: string };
   /** Follow-ups after completion until the invoice is raised: every 3 working days, escalating after 2 */

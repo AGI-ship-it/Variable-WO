@@ -1,5 +1,5 @@
 /**
- * Shapes shared by the Copilot server functions and the screens that call them.
+ * Shapes shared by the Varia server functions and the screens that call them.
  * Client-safe: no model calls here.
  */
 import { z } from 'zod';
@@ -94,16 +94,49 @@ export interface MarginAdvice {
   suggestion: string;
 }
 
-export const budgetSchema = z.object({
-  contracts: z.array(z.object({
-    code: text(40), name: text(200), end: text(20), exists: z.boolean(), budget: z.number(), used: z.number(),
-    awaitingPo: z.array(z.object({ ref: text(40), title: text(300), value: z.number(), daysLeft: z.number() })).max(20),
-    inPricing: z.array(z.object({ ref: text(40), title: text(300), value: z.number() })).max(20),
-  })).min(1).max(20),
+/** Dashboard Due today: Varia on one to-do */
+export const TASK_KINDS = ['quote-sla', 'quote', 'g1', 'g2', 'po-mismatch', 'g3'] as const;
+export const taskHelpSchema = z.object({
+  /** The lead record, as leadContext() builds it */
+  context: text(30_000),
+  kind: z.enum(TASK_KINDS),
+  task: text(200),
+  /** When the to-do is due, in words, e.g. "3 days overdue" */
+  due: text(60),
 });
-export interface BudgetWarning {
+export interface TaskDraft { channel: 'Outlook' | 'Teams'; to: string; subject: string | null; body: string }
+export interface TaskHelp {
+  /** One sentence: where this stands */
   summary: string;
-  contracts: { code: string; risk: 'high' | 'medium' | 'low'; why: string; action: string }[];
+  /** What stands in the way, in order; may be empty */
+  steps: string[];
+  /** A message ready to send, or null when the next step is in the record */
+  draft: TaskDraft | null;
 }
 
 export type AiResult<T> = { ok: true; data: T } | { ok: false; error: string };
+
+export const leadChatSchema = z.object({
+  context: text(30_000),
+  messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: text(12_000) })).min(1),
+  /** Site photos attached to the latest question, for Varia to look at */
+  photos: z.array(photo).max(6).optional(),
+}).refine((d) => d.messages.reduce((n, m) => n + m.content.length, 0) <= 100_000, 'This conversation is full. Clear it to start again.');
+export type LeadMessage = z.infer<typeof leadChatSchema>['messages'][number] & {
+  /** Photos attached to this question (shown in the chat; only the latest question's photos are sent) */
+  photos?: { name: string; url: string }[];
+};
+
+/** Varia Comms: one message draft for the lead, in the chosen channel. */
+export const COMMS_PURPOSES = ['update', 'po', 'finance'] as const;
+export const commsSchema = z.object({
+  context: text(30_000),
+  purpose: z.enum(COMMS_PURPOSES),
+  channel: z.enum(['email', 'whatsapp']),
+  /** Facts the user kept as chips: only these go into the message */
+  facts: z.array(z.object({ key: text(20), label: text(60), value: text(300) })).max(12),
+  /** Free-text context the user added */
+  extra: z.array(text(300)).max(8),
+});
+export type CommsInput = z.infer<typeof commsSchema>;
+export interface CommsDraft { subject: string | null; body: string }

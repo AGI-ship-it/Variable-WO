@@ -1,6 +1,8 @@
 import { Button, Caption1, CounterBadge, Text, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { ChevronDown, ChevronLeft, ChevronRight, Clock, Pin } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Clock, Pin, PinOff } from 'lucide-react';
 import { useState, type ReactElement } from 'react';
+import { avatarBg, clientInitials } from '../../lib/avatar';
+import { ds } from '../../design/colors';
 
 export interface NavEntry {
   key: string;
@@ -18,9 +20,11 @@ export interface NavLink {
   key: string;
   label: string;
   sub?: string;
+  /** For a lead: its client, so the badge matches the client avatar elsewhere */
+  client?: string;
 }
 
-const NAVY = '#1B2433';
+const NAVY = ds.neutral1000;
 
 const useStyles = makeStyles({
   root: {
@@ -54,12 +58,12 @@ const useStyles = makeStyles({
   brandClosed: { justifyContent: 'center', paddingLeft: 0, paddingRight: 0 },
   tile: {
     width: '30px', height: '30px', borderRadius: '8px', flexShrink: 0,
-    background: 'linear-gradient(135deg, #4A67D6 0%, #6E8EEA 100%)', color: '#fff',
+    background: `linear-gradient(135deg, ${ds.teal600} 0%, ${ds.teal400} 100%)`, color: '#fff',
     display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: tokens.fontWeightSemibold, fontSize: '13px',
   },
   brandText: { display: 'flex', flexDirection: 'column', minWidth: 0, gap: '1px' },
-  brandName: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '18px', color: '#1B1B1B' },
-  brandSub: { fontSize: '11px', lineHeight: '14px', letterSpacing: '0.04em', textTransform: 'uppercase', color: '#707070' },
+  brandName: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '18px', color: ds.neutral1000 },
+  brandSub: { fontSize: '11px', lineHeight: '14px', letterSpacing: '0.04em', textTransform: 'uppercase', color: ds.neutral600 },
   // Collapse control sits on the sidebar's right edge, level with the brand
   toggle: {
     position: 'absolute', top: '16px', right: '-13px', zIndex: 2,
@@ -69,7 +73,7 @@ const useStyles = makeStyles({
   scroll: { flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 10px 16px' },
   section: {
     textTransform: 'uppercase', letterSpacing: '0.08em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold,
-    color: '#616161', padding: '14px 10px 4px',
+    color: ds.neutral600, padding: '14px 10px 4px',
   },
   sectionRule: { height: '1px', backgroundColor: tokens.colorNeutralStroke2, margin: '8px 6px' },
   item: {
@@ -83,32 +87,39 @@ const useStyles = makeStyles({
     border: 'none',
     borderRadius: '6px',
     background: 'none',
-    color: '#242424',
+    color: ds.neutral1000,
     font: 'inherit',
     fontSize: '13px',
     textAlign: 'left',
     cursor: 'pointer',
-    ':hover': { backgroundColor: '#F3F4F6' },
+    ':hover': { backgroundColor: ds.neutral200 },
   },
   itemClosed: { justifyContent: 'center', padding: 0 },
   itemActive: {
-    backgroundColor: '#E8ECF2',
+    backgroundColor: ds.neutral300,
     color: NAVY,
     fontWeight: tokens.fontWeightSemibold,
-    ':hover': { backgroundColor: '#E1E6EE' },
+    ':hover': { backgroundColor: ds.neutral300 },
     '::before': { content: '""', position: 'absolute', left: '0', top: '0', bottom: '0', width: '3px', borderRadius: '6px 0 0 6px', backgroundColor: NAVY },
   },
   // Recent and Pinned read as quieter group headers
-  groupItem: { color: '#8A8A8A', fontWeight: tokens.fontWeightSemibold, ':hover': { color: '#616161' } },
+  groupItem: { color: ds.neutral600, fontWeight: tokens.fontWeightSemibold, ':hover': { color: ds.neutral600 } },
   icon: { display: 'inline-flex', flexShrink: 0, '& svg': { width: '16px', height: '16px' } },
   label: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   subItem: { height: '30px', paddingLeft: '10px', fontSize: '12px' },
   pinDot: {
-    width: '20px', height: '20px', borderRadius: '50%', flexShrink: 0, backgroundColor: '#5FAF9A', color: '#fff',
+    width: '20px', height: '20px', borderRadius: '50%', flexShrink: 0, backgroundColor: ds.neutral800, color: '#fff',
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', fontWeight: tokens.fontWeightSemibold,
   },
-  pinIcon: { flexShrink: 0, color: '#5B5FC7', '& svg': { width: '13px', height: '13px' } },
-  chev: { color: '#8A8A8A', width: '14px', height: '14px' },
+  subRow: { position: 'relative', display: 'flex', alignItems: 'center', '& > button:first-child': { flex: 1, minWidth: 0, paddingRight: '30px' } },
+  unpin: {
+    position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)', width: '24px', height: '24px', padding: 0, border: 'none', borderRadius: '6px',
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', color: ds.purple600, cursor: 'pointer',
+    '& svg': { width: '13px', height: '13px' }, '& .vwo-pinoff': { display: 'none' },
+    ':hover': { backgroundColor: ds.neutral300, color: ds.neutral1000 }, ':hover .vwo-pin': { display: 'none' }, ':hover .vwo-pinoff': { display: 'inline' },
+    ':focus-visible': { outline: `2px solid ${ds.purple600}` },
+  },
+  chev: { color: ds.neutral600, width: '14px', height: '14px' },
   muted: { color: tokens.colorNeutralForeground3 },
 });
 
@@ -120,13 +131,15 @@ interface Props {
   onSelect: (key: string) => void;
   recent: NavLink[];
   pinned: NavLink[];
+  /** Remove a record from Pinned */
+  onUnpin?: (key: string) => void;
   onOpenLink: (key: string) => void;
   /** Hide the collapse control (used inside the mobile overlay). */
   hideToggle?: boolean;
   onHome: () => void;
 }
 
-export function Sidebar({ open, onToggle, sections, active, onSelect, recent, pinned, onOpenLink, hideToggle, onHome }: Props) {
+export function Sidebar({ open, onToggle, sections, active, onSelect, recent, pinned, onUnpin, onOpenLink, hideToggle, onHome }: Props) {
   const s = useStyles();
   const [recentOpen, setRecentOpen] = useState(false);
   const [pinnedOpen, setPinnedOpen] = useState(true);
@@ -160,11 +173,20 @@ export function Sidebar({ open, onToggle, sections, active, onSelect, recent, pi
         {expanded && (links.length === 0
           ? <Caption1 className={s.muted} style={{ display: 'block', padding: '2px 0 6px 36px', fontSize: '12px' }}>{empty}</Caption1>
           : links.map((l) => (
-            <button key={l.key} className={mergeClasses(s.item, s.subItem)} onClick={() => onOpenLink(l.key)} title={l.sub ?? l.label}>
-              <span className={s.pinDot} aria-hidden>{(l.sub ?? l.label).replace(/[^A-Za-z ]/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</span>
-              <span className={s.label}>{l.label}</span>
-              {label === 'Pinned' && <span className={s.pinIcon}><Pin /></span>}
-            </button>
+            <div key={l.key} className={s.subRow}>
+              <button className={mergeClasses(s.item, s.subItem)} onClick={() => onOpenLink(l.key)} title={l.sub ?? l.label}>
+                <span className={s.pinDot} style={l.client ? { background: avatarBg(l.client), color: '#fff' } : undefined} aria-hidden>{clientInitials(l.client ?? l.sub ?? l.label)}</span>
+                <span className={s.label}>{l.label}</span>
+              </button>
+              {/* Pinned: the pin is the unpin button (shows a crossed pin on hover) */}
+              {label === 'Pinned' && onUnpin && (
+                <Tooltip content="Unpin" relationship="label" withArrow>
+                  <button type="button" className={s.unpin} onClick={() => onUnpin(l.key)}>
+                    <Pin className="vwo-pin" /><PinOff className="vwo-pinoff" />
+                  </button>
+                </Tooltip>
+              )}
+            </div>
           )))}
       </>
     );

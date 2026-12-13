@@ -1,6 +1,7 @@
 import { makeStyles } from '@fluentui/react-components';
 import { isClosed } from '../../lib/vr';
 import type { VariableRequest } from '../../types/crm';
+import { ds } from '../../design/colors';
 
 const DAY = 86_400_000;
 const days = (a?: string, b?: string) => (a && b ? (new Date(b).getTime() - new Date(a).getTime()) / DAY : NaN);
@@ -17,7 +18,7 @@ export function slaMetrics(requests: VariableRequest[]): Metric[] {
   const po = requests.filter((r) => r.quote.sentOn);
   return [
     {
-      key: 'survey', label: 'Site survey', target: 90, tone: 'green', rule: 'Survey recorded within 3 days of assignment',
+      key: 'survey', label: 'Survey & Qualify', target: 90, tone: 'green', rule: 'Survey recorded within 3 days of assignment',
       total: survey.length, hit: survey.filter((r) => days(r.assignedOn, r.survey.date) <= 3).length,
     },
     {
@@ -43,22 +44,22 @@ const useStyles = makeStyles({
     '@media (max-width: 700px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
   },
   card: {
-    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '12px 8px 12px', borderRadius: '12px',
-    backgroundColor: '#FFFFFF', border: '1px solid #F0F0F0', boxShadow: '0 1px 2px rgba(0,0,0,0.02)', minWidth: 0,
+    boxSizing: 'border-box', height: '136px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '12px 8px 12px', borderRadius: '12px',
+    backgroundColor: ds.white, boxShadow: '0 1px 2px rgba(0,0,0,0.02)', minWidth: 0,
   },
-  label: { fontSize: '11px', lineHeight: '14px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#555555', textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' },
+  label: { fontSize: '10px', lineHeight: '14px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: ds.neutral800, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' },
   gauge: { position: 'relative', width: '108px', height: '60px', margin: '10px 0 0' },
-  value: { position: 'absolute', left: 0, right: 0, bottom: '-3px', textAlign: 'center', fontSize: '24px', lineHeight: '26px', fontWeight: 700, fontVariantNumeric: 'tabular-nums' },
-  caption: { fontSize: '12px', lineHeight: '16px', color: '#555555', textAlign: 'center' },
-  big: { fontSize: '24px', lineHeight: '26px', fontWeight: 700, color: '#8A5A1E' },
+  value: { position: 'absolute', left: 0, right: 0, bottom: '6px', textAlign: 'center', fontSize: '18px', lineHeight: '22px', fontWeight: 700, fontVariantNumeric: 'tabular-nums' },
+  caption: { fontSize: '11px', lineHeight: '15px', color: ds.neutral800, textAlign: 'center' },
+  big: { fontSize: '18px', lineHeight: '22px', fontWeight: 700, color: ds.orange800 },
 });
 
 // One colour per gauge, as in the reference: green, blue, orange, purple.
 const TONES: Record<Tone, { from: string; to: string; text: string }> = {
-  green: { from: '#6FBF7E', to: '#62B5A0', text: '#4E8A5E' },
-  blue: { from: '#5B8DEF', to: '#86AAF2', text: '#3F63BF' },
-  orange: { from: '#E7B45A', to: '#E07B4F', text: '#B0703A' },
-  purple: { from: '#A98BF2', to: '#7A5BD6', text: '#7457C9' },
+  green: { from: ds.green600, to: ds.green600, text: ds.green600 },
+  blue: { from: ds.teal400, to: ds.teal400, text: ds.teal600 },
+  orange: { from: ds.orange400, to: ds.orange600, text: ds.orange600 },
+  purple: { from: ds.purple400, to: ds.purple600, text: ds.purple600 },
 };
 
 function Gauge({ id, pct, tone }: { id: string; pct: number; tone: Tone }) {
@@ -73,7 +74,7 @@ function Gauge({ id, pct, tone }: { id: string; pct: number; tone: Tone }) {
           <stop offset="100%" stopColor={t.to} />
         </linearGradient>
       </defs>
-      <path d={`M 8 54 A ${r} ${r} 0 0 1 100 54`} fill="none" stroke="#E6E6E6" strokeWidth="9" strokeLinecap="round" />
+      <path d={`M 8 54 A ${r} ${r} 0 0 1 100 54`} fill="none" stroke={ds.neutral300} strokeWidth="9" strokeLinecap="round" />
       <path d={`M 8 54 A ${r} ${r} 0 0 1 100 54`} fill="none" stroke={`url(#g-${id})`} strokeWidth="9" strokeLinecap="round"
         strokeDasharray={`${(len * Math.max(0.01, pct / 100)).toFixed(1)} ${len.toFixed(1)}`} />
     </svg>

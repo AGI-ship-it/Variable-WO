@@ -1,5 +1,5 @@
 /**
- * The screens' one door to Copilot: a hook that runs a Copilot function and keeps its
+ * The screens' one door to Varia: a hook that runs a Varia function and keeps its
  * state, plus small browser helpers for what gets sent (photos, files, the request brief).
  *
  * Local copy: the Lovable version wraps the call in TanStack's useServerFn; here the
@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VariableRequest } from '../types/crm';
 import type { AiResult, Brief } from './copilot.types';
+import { ds } from '../design/colors';
 
 export * from './copilot.functions';
 export type * from './copilot.types';
@@ -17,7 +18,7 @@ const answers = new Map<string, unknown>();
 
 export interface AiState<O> { busy: boolean; data?: O; error?: string }
 
-/** Run a Copilot function. `key` names what the answer is about, e.g. "chance:REQ-1". */
+/** Run a Varia function. `key` names what the answer is about, e.g. "chance:REQ-1". */
 export function useAi<I, O>(fn: (opts: { data: I }) => Promise<AiResult<O>>, key: string) {
   const call = fn;
   const [state, setState] = useState<AiState<O>>(() => ({ busy: false, data: answers.get(key) as O | undefined }));
@@ -34,7 +35,7 @@ export function useAi<I, O>(fn: (opts: { data: I }) => Promise<AiResult<O>>, key
     try {
       res = await call({ data: input });
     } catch {
-      res = { ok: false, error: 'Copilot could not be reached. Check your connection, then try again.' };
+      res = { ok: false, error: 'Varia could not be reached. Check your connection, then try again.' };
     }
     if (res.ok) answers.set(mine, res.data);
     if (live.current === mine) setState(res.ok ? { busy: false, data: res.data } : { busy: false, error: res.error });
@@ -63,7 +64,7 @@ export function photoForAi(url: string, max = 960): Promise<string> {
       canvas.width = Math.round(w * scale);
       canvas.height = Math.round(h * scale);
       const ctx = canvas.getContext('2d')!;
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = ds.white;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       resolve(canvas.toDataURL('image/jpeg', 0.72));
