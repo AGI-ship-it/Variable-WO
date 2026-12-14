@@ -1,9 +1,9 @@
 /** Step 4: record the client PO, check it against the quote, and see the job code Finance opens. */
 import { Button, Field, Input, Spinner, Popover, PopoverSurface, PopoverTrigger, Textarea, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { ArrowRight, BellRing, ChevronDown, ChevronUp, Check, CircleCheck, Clock3, FileText, FileUp, Info, Copy, KeyRound, Mail, ReceiptText, RotateCw, ShieldCheck, Sparkles, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react';
+import { ArrowRight, BellRing, Check, CircleCheck, Clock3, FileText, FileUp, Info, KeyRound, ReceiptText, ShieldCheck, Sparkles, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { DIRHAM, formatAED, formatDate } from '../../lib/format';
-import { briefOf, estimatePoChance, photoForAi, readClientPo, toBase64, useAi, type PoReading } from '../../lib/copilot';
+import { photoForAi, readClientPo, toBase64, useAi, type PoReading } from '../../lib/copilot';
 import { poMatch, samplePoEmail } from '../../lib/poInsights';
 import { consumed, receivePo } from '../../lib/simulate';
 import { daysFromToday, needsG2, quoteExpired, quoteExpiry, requestValue, runReminder } from '../../lib/vr';
@@ -12,7 +12,7 @@ import type { Contract, VariableRequest } from '../../types/crm';
 import { Chip, Mono } from '../ui';
 import { QuoteSummary } from './QuoteCard';
 import { QuotePreview } from './QuotePreview';
-import { AiButton, AiPanel, useCopilotStyles } from './Copilot';
+import { AiButton, useCopilotStyles } from './Copilot';
 import type { Notify, Update } from './RequestTabs';
 import { ds } from '../../design/colors';
 import { Confetti, prefersReducedMotion } from '../Confetti';
@@ -36,7 +36,6 @@ const useStyles = makeStyles({
     ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '1px' },
   },
   titleRow: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' },
-  chanceBtn: { height: '28px', width: '28px', minWidth: '28px', padding: 0, '& .fui-Button__icon': { width: '18px', height: '18px', margin: 0 } },
   headText: { display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: 0 },
   title: { fontSize: '16px', lineHeight: '22px', fontWeight: tokens.fontWeightBold, color: ds.ink },
   sub: { fontSize: '13px', color: tokens.colorNeutralForeground3, lineHeight: '18px' },
@@ -69,19 +68,6 @@ const useStyles = makeStyles({
   emailText: { width: '100%', '& textarea': { fontSize: '13px', lineHeight: '19px', minHeight: '120px' } },
 
   // Chance of getting the PO
-  chanceCard: { display: 'flex', flexDirection: 'column', borderRadius: '10px', backgroundColor: ds.white, overflow: 'hidden' },
-  chanceTop: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px' },
-  chanceNum: { fontSize: '22px', lineHeight: '26px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', flexShrink: 0 },
-  chanceText: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', lineHeight: '18px', color: ds.ink },
-  meter: { height: '4px', borderRadius: '999px', backgroundColor: ds.purple100, overflow: 'hidden' },
-  meterFill: { display: 'block', height: '100%', borderRadius: '999px' },
-  reasons: { margin: 0, padding: '2px 12px 8px', listStyle: 'none', display: 'flex', flexDirection: 'column' },
-  reason: { display: 'flex', alignItems: 'center', gap: '8px', padding: '5px 0', fontSize: '12.5px', lineHeight: '18px', color: ds.neutral800, borderTop: `1px solid ${ds.purple100}` },
-  nextStep: { display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', backgroundColor: ds.purple50, fontSize: '12.5px', lineHeight: '18px', color: ds.purple800 },
-  mail: { borderRadius: '10px', backgroundColor: ds.white, overflow: 'hidden' },
-  mailHead: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '8px 12px', border: 'none', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12.5px', color: ds.ink, textAlign: 'left', ':hover': { backgroundColor: ds.purple50 }, ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '-2px' } },
-  mailSubject: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  mailBody: { margin: 0, padding: '10px 12px 12px', borderTop: `1px solid ${ds.purple100}`, fontSize: '12.5px', lineHeight: '19px', color: ds.ink, whiteSpace: 'pre-wrap', fontFamily: 'inherit', overflowWrap: 'anywhere' },
 
   grid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 18px', '@media (max-width: 560px)': { gridTemplateColumns: '1fr' } },
 
@@ -166,7 +152,7 @@ const useStyles = makeStyles({
 export function PoTab({ r, contract, update, notify }: { r: VariableRequest; contract?: Contract; update: Update; notify: Notify }) {
   const s = useStyles();
   const c = useCopilotStyles();
-  const { updateContract, logActivity, requests } = useCrm();
+  const { updateContract, logActivity } = useCrm();
   const value = requestValue(r);
   const [num, setNum] = useState(r.po.number ?? '');
   // Entered first by the user, from the client's PO; Varia then checks them against the document.
@@ -174,8 +160,6 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
   const [file, setFile] = useState(!!r.po.attached);
   // Varia reads the attached PO (a PDF, a photo, or the email it came in) and fills in the number and value.
   const po = useAi(readClientPo, `po:${r.id}`);
-  const chance = useAi(estimatePoChance, `chance:${r.id}`);
-  const [mailOpen, setMailOpen] = useState(false);
   const reading = po.busy;
   const [readByAi, setReadByAi] = useState(false);
   /** What the document says where it differs from what was typed */
@@ -184,7 +168,6 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
   const [emailOpen, setEmailOpen] = useState(false);
   const [dragPo, setDragPo] = useState(false);
   const [email, setEmail] = useState('');
-  const [copied, setCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     setNum(r.po.number ?? '');
@@ -251,22 +234,6 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
   const detach = () => { setFile(false); setReadByAi(false); setDocName(''); setDocDiff(''); po.clear(); };
   const read = file ? po.data : undefined;
 
-  // Chance of getting the PO: Varia judges from the quote's age, the reminder and this client's earlier quotes.
-  const estimate = () => chance.run({
-    brief: briefOf(r), contact: r.requestedBy.split(' · ')[0], quoteNumber: r.quote.number ?? 'the quote', value, validDays: days, daysElapsed: elapsed,
-    expired, reminderSent: !!r.quote.reminderSentOn, requestType: r.requestType,
-    history: requests.filter((x) => x.client === r.client && x.id !== r.id && !!x.quote.sentOn).slice(0, 25).map((x) => ({
-      title: x.title, value: requestValue(x),
-      outcome: x.po.number ? 'PO received' : quoteExpired(x) ? 'expired without a PO' : 'waiting for the PO',
-      daysToPo: x.po.receivedOn && x.quote.sentOn ? Math.max(0, Math.round((new Date(x.po.receivedOn).getTime() - new Date(x.quote.sentOn).getTime()) / 86400_000)) : null,
-    })),
-  });
-  const copyEmail = () => {
-    if (!chance.data) return;
-    navigator.clipboard?.writeText(`Subject: ${chance.data.email.subject}\n\n${chance.data.email.body}`).catch(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
 
   // Recording the PO hands over to Finance, who open the variation job code. The user only sees it active.
   // Recording plays a short sequence: the button steps through the work, then confetti and the new job code pops in.
@@ -359,63 +326,7 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
               </PopoverSurface>
             </Popover>
           )}
-          {r.quote.sentOn && !recorded && !chance.data && (
-            <Tooltip content={chance.busy ? 'Estimating…' : 'Estimate the chance of getting the PO'} relationship="label">
-              <AiButton className={s.chanceBtn} busy={chance.busy} busyLabel="" onClick={estimate}>{null}</AiButton>
-            </Tooltip>
-          )}
         </div>
-        {r.quote.sentOn && !recorded && (chance.busy || chance.error || chance.data) && (
-          <AiPanel
-            label="PO chance"
-            title={chance.error ? 'Varia could not estimate the chance' : 'Varia estimate'}
-            note="AI-generated · a judgement, not a forecast model"
-            busy={chance.busy}
-            busyText="Varia is weighing the quote and this client's record…"
-            error={chance.error}
-            onRetry={estimate}
-            onClose={chance.clear}
-          >
-            {chance.data && (() => {
-              const d = chance.data;
-              const tone = d.level === 'likely' ? GREEN : d.level === 'uncertain' ? AMBER : ds.danger;
-              return (
-                <>
-                  <div className={s.chanceCard}>
-                    <div className={s.chanceTop}>
-                      <span className={s.chanceNum} style={{ color: tone }}>{d.chance}%</span>
-                      <span className={s.chanceText}>
-                        <span><span className={mergeClasses(c.tag, d.level === 'likely' ? c.tagGood : d.level === 'uncertain' ? c.tagWarn : c.tagBad)} style={{ marginRight: 8 }}>{d.level.charAt(0).toUpperCase() + d.level.slice(1)}</span>{d.headline}</span>
-                        <span className={s.meter} role="img" aria-label={`${d.chance}% chance of a PO`}><span className={s.meterFill} style={{ width: `${d.chance}%`, backgroundColor: tone }} /></span>
-                      </span>
-                    </div>
-                    <ul className={s.reasons}>
-                      {d.reasons.map((x, i) => (
-                        <li key={i} className={s.reason}>{x.effect === 'raises' ? <TrendingUp size={14} color={GREEN} /> : <TrendingDown size={14} color={ds.danger} />}{x.text}</li>
-                      ))}
-                    </ul>
-                    <div className={s.nextStep}><ArrowRight size={14} /><span><b>Next step:</b> {d.nextStep}</span></div>
-                  </div>
-                  <div className={s.mail}>
-                    <button type="button" className={s.mailHead} aria-expanded={mailOpen} onClick={() => setMailOpen((o) => !o)}>
-                      <Mail size={14} color={ds.purple600} />
-                      <span className={s.mailSubject}><b>Reminder email:</b> {d.email.subject}</span>
-                      {mailOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                    </button>
-                    {mailOpen && <pre className={s.mailBody}>{d.email.body}</pre>}
-                  </div>
-                  <span className={c.actions}>
-                    {r.quote.reminderSentOn
-                      ? <span className={c.muted}>Reminder sent {formatDate(r.quote.reminderSentOn)}</span>
-                      : r.stage === 'PO & Job Code' && <Button appearance="primary" size="small" icon={<BellRing size={14} />} onClick={remind}>Send PO reminder now</Button>}
-                    <Button size="small" icon={copied ? <Check size={14} /> : <Copy size={14} />} onClick={copyEmail}>{copied ? 'Copied' : 'Copy the email'}</Button>
-                    <Button size="small" appearance="subtle" icon={<RotateCw size={13} />} onClick={estimate}>Estimate again</Button>
-                  </span>
-                </>
-              );
-            })()}
-          </AiPanel>
-        )}
         <div className={s.formCol}>
 
         {recorded ? (
