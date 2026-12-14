@@ -362,6 +362,21 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
     notify(`Moved to ${target}`, r.ref);
   };
   const advance = () => { if (g.next && gateComplete(r)) moveTo(g.next); };
+  // New stage: one click saves any edits, records the confirmation and moves to the next stage.
+  const confirmItem = r.stage === 'New' ? g.items.find((i) => i.id === 'confirm') : undefined;
+  const confirmAndContinue = () => {
+    if (!g.next) return;
+    if (dirty && !save()) return;
+    if (confirmItem && !confirmItem.done && confirmItem.action) {
+      const a = confirmItem.action.run({ ...r, ...draft });
+      update(a.patch, a.audit);
+    }
+    const res = stagePatch(r, g.next);
+    if (!res) return;
+    update(res.patch, { summary: res.summary, type: res.type });
+    setViewIdx(stageIndex(g.next));
+    notify(`Confirmed · moved to ${g.next}`, r.ref);
+  };
 
   const runAction = (a: NextAction) => {
     if (a.kind === 'gate') { if (a.tab) setTab(a.tab); return; }
@@ -510,12 +525,14 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
               <div className={s.wizard}>
                 <Button className={s.wizBtn} onClick={() => guard(onCancel)}>Cancel</Button>
                 <span className={s.wizRight}>
-                  {shownIdx === curIdx && g.next && doneCount < g.items.length && (
+                  {shownIdx === curIdx && g.next && !confirmItem && doneCount < g.items.length && (
                     <Caption1 className={s.muted}>{g.items.length - doneCount} open item{g.items.length - doneCount === 1 ? '' : 's'} before {g.next}</Caption1>
                   )}
                   <Button className={s.wizBtn} icon={<ChevronLeft size={16} />} disabled={shownIdx === 0} onClick={() => setViewIdx(shownIdx - 1)}>Back</Button>
                   {shownIdx < curIdx ? (
                     <Button className={s.darkBtn} icon={<ChevronRight size={16} />} iconPosition="after" onClick={() => setViewIdx(shownIdx + 1)}>Next</Button>
+                  ) : g.next && confirmItem ? (
+                    <Button className={s.darkBtn} icon={<ChevronRight size={16} />} iconPosition="after" disabled={!draft.title.trim()} onClick={confirmAndContinue}>Confirm &amp; continue</Button>
                   ) : g.next ? (
                     <Button className={s.darkBtn} icon={<ChevronRight size={16} />} iconPosition="after" disabled={doneCount < g.items.length} onClick={advance}>Next: {g.next}</Button>
                   ) : (
