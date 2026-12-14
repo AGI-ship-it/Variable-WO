@@ -12,6 +12,8 @@
  *   orange 25, 50           warning surfaces
  *   green 50                success surfaces
  *   teal 50                 info surfaces
+ * Text, error and corner-radius values follow Orbit, the Figma library both prototypes share, so they
+ * match the Tenders prototype. Fonts differ on purpose (Inter here, Geist in Tenders).
  * Use these names in code instead of hex values.
  */
 export const ds = {
@@ -77,6 +79,14 @@ export const ds = {
   green600: '#4E7C0F',
   green800: '#365314',
   green1000: '#2A3800',
+
+  // Text and error colours, shared with the Tenders prototype (Orbit theme, light mode)
+  ink: '#2A2320',          // body text and titles (Orbit base/foreground)
+  inkSecondary: '#3F3F46', // labels and secondary text (Orbit base/foreground-secondary)
+  inkMuted: '#66574F',     // hints, captions, placeholders (Orbit muted/foreground)
+  danger: '#D63330',       // errors, expired, destructive actions (Orbit status/danger-fg)
+  dangerHover: '#B82A27',  // pressed destructive buttons
+  dangerTint: '#FFF1F2',   // error surfaces (Orbit status/danger-bg)
 
   // Third-party brand marks
   whatsapp: '#25D366',

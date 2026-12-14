@@ -78,7 +78,7 @@ const useStyles = makeStyles({
     ':focus::placeholder': { color: tokens.colorNeutralForeground4 },
   },
   kbd: {
-    fontSize: '12px', lineHeight: '18px', minWidth: '20px', textAlign: 'center', padding: '0 5px', borderRadius: '5px', border: '1px solid rgba(255,255,255,0.45)', opacity: 0.9,
+    fontSize: '12px', lineHeight: '18px', minWidth: '20px', textAlign: 'center', padding: '0 5px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.45)', opacity: 0.9,
     '@media (max-width: 600px)': { display: 'none' },
   },
   results: {

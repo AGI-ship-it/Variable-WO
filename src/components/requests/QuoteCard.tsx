@@ -25,7 +25,7 @@ export const PILL: Record<QuoteState, { bg: string; fg: string; border: string }
   'Pending approval': { bg: ds.orange50, fg: ds.orange800, border: ds.orange200 },
   'Approved quote': { bg: ds.neutral300, fg: ds.green800, border: ds.neutral300 },
   'Sent to client': { bg: ds.neutral300, fg: ds.green800, border: ds.neutral300 },
-  Expired: { bg: ds.magenta50, fg: ds.magenta600, border: ds.magenta50 },
+  Expired: { bg: ds.dangerTint, fg: ds.danger, border: ds.dangerTint },
 };
 
 const CATS: PriceCategory[] = ['Services', 'Materials', 'Subcontractor'];
@@ -35,8 +35,8 @@ const useStyles = makeStyles({
   panel: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px', borderRadius: '12px', backgroundColor: ds.neutral200 },
   panelHead: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' },
   panelText: { flex: 1, minWidth: 0 },
-  panelTitle: { fontSize: '15px', fontWeight: 600, color: ds.neutral1000 },
-  panelSub: { fontSize: '13px', color: ds.neutral600, marginTop: '2px' },
+  panelTitle: { fontSize: '15px', fontWeight: 600, color: ds.ink },
+  panelSub: { fontSize: '13px', color: ds.inkMuted, marginTop: '2px' },
   panelActs: { display: 'flex', gap: '8px', flexShrink: 0 },
 
   card: {
@@ -58,13 +58,13 @@ const useStyles = makeStyles({
 
   body: { display: 'flex', flexDirection: 'column', gap: '10px', padding: '16px 20px', minWidth: 0 },
   top: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
-  ref: { fontSize: '13px', color: ds.neutral600 },
+  ref: { fontSize: '13px', color: ds.inkMuted },
   pill: { padding: '3px 10px', borderRadius: '999px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', border: '1px solid', whiteSpace: 'nowrap' },
-  title: { fontSize: '18px', fontWeight: 700, color: ds.neutral1000, lineHeight: '24px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  sub: { fontSize: '13px', color: ds.neutral600, marginTop: '-6px' },
+  title: { fontSize: '18px', fontWeight: 700, color: ds.ink, lineHeight: '24px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  sub: { fontSize: '13px', color: ds.inkMuted, marginTop: '-6px' },
   amount: { display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' },
-  amountVal: { fontSize: '24px', fontWeight: 700, color: ds.neutral1000, fontVariantNumeric: 'tabular-nums' },
-  amountNote: { fontSize: '12px', color: ds.neutral600 },
+  amountVal: { fontSize: '24px', fontWeight: 700, color: ds.ink, fontVariantNumeric: 'tabular-nums' },
+  amountNote: { fontSize: '12px', color: ds.inkMuted },
   validity: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: ds.neutral800 },
   validityBad: { color: tokens.colorStatusDangerForeground1, fontWeight: 600 },
   chips: { display: 'flex', gap: '6px', flexWrap: 'wrap' },
@@ -77,9 +77,9 @@ const useStyles = makeStyles({
   },
   banner: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px 12px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, textAlign: 'center' },
   bannerOk: { backgroundColor: ds.neutral200, color: ds.green800 },
-  bannerBad: { backgroundColor: ds.magenta25, color: ds.magenta600 },
+  bannerBad: { backgroundColor: ds.dangerTint, color: ds.danger },
   approvals: { display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 12px', borderRadius: '8px', backgroundColor: ds.neutral200, border: `1px solid ${tokens.colorNeutralStroke3}` },
-  approvalsTitle: { fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.neutral600 },
+  approvalsTitle: { fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.inkMuted },
 
   // Page thumbnail
   thumb: {
@@ -106,9 +106,9 @@ const useStyles = makeStyles({
   // Confirm dialog
   dlg: { width: '420px', maxWidth: '92vw', padding: '28px 28px 24px', borderRadius: '16px' },
   dlgBody: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center' },
-  dlgIcon: { width: '56px', height: '56px', borderRadius: '50%', backgroundColor: ds.magenta50, color: ds.neutral1000, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
-  dlgTitle: { fontSize: '18px', fontWeight: 700, color: ds.neutral1000, margin: 0 },
-  dlgText: { fontSize: '13px', color: ds.neutral600, lineHeight: '19px' },
+  dlgIcon: { width: '56px', height: '56px', borderRadius: '50%', backgroundColor: ds.magenta50, color: ds.ink, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
+  dlgTitle: { fontSize: '18px', fontWeight: 700, color: ds.ink, margin: 0 },
+  dlgText: { fontSize: '13px', color: ds.inkMuted, lineHeight: '19px' },
   dlgActs: { display: 'flex', gap: '10px', marginTop: '8px' },
   dlgBtn: { minWidth: '110px', height: '38px', borderRadius: '6px', fontSize: '14px', fontWeight: 600 },
 
@@ -117,12 +117,12 @@ const useStyles = makeStyles({
   side: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px', borderRadius: '10px', backgroundColor: ds.neutral200, alignSelf: 'start' },
   sideTop: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' },
   sideActs: { display: 'flex', alignItems: 'center', gap: '6px' },
-  sideNum: { fontSize: '12px', color: ds.neutral600 },
-  sideTitle: { fontSize: '15px', lineHeight: '20px', fontWeight: 700, color: ds.neutral1000, marginTop: '2px' },
+  sideNum: { fontSize: '12px', color: ds.inkMuted },
+  sideTitle: { fontSize: '15px', lineHeight: '20px', fontWeight: 700, color: ds.ink, marginTop: '2px' },
   sideList: {
     display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '8px 12px', margin: 0, fontSize: '13px',
-    '& dt': { color: ds.neutral600 },
-    '& dd': { margin: 0, textAlign: 'right', fontWeight: 600, color: ds.neutral1000, fontVariantNumeric: 'tabular-nums' },
+    '& dt': { color: ds.inkMuted },
+    '& dd': { margin: 0, textAlign: 'right', fontWeight: 600, color: ds.ink, fontVariantNumeric: 'tabular-nums' },
   },
   sideFoot: { display: 'flex', gap: '8px', paddingTop: '12px', borderTop: `1px solid ${ds.neutral300}` },
   confBad: { backgroundImage: `linear-gradient(180deg, ${ds.magenta25} 0%, ${ds.white} 60%)` },
@@ -131,8 +131,8 @@ const useStyles = makeStyles({
   confMain: { display: 'flex', gap: '20px', alignItems: 'flex-start', '@media (max-width: 640px)': { flexDirection: 'column' } },
   confInfo: { display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0, flex: 1 },
   fields: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 20px' },
-  fieldKey: { display: 'block', fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.neutral600 },
-  fieldVal: { display: 'block', marginTop: '3px', fontSize: '15px', fontWeight: 600, color: ds.neutral1000, fontVariantNumeric: 'tabular-nums' },
+  fieldKey: { display: 'block', fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.inkMuted },
+  fieldVal: { display: 'block', marginTop: '3px', fontSize: '15px', fontWeight: 600, color: ds.ink, fontVariantNumeric: 'tabular-nums' },
   status: { display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '4px', padding: '4px 12px', borderRadius: '999px', fontSize: '13px', fontWeight: 600 },
 });
 
@@ -180,7 +180,7 @@ export function QuoteSummary({ r, contract, compact, actions, onPreview, classNa
   const po = r.po.number
     ? { text: `PO ${r.po.number} received`, bg: ds.neutral300, fg: ds.green800, icon: <BadgeCheck size={15} /> }
     : expired
-      ? { text: 'Quote expired, no PO', bg: ds.magenta50, fg: ds.magenta600, icon: <TriangleAlert size={15} /> }
+      ? { text: 'Quote expired, no PO', bg: ds.dangerTint, fg: ds.danger, icon: <TriangleAlert size={15} /> }
       : { text: 'Awaiting the client PO', bg: ds.orange50, fg: ds.orange800, icon: <Hourglass size={15} /> };
 
   // Compact: a side box next to the PO form; Varia and the approvals log sit in its corner
@@ -188,7 +188,7 @@ export function QuoteSummary({ r, contract, compact, actions, onPreview, classNa
     return (
       <section className={mergeClasses(s.side, expired && s.confBad, className)} aria-label="Quotation">
         <div className={s.sideTop}>
-          <span className={s.confTag} style={expired ? { backgroundColor: ds.magenta50, color: ds.magenta600 } : { backgroundColor: ds.neutral300, color: ds.green800 }}>
+          <span className={s.confTag} style={expired ? { backgroundColor: ds.dangerTint, color: ds.danger } : { backgroundColor: ds.neutral300, color: ds.green800 }}>
             {expired ? <TriangleAlert size={14} /> : <BadgeCheck size={14} />}
             {expired ? 'Quote expired' : 'Quote sent'}
           </span>
@@ -203,7 +203,7 @@ export function QuoteSummary({ r, contract, compact, actions, onPreview, classNa
           <dt>Quote value</dt><dd>{formatAED(value * (1 + VAT_RATE))}</dd>
           <dt>Before VAT</dt><dd>{formatAED(value)}</dd>
           <dt>Lines</dt><dd>{cats.join(' · ') || '—'}</dd>
-          <dt>Valid until</dt><dd style={expired ? { color: ds.magenta600 } : undefined}>{until ? formatDate(until) : '—'}</dd>
+          <dt>Valid until</dt><dd style={expired ? { color: ds.danger } : undefined}>{until ? formatDate(until) : '—'}</dd>
         </dl>
         <div className={s.sideFoot}>
           <Button size="small" icon={<Eye size={14} />} onClick={() => (onPreview ? onPreview() : setPreview(true))}>Preview</Button>
@@ -231,7 +231,7 @@ export function QuoteSummary({ r, contract, compact, actions, onPreview, classNa
 
       <div className={mergeClasses(s.conf, expired && s.confBad)}>
         <div className={s.confTop}>
-          <span className={s.confTag} style={expired ? { backgroundColor: ds.magenta50, color: ds.magenta600 } : { backgroundColor: ds.neutral300, color: ds.green800 }}>
+          <span className={s.confTag} style={expired ? { backgroundColor: ds.dangerTint, color: ds.danger } : { backgroundColor: ds.neutral300, color: ds.green800 }}>
             {expired ? <TriangleAlert size={15} /> : <BadgeCheck size={15} />}
             {expired ? `Expired ${until ? formatDate(until) : ''}` : 'Confirmed: quote sent'}
           </span>
@@ -248,7 +248,7 @@ export function QuoteSummary({ r, contract, compact, actions, onPreview, classNa
               <span><span className={s.fieldKey}>Quote value</span><span className={s.fieldVal}>{formatAED(value * (1 + VAT_RATE))}</span></span>
               <span><span className={s.fieldKey}>Before VAT</span><span className={s.fieldVal}>{formatAED(value)}</span></span>
               <span><span className={s.fieldKey}>Lines</span><span className={s.fieldVal}>{cats.join(' · ') || '—'}</span></span>
-              <span><span className={s.fieldKey}>Valid until</span><span className={s.fieldVal} style={expired ? { color: ds.magenta600 } : undefined}>{until ? formatDate(until) : '—'}</span></span>
+              <span><span className={s.fieldKey}>Valid until</span><span className={s.fieldVal} style={expired ? { color: ds.danger } : undefined}>{until ? formatDate(until) : '—'}</span></span>
               <span><span className={s.fieldKey}>Approved by</span><span className={s.fieldVal}>{approverNames(r)}</span></span>
               <span>
                 <span className={s.fieldKey}>PO status</span>

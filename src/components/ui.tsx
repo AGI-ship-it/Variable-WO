@@ -11,7 +11,7 @@ const TONE: Record<Tone, { bg: string; fg: string }> = {
   good: { bg: tokens.colorStatusSuccessBackground1, fg: tokens.colorStatusSuccessForeground1 },
   warn: { bg: tokens.colorStatusWarningBackground1, fg: tokens.colorStatusWarningForeground1 },
   // Soft pink, a step stronger than the row tint so red chips stay visible on highlighted rows
-  bad: { bg: ds.magenta50, fg: tokens.colorStatusDangerForeground1 },
+  bad: { bg: ds.dangerTint, fg: ds.danger },
   info: { bg: tokens.colorBrandBackground2, fg: tokens.colorBrandForeground2 },
   neutral: { bg: tokens.colorNeutralBackground3, fg: tokens.colorNeutralForeground2 },
   brand: { bg: tokens.colorPaletteLavenderBackground2, fg: tokens.colorPaletteLavenderForeground2 },
@@ -40,7 +40,7 @@ const useStyles = makeStyles({
   mono: { fontFamily: 'inherit', fontVariantNumeric: 'tabular-nums', fontSize: tokens.fontSizeBase200 },
   channel: { display: 'inline-flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' },
   channelTile: {
-    width: '20px', height: '20px', borderRadius: '5px', color: '#fff', flexShrink: 0,
+    width: '20px', height: '20px', borderRadius: '6px', color: '#fff', flexShrink: 0,
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: tokens.fontWeightBold,
   },
   header: { display: 'flex', alignItems: 'baseline', gap: tokens.spacingHorizontalM, flexWrap: 'wrap', margin: '28px 0 16px' },
@@ -52,7 +52,7 @@ const useStyles = makeStyles({
     flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: '6px', height: '34px', padding: '0 14px', borderRadius: '999px',
     border: `1px solid ${ds.neutral300}`, backgroundColor: ds.white, color: ds.neutral800, fontFamily: 'inherit', fontSize: '13px', fontWeight: 600, cursor: 'pointer',
     transitionProperty: 'background-color, color, border-color', transitionDuration: '120ms',
-    ':hover': { backgroundColor: ds.neutral200, color: ds.neutral1000 },
+    ':hover': { backgroundColor: ds.neutral200, color: ds.ink },
     ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '2px' },
   },
   pillActive: { color: ds.purple800, backgroundColor: ds.purple50, border: `1px solid ${ds.purple150}`, ':hover': { backgroundColor: ds.purple100, color: ds.purple800 } },

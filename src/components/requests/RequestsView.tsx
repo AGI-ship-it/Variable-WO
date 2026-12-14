@@ -61,7 +61,7 @@ const PAGE_SIZE = 25;
 
 /** Soft stage pills, like the Dynamics status reasons. */
 const STAGE_PILL: Record<VRStage, { bg: string; fg: string }> = {
-  New: { bg: ds.magenta50, fg: ds.neutral1000 },
+  New: { bg: ds.magenta50, fg: ds.ink },
   'Survey & Qualify': { bg: ds.magenta50, fg: ds.teal800 },
   'Pricing & Quotation': { bg: ds.neutral300, fg: ds.green800 },
   'PO & Job Code': { bg: ds.orange50, fg: ds.orange800 },
@@ -97,7 +97,7 @@ const useStyles = makeStyles({
   scopeText: { fontWeight: tokens.fontWeightRegular, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   clientCell: { display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 },
   row: { height: '46px', fontSize: '13px', '& td': { fontSize: '13px' }, ':hover .copy-btn': { opacity: 1 } },
-  th: { backgroundColor: ds.neutral200, fontSize: '12px', letterSpacing: '0.08em', color: ds.neutral600 },
+  th: { backgroundColor: ds.neutral200, fontSize: '12px', letterSpacing: '0.08em', color: ds.inkMuted },
   toolBtn: {
     height: '32px', minWidth: '32px', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: tokens.fontWeightRegular,
     ...SECONDARY,
@@ -111,20 +111,20 @@ const useStyles = makeStyles({
   },
   lead: { display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 },
   avatar: { width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: ds.white, fontSize: '11px', fontWeight: 600 },
-  danger: { color: ds.magenta600, ':hover': { color: ds.magenta600 }, '& svg': { color: ds.magenta600 } },
-  dangerBtn: { backgroundColor: ds.magenta600, color: ds.white, border: 'none', ':hover': { backgroundColor: ds.magenta600, color: ds.white }, ':hover:active': { backgroundColor: ds.magenta800, color: ds.white } },
-  pinMark: { flexShrink: 0, color: ds.neutral600, transform: 'rotate(30deg)' },
+  danger: { color: ds.danger, ':hover': { color: ds.danger }, '& svg': { color: ds.danger } },
+  dangerBtn: { backgroundColor: ds.danger, color: ds.white, border: 'none', ':hover': { backgroundColor: ds.danger, color: ds.white }, ':hover:active': { backgroundColor: ds.dangerHover, color: ds.white } },
+  pinMark: { flexShrink: 0, color: ds.inkMuted, transform: 'rotate(30deg)' },
   clientName: { minWidth: 0, color: ds.neutral800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  leadName: { minWidth: 0, fontSize: '13px', fontWeight: 600, color: ds.neutral1000, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  leadName: { minWidth: 0, fontSize: '13px', fontWeight: 600, color: ds.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   idCell: { display: 'inline-flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap', '& .copy-btn': { opacity: 0 } },
-  copy: { minWidth: '24px', color: ds.neutral600 },
-  source: { display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0, color: ds.neutral1000 },
+  copy: { minWidth: '24px', color: ds.inkMuted },
+  source: { display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0, color: ds.ink },
   srcTile: { width: '18px', height: '18px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: ds.white, fontSize: '10px', fontWeight: 700 },
-  cellText: { color: ds.neutral1000 },
+  cellText: { color: ds.ink },
   stage: { display: 'inline-block', padding: '3px 10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' },
   openBtn: {
     display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 8px', border: 'none', borderRadius: '6px', backgroundColor: 'transparent', cursor: 'pointer',
-    font: 'inherit', fontSize: '13px', color: ds.neutral800, ':hover': { backgroundColor: ds.magenta50, color: ds.neutral1000 },
+    font: 'inherit', fontSize: '13px', color: ds.neutral800, ':hover': { backgroundColor: ds.magenta50, color: ds.ink },
   },
   leadId: { fontSize: '13px', fontWeight: tokens.fontWeightRegular, color: ds.neutral800, whiteSpace: 'nowrap', letterSpacing: 0 },
 });

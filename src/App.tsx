@@ -46,6 +46,9 @@ const THEME_KEY = 'm365-crm-prototype:theme';
 const INTER = "'Dirham', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 const FONTS = { fontFamilyBase: INTER, fontFamilyNumeric: INTER, fontFamilyMonospace: INTER };
 
+/** Corner radii on Orbit's scale, the same as Tenders: 6 small, 10 controls, 14 cards, 18 dialogs. */
+const RADII = { borderRadiusSmall: '6px', borderRadiusMedium: '10px', borderRadiusLarge: '14px', borderRadiusXLarge: '18px' };
+
 const lightTheme: Theme = {
   ...webLightTheme,
   ...FONTS,
@@ -70,16 +73,28 @@ const lightTheme: Theme = {
   colorCompoundBrandBackgroundHover: ds.purple1000,
   colorCompoundBrandBackgroundPressed: ds.purple1000,
   colorBrandBackground2: ds.purple50,
-  colorNeutralForeground1: ds.neutral1000,
-  colorNeutralForeground2: ds.neutral800,
-  colorNeutralForeground3: ds.neutral600,
+  // Text, error and radius follow Orbit, shared with the Tenders prototype
+  colorNeutralForeground1: ds.ink,
+  colorNeutralForeground1Hover: ds.ink,
+  colorNeutralForeground1Pressed: ds.ink,
+  colorNeutralForeground1Selected: ds.ink,
+  colorNeutralForeground2: ds.inkSecondary,
+  colorNeutralForeground3: ds.inkMuted,
+  colorNeutralForeground4: ds.inkMuted,
   colorNeutralStroke1: ds.neutral400,
   colorNeutralStroke2: ds.neutral300,
   colorNeutralBackground2: ds.neutral200,
   colorNeutralBackground3: ds.neutral200,
   colorStrokeFocus2: ds.purple400,
-  colorPaletteRedForeground1: ds.magenta600,
-  colorPaletteRedBorder2: ds.magenta600,
+  colorPaletteRedForeground1: ds.danger,
+  colorPaletteRedForeground3: ds.danger,
+  colorPaletteRedBorder2: ds.danger,
+  colorPaletteRedBackground1: ds.dangerTint,
+  colorStatusDangerForeground1: ds.danger,
+  colorStatusDangerForeground3: ds.danger,
+  colorStatusDangerBorder2: ds.danger,
+  colorStatusDangerBackground1: ds.dangerTint,
+  colorStatusDangerBackground3: ds.danger,
   colorPaletteGreenForeground1: ds.green600,
   // No green backgrounds: success states sit on neutral greys, with green text only
   colorStatusSuccessBackground1: ds.neutral200,
@@ -89,9 +104,19 @@ const lightTheme: Theme = {
   colorPaletteGreenBackground1: ds.neutral200,
   colorPaletteGreenBackground2: ds.neutral300,
   colorPaletteLightGreenBackground1: ds.neutral200,
-  borderRadiusMedium: '8px',
+  ...RADII,
 };
-const darkTheme: Theme = { ...teamsDarkTheme, ...FONTS, borderRadiusMedium: '8px' };
+const darkTheme: Theme = {
+  ...teamsDarkTheme,
+  ...FONTS,
+  ...RADII,
+  // Orbit dark mode text and error colours, as in Tenders
+  colorNeutralForeground1: '#EDE7E3',
+  colorNeutralForeground2: '#CCC2BC',
+  colorNeutralForeground3: '#AA9D95',
+  colorPaletteRedForeground1: '#FF9EA1',
+  colorStatusDangerForeground1: '#FF9EA1',
+};
 const NARROW_QUERY = '(max-width: 768px)';
 
 const useStyles = makeStyles({

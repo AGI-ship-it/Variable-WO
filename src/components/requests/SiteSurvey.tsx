@@ -35,12 +35,12 @@ const useStyles = makeStyles({
     '@media (max-width: 760px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
   },
   cell: { display: 'flex', flexDirection: 'column', gap: '6px', padding: '12px 14px', backgroundColor: ds.white, minWidth: 0 },
-  cellKey: { fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.neutral600 },
+  cellKey: { fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.inkMuted },
   person: { display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 },
   plainDd: { flex: 1, minWidth: 0, height: '36px', border: 'none', borderRadius: '8px', backgroundColor: ds.neutral300, '::after': { display: 'none' }, '& button': { fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 } },
   plainInput: { flex: 1, minWidth: 0, width: '100%', height: '36px', border: 'none', borderRadius: '8px', backgroundColor: ds.neutral300, '::after': { display: 'none' }, '& input': { fontWeight: 600 } },
   steps: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', minHeight: '36px' },
-  step: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 9px 3px 4px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, backgroundColor: ds.neutral300, color: ds.neutral600 },
+  step: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 9px 3px 4px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, backgroundColor: ds.neutral300, color: ds.inkMuted },
   stepOn: { backgroundColor: ds.neutral300, color: ds.green800 },
   stepDot: { width: '16px', height: '16px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.white, border: `1.5px solid ${ds.neutral400}` },
   stepDotOn: { backgroundColor: ds.neutral800, border: `1.5px solid ${ds.green800}`, color: ds.white },
@@ -48,11 +48,11 @@ const useStyles = makeStyles({
   // Section cards
   card: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px 18px', borderRadius: '10px', backgroundColor: ds.white },
   head: { display: 'flex', alignItems: 'center', gap: '10px' },
-  icon: { width: '32px', height: '32px', borderRadius: '8px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.neutral1000 },
+  icon: { width: '32px', height: '32px', borderRadius: '8px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.ink },
   titles: { display: 'flex', flexDirection: 'column', minWidth: 0, flex: 1 },
-  title: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
+  title: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 600, color: ds.ink },
   req: { color: tokens.colorStatusDangerForeground1 },
-  sub: { fontSize: '12px', color: ds.neutral600 },
+  sub: { fontSize: '12px', color: ds.inkMuted },
   badge: { padding: '2px 8px', borderRadius: '999px', fontSize: '11px', fontWeight: 700, backgroundColor: ds.neutral300, color: ds.neutral800 },
   badgeOk: { backgroundColor: ds.neutral300, color: ds.green800 },
 
@@ -60,7 +60,7 @@ const useStyles = makeStyles({
   prompt: {
     display: 'inline-flex', alignItems: 'center', gap: '4px', height: '26px', padding: '0 10px', borderRadius: '999px', cursor: 'pointer', font: 'inherit',
     fontSize: '12px', color: ds.neutral800, backgroundColor: ds.white, border: `1px solid ${tokens.colorNeutralStroke1}`,
-    ':hover': { backgroundColor: ds.magenta25, border: `1px solid ${ds.neutral1000}`, color: ds.neutral1000 },
+    ':hover': { backgroundColor: ds.magenta25, border: `1px solid ${ds.neutral1000}`, color: ds.ink },
   },
   notes: {
     width: '100%', borderRadius: '8px', backgroundColor: ds.neutral200, border: `1px solid ${tokens.colorNeutralStroke2}`,
@@ -68,26 +68,26 @@ const useStyles = makeStyles({
     ':focus-within': { border: `1px solid ${ds.neutral1000}`, backgroundColor: ds.white },
     '& textarea': { fontSize: '14px', lineHeight: '22px', padding: '10px 12px', minHeight: '132px' },
   },
-  noteFoot: { display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: ds.neutral600, marginTop: '-6px' },
+  noteFoot: { display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: ds.inkMuted, marginTop: '-6px' },
 
   // Varia
   aiBtn: {
-    marginLeft: 'auto', flexShrink: 0, height: '32px', borderRadius: '8px', fontWeight: 600, color: ds.neutral1000,
+    marginLeft: 'auto', flexShrink: 0, height: '32px', borderRadius: '8px', fontWeight: 600, color: ds.ink,
     border: '1px solid transparent', backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)`,
-    ':hover': { border: '1px solid transparent', color: ds.neutral1000, backgroundImage: `linear-gradient(135deg, ${ds.purple100} 0%, ${ds.magenta50} 100%)` },
-    ':hover:active': { border: '1px solid transparent', color: ds.neutral1000 },
+    ':hover': { border: '1px solid transparent', color: ds.ink, backgroundImage: `linear-gradient(135deg, ${ds.purple100} 0%, ${ds.magenta50} 100%)` },
+    ':hover:active': { border: '1px solid transparent', color: ds.ink },
   },
   ai: {
     display: 'flex', flexDirection: 'column', gap: '10px', padding: '12px 14px', borderRadius: '10px',
     backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)`,
   },
   aiHead: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 600, color: ds.purple800 },
-  aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: ds.neutral600 },
-  aiText: { margin: 0, padding: '10px 12px', borderRadius: '8px', backgroundColor: ds.white, fontSize: '13px', lineHeight: '21px', color: ds.neutral1000, whiteSpace: 'pre-wrap', fontFamily: 'inherit' },
+  aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: ds.inkMuted },
+  aiText: { margin: 0, padding: '10px 12px', borderRadius: '8px', backgroundColor: ds.white, fontSize: '13px', lineHeight: '21px', color: ds.ink, whiteSpace: 'pre-wrap', fontFamily: 'inherit' },
   aiActions: { display: 'flex', gap: '8px', flexWrap: 'wrap' },
   gap: { display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '8px', backgroundColor: ds.white },
   gapText: { flex: 1, minWidth: 0, fontSize: '13px', color: ds.neutral800 },
-  gapKey: { fontWeight: 600, color: ds.neutral1000 },
+  gapKey: { fontWeight: 600, color: ds.ink },
   // One chat box: suggestion chips on top, the question row underneath
   askBox: {
     display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px 10px 6px', borderRadius: '14px', backgroundColor: ds.white,
@@ -97,14 +97,14 @@ const useStyles = makeStyles({
     ':focus-within': { boxShadow: '0 0 0 3px rgba(155, 0, 255, 0.18)' },
   },
   ask: { display: 'flex', alignItems: 'center', gap: '8px', paddingLeft: '4px' },
-  askInput: { flex: 1, minWidth: 0, height: '34px', border: 'none', outline: 'none', background: 'transparent', font: 'inherit', fontSize: '13px', color: ds.neutral1000, '::placeholder': { color: ds.neutral600 } },
+  askInput: { flex: 1, minWidth: 0, height: '34px', border: 'none', outline: 'none', background: 'transparent', font: 'inherit', fontSize: '13px', color: ds.ink, '::placeholder': { color: ds.inkMuted } },
   send: {
-    width: '32px', height: '32px', borderRadius: '9px', border: 'none', flexShrink: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    width: '32px', height: '32px', borderRadius: '10px', border: 'none', flexShrink: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     color: ds.white, backgroundImage: `linear-gradient(135deg, ${ds.purple400}, ${ds.teal600})`,
-    ':disabled': { backgroundImage: 'none', backgroundColor: ds.purple100, color: ds.neutral600, cursor: 'default' },
+    ':disabled': { backgroundImage: 'none', backgroundColor: ds.purple100, color: ds.inkMuted, cursor: 'default' },
   },
   mic: {
-    width: '32px', height: '32px', borderRadius: '9px', flexShrink: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    width: '32px', height: '32px', borderRadius: '10px', flexShrink: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     color: ds.purple600, backgroundColor: ds.purple50, border: `1px solid ${ds.purple100}`, ':hover': { backgroundColor: ds.purple100 },
     ':disabled': { opacity: 0.5, cursor: 'default' },
   },
@@ -114,14 +114,14 @@ const useStyles = makeStyles({
     animationDuration: '1.4s', animationIterationCount: 'infinite',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
   },
-  heard: { fontSize: '12px', lineHeight: '18px', color: ds.neutral600, fontStyle: 'italic' },
+  heard: { fontSize: '12px', lineHeight: '18px', color: ds.inkMuted, fontStyle: 'italic' },
   chips: { display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' },
   chip: {
     display: 'inline-flex', alignItems: 'center', gap: '5px', height: '26px', padding: '0 10px', borderRadius: '999px', cursor: 'pointer', font: 'inherit', fontSize: '12px',
     color: ds.purple600, backgroundColor: ds.purple50, border: `1px solid ${ds.purple100}`, ':hover': { backgroundColor: ds.purple100 },
     ':disabled': { opacity: 0.5, cursor: 'default' },
   },
-  asked: { fontSize: '12px', color: ds.neutral600, fontStyle: 'italic' },
+  asked: { fontSize: '12px', color: ds.inkMuted, fontStyle: 'italic' },
   // Report
   drop: {
     display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', padding: '14px', borderRadius: '10px', cursor: 'default', textAlign: 'left', boxSizing: 'border-box', font: 'inherit', width: '100%',
@@ -130,21 +130,21 @@ const useStyles = makeStyles({
     ':disabled': { cursor: 'default', opacity: 0.6 },
   },
   dropOn: { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
-  dropIcon: { width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.white, border: `1px solid ${tokens.colorNeutralStroke2}`, color: ds.neutral1000 },
-  dropTitle: { display: 'block', fontSize: '13px', fontWeight: 600, color: ds.neutral1000 },
-  dropText: { display: 'block', fontSize: '12px', color: ds.neutral600, marginTop: '2px' },
+  dropIcon: { width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.white, border: `1px solid ${tokens.colorNeutralStroke2}`, color: ds.ink },
+  dropTitle: { display: 'block', fontSize: '13px', fontWeight: 600, color: ds.ink },
+  dropText: { display: 'block', fontSize: '12px', color: ds.inkMuted, marginTop: '2px' },
   attach: { flexShrink: 0, height: '36px', borderRadius: '8px', fontWeight: 600 },
-  browse: { marginLeft: 'auto', flexShrink: 0, fontSize: '13px', fontWeight: 600, color: ds.neutral1000, textDecoration: 'underline' },
+  browse: { marginLeft: 'auto', flexShrink: 0, fontSize: '13px', fontWeight: 600, color: ds.ink, textDecoration: 'underline' },
   file: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${tokens.colorNeutralStroke2}` },
   pdf: { width: '36px', height: '44px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '5px', boxSizing: 'border-box', backgroundColor: ds.magenta600, color: ds.white, fontSize: '9px', fontWeight: 700 },
-  fileName: { display: 'block', fontSize: '13px', fontWeight: 600, color: ds.neutral1000, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  fileMeta: { display: 'block', fontSize: '12px', color: ds.neutral600 },
+  fileName: { display: 'block', fontSize: '13px', fontWeight: 600, color: ds.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  fileMeta: { display: 'block', fontSize: '12px', color: ds.inkMuted },
 
   // Finish bar
   finish: { display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px 12px 18px', borderRadius: '10px', backgroundColor: ds.white, flexWrap: 'wrap' },
   finishText: { display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: '200px' },
-  finishTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
-  finishSub: { fontSize: '12px', color: ds.neutral600 },
+  finishTitle: { fontSize: '14px', fontWeight: 600, color: ds.ink },
+  finishSub: { fontSize: '12px', color: ds.inkMuted },
   bar: { height: '6px', borderRadius: '999px', backgroundColor: ds.neutral300, overflow: 'hidden', marginTop: '6px', maxWidth: '260px' },
   barFill: { height: '100%', borderRadius: '999px', backgroundColor: ds.green800, transitionProperty: 'width', transitionDuration: '200ms' },
   dark: {
@@ -159,7 +159,7 @@ const useStyles = makeStyles({
   editing: { padding: '2px 10px', borderRadius: '999px', fontSize: '11px', fontWeight: 700, backgroundColor: ds.orange50, color: ds.orange800 },
   doneTitle: { fontWeight: 600, whiteSpace: 'nowrap' },
   doneSub: { color: ds.green800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  readNotes: { margin: 0, fontSize: '14px', lineHeight: '22px', color: ds.neutral1000, whiteSpace: 'pre-wrap' },
+  readNotes: { margin: 0, fontSize: '14px', lineHeight: '22px', color: ds.ink, whiteSpace: 'pre-wrap' },
 });
 
 /** Site survey: who went, what they found, photos and the report, then record it. */

@@ -16,7 +16,7 @@ export const ACTIVITY_META: Record<ActivityType, { label: string; color: string;
   'Teams Call': { label: 'Teams call', color: ds.purple600, icon: <PhoneCall /> },
   'Teams Message': { label: 'Teams', color: ds.purple600, icon: <MessagesSquare /> },
   'SharePoint Doc': { label: 'SharePoint', color: ds.teal800, icon: <FileText /> },
-  Note: { label: 'Note', color: ds.neutral600, icon: <StickyNote /> },
+  Note: { label: 'Note', color: ds.inkMuted, icon: <StickyNote /> },
 };
 
 const useStyles = makeStyles({

@@ -31,8 +31,8 @@ import { ds } from '../../design/colors';
 const useStyles = makeStyles({
   drawer: { width: '560px', maxWidth: '100vw' },
   header: { borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, paddingBottom: tokens.spacingVerticalL },
-  title: { fontSize: '20px', lineHeight: '28px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000 },
-  subtitle: { display: 'block', color: ds.neutral600, fontSize: '14px', marginTop: '4px', fontWeight: tokens.fontWeightRegular },
+  title: { fontSize: '20px', lineHeight: '28px', fontWeight: tokens.fontWeightBold, color: ds.ink },
+  subtitle: { display: 'block', color: ds.inkMuted, fontSize: '14px', marginTop: '4px', fontWeight: tokens.fontWeightRegular },
   body: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL, paddingTop: tokens.spacingVerticalL, paddingBottom: tokens.spacingVerticalL, '& > *': { flexShrink: 0 } },
   label: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground3, display: 'block', marginBottom: '8px' },
 
@@ -42,13 +42,13 @@ const useStyles = makeStyles({
   },
   section: {
     textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '12px', fontWeight: tokens.fontWeightBold,
-    color: ds.neutral600, marginTop: '10px', marginBottom: '-4px',
+    color: ds.inkMuted, marginTop: '10px', marginBottom: '-4px',
   },
   grid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '18px' },
   pills: { display: 'flex', gap: '12px', flexWrap: 'wrap' },
   typePill: {
     height: '38px', padding: '0 18px', borderRadius: '999px', border: `1px solid ${tokens.colorNeutralStroke1}`, backgroundColor: ds.white,
-    font: 'inherit', fontSize: '14px', fontWeight: tokens.fontWeightRegular, color: ds.neutral1000, cursor: 'pointer',
+    font: 'inherit', fontSize: '14px', fontWeight: tokens.fontWeightRegular, color: ds.ink, cursor: 'pointer',
     ':hover': { backgroundColor: ds.neutral200 },
     ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' },
   },

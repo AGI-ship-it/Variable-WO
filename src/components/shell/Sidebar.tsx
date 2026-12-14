@@ -62,8 +62,8 @@ const useStyles = makeStyles({
     display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: tokens.fontWeightSemibold, fontSize: '13px',
   },
   brandText: { display: 'flex', flexDirection: 'column', minWidth: 0, gap: '1px' },
-  brandName: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '18px', color: ds.neutral1000 },
-  brandSub: { fontSize: '11px', lineHeight: '14px', letterSpacing: '0.04em', textTransform: 'uppercase', color: ds.neutral600 },
+  brandName: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px', lineHeight: '18px', color: ds.ink },
+  brandSub: { fontSize: '11px', lineHeight: '14px', letterSpacing: '0.04em', textTransform: 'uppercase', color: ds.inkMuted },
   // Collapse control sits on the sidebar's right edge, level with the brand
   toggle: {
     position: 'absolute', top: '16px', right: '-13px', zIndex: 2,
@@ -73,7 +73,7 @@ const useStyles = makeStyles({
   scroll: { flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 10px 16px' },
   section: {
     textTransform: 'uppercase', letterSpacing: '0.08em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold,
-    color: ds.neutral600, padding: '14px 10px 4px',
+    color: ds.inkMuted, padding: '14px 10px 4px',
   },
   sectionRule: { height: '1px', backgroundColor: tokens.colorNeutralStroke2, margin: '8px 6px' },
   item: {
@@ -87,7 +87,7 @@ const useStyles = makeStyles({
     border: 'none',
     borderRadius: '6px',
     background: 'none',
-    color: ds.neutral1000,
+    color: ds.ink,
     font: 'inherit',
     fontSize: '13px',
     textAlign: 'left',
@@ -97,13 +97,13 @@ const useStyles = makeStyles({
   itemClosed: { justifyContent: 'center', padding: 0 },
   itemActive: {
     backgroundColor: ds.neutral300,
-    color: NAVY,
+    color: ds.ink,
     fontWeight: tokens.fontWeightSemibold,
     ':hover': { backgroundColor: ds.neutral300 },
     '::before': { content: '""', position: 'absolute', left: '0', top: '0', bottom: '0', width: '3px', borderRadius: '6px 0 0 6px', backgroundColor: NAVY },
   },
   // Recent and Pinned read as quieter group headers
-  groupItem: { color: ds.neutral600, fontWeight: tokens.fontWeightSemibold, ':hover': { color: ds.neutral600 } },
+  groupItem: { color: ds.inkMuted, fontWeight: tokens.fontWeightSemibold, ':hover': { color: ds.inkMuted } },
   icon: { display: 'inline-flex', flexShrink: 0, '& svg': { width: '16px', height: '16px' } },
   label: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   subItem: { height: '30px', paddingLeft: '10px', fontSize: '12px' },
@@ -116,10 +116,10 @@ const useStyles = makeStyles({
     position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)', width: '24px', height: '24px', padding: 0, border: 'none', borderRadius: '6px',
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', color: ds.purple600, cursor: 'pointer',
     '& svg': { width: '13px', height: '13px' }, '& .vwo-pinoff': { display: 'none' },
-    ':hover': { backgroundColor: ds.neutral300, color: ds.neutral1000 }, ':hover .vwo-pin': { display: 'none' }, ':hover .vwo-pinoff': { display: 'inline' },
+    ':hover': { backgroundColor: ds.neutral300, color: ds.ink }, ':hover .vwo-pin': { display: 'none' }, ':hover .vwo-pinoff': { display: 'inline' },
     ':focus-visible': { outline: `2px solid ${ds.purple600}` },
   },
-  chev: { color: ds.neutral600, width: '14px', height: '14px' },
+  chev: { color: ds.inkMuted, width: '14px', height: '14px' },
   muted: { color: tokens.colorNeutralForeground3 },
 });
 

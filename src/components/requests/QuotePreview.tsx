@@ -12,7 +12,7 @@ const useStyles = makeStyles({
   body: { display: 'flex', flexDirection: 'column', height: '100%', gap: 0 },
   head: { display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 16px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}` },
   title: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', fontWeight: 600, margin: 0 },
-  sub: { fontSize: '12px', color: ds.neutral600 },
+  sub: { fontSize: '12px', color: ds.inkMuted },
   right: { marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' },
   frame: { flex: 1, width: '100%', border: 'none', backgroundColor: ds.neutral800 },
   dark: { backgroundColor: ds.purple800, color: '#fff', ':hover': { backgroundColor: ds.purple1000, color: '#fff' } },

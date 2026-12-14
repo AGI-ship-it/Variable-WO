@@ -27,18 +27,18 @@ const useStyles = makeStyles({
 
   card: { padding: '18px 20px', borderRadius: '12px', border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)', backgroundColor: tokens.colorNeutralBackground1, display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 },
   head: { display: 'flex', alignItems: 'flex-start', gap: '12px' },
-  headIcon: { width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: NAVY },
+  headIcon: { width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.ink },
   headIconOk: { backgroundColor: ds.neutral300, color: GREEN },
   info: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', padding: 0, border: 'none', borderRadius: '50%',
-    backgroundColor: 'transparent', color: ds.neutral600, cursor: 'help',
+    backgroundColor: 'transparent', color: ds.inkMuted, cursor: 'help',
     ':hover': { color: ds.purple800, backgroundColor: ds.neutral200 },
     ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '1px' },
   },
   titleRow: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' },
   chanceBtn: { height: '28px', width: '28px', minWidth: '28px', padding: 0, '& .fui-Button__icon': { width: '18px', height: '18px', margin: 0 } },
   headText: { display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: 0 },
-  title: { fontSize: '16px', lineHeight: '22px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000 },
+  title: { fontSize: '16px', lineHeight: '22px', fontWeight: tokens.fontWeightBold, color: ds.ink },
   sub: { fontSize: '13px', color: tokens.colorNeutralForeground3, lineHeight: '18px' },
 
   // Attach the PO document
@@ -50,19 +50,19 @@ const useStyles = makeStyles({
   },
   dropOn: { backgroundColor: ds.magenta25, border: `1.5px dashed ${ds.neutral1000}` },
   dropOff: { cursor: 'default', opacity: 0.6, ':hover': { backgroundColor: ds.neutral200, border: `1.5px dashed ${tokens.colorNeutralStroke1}` } },
-  dropIcon: { width: '44px', height: '44px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.neutral1000, marginBottom: '2px' },
-  dropTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
-  dropSub: { fontSize: '12px', color: ds.neutral600 },
+  dropIcon: { width: '44px', height: '44px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.magenta50, color: ds.ink, marginBottom: '2px' },
+  dropTitle: { fontSize: '14px', fontWeight: 600, color: ds.ink },
+  dropSub: { fontSize: '12px', color: ds.inkMuted },
   dropLink: {
-    padding: 0, border: 'none', backgroundColor: 'transparent', font: 'inherit', fontWeight: 600, color: ds.neutral1000, textDecoration: 'underline', cursor: 'pointer',
+    padding: 0, border: 'none', backgroundColor: 'transparent', font: 'inherit', fontWeight: 600, color: ds.ink, textDecoration: 'underline', cursor: 'pointer',
     ':disabled': { cursor: 'default' },
   },
   attach: { flexShrink: 0, height: '36px', borderRadius: '8px', fontWeight: 600 },
   file: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', borderRadius: '12px', backgroundColor: ds.neutral200 },
   pdf: { width: '36px', height: '44px', borderRadius: '4px', flexShrink: 0, display: 'inline-flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '5px', boxSizing: 'border-box', backgroundColor: ds.magenta600, color: ds.white, fontSize: '9px', fontWeight: 700 },
   fileText: { display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 },
-  fileName: { fontSize: '13px', fontWeight: 600, color: ds.neutral1000, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  fileMeta: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: ds.neutral600 },
+  fileName: { fontSize: '13px', fontWeight: 600, color: ds.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  fileMeta: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: ds.inkMuted },
   fileAi: { color: ds.purple600 },
 
   emailBox: { display: 'flex', flexDirection: 'column', gap: '8px' },
@@ -72,24 +72,24 @@ const useStyles = makeStyles({
   chanceCard: { display: 'flex', flexDirection: 'column', borderRadius: '10px', backgroundColor: ds.white, overflow: 'hidden' },
   chanceTop: { display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px' },
   chanceNum: { fontSize: '22px', lineHeight: '26px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', flexShrink: 0 },
-  chanceText: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', lineHeight: '18px', color: ds.neutral1000 },
+  chanceText: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', lineHeight: '18px', color: ds.ink },
   meter: { height: '4px', borderRadius: '999px', backgroundColor: ds.purple100, overflow: 'hidden' },
   meterFill: { display: 'block', height: '100%', borderRadius: '999px' },
   reasons: { margin: 0, padding: '2px 12px 8px', listStyle: 'none', display: 'flex', flexDirection: 'column' },
   reason: { display: 'flex', alignItems: 'center', gap: '8px', padding: '5px 0', fontSize: '12.5px', lineHeight: '18px', color: ds.neutral800, borderTop: `1px solid ${ds.purple100}` },
   nextStep: { display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', backgroundColor: ds.purple50, fontSize: '12.5px', lineHeight: '18px', color: ds.purple800 },
   mail: { borderRadius: '10px', backgroundColor: ds.white, overflow: 'hidden' },
-  mailHead: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '8px 12px', border: 'none', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12.5px', color: ds.neutral1000, textAlign: 'left', ':hover': { backgroundColor: ds.purple50 }, ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '-2px' } },
+  mailHead: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '8px 12px', border: 'none', backgroundColor: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12.5px', color: ds.ink, textAlign: 'left', ':hover': { backgroundColor: ds.purple50 }, ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '-2px' } },
   mailSubject: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  mailBody: { margin: 0, padding: '10px 12px 12px', borderTop: `1px solid ${ds.purple100}`, fontSize: '12.5px', lineHeight: '19px', color: ds.neutral1000, whiteSpace: 'pre-wrap', fontFamily: 'inherit', overflowWrap: 'anywhere' },
+  mailBody: { margin: 0, padding: '10px 12px 12px', borderTop: `1px solid ${ds.purple100}`, fontSize: '12.5px', lineHeight: '19px', color: ds.ink, whiteSpace: 'pre-wrap', fontFamily: 'inherit', overflowWrap: 'anywhere' },
 
   grid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 18px', '@media (max-width: 560px)': { gridTemplateColumns: '1fr' } },
 
   // Varia checks
   ai: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '10px', backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)` },
   aiHead: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontSize: '13px', fontWeight: 600, color: ds.purple800 },
-  aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: ds.neutral600 },
-  aiRow: { display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 10px', borderRadius: '8px', backgroundColor: ds.white, fontSize: '13px', lineHeight: '19px', color: ds.neutral1000 },
+  aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: ds.inkMuted },
+  aiRow: { display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 10px', borderRadius: '8px', backgroundColor: ds.white, fontSize: '13px', lineHeight: '19px', color: ds.ink },
   aiIcon: { display: 'inline-flex', flexShrink: 0, marginTop: '2px' },
   aiKey: { fontWeight: 600 },
 
@@ -103,13 +103,13 @@ const useStyles = makeStyles({
 
   // Quote validity
   valid: { display: 'flex', alignItems: 'center', gap: '12px', padding: '6px 6px 6px 12px', borderRadius: '8px', backgroundColor: ds.neutral200 },
-  validText: { flexShrink: 0, fontSize: '12px', fontWeight: 600, color: ds.neutral1000, whiteSpace: 'nowrap' },
-  validSub: { flexShrink: 0, fontSize: '12px', color: ds.neutral600, paddingRight: '6px' },
+  validText: { flexShrink: 0, fontSize: '12px', fontWeight: 600, color: ds.ink, whiteSpace: 'nowrap' },
+  validSub: { flexShrink: 0, fontSize: '12px', color: ds.inkMuted, paddingRight: '6px' },
   bar: { position: 'relative', flex: 1, minWidth: '60px', height: '6px', borderRadius: '999px', backgroundColor: ds.neutral300 },
   barFill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: '999px', backgroundColor: NAVY },
   barWarn: { backgroundColor: tokens.colorStatusDangerForeground1 },
   barMark: { position: 'absolute', top: '-3px', width: '3px', height: '12px', borderRadius: '2px', backgroundColor: ds.orange600 },
-  legend: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', fontSize: '12px', color: ds.neutral600 },
+  legend: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', fontSize: '12px', color: ds.inkMuted },
   bellBtn: { position: 'relative', overflow: 'visible', minWidth: '28px', width: '28px', height: '28px', padding: 0, borderRadius: '8px', '& .fui-Button__icon': { margin: 0 }, border: `1px solid ${ds.purple600}`, color: ds.purple600, fontWeight: 600, backgroundColor: ds.white, ':hover': { color: ds.purple800, backgroundColor: ds.purple50, border: `1px solid ${ds.purple600}` }, ':hover:active': { color: ds.purple800, backgroundColor: ds.purple100, border: `1px solid ${ds.purple600}` } },
   // Days-left badge: green over 7 days, orange 3–7, red under 3 or expired
   bellDot: {
@@ -121,7 +121,7 @@ const useStyles = makeStyles({
   bellWarn: { backgroundColor: ds.orange600 },
   bellBad: { backgroundColor: tokens.colorPaletteRedBackground3 },
   bellPop: { width: '280px', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px' },
-  bellTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
+  bellTitle: { fontSize: '14px', fontWeight: 600, color: ds.ink },
   bellSent: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: ds.green800 },
   recordBtn: { width: '100%', height: '40px' },
   // While recording: keep the dark look rather than the grey disabled one
@@ -139,27 +139,27 @@ const useStyles = makeStyles({
     animationDuration: '900ms', animationDelay: '150ms', animationFillMode: 'both', animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
   },
   key: { display: 'inline-flex', alignItems: 'center', gap: '6px' },
-  swatch: { width: '10px', height: '10px', borderRadius: '3px', flexShrink: 0 },
+  swatch: { width: '10px', height: '10px', borderRadius: '4px', flexShrink: 0 },
 
   // Facts
   strip: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '12px', padding: '12px', borderRadius: '14px', backgroundColor: ds.neutral200, '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
   jobStrip: { gridTemplateColumns: 'minmax(0, 1.35fr) repeat(3, minmax(0, 1fr))', '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
   fact: { display: 'flex', flexDirection: 'column', gap: '4px', padding: '14px 16px', borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, minWidth: 0 },
   factLabel: { fontSize: '12px', color: tokens.colorNeutralForeground3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  factValue: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+  factValue: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightBold, color: ds.ink, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
   factNote: { fontSize: '12px', lineHeight: '16px', color: tokens.colorNeutralForeground3 },
-  good: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: ds.neutral1000, fontWeight: 600 },
-  warn: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: ds.neutral1000, fontWeight: 600 },
+  good: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: ds.ink, fontWeight: 600 },
+  warn: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: ds.ink, fontWeight: 600 },
 
   // Budget
   budget: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '10px', border: `1px solid ${tokens.colorNeutralStroke3}` },
   budgetTop: { display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' },
-  budgetTitle: { flex: 1, minWidth: '180px', fontSize: '13px', fontWeight: 600, color: ds.neutral1000 },
-  budgetOf: { fontSize: '12px', color: ds.neutral600, fontVariantNumeric: 'tabular-nums' },
+  budgetTitle: { flex: 1, minWidth: '180px', fontSize: '13px', fontWeight: 600, color: ds.ink },
+  budgetOf: { fontSize: '12px', color: ds.inkMuted, fontVariantNumeric: 'tabular-nums' },
   stack: { display: 'flex', height: '10px', borderRadius: '999px', overflow: 'hidden', backgroundColor: ds.neutral300 },
   seg: { display: 'block', height: '100%' },
-  status: { display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', lineHeight: '19px', color: ds.neutral1000 },
-  when: { marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: ds.neutral600 },
+  status: { display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', lineHeight: '19px', color: ds.ink },
+  when: { marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: ds.inkMuted },
 });
 
 
@@ -378,7 +378,7 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
           >
             {chance.data && (() => {
               const d = chance.data;
-              const tone = d.level === 'likely' ? GREEN : d.level === 'uncertain' ? AMBER : ds.magenta600;
+              const tone = d.level === 'likely' ? GREEN : d.level === 'uncertain' ? AMBER : ds.danger;
               return (
                 <>
                   <div className={s.chanceCard}>
@@ -391,7 +391,7 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
                     </div>
                     <ul className={s.reasons}>
                       {d.reasons.map((x, i) => (
-                        <li key={i} className={s.reason}>{x.effect === 'raises' ? <TrendingUp size={14} color={GREEN} /> : <TrendingDown size={14} color={ds.magenta600} />}{x.text}</li>
+                        <li key={i} className={s.reason}>{x.effect === 'raises' ? <TrendingUp size={14} color={GREEN} /> : <TrendingDown size={14} color={ds.danger} />}{x.text}</li>
                       ))}
                     </ul>
                     <div className={s.nextStep}><ArrowRight size={14} /><span><b>Next step:</b> {d.nextStep}</span></div>
@@ -596,7 +596,7 @@ const useLogStyles = makeStyles({
   quotePop: { width: '320px', padding: 0, overflow: 'hidden', borderRadius: '12px' },
   quoteBox: { backgroundColor: ds.white, borderRadius: 0 },
   pop: { width: '340px', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' },
-  popTitle: { fontSize: '14px', fontWeight: tokens.fontWeightSemibold, color: ds.neutral1000 },
+  popTitle: { fontSize: '14px', fontWeight: tokens.fontWeightSemibold, color: ds.ink },
   list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
   item: {
     position: 'relative', display: 'grid', gridTemplateColumns: '20px 1fr', gap: '10px', paddingBottom: '12px',
@@ -604,11 +604,11 @@ const useLogStyles = makeStyles({
     ':last-child': { paddingBottom: 0 },
     ':last-child::before': { display: 'none' },
   },
-  dot: { width: '20px', height: '20px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.neutral200, color: ds.neutral600 },
+  dot: { width: '20px', height: '20px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.neutral200, color: ds.inkMuted },
   dotOk: { backgroundColor: ds.green50, color: ds.green600 },
   dotWarn: { backgroundColor: ds.orange50, color: ds.orange800 },
-  text: { display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0, fontSize: '13px', lineHeight: '18px', color: ds.neutral1000 },
-  when: { fontSize: '12px', color: ds.neutral600 },
+  text: { display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0, fontSize: '13px', lineHeight: '18px', color: ds.ink },
+  when: { fontSize: '12px', color: ds.inkMuted },
 });
 
 function ApprovalsLog({ r }: { r: VariableRequest }) {

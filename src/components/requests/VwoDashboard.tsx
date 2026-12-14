@@ -92,7 +92,7 @@ const useStyles = makeStyles({
     ':hover': { boxShadow: tokens.shadow4 },
     ':focus-visible': { outline: `2px solid ${tokens.colorBrandStroke1}`, outlineOffset: '2px' },
   },
-  tileBad: { backgroundColor: ds.magenta25 },
+  tileBad: { backgroundColor: ds.dangerTint },
   tileActive: { border: `1px solid ${tokens.colorNeutralForeground1}`, boxShadow: `0 0 0 1px ${tokens.colorNeutralForeground1}` },
   tileTop: { display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 },
   tileIcon: { width: '24px', height: '24px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', flexShrink: 0 },
@@ -106,7 +106,7 @@ const useStyles = makeStyles({
   // so it matches the left panel and its last card scrolls instead.
   seg: { display: 'inline-flex', flexWrap: 'wrap', gap: '2px', padding: '4px', borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground5, alignSelf: 'flex-start' },
   segBtn: {
-    height: '32px', padding: '0 14px', borderRadius: '9px', border: 'none', background: 'none', cursor: 'pointer',
+    height: '32px', padding: '0 14px', borderRadius: '10px', border: 'none', background: 'none', cursor: 'pointer',
     font: 'inherit', fontSize: '14px', fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground2, display: 'inline-flex', gap: '8px', alignItems: 'center',
   },
   segOn: { backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1, boxShadow: tokens.shadow2 },
@@ -123,9 +123,9 @@ const useStyles = makeStyles({
   varia: { height: '28px', width: '28px', minWidth: '28px', padding: 0, '& .fui-Button__icon': { width: '18px', height: '18px', margin: 0 } },
   steps: { margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '2px' },
   draft: { display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 12px', borderRadius: '8px', backgroundColor: ds.white, border: `1px solid ${ds.neutral300}`, fontSize: '13px', lineHeight: '19px' },
-  draftHead: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '12px', color: ds.neutral600 },
-  draftSubject: { fontWeight: 600, color: ds.neutral1000 },
-  draftBody: { whiteSpace: 'pre-wrap', color: ds.neutral1000 },
+  draftHead: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '12px', color: ds.inkMuted },
+  draftSubject: { fontWeight: 600, color: ds.ink },
+  draftBody: { whiteSpace: 'pre-wrap', color: ds.ink },
   taskIcon: { width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' },
   taskText: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 },
   taskTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px' },
@@ -140,7 +140,7 @@ const useStyles = makeStyles({
   kpi: { boxSizing: 'border-box', height: KPI_HEIGHT, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px', padding: '12px 6px', borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, minWidth: 0 },
   kpiIcon: { width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '4px', '& svg': { width: '16px', height: '16px' } },
   kpiLabel: { maxWidth: '100%', fontSize: '12px', lineHeight: '16px', color: tokens.colorNeutralForeground3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  kpiValue: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightBold, color: ds.neutral1000, fontVariantNumeric: 'tabular-nums' },
+  kpiValue: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightBold, color: ds.ink, fontVariantNumeric: 'tabular-nums' },
   fill: { flex: '1 1 0', minHeight: '160px', overflow: 'hidden', '@media (max-width: 1100px)': { flex: 'none' } },
   scroll: { flex: '1 1 0', minHeight: 0, overflowY: 'auto', backgroundColor: tokens.colorNeutralBackground1, borderRadius: '14px', border: `1px solid ${tokens.colorNeutralStroke3}`, padding: '14px 16px', '@media (max-width: 1100px)': { overflowY: 'visible' } },
   lineBtn: {
@@ -183,7 +183,7 @@ const useStyles = makeStyles({
   },
   reqSub: { fontSize: '12px', color: tokens.colorNeutralForeground3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   segs: { display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '3px', width: '140px', marginBottom: '4px' },
-  bar: { height: '6px', borderRadius: '3px', backgroundColor: tokens.colorNeutralBackground5 },
+  bar: { height: '6px', borderRadius: '4px', backgroundColor: tokens.colorNeutralBackground5 },
   barDone: { backgroundColor: tokens.colorNeutralForeground2 },
   barAlert: { backgroundColor: tokens.colorStatusDangerBackground3 },
   barOk: { backgroundColor: tokens.colorStatusSuccessBackground3 },
@@ -412,7 +412,7 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
             {groups.map((g, i) => {
               // Expired quotes with no PO are the exception, so that card is highlighted.
               const critical = g.alerts > 0;
-              const color = i === 3 ? ds.green600 : g.alerts > 0 ? ds.magenta400 : ds.neutral1000;
+              const color = i === 3 ? ds.green600 : g.alerts > 0 ? ds.danger : ds.ink;
               return (
                 <div
                   key={g.label}
@@ -508,19 +508,19 @@ const PERIODS: { kind: PeriodKind; label: string }[] = [
 ];
 const usePeriodStyles = makeStyles({
   bar: { display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '3px', height: '36px', boxSizing: 'border-box', borderRadius: '10px', border: `1px solid ${ds.neutral300}`, backgroundColor: ds.white },
-  cal: { display: 'inline-flex', padding: '0 6px 0 7px', color: ds.neutral600 },
+  cal: { display: 'inline-flex', padding: '0 6px 0 7px', color: ds.inkMuted },
   opt: {
-    height: '28px', padding: '0 12px', border: 'none', borderRadius: '7px', backgroundColor: 'transparent', cursor: 'pointer',
+    height: '28px', padding: '0 12px', border: 'none', borderRadius: '8px', backgroundColor: 'transparent', cursor: 'pointer',
     font: 'inherit', fontSize: '13px', fontWeight: 600, color: ds.neutral800, whiteSpace: 'nowrap',
-    ':hover': { backgroundColor: ds.neutral200, color: ds.neutral1000 },
+    ':hover': { backgroundColor: ds.neutral200, color: ds.ink },
     ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '1px' },
   },
   on: { backgroundColor: ds.purple800, color: ds.white, ':hover': { backgroundColor: ds.purple1000, color: ds.white } },
   pop: { width: '340px', boxSizing: 'border-box', padding: '16px',  display: 'flex', flexDirection: 'column', gap: '10px' },
-  popTitle: { fontSize: '14px', fontWeight: 600, color: ds.neutral1000 },
+  popTitle: { fontSize: '14px', fontWeight: 600, color: ds.ink },
   fields: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '10px' },
   date: { width: '100%', minWidth: 0 },
-  fieldLabel: { display: 'block', fontSize: '12px', color: ds.neutral600, marginBottom: '4px' },
+  fieldLabel: { display: 'block', fontSize: '12px', color: ds.inkMuted, marginBottom: '4px' },
   popActs: { display: 'flex', justifyContent: 'flex-end', gap: '8px' },
   apply: { backgroundColor: ds.purple800, color: ds.white, ':hover': { backgroundColor: ds.purple1000, color: ds.white }, ':hover:active': { backgroundColor: ds.purple1000, color: ds.white } },
 });
