@@ -1,6 +1,6 @@
 import { Avatar, Button, Dropdown, makeStyles, mergeClasses, Option, Spinner, Textarea, tokens } from '@fluentui/react-components';
 import { DateInput } from '../DateInput';
-import { ArrowUp, Camera, Check, ChevronDown, ClipboardList, FileText, FileUp, ListChecks, Mic, Paperclip, Plus, RotateCw, Square, Trash2, WandSparkles, X } from 'lucide-react';
+import { ArrowUp, Camera, Check, ChevronDown, ClipboardList, FileText, FileUp, ListChecks, Mic, Paperclip, Plus, Square, Trash2, WandSparkles, X } from 'lucide-react';
 import { VariaIcon } from './VariaIcon';
 import { useEffect, useRef, useState } from 'react';
 import { SITE_SUPERVISORS } from '../../data/mockM365Data';
@@ -9,8 +9,7 @@ import { stageIndex } from '../../lib/vr';
 import type { ActivityType, VariableRequest } from '../../types/crm';
 import { SurveyPhotos } from './SurveyPhotos';
 import { type Section } from '../../lib/surveyAi';
-import { askSurveyCopilot, briefOf, photosForAi, readSurveyPhotos, toBase64, useAi, writeUpVoiceNote } from '../../lib/copilot';
-import { AiButton, AiPanel, useCopilotStyles } from './Copilot';
+import { askSurveyCopilot, briefOf, photosForAi, toBase64, useAi, writeUpVoiceNote } from '../../lib/copilot';
 import { copilotMode } from '../../lib/copilot.functions';
 import { ds } from '../../design/colors';
 
@@ -165,7 +164,6 @@ const useStyles = makeStyles({
 /** Site survey: who went, what they found, photos and the report, then record it. */
 export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: Update; notify: Notify }) {
   const s = useStyles();
-  const c = useCopilotStyles();
   const [v, setV] = useState(r.survey);
   useEffect(() => setV(r.survey), [r.id, r.survey]);
   // The survey stays editable after it is recorded; later edits are saved as changes.
@@ -206,9 +204,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   const [reportBusy, setReportBusy] = useState(false);
   const asker = useAi(askSurveyCopilot, `ask:${r.id}`);
   const voice = useAi(writeUpVoiceNote, `voice:${r.id}`);
-  const reader = useAi(readSurveyPhotos, `photos:${r.id}`);
-  const [used, setUsed] = useState<Set<number>>(new Set());
-  useEffect(() => { setAi(null); setUsed(new Set()); }, [r.id]);
+  useEffect(() => { setAi(null); }, [r.id]);
   /** Prepares the survey report file from the findings and photos, for the supervisor to sign. */
   const draftReport = () => {
     if (reportBusy || !v.notes.trim()) return;
@@ -282,21 +278,6 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   };
   const stopVoice = () => { recorder.current?.stop(); recorder.current = null; setRecording(false); };
 
-  // Photo reading: Varia lists what it sees; each finding is added only when the supervisor picks it.
-  const readThePhotos = async () => {
-    setUsed(new Set());
-    try {
-      await reader.run({ brief: briefOf(r), findings: v.notes, photos: await photosForAi(photos.map((x) => x.url), 4) });
-    } catch {
-      notify('Photos not read', 'The photos could not be prepared for Varia. Try again.');
-    }
-  };
-  const addFinding = (indexes: number[]) => {
-    const lines = indexes.map((i) => reader.data?.findings[i]).filter((f) => !!f).map((f) => `${f!.section}: ${f!.text}`);
-    if (!lines.length) return;
-    setV((cur) => ({ ...cur, notes: `${cur.notes.replace(/\s+$/, '')}${cur.notes.trim() ? '\n' : ''}${lines.join('\n')}` }));
-    setUsed((prev) => new Set([...prev, ...indexes]));
-  };
   const applyAiText = (text: string, mode: 'replace' | 'append') => {
     setV({ ...v, notes: mode === 'replace' ? text : `${v.notes.replace(/\s+$/, '')}${v.notes.trim() ? '\n' : ''}${text}` });
     setAi(null);
@@ -392,46 +373,6 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
           onChange={(photoFiles) => setV({ ...v, photoFiles, photos: photoFiles.length })}
           onError={(m) => notify('Photos not added', m)}
         />
-        {photos.length > 0 && !reader.data && !reader.busy && !reader.error && (
-          <span className={c.actions}>
-            <AiButton onClick={readThePhotos}>Read the photos with Varia</AiButton>
-            <span className={c.muted}>Counts items and spots damage{photos.length > 4 ? ' in the first 4 photos' : ''}. You choose what goes into the findings.</span>
-          </span>
-        )}
-        {(reader.busy || reader.error || reader.data) && (
-          <AiPanel
-            label="Photo reading"
-            title={reader.error ? 'Varia could not read the photos' : `Varia found ${reader.data?.findings.length ?? 0} thing${reader.data?.findings.length === 1 ? '' : 's'} in the photos`}
-            note="AI-generated · confirm on site"
-            busy={reader.busy}
-            busyText="Varia is looking at the photos…"
-            error={reader.error}
-            onRetry={readThePhotos}
-            onClose={reader.clear}
-          >
-            {reader.data && (
-              <>
-                <span className={c.muted}>{reader.data.summary}</span>
-                {reader.data.findings.map((f, i) => (
-                  <span key={i} className={c.row}>
-                    <span className={c.tag}>{f.section}</span>
-                    <span className={c.rowText}>
-                      {f.text}
-                      <span className={c.muted} style={{ display: 'block' }}>Photo {f.photos.join(', ')} · {f.confidence} confidence{f.ask ? ` · Confirm on site: ${f.ask}` : ''}</span>
-                    </span>
-                    {used.has(i)
-                      ? <span className={mergeClasses(c.tag, c.tagGood)}>Added</span>
-                      : <Button size="small" icon={<Plus size={14} />} iconPosition="after" aria-label={`Add to findings: ${f.text}`} onClick={() => addFinding([i])}>Add</Button>}
-                  </span>
-                ))}
-                <span className={c.actions}>
-                  {reader.data.findings.some((_, i) => !used.has(i)) && <Button appearance="primary" size="small" onClick={() => addFinding(reader.data!.findings.map((_, i) => i).filter((i) => !used.has(i)))}>Add all to findings</Button>}
-                  <Button size="small" appearance="subtle" icon={<RotateCw size={13} />} onClick={readThePhotos}>Read again</Button>
-                </span>
-              </>
-            )}
-          </AiPanel>
-        )}
       </section>
 
       {/* Findings */}

@@ -197,7 +197,7 @@ export function KeyValue({ label, children }: { label: string; children: ReactNo
   );
 }
 
-/** Table look shared by list pages: uppercase headers, roomy rows, tinted breached rows. */
+/** Table look shared by list pages: uppercase headers, roomy rows, light red hover on breached rows. */
 /** Border colour for list tables: outline, row dividers and footer. */
 const LIST_BORDER = ds.neutral300;
 
@@ -218,7 +218,8 @@ export const useListTableStyles = makeStyles({
     height: '44px',
   },
   row: { height: '60px', cursor: 'pointer', ':hover': { backgroundColor: tokens.colorSubtleBackgroundHover } },
-  rowBad: { backgroundColor: tokens.colorStatusDangerBackground1, ':hover': { backgroundColor: tokens.colorStatusDangerBackground2 } },
+  // Breached rows stay plain; they turn the system's light red on hover.
+  rowBad: { ':hover': { backgroundColor: tokens.colorStatusDangerBackground1 } },
   primary: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, minWidth: 0 },
   primaryText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   name: { fontWeight: tokens.fontWeightSemibold, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
