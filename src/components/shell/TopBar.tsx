@@ -18,11 +18,12 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { Bell, CircleHelp, FileSpreadsheet, FolderOpen, Grip, Mail, Menu as MenuIcon, MessagesSquare, Moon, RotateCcw, Search, Settings, Sun, Target, Users } from 'lucide-react';
+import { Bell, CircleHelp, Eye, EyeOff, FileSpreadsheet, FolderOpen, Grip, Mail, Menu as MenuIcon, MessagesSquare, Moon, RotateCcw, Search, Settings, Sun, Target, Users } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { CURRENT_USER } from '../../data/mockM365Data';
 import { formatRelative } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
+import { setFeature, useFeature } from '../../lib/features';
 import type { Activity } from '../../types/crm';
 import { ActivityIcon } from '../badges';
 import { ds } from '../../design/colors';
@@ -136,6 +137,7 @@ interface Props {
 export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, search, notifications, onOpenRecord, onHome }: Props) {
   const s = useStyles();
   const notify = useNotify();
+  const variaReport = useFeature('variaSurveyReport');
   const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState('');
   const [focused, setFocused] = useState(false);
@@ -280,6 +282,8 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
           <MenuPopover>
             <MenuList>
               <MenuItem icon={isDark ? <Sun /> : <Moon />} onClick={onToggleTheme}>{isDark ? 'Switch to light theme' : 'Switch to Teams dark theme'}</MenuItem>
+              <MenuDivider />
+              <MenuItem icon={variaReport ? <EyeOff /> : <Eye />} onClick={() => setFeature('variaSurveyReport', !variaReport)}>{variaReport ? 'Hide' : 'Show'} Varia survey report drafts</MenuItem>
               <MenuDivider />
               <MenuItem icon={<RotateCcw />} onClick={onReset}>Reset Demo Data</MenuItem>
             </MenuList>

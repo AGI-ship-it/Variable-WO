@@ -122,6 +122,11 @@ export interface Approval {
 
 export type PriceCategory = 'Services' | 'Materials' | 'Subcontractor';
 
+/** A survey report Varia wrote that is waiting for a person to accept, edit or reject it. */
+export interface SurveyReportDraft { text: string; draftedOn: string; edited?: boolean }
+/** Who accepted a Varia-drafted survey report, and whether they changed it first. */
+export interface SurveyReportReview { by: string; on: string; edited: boolean }
+
 /** A site survey photo, resized in the browser and kept with the request. */
 export interface SurveyPhoto {
   id: string;
@@ -227,7 +232,7 @@ export interface VariableRequest {
   /** Extra scope raised from another request's work order */
   raisedFromRef?: string;
   /** photos is the count; photoFiles holds the uploaded images (resized data URLs) when there are any */
-  survey: { booked?: string; date?: string; surveyor?: string; notes: string; photos: number; photoFiles?: SurveyPhoto[]; report?: string; completed: boolean };
+  survey: { booked?: string; date?: string; surveyor?: string; notes: string; photos: number; photoFiles?: SurveyPhoto[]; report?: string; reportDraft?: SurveyReportDraft; reportText?: string; reportReview?: SurveyReportReview; completed: boolean };
   /**
    * Pricing works in proposals: options for the same scope (e.g. repair vs replace). `lines` always mirrors the
    * open proposal (activeId), so totals, margin, gates and the quote read one place. One proposal becomes the quote.

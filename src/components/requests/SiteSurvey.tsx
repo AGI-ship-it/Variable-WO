@@ -1,9 +1,10 @@
 import { Avatar, Button, Dropdown, makeStyles, mergeClasses, Option, Spinner, Textarea, tokens } from '@fluentui/react-components';
 import { DateInput } from '../DateInput';
-import { ArrowUp, Camera, Check, ChevronDown, ClipboardList, FileText, FileUp, ListChecks, Mic, Paperclip, Plus, Square, Trash2, WandSparkles, X } from 'lucide-react';
+import { ArrowUp, Camera, Check, ChevronDown, ClipboardList, FileText, FileUp, ListChecks, Mic, Paperclip, Pencil, Plus, Square, Trash2, WandSparkles, X } from 'lucide-react';
 import { VariaIcon } from './VariaIcon';
 import { useEffect, useRef, useState } from 'react';
-import { SITE_SUPERVISORS } from '../../data/mockM365Data';
+import { CURRENT_USER, SITE_SUPERVISORS } from '../../data/mockM365Data';
+import { useFeature } from '../../lib/features';
 import { formatDate } from '../../lib/format';
 import { stageIndex } from '../../lib/vr';
 import type { ActivityType, VariableRequest } from '../../types/crm';
@@ -84,6 +85,12 @@ const useStyles = makeStyles({
   aiNote: { marginLeft: 'auto', fontSize: '11px', fontWeight: 400, color: ds.inkMuted },
   aiText: { margin: 0, padding: '10px 12px', borderRadius: '8px', backgroundColor: ds.white, fontSize: '13px', lineHeight: '21px', color: ds.ink, whiteSpace: 'pre-wrap', fontFamily: 'inherit' },
   aiActions: { display: 'flex', gap: '8px', flexWrap: 'wrap' },
+  review: {
+    display: 'flex', flexDirection: 'column', gap: '10px', padding: '12px 14px', borderRadius: '10px',
+    border: `1px solid ${ds.purple150}`, backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)`,
+  },
+  reviewTag: { padding: '1px 8px', borderRadius: '999px', fontSize: '11px', fontWeight: 600, backgroundColor: ds.white, color: ds.purple800, border: `1px solid ${ds.purple150}` },
+  reviewEdit: { width: '100%', '& textarea': { fontSize: '13px', lineHeight: '21px', minHeight: '260px' } },
   gap: { display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '8px', backgroundColor: ds.white },
   gapText: { flex: 1, minWidth: 0, fontSize: '13px', color: ds.neutral800 },
   gapKey: { fontWeight: 600, color: ds.ink },
@@ -121,6 +128,16 @@ const useStyles = makeStyles({
     ':disabled': { opacity: 0.5, cursor: 'default' },
   },
   asked: { fontSize: '12px', color: ds.inkMuted, fontStyle: 'italic' },
+  attached: {
+    display: 'inline-flex', alignItems: 'center', gap: '8px', alignSelf: 'flex-start', padding: '3px 4px 3px 4px', borderRadius: '10px',
+    backgroundColor: ds.neutral50, border: `1px solid ${ds.neutral300}`, fontSize: '12px', color: ds.ink,
+  },
+  thumbs: { display: 'inline-flex' },
+  thumb: { width: '26px', height: '26px', borderRadius: '6px', objectFit: 'cover', border: `2px solid ${ds.white}`, marginLeft: '-8px', ':first-child': { marginLeft: 0 } },
+  detach: {
+    width: '22px', height: '22px', borderRadius: '6px', border: 'none', background: 'transparent', cursor: 'pointer', color: ds.inkMuted,
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', ':hover': { backgroundColor: ds.neutral300, color: ds.ink },
+  },
   // Report
   drop: {
     display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', padding: '14px', borderRadius: '10px', cursor: 'default', textAlign: 'left', boxSizing: 'border-box', font: 'inherit', width: '100%',
@@ -204,16 +221,63 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   const [reportBusy, setReportBusy] = useState(false);
   const asker = useAi(askSurveyCopilot, `ask:${r.id}`);
   const voice = useAi(writeUpVoiceNote, `voice:${r.id}`);
-  useEffect(() => { setAi(null); }, [r.id]);
-  /** Prepares the survey report file from the findings and photos, for the supervisor to sign. */
+  // Photos go with every question to Varia by default; the supervisor can take them off.
+  const [photosOn, setPhotosOn] = useState(true);
+  useEffect(() => { setAi(null); setPhotosOn(true); }, [r.id]);
+  const sendPhotos = photosOn && photos.length > 0;
+  // Varia's survey report: a draft a person must accept, edit or reject. Settings can hide the feature.
+  const variaReport = useFeature('variaSurveyReport');
+  const [editingReport, setEditingReport] = useState<string | null>(null);
+  const [showReport, setShowReport] = useState(false);
+  useEffect(() => { setEditingReport(null); setShowReport(false); }, [r.id]);
+  const draft = variaReport && !v.report ? v.reportDraft : undefined;
+  /** Writes the report from the findings and photos, as a draft for review. */
+  const buildReport = () => {
+    const findings = v.notes.split('\n').map((l) => l.trim()).filter(Boolean);
+    return [
+      `Site survey report · ${r.ref}`,
+      r.title,
+      `Client: ${r.client}`,
+      `Site: ${r.site}${r.location ? `, ${r.location}` : ''}`,
+      `Surveyed by ${surveyor} on ${formatDate(v.date ?? new Date().toISOString())}`,
+      '',
+      'Findings',
+      ...findings.map((l) => `• ${l}`),
+      '',
+      'Photos',
+      photos.length ? `${photos.length} photo${photos.length === 1 ? '' : 's'} attached to ${r.ref}.` : 'No photos attached.',
+      '',
+      'Next step',
+      'Pricing & Quotation prices the work from these findings.',
+    ].join('\n');
+  };
   const draftReport = () => {
     if (reportBusy || !v.notes.trim()) return;
     setReportBusy(true);
     setTimeout(() => {
-      setV((cur) => ({ ...cur, report: `Survey report ${r.ref} (Varia draft).pdf` }));
+      setV((cur) => ({ ...cur, report: undefined, reportText: undefined, reportReview: undefined, reportDraft: { text: buildReport(), draftedOn: new Date().toISOString() } }));
       setReportBusy(false);
     }, 900);
   };
+  const acceptReport = () => {
+    if (!v.reportDraft) return;
+    const edited = !!v.reportDraft.edited;
+    setV((cur) => ({ ...cur, report: `Survey report ${r.ref}.pdf`, reportText: cur.reportDraft?.text, reportReview: { by: CURRENT_USER.name, on: new Date().toISOString(), edited }, reportDraft: undefined }));
+    notify('Survey report accepted', `${edited ? 'Your edited' : 'The'} Varia draft is now the survey report.`);
+  };
+  const rejectReport = () => {
+    setV((cur) => ({ ...cur, reportDraft: undefined }));
+    setEditingReport(null);
+    notify('Varia draft rejected', 'Attach the signed survey sheet, or ask Varia for a new draft.');
+  };
+  const saveReportEdit = () => {
+    const text = editingReport?.trim();
+    if (!text || !v.reportDraft) return;
+    if (text !== v.reportDraft.text) setV((cur) => ({ ...cur, reportDraft: cur.reportDraft && { ...cur.reportDraft, text, edited: true } }));
+    setEditingReport(null);
+  };
+  const removeReport = () => setV({ ...v, report: undefined, reportText: undefined, reportReview: undefined });
+  const reviewNote = v.reportReview ? ` (Varia draft, ${v.reportReview.edited ? 'edited and ' : ''}accepted by ${v.reportReview.by})` : '';
   const SUGGESTIONS = [
     { label: 'Tidy into sections', icon: <WandSparkles size={13} /> },
     { label: 'What does Pricing still need?', icon: <ListChecks size={13} /> },
@@ -224,7 +288,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   const askCopilot = async (q: string) => {
     const text = q.trim();
     if (!text || aiBusy) return;
-    const aboutPhotos = /photo|picture|image/i.test(text);
+    const aboutPhotos = sendPhotos || /photo|picture|image/i.test(text);
     if (aboutPhotos && !photos.length) { setAi({ asked: text, kind: 'info', text: 'Add site photos first, then I can draft findings from them.' }); return; }
     setAi(null);
     setAiBusy(aboutPhotos ? 'Varia is looking at the photos…' : 'Varia is reading the findings…');
@@ -291,13 +355,13 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   };
   const attachReport = (f?: File) => {
     if (!f) return;
-    setV({ ...v, report: f.name });
+    setV({ ...v, report: f.name, reportDraft: undefined, reportText: undefined, reportReview: undefined });
   };
   const record = () => {
     const date = v.date ?? new Date().toISOString();
     update(
       { survey: { ...v, completed: true, date, surveyor, photos: photos.length } },
-      { summary: `Site survey recorded by ${surveyor} on ${formatDate(date)} with ${photos.length} photo${photos.length === 1 ? '' : 's'}${v.report ? ` and ${v.report}` : ''}.`, type: 'SharePoint Doc' },
+      { summary: `Site survey recorded by ${surveyor} on ${formatDate(date)} with ${photos.length} photo${photos.length === 1 ? '' : 's'}${v.report ? ` and ${v.report}${reviewNote}` : ''}.`, type: 'SharePoint Doc' },
     );
     notify('Site survey recorded', 'Next: Pricing & Quotation');
   };
@@ -305,7 +369,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   const saveEdits = () => {
     update(
       { survey: { ...v, photos: photos.length, surveyor } },
-      { summary: `Site survey updated by ${surveyor}: ${photos.length} photo${photos.length === 1 ? '' : 's'}${v.report ? `, ${v.report}` : ''}.`, type: 'SharePoint Doc' },
+      { summary: `Site survey updated by ${surveyor}: ${photos.length} photo${photos.length === 1 ? '' : 's'}${v.report ? `, ${v.report}${reviewNote}` : ''}.`, type: 'SharePoint Doc' },
     );
     notify('Site survey updated', r.ref);
   };
@@ -444,6 +508,15 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
                   )}
                 </div>
               )}
+              {photos.length > 0 && (sendPhotos ? (
+                <span className={s.attached} aria-label="Photos sent to Varia">
+                  <span className={s.thumbs} aria-hidden>{photos.slice(0, 4).map((x) => <img key={x.id} className={s.thumb} src={x.url} alt="" />)}</span>
+                  {Math.min(photos.length, 4)} photo{Math.min(photos.length, 4) === 1 ? '' : 's'} attached{photos.length > 4 ? ` (first 4 of ${photos.length})` : ''}
+                  <button type="button" className={s.detach} aria-label="Don't send the photos to Varia" title="Don't send the photos" onClick={() => setPhotosOn(false)}><X size={13} /></button>
+                </span>
+              ) : (
+                <button type="button" className={s.chip} style={{ alignSelf: 'flex-start' }} onClick={() => setPhotosOn(true)}><Camera size={13} />Attach {photos.length} photo{photos.length === 1 ? '' : 's'}</button>
+              ))}
               <form className={s.ask} onSubmit={(e) => { e.preventDefault(); void askCopilot(question); setQuestion(''); }}>
                 <VariaIcon size={20} />
                 <input className={s.askInput} value={question} aria-label="Ask Varia about the survey" placeholder={recording ? 'Recording… say what you see, then press stop' : 'Ask Varia'} disabled={recording} onChange={(e) => setQuestion(e.target.value)} />
@@ -465,13 +538,49 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
           </span>
         </div>
         {v.report ? (
-          <div className={s.file}>
-            <span className={s.pdf} aria-hidden>PDF</span>
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <span className={s.fileName}>{v.report}</span>
-              <span className={s.fileMeta}>{v.report.includes('Varia draft') ? 'Drafted by Varia from the findings and photos · review and sign it' : `SharePoint · ${r.ref} / Survey`}</span>
+          <>
+            <div className={s.file}>
+              <span className={s.pdf} aria-hidden>PDF</span>
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <span className={s.fileName}>{v.report}</span>
+                <span className={s.fileMeta}>
+                  {v.reportReview
+                    ? `Varia draft, ${v.reportReview.edited ? 'edited and ' : ''}accepted by ${v.reportReview.by} on ${formatDate(v.reportReview.on)}`
+                    : v.report.includes('Varia draft') ? 'Drafted by Varia from the findings and photos · review and sign it' : `SharePoint · ${r.ref} / Survey`}
+                </span>
+              </span>
+              {v.reportText && <Button size="small" appearance="subtle" onClick={() => setShowReport((x) => !x)}>{showReport ? 'Hide' : 'View'}</Button>}
+              <Button appearance="subtle" icon={<Trash2 size={16} />} aria-label="Remove the survey report" onClick={removeReport} />
+            </div>
+            {showReport && v.reportText && <pre className={s.aiText} style={{ border: `1px solid ${tokens.colorNeutralStroke2}` }}>{v.reportText}</pre>}
+          </>
+        ) : draft ? (
+          <div className={s.review} aria-label="Varia draft of the survey report">
+            <span className={s.aiHead}>
+              <VariaIcon size={20} />
+              Varia draft · needs your review
+              {draft.edited && <span className={s.reviewTag}>Edited</span>}
+              <span className={s.aiNote}>Drafted from your findings and photos · check before you accept</span>
             </span>
-            {<Button appearance="subtle" icon={<Trash2 size={16} />} aria-label="Remove the survey report" onClick={() => setV({ ...v, report: undefined })} />}
+            {editingReport !== null ? (
+              <Textarea className={s.reviewEdit} resize="vertical" value={editingReport} aria-label="Edit the survey report" onChange={(_, d) => setEditingReport(d.value)} />
+            ) : (
+              <pre className={s.aiText}>{draft.text}</pre>
+            )}
+            <span className={s.aiActions}>
+              {editingReport !== null ? (
+                <>
+                  <Button appearance="primary" size="small" icon={<Check size={12} />} iconPosition="after" disabled={!editingReport.trim()} onClick={saveReportEdit}>Save changes</Button>
+                  <Button size="small" onClick={() => setEditingReport(null)}>Cancel</Button>
+                </>
+              ) : (
+                <>
+                  <Button appearance="primary" size="small" icon={<Check size={12} />} iconPosition="after" onClick={acceptReport}>Accept</Button>
+                  <Button size="small" icon={<Pencil size={12} />} iconPosition="after" onClick={() => setEditingReport(draft.text)}>Edit</Button>
+                  <Button size="small" appearance="subtle" icon={<X size={12} />} iconPosition="after" onClick={rejectReport}>Reject</Button>
+                </>
+              )}
+            </span>
           </div>
         ) : (
           <div
@@ -483,9 +592,9 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
             <span className={s.dropIcon}><FileUp size={18} /></span>
             <span style={{ flex: 1, minWidth: 200 }}>
               <span className={s.dropTitle}>Attach the survey report</span>
-              <span className={s.dropText}>Required. Attach or drop the signed sheet, or let Varia draft it from your findings.</span>
+              <span className={s.dropText}>{variaReport ? 'Required. Attach or drop the signed sheet, or let Varia draft it from your findings.' : 'Required. Attach or drop the signed survey sheet.'}</span>
             </span>
-            <Button className={s.aiBtn} style={{ marginLeft: 0 }} icon={reportBusy ? <Spinner size="extra-tiny" /> : <VariaIcon size={20} />} disabled={reportBusy || !v.notes.trim()} title={v.notes.trim() ? undefined : 'Add the findings first'} onClick={draftReport}>{reportBusy ? 'Drafting…' : 'Draft with Varia'}</Button>
+            {variaReport && <Button className={s.aiBtn} style={{ marginLeft: 0 }} icon={reportBusy ? <Spinner size="extra-tiny" /> : <VariaIcon size={20} />} disabled={reportBusy || !v.notes.trim()} title={v.notes.trim() ? undefined : 'Add the findings first'} onClick={draftReport}>{reportBusy ? 'Drafting…' : 'Draft with Varia'}</Button>}
             <Button className={s.attach} icon={<Paperclip size={16} />} onClick={() => fileRef.current?.click()} iconPosition="after">Attach survey report</Button>
           </div>
         )}
@@ -496,7 +605,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
       {!recorded ? (
         <div className={s.finish}>
           <span className={s.finishText}>
-            <span className={s.finishTitle}>{canRecord ? 'Ready to record' : `Add ${missing.join(' and ')} to record the survey`}</span>
+            <span className={s.finishTitle}>{canRecord ? 'Ready to record' : draft && missing.length === 1 ? 'Accept or reject the Varia draft to record the survey' : `Add ${missing.join(' and ')} to record the survey`}</span>
             <span className={s.finishSub}>
               {canRecord
                 ? `${photos.length} photo${photos.length === 1 ? '' : 's'} and the report will be saved with ${r.ref}. Pricing can start next.`
@@ -509,7 +618,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
       ) : dirty && (
         <div className={s.finish}>
           <span className={s.finishText}>
-            <span className={s.finishTitle}>{canRecord ? 'Unsaved changes to the survey' : `Add ${missing.join(' and ')} to save`}</span>
+            <span className={s.finishTitle}>{canRecord ? 'Unsaved changes to the survey' : draft && missing.length === 1 ? 'Accept or reject the Varia draft to save' : `Add ${missing.join(' and ')} to save`}</span>
             <span className={s.finishSub}>{stageIndex(r.stage) > stageIndex('Survey & Qualify') ? 'Pricing is already under way: tell Pricing if the quantities changed.' : 'Saved changes are logged on the request.'}</span>
           </span>
           <Button onClick={() => setV(r.survey)}>Discard</Button>
