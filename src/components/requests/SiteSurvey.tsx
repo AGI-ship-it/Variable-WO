@@ -73,8 +73,9 @@ const useStyles = makeStyles({
   // Varia
   aiBtn: {
     marginLeft: 'auto', flexShrink: 0, height: '32px', borderRadius: '8px', fontWeight: 600, color: ds.neutral1000,
-    border: `1px solid ${ds.teal200}`, backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)`,
-    ':hover': { border: `1px solid ${ds.teal400}`, color: ds.neutral1000 },
+    border: '1px solid transparent', backgroundImage: `linear-gradient(135deg, ${ds.purple50} 0%, ${ds.magenta25} 100%)`,
+    ':hover': { border: '1px solid transparent', color: ds.neutral1000, backgroundImage: `linear-gradient(135deg, ${ds.purple100} 0%, ${ds.magenta50} 100%)` },
+    ':hover:active': { border: '1px solid transparent', color: ds.neutral1000 },
   },
   ai: {
     display: 'flex', flexDirection: 'column', gap: '10px', padding: '12px 14px', borderRadius: '10px',
