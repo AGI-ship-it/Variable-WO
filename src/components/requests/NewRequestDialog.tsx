@@ -16,13 +16,20 @@ import {
 } from '@fluentui/react-components';
 import { DateInput } from '../DateInput';
 import { ChevronDown, X } from 'lucide-react';
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { formatDate } from '../../lib/format';
 import { useCrm } from '../../state/CrmContext';
 import { useNotify } from '../../lib/toast';
 import { VR_PRIORITIES, type SurveyPhoto, type VRPriority, type VRRequestType, type VariableRequest } from '../../types/crm';
 
+// Tab in an empty field fills in its example text (without "e.g."); a second Tab moves on.
+const tabFill = (set: (v: string) => void) => (e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const el = e.currentTarget;
+  if (e.key !== 'Tab' || e.shiftKey || el.value || !el.placeholder) return;
+  e.preventDefault();
+  set(el.placeholder.replace(/^e\.g\.\s*/, ''));
+};
 const priorityText = (p: VRPriority) => `${p} · ${VR_PRIORITIES.find((x) => x.id === p)?.hint ?? ''}`;
 import { SurveyPhotos } from './SurveyPhotos';
 import { ds } from '../../design/colors';
@@ -235,14 +242,14 @@ export function NewRequestDialog({ open, onOpenChange, onCreated }: Props) {
                 </Field>
               </div>
               <Field label="Scope or work title" required validationMessage={submitted && errors.title ? 'Enter the scope' : undefined}>
-                <Input appearance="filled-darker" value={title} placeholder="e.g. Replace two rooftop package AC units" onChange={(_, d) => setTitle(d.value)} />
+                <Input appearance="filled-darker" value={title} placeholder="e.g. Replace two rooftop package AC units" onChange={(_, d) => setTitle(d.value)} onKeyDown={tabFill(setTitle)} />
               </Field>
               <Field label="More details on the scope">
-                <Textarea appearance="filled-darker" rows={4} resize="vertical" value={details} placeholder="e.g. Units serve the Block B retail corridor. Access via the service road; crane permit needed." onChange={(_, d) => setDetails(d.value)} />
+                <Textarea appearance="filled-darker" rows={4} resize="vertical" value={details} placeholder="e.g. Units serve the Block B retail corridor. Access via the service road; crane permit needed." onChange={(_, d) => setDetails(d.value)} onKeyDown={tabFill(setDetails)} />
               </Field>
               <div className={s.grid}>
                 <Field label="Location on site">
-                  <Input appearance="filled-darker" value={location} placeholder="e.g. roof, Block B" onChange={(_, d) => setLocation(d.value)} />
+                  <Input appearance="filled-darker" value={location} placeholder="e.g. roof, Block B" onChange={(_, d) => setLocation(d.value)} onKeyDown={tabFill(setLocation)} />
                 </Field>
                 <Field label="Needed by">
                   <DateInput appearance="filled-darker" value={neededBy} onChange={(dv) => setNeededBy(dv)} />
@@ -253,7 +260,7 @@ export function NewRequestDialog({ open, onOpenChange, onCreated }: Props) {
                   </Dropdown>
                 </Field>
                 <Field label="Client contact" required validationMessage={submitted && errors.contact ? 'Enter who asked for the work' : undefined}>
-                  <Input appearance="filled-darker" value={contact} placeholder="e.g. Khalid Al Suwaidi · Facilities manager" onChange={(_, d) => setContact(d.value)} />
+                  <Input appearance="filled-darker" value={contact} placeholder="e.g. Khalid Al Suwaidi · Facilities manager" onChange={(_, d) => setContact(d.value)} onKeyDown={tabFill(setContact)} />
                 </Field>
                 <Field label="Owner" required>
                   <Dropdown expandIcon={<ChevronDown size={16} />} appearance="filled-darker" value={supervisor} selectedOptions={[supervisor]} onOptionSelect={(_, d) => d.optionValue && setSupervisor(d.optionValue)}>

@@ -148,8 +148,8 @@ const useStyles = makeStyles({
   chips: { display: 'flex', gap: '6px', flexWrap: 'wrap' },
   chip: { padding: '3px 9px', borderRadius: '6px', backgroundColor: ds.neutral200, fontSize: '12px', fontWeight: 500, color: ds.neutral800 },
   bottom: { display: 'flex', flexDirection: 'column', gap: '10px', marginTop: 'auto', paddingTop: '4px' },
-  acts: { display: 'grid', gridAutoFlow: 'column', gridAutoColumns: 'minmax(0, 1fr)', gap: '10px' },
-  act: { minWidth: 0, width: '100%', maxWidth: 'none', '&.fui-Button': { width: '100%', maxWidth: 'none' }, height: '46px', padding: 0, flexShrink: 0, borderRadius: '12px', boxShadow: '0 1px 3px rgba(24,24,27,0.06)', ...SECONDARY },
+  acts: { display: 'flex', alignItems: 'center', gap: '6px' },
+  act: { minWidth: '32px', width: '32px', height: '32px', padding: 0, flexShrink: 0, ...SECONDARY },
   primary: { width: '100%', height: '40px', borderRadius: '12px', fontSize: '13px', padding: '0 12px', ':disabled': { backgroundColor: ds.purple50, color: ds.inkMuted } },
   why: { fontSize: '11.5px', color: tokens.colorStatusDangerForeground1, textAlign: 'center', marginTop: '-4px' },
   banner: { display: 'block', minHeight: '40px', padding: '10px 12px', boxSizing: 'border-box', borderRadius: '10px', fontSize: '12.5px', lineHeight: '20px', fontWeight: 600, textAlign: 'center', textWrap: 'balance', '& > svg': { display: 'inline-block', verticalAlign: '-3px', marginRight: '6px' } },
@@ -403,16 +403,16 @@ export function ProposalsPanel({ r, contract, update, notify, reasonGiven, onSub
             {st === 'Expired' && <div className={mergeClasses(s.banner, s.bannerBad)}><TriangleAlert size={13} />Expired without a PO · submit a new draft to quote again</div>}
             <span className={s.acts}>
               <Tooltip content={quoted ? 'The quotation cannot be edited' : `Edit the lines of ${p.name}`} relationship="description" withArrow>
-                <Button size="small" className={s.act} icon={<Pencil size={20} />} disabledFocusable={quoted} aria-label={`Edit ${p.name}`} onClick={() => openIt(p.id)} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Pencil size={16} />} disabledFocusable={quoted} aria-label={`Edit ${p.name}`} onClick={() => openIt(p.id)} />
               </Tooltip>
               <Tooltip content={"Preview"} relationship="description" withArrow>
-                <Button size="small" className={s.act} icon={<Eye size={20} />} disabledFocusable={!p.lines.length} aria-label={`View ${p.name}`} onClick={() => setPreview(pr)} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Eye size={16} />} disabledFocusable={!p.lines.length} aria-label={`View ${p.name}`} onClick={() => setPreview(pr)} />
               </Tooltip>
               <Tooltip content={"Download PDF"} relationship="description" withArrow>
-                <Button size="small" className={s.act} icon={<Download size={20} />} disabledFocusable={!p.lines.length} aria-label={`Download ${p.name} as PDF`} onClick={() => downloadQuote(pr, contract, file)} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Download size={16} />} disabledFocusable={!p.lines.length} aria-label={`Download ${p.name} as PDF`} onClick={() => downloadQuote(pr, contract, file)} />
               </Tooltip>
               <Tooltip content={quoted ? 'The quotation cannot be archived' : 'Archive draft'} relationship="description" withArrow>
-                <Button size="small" className={s.act} icon={<Archive size={20} />} disabledFocusable={quoted} aria-label={`Archive ${p.name}`} onClick={() => archive([p.id])} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Archive size={16} />} disabledFocusable={quoted} aria-label={`Archive ${p.name}`} onClick={() => archive([p.id])} />
               </Tooltip>
             </span>
             {st === 'Draft' && (

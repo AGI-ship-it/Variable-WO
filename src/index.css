@@ -70,6 +70,8 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.75; flex-shrink: 0; }
 
 /* Buttons are fully rounded, as in Tenders (Orbit radius/full). */
 .fui-FluentProvider .fui-Button { border-radius: 999px; }
+/* Draft card actions stay rounded squares. */
+.fui-FluentProvider .fui-Button.vwo-tile { border-radius: 8px; }
 
 /* Checkboxes: rounded corners, primary dark (Purple 800) when ticked */
 .fui-FluentProvider .fui-Checkbox__indicator { border-radius: 6px; }
