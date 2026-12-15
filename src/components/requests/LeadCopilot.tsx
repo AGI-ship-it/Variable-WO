@@ -25,7 +25,7 @@ const icons = { Chat: MessageSquare, Survey: ClipboardCheck, Estimator: Calculat
 const prompts: Record<Section, string[]> = {
   Chat: ['Recap this lead', 'What should I do next?', 'What could delay this job?'],
   // Same names as the survey screen's Varia actions; answered here as drafts to copy.
-  Survey: ['What does Pricing still need?', 'Draft from the request', 'Draft from photos', 'Review access and safety risks'],
+  Survey: ['What does Pricing still need?', 'Draft from the request', 'Draft from photos', 'Draft the survey report', 'Review access and safety risks'],
   Estimator: ['Review the pricing and margin', 'Compare the pricing drafts', 'What costs might we have missed?'],
   Comms: ['Draft a client progress update', 'Draft a request for the PO', 'Draft a handover to Finance'],
 };
@@ -108,23 +108,31 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
     setReport({ text: '', busy: true });
     setTimeout(() => setReport({ busy: false, text: surveyReportText(r, { surveyor: r.survey.surveyor ?? r.supervisor, date: r.survey.date, notes: r.survey.notes, photos: r.survey.photoFiles?.length ?? r.survey.photos }) }), 700);
   };
-  const downloadReport = () => {
-    if (!report) return;
-    const url = URL.createObjectURL(new Blob([report.text], { type: 'text/plain' }));
+  const downloadText = (text: string) => {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: `Survey report ${r.ref}.txt` });
     a.click(); URL.revokeObjectURL(url);
   };
+  const downloadReport = () => { if (report) downloadText(report.text); };
   // Attach: the draft becomes this lead's survey report, as Accept does on the survey screen.
-  const attachReport = () => {
-    if (!report) return;
+  const attachText = (text: string, edited: boolean) => {
     const name = `Survey report ${r.ref}.pdf`;
-    updateRequest(r.id, { survey: { ...r.survey, report: name, reportText: report.text, reportDraft: undefined, reportReview: { by: CURRENT_USER.name, on: new Date().toISOString(), edited: !!report.edited } } },
-      { summary: `Survey report attached from Ask Varia (Varia draft, ${report.edited ? 'edited and ' : ''}accepted by ${CURRENT_USER.name}): ${name}.`, type: 'SharePoint Doc' });
-    setReport(null);
+    updateRequest(r.id, { survey: { ...r.survey, report: name, reportText: text, reportDraft: undefined, reportReview: { by: CURRENT_USER.name, on: new Date().toISOString(), edited } } },
+      { summary: `Survey report attached from Ask Varia (Varia draft, ${edited ? 'edited and ' : ''}accepted by ${CURRENT_USER.name}): ${name}.`, type: 'SharePoint Doc' });
   };
+  const attachReport = () => { if (!report) return; attachText(report.text, !!report.edited); setReport(null); };
+  // A survey report Varia wrote in the chat: the code block if there is one, else the whole answer.
+  const chatReport = (i: number) => {
+    const m = messages[i]; const q = messages[i - 1];
+    if (m.role !== 'assistant' || !q || !/survey report|site report/i.test(q.content) || !r.survey.notes.trim()) return null;
+    const block = /```[a-z]*\n([\s\S]*?)```/.exec(m.content);
+    return block ? block[1].trim() : m.content.length > 200 ? m.content.trim() : null;
+  };
+  const [attachedAt, setAttachedAt] = useState<Set<number>>(new Set());
   const copyReport = async () => { if (!report) return; try { await navigator.clipboard.writeText(report.text); setReport({ ...report, copied: true }); } catch { setError('Could not copy. Select the report and copy it manually.'); } };
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const lastRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const lock = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -149,7 +157,10 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
   };
   useEffect(() => { if (open && !busy) inputRef.current?.focus(); }, [open, busy, tab]);
   useEffect(() => {
-    if (tab === 'Chat') endRef.current?.scrollIntoView({ block: 'nearest' });
+    const box = scrollRef.current; const last = lastRef.current;
+    // A new answer opens at its top, so a long one (a survey report) can be read from the start.
+    if (tab === 'Chat' && !busy && box && last && messages[messages.length - 1]?.role === 'assistant') box.scrollTop += last.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    else if (tab === 'Chat') endRef.current?.scrollIntoView({ block: 'nearest' });
     else if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [messages, busy, tab, open]);
   const send = async (question = input, withPhotos?: { name: string; url: string }[]) => {
@@ -187,13 +198,18 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
       <div ref={scrollRef} className={s.scroll} id="copilot-content" role="tabpanel" aria-labelledby={`copilot-${tab}`}>
         {tab === 'Chat' ? <>
           {!messages.length && <div className={s.intro}><VariaIcon size={32} /><div>I’m Varia, your Variable Work Order Copilot. Ask me about this lead, survey findings, pricing or a client message. Everything I suggest is a draft until you confirm it.</div></div>}
-          {messages.map((m, i) => <div key={i} className={mergeClasses(s.message, m.role === 'user' && s.user)}>{m.role === 'user' ? <div className={s.userCol}>
+          {messages.map((m, i) => <div key={i} ref={i === messages.length - 1 ? lastRef : undefined} className={mergeClasses(s.message, m.role === 'user' && s.user)}>{m.role === 'user' ? <div className={s.userCol}>
             {m.photos?.length ? <div className={s.bubblePhotos}>{m.photos.map((ph, k) => <img key={k} src={ph.url} alt={ph.name} title={ph.name} className={s.bubbleThumb} />)}</div> : null}
             <div className={s.bubble}>{m.content}</div>
             {m.photos?.length ? (savedAt.has(i)
               ? <span className={s.lineMeta} style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 4 }}><Check size={12} />Saved to the site survey</span>
               : <Button size="small" appearance="subtle" icon={<ImagePlus size={13} />} style={{ marginTop: 2 }} onClick={() => saveToSurvey(i, m.photos ?? [])}>Save to site survey</Button>) : null}
-          </div> : <><VariaIcon size={32} /><div className={s.answer}><ReactMarkdown>{m.content}</ReactMarkdown><Button size="small" appearance="subtle" icon={<Copy size={13} />} onClick={async () => { try { await navigator.clipboard.writeText(m.content); setCopied(i); } catch { setError('Could not copy. Select the answer and copy it manually.'); } }}>{copied === i ? 'Copied' : 'Copy draft'}</Button></div></>}</div>)}
+          </div> : <><VariaIcon size={32} /><div className={s.answer}><ReactMarkdown>{m.content}</ReactMarkdown>{(() => { const rep = chatReport(i); return rep ? <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 6 }}>
+            {attachedAt.has(i)
+              ? <span className={s.lineMeta} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Check size={12} />Attached to the site survey as Survey report {r.ref}.pdf</span>
+              : <Button size="small" appearance="primary" icon={<Paperclip size={13} />} onClick={() => { attachText(rep, false); setAttachedAt((x) => new Set(x).add(i)); }}>Attach to site survey</Button>}
+            <Button size="small" icon={<Download size={13} />} onClick={() => downloadText(rep)}>Download</Button>
+          </div> : null; })()}<Button size="small" appearance="subtle" icon={<Copy size={13} />} onClick={async () => { try { await navigator.clipboard.writeText(m.content); setCopied(i); } catch { setError('Could not copy. Select the answer and copy it manually.'); } }}>{copied === i ? 'Copied' : 'Copy draft'}</Button></div></>}</div>)}
           {busy && <div className={s.message} role="status"><VariaIcon size={32} /><Spinner size="tiny" /><span>Reviewing this lead…</span></div>}
         </> : tab === 'Survey' ? <>
           {/* Mirrors this lead's Survey & Qualify screen */}
@@ -301,7 +317,7 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden aria-label="Attach site photos" onChange={(e) => { void addFiles(e.target.files); e.target.value = ''; }} />
           <div className={s.composerBar}>
             <Button size="small" className={s.plus} icon={<ImagePlus size={15} />} aria-label="Attach site photos" title="Attach site photos for Varia to look at" disabled={busy || attached.length >= 6} onClick={() => fileRef.current?.click()} />
-            <Button size="small" className={s.clear} icon={<Trash2 size={13} />} disabled={busy || !messages.length} onClick={() => { history.delete(r.id); setMessages([]); setAttached([]); setSavedAt(new Set()); setError(''); setCopied(undefined); setInput(''); inputRef.current?.focus(); }}>Clear chat</Button>
+            <Button size="small" className={s.clear} icon={<Trash2 size={13} />} disabled={busy || !messages.length} onClick={() => { history.delete(r.id); setMessages([]); setAttached([]); setSavedAt(new Set()); setAttachedAt(new Set()); setError(''); setCopied(undefined); setInput(''); inputRef.current?.focus(); }}>Clear chat</Button>
             <Button type="submit" className={s.send} icon={<ArrowUp size={17} strokeWidth={2.5} />} aria-label="Send to Varia" disabled={busy || (!input.trim() && !attached.length)} />
           </div>
         </form>

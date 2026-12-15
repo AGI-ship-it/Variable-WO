@@ -58,7 +58,7 @@ const useStyles = makeStyles({
   },
   addRow: { display: 'flex', gap: '8px', alignItems: 'center' },
   addInput: { flex: 1, minWidth: 0, height: '40px', borderRadius: '10px' },
-  add: { height: '40px', borderRadius: '10px', border: `1px solid ${PURPLE}`, color: PURPLE, fontWeight: 600, ':hover': { color: ds.purple600, backgroundColor: ds.purple50, border: `1px solid ${PURPLE}` } },
+  add: { height: '40px', borderRadius: '10px', border: `1px solid ${PURPLE}`, color: PURPLE, fontWeight: 600, '& .fui-Button__icon': { color: 'inherit' }, ':hover': { color: ds.purple600, backgroundColor: ds.purple50, border: `1px solid ${PURPLE}` } },
   generate: { height: '40px', borderRadius: '10px', backgroundColor: PURPLE, color: ds.white, fontWeight: 600, border: 'none', boxShadow: '0 4px 12px rgba(155, 0, 255, 0.28)', ':hover': { backgroundColor: ds.purple600, color: ds.white }, ':hover:active': { backgroundColor: ds.purple600, color: ds.white } },
   result: { marginTop: '16px', padding: '18px', borderRadius: '16px', backgroundColor: ds.neutral50, border: `1px solid ${ds.neutral300}`, display: 'flex', flexDirection: 'column', gap: '12px' },
   resultHead: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '15px', fontWeight: 700, color: ds.ink },

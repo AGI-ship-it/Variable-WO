@@ -414,7 +414,7 @@ export function leadChat(d: z.infer<typeof leadChatSchema>): AiResult<string> {
   const reply =
     /draft from the request|draft.*findings/.test(q) ? `A first draft of the findings from the request. Copy it into **Findings** on the survey screen, then fill in each blank on site.\n\n${draftFromRequest(r, r.survey.photos).split('\n').map((l) => `- ${l}`).join('\n')}`
     : /survey report/.test(q) ? (r.survey.notes.trim()
-        ? `A draft survey report from the findings. Copy it and attach the signed version on the survey screen.\n\n\`\`\`\n${surveyReportText(r, { surveyor: r.survey.surveyor ?? r.supervisor, date: r.survey.date, notes: r.survey.notes, photos: r.survey.photos })}\n\`\`\``
+        ? `A draft survey report from the findings. Check it, then attach it to the site survey or download it.\n\n\`\`\`\n${surveyReportText(r, { surveyor: r.survey.surveyor ?? r.supervisor, date: r.survey.date, notes: r.survey.notes, photos: r.survey.photos })}\n\`\`\``
         : 'There are no findings yet, so there is nothing to put in a report. **Record the survey** on Survey & Qualify first, then ask again.')
     : /handover|finance/.test(q) ? email(r, 'finance')
     : /request for the po|\bpo\b.*(draft|email|request)|chase/.test(q) ? email(r, 'po')
