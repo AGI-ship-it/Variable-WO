@@ -1,0 +1,95 @@
+{/* Dialogs and modals: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './dialogs-and-modals.stories.js';
+
+<Meta title="Components/Overlays/Dialogs and modals" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Overlays</span><span className="ds-status ds-status--stable">Stable</span></p>
+<h1 className="dsband-title">Dialogs and modals</h1>
+<p className="dsband-lead">Dialogs ask for a decision before people continue. Drawers hold side tasks.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-overlays-dialogs-and-modals--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button class=\"vwo-btn\" data-open=\"demo-modal\">Open modal</button><dialog id=\"demo-modal\" class=\"vwo-modal\" aria-labelledby=\"md-t\"><div class=\"vwo-modal__head\"><h2 id=\"md-t\">Cancel application?</h2><button class=\"vwo-close\" data-close aria-label=\"Close\"><i data-lucide=\"x\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div><div class=\"vwo-modal__body\">Your answers will not be saved.</div><div class=\"vwo-modal__foot\"><button class=\"vwo-btn vwo-btn--outline\" data-close>Keep editing</button><button class=\"vwo-btn vwo-btn--danger\" data-close>Cancel application</button></div></dialog></div><figcaption>Modal: Default</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button class=\"vwo-btn vwo-btn--outline\" data-open=\"demo-drawer\">Open drawer</button><dialog id=\"demo-drawer\" class=\"vwo-modal vwo-drawer\" aria-labelledby=\"dr-t\"><div class=\"vwo-modal__head\"><h2 id=\"dr-t\">Filters</h2><button class=\"vwo-close\" data-close aria-label=\"Close\"><i data-lucide=\"x\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div><div class=\"vwo-modal__body\"><fieldset class=\"vwo-fieldset\"><legend>Status</legend><label class=\"vwo-check\"><input type=\"checkbox\" checked> Open</label><label class=\"vwo-check\"><input type=\"checkbox\"> Closed</label></fieldset></div><div class=\"vwo-modal__foot\"><button class=\"vwo-btn\" data-close>Apply</button></div></dialog></div><figcaption>Drawer: Default</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Modal: confirmations and short decisions.</li><li>Drawer: filters, details, secondary tasks.</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-actions-buttons--docs\" target=\"_top\">Buttons</a></li><li><a href=\"./?path=/docs/components-feedback-toast-notifications--docs\" target=\"_top\">Toast notifications</a></li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Modal: Default</h3>
+<Canvas of={S.VModalDefault} />
+<h3>Drawer: Default</h3>
+<Canvas of={S.VDrawerDefault} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Backdrop</li><li>Panel</li><li>Title</li><li>Close button</li><li>Body</li><li>Actions</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Backdrop</td><td>background</td><td><code class=\"ds-token\">rgb(10 15 20 / .55)</code></td></tr><tr><td>Panel</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--surface</code></td></tr><tr><td>Panel</td><td>radius</td><td><code class=\"ds-token\">--radius-lg</code></td></tr><tr><td>Panel</td><td>shadow</td><td><code class=\"ds-token\">--shadow-lg</code></td></tr><tr><td>Footer</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#FAFAFA\"></span><code class=\"ds-token\">--surface-muted</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Modal: confirmations and short decisions.</li><li>Drawer: filters, details, secondary tasks.</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Title as a question for confirmations.</li><li>Name the confirm button after the action: Delete, not OK.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t open a dialog on page load.</li><li>Don&#x27;t stack dialogs.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Native dialog: focus trapped, Esc closes.</li><li>Focus returns to the trigger.</li><li>aria-labelledby points at the title.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Esc</kbd></td><td>Closes</td></tr><tr><td><kbd>Tab</kbd></td><td>Cycles inside the dialog</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { X } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <button className=\"vwo-btn\" data-open=\"demo-modal\">Open modal</button>\n      <dialog id=\"demo-modal\" className=\"vwo-modal\" aria-labelledby=\"md-t\">\n        <div className=\"vwo-modal__head\">\n          <h2 id=\"md-t\">Cancel application?</h2>\n          <button className=\"vwo-close\" data-close aria-label=\"Close\">\n            <X className=\"vwo-icon\" aria-hidden />\n          </button>\n        </div>\n        <div className=\"vwo-modal__body\">Your answers will not be saved.</div>\n        <div className=\"vwo-modal__foot\">\n          <button className=\"vwo-btn vwo-btn--outline\" data-close>Keep editing</button>\n          <button className=\"vwo-btn vwo-btn--danger\" data-close>Cancel application</button>\n        </div>\n      </dialog>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">title</code></td><td><code>string</code></td><td><code>&quot;Delete request?&quot;</code></td><td>Dialog title.</td></tr><tr><td><code class=\"ds-prop\">body</code></td><td><code>string</code></td><td><code>&quot;REQ-1024 will be deleted. This cannot be undone.&quot;</code></td><td>Body text.</td></tr><tr><td><code class=\"ds-prop\">confirm</code></td><td><code>string</code></td><td><code>&quot;Delete&quot;</code></td><td>Confirm button.</td></tr><tr><td><code class=\"ds-prop\">cancel</code></td><td><code>string</code></td><td><code>&quot;Cancel&quot;</code></td><td>Cancel button.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">tone</code></td><td><span class=\"ds-opt\">primary</span><span class=\"ds-opt\">danger</span></td><td><code>&quot;danger&quot;</code></td><td>Confirm button style.</td></tr></tbody></table>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--surface</code></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code>#FFFFFF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--surface)\">Copy</button></td></tr><tr><td><code>--surface-muted</code></td><td><span class=\"ds-sw\" style=\"background:#FAFAFA\"></span><code>var(--neutral-50)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--surface-muted)\">Copy</button></td></tr><tr><td><code>--radius-lg</code></td><td><code>14px</code></td><td><button class=\"ds-copy\" data-copy=\"var(--radius-lg)\">Copy</button></td></tr><tr><td><code>--shadow-lg</code></td><td><code>0 12px 24px -4px rgb(16 24 40/.12),0 4px 8px -4px rgb(16 24 40/.06)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--shadow-lg)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-modal</code> <code>vwo-modal__head</code> <code>vwo-modal__body</code> <code>vwo-modal__foot</code> <code>vwo-drawer</code> <code>vwo-close</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

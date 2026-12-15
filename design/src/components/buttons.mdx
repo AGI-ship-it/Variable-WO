@@ -1,0 +1,102 @@
+{/* Buttons: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './buttons.stories.js';
+
+<Meta title="Components/Actions/Buttons" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Actions</span><span className="ds-status ds-status--stable">Stable</span></p>
+<h1 className="dsband-title">Buttons</h1>
+<p className="dsband-lead">Buttons start an action: submit a form, open a dialog, save a change.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-actions-buttons--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:flex;gap:.75rem;flex-wrap:wrap\"><button class=\"vwo-btn\">Primary</button><button class=\"vwo-btn vwo-btn--secondary\">Secondary</button><button class=\"vwo-btn vwo-btn--outline\">Outline</button><button class=\"vwo-btn vwo-btn--ghost\">Ghost</button><button class=\"vwo-btn vwo-btn--neutral\">Neutral</button><button class=\"vwo-btn vwo-btn--danger\">Delete</button></div></div><figcaption>Variants</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:flex;gap:.75rem;align-items:center;flex-wrap:wrap\"><button class=\"vwo-btn vwo-btn--sm\">Small</button><button class=\"vwo-btn\">Medium</button><button class=\"vwo-btn vwo-btn--lg\">Large</button></div></div><figcaption>Sizes</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:flex;gap:.75rem;flex-wrap:wrap\"><button class=\"vwo-btn\"><i data-lucide=\"plus\" class=\"vwo-icon\" aria-hidden=\"true\"></i>Add item</button><button class=\"vwo-btn vwo-btn--outline\">Continue<i data-lucide=\"arrow-right\" class=\"vwo-icon vwo-flip\" aria-hidden=\"true\"></i></button><button class=\"vwo-btn vwo-btn--icon\" aria-label=\"Add\"><i data-lucide=\"plus\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div></div><figcaption>Icons</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:flex;gap:.75rem;flex-wrap:wrap\"><button class=\"vwo-btn\">Base</button><button class=\"vwo-btn is-loading\" aria-busy=\"true\">Saving</button><button class=\"vwo-btn\" disabled>Disabled</button></div></div><figcaption>States</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:1rem;max-width:420px\"><button class=\"vwo-btn vwo-btn--block\">Submit application</button><div class=\"vwo-btn-group\" role=\"group\" aria-label=\"View\"><button class=\"vwo-btn vwo-btn--outline\">Day</button><button class=\"vwo-btn vwo-btn--outline\">Week</button><button class=\"vwo-btn vwo-btn--outline\">Month</button></div></div></div><figcaption>Full width and group</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for actions on the current screen.</li><li>Use a link instead when it only goes to another page.</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-forms-inputs--docs\" target=\"_top\">Inputs</a></li><li><a href=\"./?path=/docs/components-overlays-dialogs-and-modals--docs\" target=\"_top\">Dialogs and modals</a></li><li><a href=\"./?path=/docs/components-feedback-toast-notifications--docs\" target=\"_top\">Toast notifications</a></li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+<h2>Interaction states</h2>
+<Canvas of={S.States} />
+<h2>Variants and sizes</h2>
+<h3>Variants</h3>
+<Canvas of={S.VVariants} />
+<h3>Sizes</h3>
+<Canvas of={S.VSizes} />
+<h3>Icons</h3>
+<Canvas of={S.VIcons} />
+<h3>States</h3>
+<Canvas of={S.VStates} />
+<h3>Full width and group</h3>
+<Canvas of={S.VFullWidthAndGroup} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Container</li><li>Leading icon (optional)</li><li>Label</li><li>Trailing icon (optional)</li><li>Focus ring</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Container</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code class=\"ds-token\">--color-primary</code></td></tr><tr><td>Container:hover</td><td>background</td><td><code class=\"ds-token\">color-mix(--color-primary, 18% black)</code></td></tr><tr><td>Container:focus</td><td>outline</td><td><code class=\"ds-token\">--focus-ring</code></td></tr><tr><td>Container:disabled</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code class=\"ds-token\">--neutral-200</code></td></tr><tr><td>Label</td><td>color</td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--color-on-primary</code></td></tr><tr><td>Label</td><td>font-weight</td><td><code class=\"ds-token\">--btn-weight</code></td></tr><tr><td>Icon</td><td>size</td><td><code class=\"ds-token\">--icon-size</code></td></tr><tr><td>Container</td><td>radius</td><td><code class=\"ds-token\">--btn-radius</code></td></tr><tr><td>Container</td><td>height</td><td><code class=\"ds-token\">--control-height</code></td></tr><tr><td>Container</td><td>padding</td><td><code class=\"ds-token\">--btn-py / --btn-px</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for actions on the current screen.</li><li>Use a link instead when it only goes to another page.</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>One primary button per view.</li><li>Start labels with a verb: Save, Pay, Continue.</li><li>Keep labels to 1\u20133 words.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t place more than three buttons side by side.</li><li>Don&#x27;t disable a submit button to hide errors. Show the errors.</li><li>Don&#x27;t use a button to navigate.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Minimum target 44 \u00d7 44 px (40 px in compact density).</li><li>Icon-only buttons need aria-label.</li><li>Loading sets aria-busy=&quot;true&quot;.</li><li>Focus ring 3 px, at least 3:1 contrast.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Tab</kbd></td><td>Moves focus to the button</td></tr><tr><td><kbd>Enter / Space</kbd></td><td>Activates the button</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div>\n        <button className=\"vwo-btn\">Primary</button>\n        <button className=\"vwo-btn vwo-btn--secondary\">Secondary</button>\n        <button className=\"vwo-btn vwo-btn--outline\">Outline</button>\n        <button className=\"vwo-btn vwo-btn--ghost\">Ghost</button>\n        <button className=\"vwo-btn vwo-btn--neutral\">Neutral</button>\n        <button className=\"vwo-btn vwo-btn--danger\">Delete</button>\n      </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">label</code></td><td><code>string</code></td><td><code>&quot;Continue&quot;</code></td><td>Button text. Start with a verb.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">variant</code></td><td><span class=\"ds-opt\">primary</span><span class=\"ds-opt\">secondary</span><span class=\"ds-opt\">outline</span><span class=\"ds-opt\">ghost</span><span class=\"ds-opt\">neutral</span><span class=\"ds-opt\">danger</span></td><td><code>&quot;primary&quot;</code></td><td>Visual emphasis.</td></tr><tr><td><code class=\"ds-prop\">size</code></td><td><span class=\"ds-opt\">sm</span><span class=\"ds-opt\">md</span><span class=\"ds-opt\">lg</span></td><td><code>&quot;md&quot;</code></td><td>Height and padding.</td></tr><tr><td><code class=\"ds-prop\">fullWidth</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Stretches to the container width.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">state</code></td><td><span class=\"ds-opt\">default</span><span class=\"ds-opt\">hover</span><span class=\"ds-opt\">focus</span></td><td><code>&quot;default&quot;</code></td><td>Force an interaction state for review.</td></tr><tr><td><code class=\"ds-prop\">disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Disables the button.</td></tr><tr><td><code class=\"ds-prop\">loading</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Shows a spinner and sets aria-busy.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Icon</td></tr><tr><td><code class=\"ds-prop\">icon</code></td><td><span class=\"ds-opt\">none</span><span class=\"ds-opt\">leading</span><span class=\"ds-opt\">trailing</span><span class=\"ds-opt\">only</span></td><td><code>&quot;none&quot;</code></td><td>Icon position.</td></tr><tr><td><code class=\"ds-prop\">iconName</code></td><td><span class=\"ds-opt\">plus</span><span class=\"ds-opt\">arrow-right</span><span class=\"ds-opt\">download</span><span class=\"ds-opt\">send</span><span class=\"ds-opt\">check</span><span class=\"ds-opt\">trash-2</span></td><td><code>&quot;plus&quot;</code></td><td>Lucide icon name.</td></tr></tbody></table>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--color-primary</code></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code>#410266</code></td><td><button class=\"ds-copy\" data-copy=\"var(--color-primary)\">Copy</button></td></tr><tr><td><code>--color-on-primary</code></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code>#FFFFFF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--color-on-primary)\">Copy</button></td></tr><tr><td><code>--btn-radius</code></td><td><code>999px</code></td><td><button class=\"ds-copy\" data-copy=\"var(--btn-radius)\">Copy</button></td></tr><tr><td><code>--btn-weight</code></td><td><code>600</code></td><td><button class=\"ds-copy\" data-copy=\"var(--btn-weight)\">Copy</button></td></tr><tr><td><code>--btn-px</code></td><td><code>1rem</code></td><td><button class=\"ds-copy\" data-copy=\"var(--btn-px)\">Copy</button></td></tr><tr><td><code>--btn-py</code></td><td><code>.45rem</code></td><td><button class=\"ds-copy\" data-copy=\"var(--btn-py)\">Copy</button></td></tr><tr><td><code>--control-height</code></td><td><code>38px</code></td><td><button class=\"ds-copy\" data-copy=\"var(--control-height)\">Copy</button></td></tr><tr><td><code>--focus-ring</code></td><td><code>color-mix(in srgb,var(--color-primary) 45%,transparent)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--focus-ring)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-btn</code> <code>vwo-btn--secondary</code> <code>vwo-btn--outline</code> <code>vwo-btn--ghost</code> <code>vwo-btn--neutral</code> <code>vwo-btn--danger</code> <code>vwo-btn--sm</code> <code>vwo-btn--lg</code> <code>vwo-btn--icon</code> <code>vwo-btn--block</code> <code>is-loading</code> <code>vwo-btn-group</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

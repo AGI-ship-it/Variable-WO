@@ -1,0 +1,119 @@
+{/* GENERATED from design-system.config.json. Run `npm run tokens` to update. */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Resources/Installation" parameters={{ docs: { toc: {"disable": false} } }} />
+
+# Installation
+
+<p className="dsdoc-lead">Set up the design system from scratch, then add it to any app. Same files for HTML, React, Vue and Angular.</p>
+
+## What you need
+
+Python 3.10+ and Node 20+. Two downloads: <code>design-system-builder.skill</code> (the skill, to build a new system) and the portal zip (this ready project).
+
+```bash
+python3 --version
+node --version
+```
+
+## 1. Add the skill to Claude (once)
+
+In a Claude chat, upload <code>design-system-builder.skill</code> in your skills settings. In Claude Code, unzip it into your skills folder and start a new session.
+
+```bash
+mkdir -p ~/.claude/skills
+unzip design-system-builder.skill -d ~/.claude/skills/
+```
+
+## 2. Start a new design system
+
+Make an empty folder, put your logo in it, open Claude there and paste this prompt. Fill in the brackets.
+
+```text
+Use the design-system-builder skill to start a new design system from scratch in this folder.
+Name: <Variable Work Orders Design System>. Short name: <Variable Work Orders>. Organization: <Al Ghurair FM>.
+Tagline: <Foundations, components and patterns for the variable work order app, from new lead to job code.>.
+Primary <#410266>, secondary <#00829B>. Logo: <logo.svg>.
+Font: Geist (Geist Mono for code). Icons: Lucide.
+Status: Stable. Hero tone: brand. Keep the credit on.
+Show me the approval table first. Then build it, run the build check and give me the report.
+```
+
+## 3. Run it
+
+Claude writes <code>design-system.config.json</code> and builds the portal. Then:
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+```
+
+## Or run this ready portal
+
+Unzip the portal zip and run it. To make it yours, edit <code>design-system.config.json</code> (name, colours, logo, tagline, status, hero) and run <code>npm run tokens</code>.
+
+```bash
+unzip <portal>.zip -d my-design-system
+cd my-design-system
+npm install
+npm run storybook
+```
+
+## Keep it up to date
+
+Change the config, then rebuild. After a new skill version, upgrade: your edited files are kept. Publish the static site anywhere.
+
+```bash
+npm run tokens
+npm run upgrade
+npm run build-storybook   # upload storybook-static/
+```
+
+## Use it in your app: 1. Add the styles
+
+```html
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="styles/components/index.css">
+```
+
+## 2. Add fonts and icons
+
+```bash
+npm install lucide        # or lucide-react
+```
+Fonts load from Google Fonts: see `.storybook/preview-head.html`.
+
+## 3. Use components
+
+```html
+<button class="vwo-btn"><i data-lucide="plus" class="vwo-icon" aria-hidden="true"></i>Add item</button>
+```
+
+## 4. Use tokens in your CSS
+
+```css
+.panel {
+  background: var(--surface-muted);
+  padding: var(--space-6);
+  border-radius: var(--card-radius);
+}
+```
+
+## Dark theme and RTL
+
+```html
+<html dir="rtl" lang="ar">
+<body data-theme="dark">
+```
+
+## Tailwind CSS v4
+
+```css
+@import "tailwindcss";
+@import "./tokens.css";
+@theme {
+  --color-primary: var(--color-primary);
+  --font-heading: var(--font-heading);
+  --radius-md: var(--radius-md);
+}
+```

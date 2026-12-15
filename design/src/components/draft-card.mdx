@@ -1,0 +1,95 @@
+{/* Quote drafts: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './draft-card.stories.js';
+
+<Meta title="Components/Custom/Quote drafts" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Quote drafts</h1>
+<p className="dsband-lead">Price options for one lead, shown as cards or as a list. One is submitted and becomes the quote.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-quote-drafts--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div data-tile=\"appbar\" class=\"vwo-drafts\"><article class=\"vwo-draft is-ok\"><div class=\"vwo-draft__media\"><button type=\"button\" class=\"vwo-qthumb \" aria-label=\"Preview quote Q-2051\"><u></u><span><i style=\"width:70%\"></i><i style=\"width:90%\"></i><i style=\"width:60%\"></i><i style=\"width:85%\"></i><i style=\"width:75%\"></i><i style=\"width:50%\"></i></span><s></s><em>PDF</em></button><span class=\"vwo-margin vwo-margin--good\">28.4%</span></div><div class=\"vwo-draft__body\"><h3>Draft 1 <small>Submitted</small></h3><b class=\"vwo-draft__amt\">\u20c3\u202f24,600 <small>+ VAT</small></b><div class=\"vwo-draft__cats\"><span class=\"\"><i data-lucide=\"users\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><b>3</b>Labour</span><span class=\"\"><i data-lucide=\"package\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><b>4</b>Materials</span><span class=\"\"><i data-lucide=\"truck\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><b>1</b>Equipment</span></div><div class=\"vwo-draft__note\"><i data-lucide=\"circle-check\" class=\"vwo-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Approved quote</div></div></article><article class=\"vwo-draft\"><div class=\"vwo-draft__media\"><button type=\"button\" class=\"vwo-qthumb \" aria-label=\"Preview quote Q-2051\"><u></u><span><i style=\"width:70%\"></i><i style=\"width:90%\"></i><i style=\"width:60%\"></i><i style=\"width:85%\"></i><i style=\"width:75%\"></i><i style=\"width:50%\"></i></span><s></s><em>PDF</em></button><span class=\"vwo-margin vwo-margin--warn\">19.0%</span></div><div class=\"vwo-draft__body\"><h3>Draft 2</h3><b class=\"vwo-draft__amt\">\u20c3\u202f21,900 <small>+ VAT</small></b><div class=\"vwo-draft__cats\"><span class=\"\"><i data-lucide=\"users\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><b>3</b>Labour</span><span class=\"\"><i data-lucide=\"package\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><b>3</b>Materials</span><span class=\"is-zero\"><i data-lucide=\"truck\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><b>0</b>Equipment</span></div><button class=\"vwo-btn\">Submit for approval</button><div class=\"vwo-draft__acts\"><button class=\"vwo-btn vwo-btn--outline\" aria-label=\"Edit Draft 2\"><i data-lucide=\"pencil\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button class=\"vwo-btn vwo-btn--outline\" aria-label=\"Copy Draft 2\"><i data-lucide=\"copy\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button class=\"vwo-btn vwo-btn--outline\" aria-label=\"Delete Draft 2\"><i data-lucide=\"trash\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></div></article></div></div><figcaption>Cards</figcaption></figure><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-draftlist\"><table><thead><tr><th scope=\"col\">Draft</th><th scope=\"col\">Price</th><th scope=\"col\">Margin</th><th scope=\"col\">Items</th><th scope=\"col\"><span class=\"sr-only\">Actions</span></th></tr></thead><tbody><tr><td><b>Draft 1</b> <span class=\"vwo-tag vwo-tag--neutral\">Submitted</span></td><td><b>\u20c3\u202f24,600</b></td><td><span class=\"vwo-margin vwo-margin--good\">28.4%</span></td><td>3 / 4 / 1</td><td><button class=\"vwo-iconbtn\" aria-label=\"Preview Draft 1\"><i data-lucide=\"eye\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></td></tr><tr><td><b>Draft 2</b></td><td><b>\u20c3\u202f21,900</b></td><td><span class=\"vwo-margin vwo-margin--warn\">19.0%</span></td><td>3 / 3 / 0</td><td><button class=\"vwo-btn vwo-btn--sm\">Submit</button></td></tr></tbody></table></div></div><figcaption>List</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>On Pricing &amp; Quotation, before the quote is approved.</li><li>In the app: src/components/requests/Proposals.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Cards</h3>
+<Canvas of={S.VCards} />
+<h3>List</h3>
+<Canvas of={S.VList} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Select box</li><li>Page thumbnail</li><li>Margin</li><li>Draft name</li><li>Value</li><li>Labour, materials and equipment counts</li><li>Submit and other actions</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code class=\"ds-token\">--color-primary</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#B2D945\"></span><code class=\"ds-token\">--success-400</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F9F0FF\"></span><code class=\"ds-token\">--primary-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code class=\"ds-token\">--neutral-100</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>On Pricing &amp; Quotation, before the quote is approved.</li><li>In the app: src/components/requests/Proposals.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Say why Submit is off, such as a margin below the floor.</li><li>Keep actions at the bottom so cards line up.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t submit more than one draft at a time.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>The select box has the draft&#x27;s name in its label.</li><li>Icon-only actions have names.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { CircleCheck, Copy, Package, Pencil, Trash, Truck, Users } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <div data-tile=\"appbar\" className=\"vwo-drafts\">\n        <article className=\"vwo-draft is-ok\">\n          <div className=\"vwo-draft__media\">\n            <button type=\"button\" className=\"vwo-qthumb \" aria-label=\"Preview quote Q-2051\">\n              <u>\n              </u>\n              <span>\n                <i>\n                </i>\n                <i>\n                </i>\n                <i>\n                </i>\n                <i>\n                </i>\n                <i>\n                </i>\n                <i>\n                </i>\n              </span>\n              <s>\n              </s>\n              <em>PDF</em>\n            </button>\n            <span className=\"vwo-margin vwo-margin--good\">28.4%</span>\n          </div>\n          <div className=\"vwo-draft__body\">\n            <h3>Draft 1 <small>Submitted</small>\n          </h3>\n          <b className=\"vwo-draft__amt\">\u20c3\u202f24,600 <small>+ VAT</small>\n        </b>\n        <div className=\"vwo-draft__cats\">\n          <span className=\"\">\n            <Users className=\"vwo-icon\" aria-hidden />\n            <b>3</b>Labour</span>\n            <span className=\"\">\n              <Package className=\"vwo-icon\" aria-hidden />\n              <b>4</b>Materials</span>\n              <span className=\"\">\n                <Truck className=\"vwo-icon\" aria-hidden />\n                <b>1</b>Equipment</span>\n              </div>\n              <div className=\"vwo-draft__note\">\n                <CircleCheck className=\"vwo-icon\" aria-hidden />Approved quote</div>\n              </div>\n            </article>\n            <article className=\"vwo-draft\">\n              <div className=\"vwo-draft__media\">\n                <button type=\"button\" className=\"vwo-qthumb \" aria-label=\"Preview quote Q-2051\">\n                  <u>\n                  </u>\n                  <span>\n                    <i>\n                    </i>\n                    <i>\n                    </i>\n                    <i>\n                    </i>\n                    <i>\n                    </i>\n                    <i>\n                    </i>\n                    <i>\n                    </i>\n                  </span>\n                  <s>\n                  </s>\n                  <em>PDF</em>\n                </button>\n                <span className=\"vwo-margin vwo-margin--warn\">19.0%</span>\n              </div>\n              <div className=\"vwo-draft__body\">\n                <h3>Draft 2</h3>\n                <b className=\"vwo-draft__amt\">\u20c3\u202f21,900 <small>+ VAT</small>\n              </b>\n              <div className=\"vwo-draft__cats\">\n                <span className=\"\">\n                  <Users className=\"vwo-icon\" aria-hidden />\n                  <b>3</b>Labour</span>\n                  <span className=\"\">\n                    <Package className=\"vwo-icon\" aria-hidden />\n                    <b>3</b>Materials</span>\n                    <span className=\"is-zero\">\n                      <Truck className=\"vwo-icon\" aria-hidden />\n                      <b>0</b>Equipment</span>\n                    </div>\n                    <button className=\"vwo-btn\">Submit for approval</button>\n                    <div className=\"vwo-draft__acts\">\n                      <button className=\"vwo-btn vwo-btn--outline\" aria-label=\"Edit Draft 2\">\n                        <Pencil className=\"vwo-icon\" aria-hidden />\n                      </button>\n                      <button className=\"vwo-btn vwo-btn--outline\" aria-label=\"Copy Draft 2\">\n                        <Copy className=\"vwo-icon\" aria-hidden />\n                      </button>\n                      <button className=\"vwo-btn vwo-btn--outline\" aria-label=\"Delete Draft 2\">\n                        <Trash className=\"vwo-icon\" aria-hidden />\n                      </button>\n                    </div>\n                  </div>\n                </article>\n              </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--color-primary</code></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code>#410266</code></td><td><button class=\"ds-copy\" data-copy=\"var(--color-primary)\">Copy</button></td></tr><tr><td><code>--success-400</code></td><td><span class=\"ds-sw\" style=\"background:#B2D945\"></span><code>#B2D945</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-400)\">Copy</button></td></tr><tr><td><code>--primary-50</code></td><td><span class=\"ds-sw\" style=\"background:#F9F0FF\"></span><code>#F9F0FF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-50)\">Copy</button></td></tr><tr><td><code>--neutral-100</code></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code>#F4F4F5</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-100)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-drafts</code> <code>vwo-draft</code> <code>vwo-draftlist</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

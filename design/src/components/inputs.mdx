@@ -1,0 +1,110 @@
+{/* Inputs: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './inputs.stories.js';
+
+<Meta title="Components/Forms/Inputs" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Forms</span><span className="ds-status ds-status--stable">Stable</span></p>
+<h1 className="dsband-title">Inputs</h1>
+<p className="dsband-lead">Text fields let people enter and edit text: names, emails, numbers, search terms.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-forms-inputs--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:1.1rem;width:100%;max-width:360px\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in1\">Full name</label><input class=\"vwo-input\" id=\"in1\" placeholder=\"Sara Mansour\"></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in2\">Email <span class=\"vwo-optional\">(optional)</span></label><input class=\"vwo-input is-focus\" id=\"in2\" value=\"sara@orbit.app\"></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in3\">Phone <span class=\"req\" aria-hidden=\"true\">*</span></label><input class=\"vwo-input\" id=\"in3\" value=\"05012\" aria-invalid=\"true\" aria-describedby=\"in3e\"><span class=\"vwo-error-msg\" id=\"in3e\">Enter a 10-digit mobile number</span></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in4\">Customer ID</label><input class=\"vwo-input\" id=\"in4\" value=\"CUS-20481\" readonly aria-describedby=\"in4h\"><span class=\"vwo-hint\" id=\"in4h\">Read only. Set by the system.</span></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in5\">Company</label><input class=\"vwo-input\" id=\"in5\" value=\"Orbit LLC\" disabled></div></div></div><figcaption>Input: States</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:1.1rem;width:100%;max-width:360px\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in6\">Email</label><div class=\"vwo-input-group\"><i data-lucide=\"mail\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in6\" type=\"email\" placeholder=\"name@company.com\"></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in7\">Website</label><div class=\"vwo-input-group\"><span class=\"vwo-addon\">https://</span><input class=\"vwo-input\" id=\"in7\" placeholder=\"orbit.app\"></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in8\">Budget</label><div class=\"vwo-input-group\"><input class=\"vwo-input\" id=\"in8\" inputmode=\"decimal\" value=\"12,500\" style=\"text-align:end\"><span class=\"vwo-addon vwo-addon--end\">AED</span></div><span class=\"vwo-hint\">Excluding VAT</span></div></div></div><figcaption>Input: Icons, prefix and suffix</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:1.1rem;width:100%;max-width:360px\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in9\">Search</label><div class=\"vwo-input-group\"><i data-lucide=\"search\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in9\" type=\"search\" placeholder=\"Search requests\"><kbd class=\"vwo-kbd\">\u2318K</kbd></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in10\">Password</label><div class=\"vwo-input-group\"><i data-lucide=\"lock\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in10\" type=\"password\" value=\"orbit-2026\"><button type=\"button\" class=\"vwo-input-btn\" data-reveal aria-label=\"Show password\" aria-pressed=\"false\"><i data-lucide=\"eye\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div><span class=\"vwo-hint\">At least 8 characters</span></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in11\">Tag</label><div class=\"vwo-input-group\"><input class=\"vwo-input\" id=\"in11\" value=\"Priority customer\"><button type=\"button\" class=\"vwo-input-btn\" data-clear aria-label=\"Clear\"><i data-lucide=\"x\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in12\">Notes</label><textarea class=\"vwo-textarea\" id=\"in12\" maxlength=\"200\" data-count placeholder=\"Add a short note\" aria-describedby=\"in12c\"></textarea><span class=\"vwo-count\" id=\"in12c\" aria-live=\"polite\">0 / 200</span></div></div></div><figcaption>Input: Search, password, clear and counter</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:1.5rem\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"ff1\">Full name <span class=\"req\">*</span></label><span class=\"vwo-hint\" id=\"ff1h\">As shown on your ID</span><input class=\"vwo-input\" id=\"ff1\" aria-describedby=\"ff1h\" required></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"ff2\">Email address</label><span class=\"vwo-error-msg\" id=\"ff2e\">Enter an email address like name@example.com</span><input class=\"vwo-input\" id=\"ff2\" aria-invalid=\"true\" aria-describedby=\"ff2e\" value=\"name@\"></div></div></div><figcaption>Form field: Default and error</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"ta1\">Describe the problem</label><span class=\"vwo-hint\" id=\"ta1h\">Up to 500 characters</span><textarea class=\"vwo-textarea\" id=\"ta1\" aria-describedby=\"ta1h\"></textarea></div></div><figcaption>Textarea: Default</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-field\"><span class=\"vwo-label\" id=\"otpl\">Enter the code we sent to your phone</span><div class=\"vwo-otp\" role=\"group\" aria-labelledby=\"otpl\" data-otp><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 1\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 2\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 3\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 4\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 5\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 6\" autocomplete=\"one-time-code\"></div><a class=\"vwo-link\" href=\"#\">Send a new code</a></div></div><figcaption>OTP: 6 digits</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"rg1\">Budget: <output id=\"rgo\">50</output>%</label><input class=\"vwo-range\" type=\"range\" id=\"rg1\" value=\"50\" oninput=\"rgo.value=this.value\"></div></div><figcaption>Range: Default</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><label class=\"vwo-upload\"><input type=\"file\" multiple data-upload><i data-lucide=\"upload\" class=\"vwo-icon\" aria-hidden=\"true\"></i><strong>Choose files</strong> or drag them here<span class=\"vwo-hint\">PDF, JPG or PNG. Max 5 MB each.</span><span class=\"vwo-hint\" data-upload-list></span></label></div><figcaption>File upload: Default</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><label class=\"vwo-label\" for=\"lb1\">Mobile number <span class=\"req\" aria-hidden=\"true\">*</span></label></div><figcaption>Label: Default</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for short, free-text answers.</li><li>Use a textarea for answers longer than one line.</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-forms-select-and-dropdown--docs\" target=\"_top\">Select and dropdown</a></li><li><a href=\"./?path=/docs/components-forms-date-picker--docs\" target=\"_top\">Date picker</a></li><li><a href=\"./?path=/docs/components-forms-checkbox-and-radio--docs\" target=\"_top\">Checkbox and radio</a></li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+<h2>Interaction states</h2>
+<Canvas of={S.States} />
+<h2>Variants and sizes</h2>
+<h3>Input: States</h3>
+<Canvas of={S.VInputStates} />
+<h3>Input: Icons, prefix and suffix</h3>
+<Canvas of={S.VInputIconsPrefixAndSuffix} />
+<h3>Input: Search, password, clear and counter</h3>
+<Canvas of={S.VInputSearchPasswordClearAndCounter} />
+<h3>Form field: Default and error</h3>
+<Canvas of={S.VFormFieldDefaultAndError} />
+<h3>Textarea: Default</h3>
+<Canvas of={S.VTextareaDefault} />
+<h3>OTP: 6 digits</h3>
+<Canvas of={S.VOtp6Digits} />
+<h3>Range: Default</h3>
+<Canvas of={S.VRangeDefault} />
+<h3>File upload: Default</h3>
+<Canvas of={S.VFileUploadDefault} />
+<h3>Label: Default</h3>
+<Canvas of={S.VLabelDefault} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Label</li><li>Hint (optional)</li><li>Field</li><li>Leading icon or prefix (optional)</li><li>Error message</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Label</td><td>color</td><td><span class=\"ds-sw\" style=\"background:#2A2320\"></span><code class=\"ds-token\">--text</code></td></tr><tr><td>Hint</td><td>color</td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code class=\"ds-token\">--text-muted</code></td></tr><tr><td>Field</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--surface</code></td></tr><tr><td>Field</td><td>border</td><td><span class=\"ds-sw\" style=\"background:#D4D4D8\"></span><code class=\"ds-token\">--control-border</code></td></tr><tr><td>Field:hover</td><td>border</td><td><span class=\"ds-sw\" style=\"background:#52525B\"></span><code class=\"ds-token\">--neutral-600</code></td></tr><tr><td>Field:focus</td><td>border</td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code class=\"ds-token\">--color-primary</code></td></tr><tr><td>Field:focus</td><td>ring</td><td><code class=\"ds-token\">--focus-ring</code></td></tr><tr><td>Field:error</td><td>border</td><td><span class=\"ds-sw\" style=\"background:#D63330\"></span><code class=\"ds-token\">--error-600</code></td></tr><tr><td>Error message</td><td>color</td><td><span class=\"ds-sw\" style=\"background:#B82A27\"></span><code class=\"ds-token\">--error-700</code></td></tr><tr><td>Field</td><td>radius</td><td><code class=\"ds-token\">--control-radius</code></td></tr><tr><td>Field</td><td>height</td><td><code class=\"ds-token\">--control-height</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for short, free-text answers.</li><li>Use a textarea for answers longer than one line.</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Always show a visible label.</li><li>Put the error above the field and say how to fix it.</li><li>Use the right type and autocomplete.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t use the placeholder as a label.</li><li>Don&#x27;t block copy and paste.</li><li>Don&#x27;t validate while the person is still typing.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Label linked with for/id.</li><li>Hint and error linked with aria-describedby.</li><li>aria-invalid=&quot;true&quot; on error.</li><li>Required fields use the required attribute.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Tab</kbd></td><td>Moves focus into the field</td></tr><tr><td><kbd>Esc</kbd></td><td>Clears search fields (type=search)</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div>\n        <div className=\"vwo-field\">\n          <label className=\"vwo-label\" htmlFor=\"in1\">Full name</label>\n          <input className=\"vwo-input\" id=\"in1\" placeholder=\"Sara Mansour\" />\n        </div>\n        <div className=\"vwo-field\">\n          <label className=\"vwo-label\" htmlFor=\"in2\">Email <span className=\"vwo-optional\">(optional)</span>\n        </label>\n        <input className=\"vwo-input is-focus\" id=\"in2\" defaultValue=\"sara@orbit.app\" />\n      </div>\n      <div className=\"vwo-field\">\n        <label className=\"vwo-label\" htmlFor=\"in3\">Phone <span className=\"req\" aria-hidden=\"true\">*</span>\n      </label>\n      <input className=\"vwo-input\" id=\"in3\" defaultValue=\"05012\" aria-invalid=\"true\" aria-describedby=\"in3e\" />\n      <span className=\"vwo-error-msg\" id=\"in3e\">Enter a 10-digit mobile number</span>\n      </div>\n      <div className=\"vwo-field\">\n        <label className=\"vwo-label\" htmlFor=\"in4\">Customer ID</label>\n        <input className=\"vwo-input\" id=\"in4\" defaultValue=\"CUS-20481\" readonly aria-describedby=\"in4h\" />\n        <span className=\"vwo-hint\" id=\"in4h\">Read only. Set by the system.</span>\n      </div>\n      <div className=\"vwo-field\">\n        <label className=\"vwo-label\" htmlFor=\"in5\">Company</label>\n        <input className=\"vwo-input\" id=\"in5\" defaultValue=\"Orbit LLC\" disabled />\n      </div>\n      </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">label</code></td><td><code>string</code></td><td><code>&quot;Email address&quot;</code></td><td>Visible label.</td></tr><tr><td><code class=\"ds-prop\">hint</code></td><td><code>string</code></td><td><code>&quot;We will send the receipt here&quot;</code></td><td>Helper text under the label.</td></tr><tr><td><code class=\"ds-prop\">placeholder</code></td><td><code>string</code></td><td><code>&quot;name@example.com&quot;</code></td><td>Example value. Never use it as the label.</td></tr><tr><td><code class=\"ds-prop\">value</code></td><td><code>string</code></td><td><code>\u2014</code></td><td>Current value.</td></tr><tr><td><code class=\"ds-prop\">required</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Marks the field as required.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">state</code></td><td><span class=\"ds-opt\">default</span><span class=\"ds-opt\">hover</span><span class=\"ds-opt\">focus</span><span class=\"ds-opt\">error</span></td><td><code>&quot;default&quot;</code></td><td>Force a state for review.</td></tr><tr><td><code class=\"ds-prop\">errorText</code></td><td><code>string</code></td><td><code>&quot;Enter an email address like name@example.com&quot;</code></td><td>Shown when state is error.</td></tr><tr><td><code class=\"ds-prop\">disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Disables the field.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Icon</td></tr><tr><td><code class=\"ds-prop\">leadingIcon</code></td><td><span class=\"ds-opt\">none</span><span class=\"ds-opt\">mail</span><span class=\"ds-opt\">search</span><span class=\"ds-opt\">phone</span><span class=\"ds-opt\">user</span></td><td><code>&quot;mail&quot;</code></td><td>Lucide icon inside the field.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">prefix</code></td><td><code>string</code></td><td><code>\u2014</code></td><td>Text add-on before the field, e.g. https://.</td></tr></tbody></table>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--control-height</code></td><td><code>38px</code></td><td><button class=\"ds-copy\" data-copy=\"var(--control-height)\">Copy</button></td></tr><tr><td><code>--control-radius</code></td><td><code>var(--radius-md)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--control-radius)\">Copy</button></td></tr><tr><td><code>--control-border</code></td><td><span class=\"ds-sw\" style=\"background:#D4D4D8\"></span><code>var(--neutral-300)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--control-border)\">Copy</button></td></tr><tr><td><code>--border-width</code></td><td><code>1px</code></td><td><button class=\"ds-copy\" data-copy=\"var(--border-width)\">Copy</button></td></tr><tr><td><code>--focus-ring</code></td><td><code>color-mix(in srgb,var(--color-primary) 45%,transparent)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--focus-ring)\">Copy</button></td></tr><tr><td><code>--error-600</code></td><td><span class=\"ds-sw\" style=\"background:#D63330\"></span><code>#D63330</code></td><td><button class=\"ds-copy\" data-copy=\"var(--error-600)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-field</code> <code>vwo-label</code> <code>vwo-hint</code> <code>vwo-error-msg</code> <code>vwo-input</code> <code>vwo-input-group</code> <code>vwo-addon</code> <code>vwo-input-icon</code> <code>vwo-textarea</code> <code>vwo-otp</code> <code>vwo-range</code> <code>vwo-upload</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

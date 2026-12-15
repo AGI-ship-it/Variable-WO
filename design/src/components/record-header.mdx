@@ -1,0 +1,95 @@
+{/* Record header: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './record-header.stories.js';
+
+<Meta title="Components/Custom/Record header" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Record header</h1>
+<p className="dsband-lead">Who the lead is for, where it stands and who owns it.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-record-header--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><section data-tile=\"appbar\" class=\"vwo-rechead\"><div class=\"vwo-rechead__main\"><span class=\"vwo-person__dot vwo-tone-purple\" style=\"width:40px;height:40px;font-size:17px\" aria-hidden=\"true\">A</span><div class=\"vwo-rechead__id\"><div><h1>Replace two rooftop package AC units</h1><span class=\"vwo-rechead__ref\">VWO-2051</span></div><p>Al Ghurair Properties \u00b7 Reef Mall, Deira \u00b7 AGP-FM-2291</p></div><dl><div><dd>\u20c3\u202f24,600</dd><dt>Value before VAT</dt></div><div><dd><span class=\"vwo-tag vwo-tag--warn\"><i></i>Due in 2 days</span></dd><dt>Quote due</dt></div><div><dd><span class=\"vwo-person\"><span class=\"vwo-person__dot vwo-tone-orange\" style=\"width:20px;height:20px;font-size:9px\" aria-hidden=\"true\">O</span>Omar Al Falasi</span></dd><dt>Owner</dt></div></dl></div><div class=\"vwo-rechead__tabs\" role=\"tablist\" aria-label=\"Lead\"><button role=\"tab\" aria-selected=\"true\">Request</button><button role=\"tab\" aria-selected=\"false\">Log</button></div></section></div><figcaption>Default</figcaption></figure><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><section data-tile=\"appbar\" class=\"vwo-rechead is-stuck\"><div class=\"vwo-rechead__main\"><span class=\"vwo-person__dot vwo-tone-purple\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">A</span><div class=\"vwo-rechead__id\"><div><h1>Replace two rooftop package AC units</h1><span class=\"vwo-rechead__ref\">VWO-2051</span></div></div><dl><div><dd><span class=\"vwo-tag vwo-tag--warn\"><i></i>Due in 2 days</span></dd></div></dl></div></section></div><figcaption>Scrolled</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>At the top of a lead. It stays in view and gets smaller when the page scrolls.</li><li>In the app: src/components/requests/RequestForm.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Default</h3>
+<Canvas of={S.VDefault} />
+<h3>Scrolled</h3>
+<Canvas of={S.VScrolled} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Client avatar</li><li>Title, reference and stage</li><li>Site and contract line</li><li>Key facts</li><li>Tabs</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--surface</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code class=\"ds-token\">--magenta-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code class=\"ds-token\">--neutral-200</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code class=\"ds-token\">--primary-800</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>At the top of a lead. It stays in view and gets smaller when the page scrolls.</li><li>In the app: src/components/requests/RequestForm.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Cut long titles with an ellipsis and show the full text on hover.</li><li>Show no more than four facts.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t repeat the stage in the facts.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>The title is the page&#x27;s h1.</li><li>Each fact reads as value, then label.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <section data-tile=\"appbar\" className=\"vwo-rechead\">\n        <div className=\"vwo-rechead__main\">\n          <span className=\"vwo-person__dot vwo-tone-purple\" aria-hidden=\"true\">A</span>\n          <div className=\"vwo-rechead__id\">\n            <div>\n              <h1>Replace two rooftop package AC units</h1>\n              <span className=\"vwo-rechead__ref\">VWO-2051</span>\n            </div>\n            <p>Al Ghurair Properties \u00b7 Reef Mall, Deira \u00b7 AGP-FM-2291</p>\n          </div>\n          <dl>\n            <div>\n              <dd>\u20c3\u202f24,600</dd>\n              <dt>Value before VAT</dt>\n            </div>\n            <div>\n              <dd>\n                <span className=\"vwo-tag vwo-tag--warn\">\n                  <i>\n                  </i>Due in 2 days</span>\n                </dd>\n                <dt>Quote due</dt>\n              </div>\n              <div>\n                <dd>\n                  <span className=\"vwo-person\">\n                    <span className=\"vwo-person__dot vwo-tone-orange\" aria-hidden=\"true\">O</span>Omar Al Falasi</span>\n                  </dd>\n                  <dt>Owner</dt>\n                </div>\n              </dl>\n            </div>\n            <div className=\"vwo-rechead__tabs\" role=\"tablist\" aria-label=\"Lead\">\n              <button role=\"tab\" aria-selected=\"true\">Request</button>\n              <button role=\"tab\" aria-selected=\"false\">Log</button>\n            </div>\n          </section>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--surface</code></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code>#FFFFFF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--surface)\">Copy</button></td></tr><tr><td><code>--magenta-50</code></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code>#FEF0F9</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-50)\">Copy</button></td></tr><tr><td><code>--neutral-200</code></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code>#E4E4E7</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-200)\">Copy</button></td></tr><tr><td><code>--primary-800</code></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code>#410266</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-800)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-rechead</code> <code>is-stuck</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

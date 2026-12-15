@@ -1,0 +1,95 @@
+{/* Approvals: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './approval-list.stories.js';
+
+<Meta title="Components/Custom/Approvals" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Approvals</h1>
+<p className="dsband-lead">Who has to approve a quote, in order, and where each one stands.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-approvals--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><ol class=\"vwo-approvals\"><li><span class=\"vwo-person__dot vwo-tone-teal\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">S</span><span><b>Sarah Jenkins</b><small>Pricing</small></span><span class=\"vwo-tag vwo-tag--good\"><i></i>Approved 14 Dec</span></li><li><span class=\"vwo-person__dot vwo-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">O</span><span><b>Omar Farouk</b><small>Site manager</small></span><span class=\"vwo-tag vwo-tag--warn\"><i></i>Waiting for approval</span><button class=\"vwo-iconbtn\" aria-label=\"Nudge Omar Farouk in Teams\"><i data-lucide=\"messages-square\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></li><li><span class=\"vwo-person__dot vwo-tone-pink\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">L</span><span><b>Layla Haddad</b><small>Commercial</small></span><span class=\"vwo-tag vwo-tag--neutral\">Waiting for site manager</span></li></ol></div><figcaption>Waiting for the site manager</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><ol class=\"vwo-approvals\"><li><span class=\"vwo-person__dot vwo-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">O</span><span><b>Omar Farouk</b><small>Site manager</small></span><button class=\"vwo-btn vwo-btn--outline vwo-btn--sm\">Mark answered</button></li><li class=\"vwo-approvals__q\"><i data-lucide=\"triangle-alert\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Query: \u201cDoes the price include the crane?\u201d</li></ol></div><figcaption>Question from the approver</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>On a submitted draft and in the approvals log of the PO step.</li><li>In the app: src/components/requests/RequestTabs.tsx, requests/Proposals.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Waiting for the site manager</h3>
+<Canvas of={S.VWaitingForTheSiteManager} />
+<h3>Question from the approver</h3>
+<Canvas of={S.VQuestionFromTheApprover} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Avatar</li><li>Name and role</li><li>State or action</li><li>Query message</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#4E7C0F\"></span><code class=\"ds-token\">--success-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFF4E4\"></span><code class=\"ds-token\">--warning-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#BB3F03\"></span><code class=\"ds-token\">--warning-600</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>On a submitted draft and in the approvals log of the PO step.</li><li>In the app: src/components/requests/RequestTabs.tsx, requests/Proposals.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>List approvers in the order they decide.</li><li>Show the approver&#x27;s question in full.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t ask the second approver until the first has approved.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Use an ordered list. Nudge buttons include the person&#x27;s name.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { MessagesSquare } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <ol className=\"vwo-approvals\">\n        <li>\n          <span className=\"vwo-person__dot vwo-tone-teal\" aria-hidden=\"true\">S</span>\n          <span>\n            <b>Sarah Jenkins</b>\n            <small>Pricing</small>\n          </span>\n          <span className=\"vwo-tag vwo-tag--good\">\n            <i>\n            </i>Approved 14 Dec</span>\n          </li>\n          <li>\n            <span className=\"vwo-person__dot vwo-tone-orange\" aria-hidden=\"true\">O</span>\n            <span>\n              <b>Omar Farouk</b>\n              <small>Site manager</small>\n            </span>\n            <span className=\"vwo-tag vwo-tag--warn\">\n              <i>\n              </i>Waiting for approval</span>\n              <button className=\"vwo-iconbtn\" aria-label=\"Nudge Omar Farouk in Teams\">\n                <MessagesSquare className=\"vwo-icon\" aria-hidden />\n              </button>\n            </li>\n            <li>\n              <span className=\"vwo-person__dot vwo-tone-pink\" aria-hidden=\"true\">L</span>\n              <span>\n                <b>Layla Haddad</b>\n                <small>Commercial</small>\n              </span>\n              <span className=\"vwo-tag vwo-tag--neutral\">Waiting for site manager</span>\n            </li>\n          </ol>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--success-600</code></td><td><span class=\"ds-sw\" style=\"background:#4E7C0F\"></span><code>#4E7C0F</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-600)\">Copy</button></td></tr><tr><td><code>--warning-50</code></td><td><span class=\"ds-sw\" style=\"background:#FFF4E4\"></span><code>#FFF4E4</code></td><td><button class=\"ds-copy\" data-copy=\"var(--warning-50)\">Copy</button></td></tr><tr><td><code>--warning-600</code></td><td><span class=\"ds-sw\" style=\"background:#BB3F03\"></span><code>#BB3F03</code></td><td><button class=\"ds-copy\" data-copy=\"var(--warning-600)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-approvals</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

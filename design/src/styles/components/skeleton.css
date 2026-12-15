@@ -1,0 +1,6 @@
+/* Skeleton */
+.vwo-skeleton{display:block;background:var(--neutral-200);border-radius:var(--radius-sm);height:12px}
+.vwo-skeleton--animated{background:linear-gradient(90deg,var(--neutral-200) 25%,var(--neutral-100) 50%,var(--neutral-200) 75%);background-size:200% 100%;animation:vwo-shimmer 1.4s ease infinite}
+.vwo-skeleton--circle{border-radius:50%}
+@keyframes vwo-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.vwo-skeleton--animated,.vwo-spinner,.vwo-btn.is-loading::before{animation:none}}

@@ -1,0 +1,28 @@
+{
+  "name": "variable-work-orders-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prestorybook": "sh tools/vwo/py.sh tools/design-system/upgrade.py --check || exit 0",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "tokens": "sh tools/vwo/py.sh tools/vwo/rebuild.py",
+    "icons": "node tools/design-system/export-icons.mjs src/tokens/figma-variables.json src/tokens/icons",
+    "upgrade": "sh tools/vwo/py.sh tools/design-system/upgrade.py",
+    "rebuild": "sh tools/vwo/py.sh tools/vwo/rebuild.py"
+  },
+  "devDependencies": {
+    "storybook": "^11.0.3",
+    "@storybook/html-vite": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-a11y": "^11.0.3",
+    "vite": "^7.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "lucide": "^1.89.0",
+    "chart.js": "^4.5.0"
+  }
+}

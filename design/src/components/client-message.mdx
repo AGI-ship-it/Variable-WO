@@ -1,0 +1,95 @@
+{/* Client message: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './client-message.stories.js';
+
+<Meta title="Components/Custom/Client message" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Client message</h1>
+<p className="dsband-lead">Writes an email or WhatsApp message to the client, then lets people check, copy or rate it.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-client-message--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-composer\"><div class=\"vwo-vpills\" role=\"group\" aria-label=\"Channel\"><button type=\"button\" aria-pressed=\"true\"><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Email</button><button type=\"button\" aria-pressed=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/></svg>WhatsApp</button></div><div class=\"vwo-vpills is-sq\" role=\"group\" aria-label=\"Purpose\"><button type=\"button\" aria-pressed=\"true\">Quote follow-up</button><button type=\"button\" aria-pressed=\"false\">Survey booking</button><button type=\"button\" aria-pressed=\"false\">PO reminder</button></div><div class=\"vwo-row\"><span class=\"vwo-point\">Quote expires on 30 Dec<button type=\"button\" aria-label=\"Remove point: Quote expires on 30 Dec\"><i data-lucide=\"x\" class=\"vwo-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></span><span class=\"vwo-point\">Crane included<button type=\"button\" aria-label=\"Remove point: Crane included\"><i data-lucide=\"x\" class=\"vwo-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></span></div><button class=\"vwo-btn\"><i data-lucide=\"sparkles\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Write message</button></section></div><figcaption>Write</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-composer\"><header><b>Email draft</b><span><button class=\"vwo-iconbtn\" aria-label=\"Earlier version\"><i data-lucide=\"chevron-left\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button>2 / 2<button class=\"vwo-iconbtn\" aria-label=\"Later version\" disabled><i data-lucide=\"chevron-right\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></header><span class=\"vwo-eyebrow\">Subject</span><div class=\"vwo-composer__text\">Quote Q-2051 for the rooftop AC units</div><span class=\"vwo-eyebrow\">Message</span><div class=\"vwo-composer__text\">Dear Khalid,<br><br>Our quote for the two rooftop units is valid until 30 December. It includes the crane and new isolators. Please send your PO when you are ready.<br><br>Regards,<br>Sarah Jenkins</div><div class=\"vwo-row\"><button class=\"vwo-btn vwo-btn--outline vwo-btn--sm\"><i data-lucide=\"copy\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy</button><button class=\"vwo-iconbtn\" aria-label=\"Good draft\"><i data-lucide=\"thumbs-up\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button class=\"vwo-iconbtn\" aria-label=\"Poor draft\"><i data-lucide=\"thumbs-down\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></section></div><figcaption>Result</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>In the Message tab of Ask Varia.</li><li>In the app: src/components/requests/LeadComms.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Write</h3>
+<Canvas of={S.VWrite} />
+<h3>Result</h3>
+<Canvas of={S.VResult} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Channel</li><li>Purpose</li><li>Points to include</li><li>Generate button</li><li>Result with versions</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F9F0FF\"></span><code class=\"ds-token\">--primary-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#7200BB\"></span><code class=\"ds-token\">--primary-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FAFAFA\"></span><code class=\"ds-token\">--neutral-50</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>In the Message tab of Ask Varia.</li><li>In the app: src/components/requests/LeadComms.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Keep earlier versions so people can go back.</li><li>Show the subject only for email.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t send straight from here: people copy it after a check.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Channel and purpose are radio groups.</li><li>The rating buttons say what they mean.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { Mail, Sparkles, X } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <section className=\"vwo-composer\">\n        <div className=\"vwo-vpills\" role=\"group\" aria-label=\"Channel\">\n          <button type=\"button\" aria-pressed=\"true\">\n            <Mail className=\"vwo-icon\" aria-hidden />Email</button>\n            <button type=\"button\" aria-pressed=\"false\">\n              <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n                <path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/>\n              </svg>WhatsApp</button>\n            </div>\n            <div className=\"vwo-vpills is-sq\" role=\"group\" aria-label=\"Purpose\">\n              <button type=\"button\" aria-pressed=\"true\">Quote follow-up</button>\n              <button type=\"button\" aria-pressed=\"false\">Survey booking</button>\n              <button type=\"button\" aria-pressed=\"false\">PO reminder</button>\n            </div>\n            <div className=\"vwo-row\">\n              <span className=\"vwo-point\">Quote expires on 30 Dec<button type=\"button\" aria-label=\"Remove point: Quote expires on 30 Dec\">\n                <X className=\"vwo-icon\" aria-hidden />\n              </button>\n            </span>\n            <span className=\"vwo-point\">Crane included<button type=\"button\" aria-label=\"Remove point: Crane included\">\n              <X className=\"vwo-icon\" aria-hidden />\n            </button>\n          </span>\n        </div>\n        <button className=\"vwo-btn\">\n          <Sparkles className=\"vwo-icon\" aria-hidden />Write message</button>\n        </section>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--primary-50</code></td><td><span class=\"ds-sw\" style=\"background:#F9F0FF\"></span><code>#F9F0FF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-50)\">Copy</button></td></tr><tr><td><code>--primary-600</code></td><td><span class=\"ds-sw\" style=\"background:#7200BB\"></span><code>#7200BB</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-600)\">Copy</button></td></tr><tr><td><code>--neutral-50</code></td><td><span class=\"ds-sw\" style=\"background:#FAFAFA\"></span><code>#FAFAFA</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-50)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-composer</code> <code>vwo-point</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

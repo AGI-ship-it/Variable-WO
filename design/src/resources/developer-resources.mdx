@@ -1,0 +1,27 @@
+{/* GENERATED from design-system.config.json. Run `npm run tokens` to update. */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Resources/Developer resources" parameters={{ docs: { toc: {"disable": false} } }} />
+
+# Developer resources
+
+<p className="dsdoc-lead">Files, scripts and conventions for engineers.</p>
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">Add the repo link to <code>links.github</code> in the config.</p>" }} />
+
+## Files
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><tbody><tr><td><code>src/tokens/tokens.css</code></td><td>All tokens + dark theme (generated)</td></tr><tr><td><code>src/tokens/tokens.json</code></td><td>W3C design tokens</td></tr><tr><td><code>src/tokens/figma-variables.json</code></td><td>Figma variables, styles, components</td></tr><tr><td><code>src/styles/components/</code></td><td>Component CSS (yours to edit)</td></tr><tr><td><code>src/components/</code></td><td>Stories and docs pages (yours to edit)</td></tr><tr><td><code>design-system.config.json</code></td><td>Foundations: colours, fonts, style, links</td></tr></tbody></table>" }} />
+
+## Scripts
+
+```bash
+npm run storybook        # local portal
+npm run build-storybook  # static site
+npm run tokens           # regenerate tokens + foundations
+npm run icons            # export Lucide SVGs for Figma
+```
+
+## Conventions
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Class prefix: <code>vwo-</code>. Modifiers: <code>vwo-btn--outline</code>.</li><li>Use tokens, never raw hex.</li><li>Icons: Lucide only.</li></ul>" }} />

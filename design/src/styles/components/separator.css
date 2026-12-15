@@ -1,0 +1,4 @@
+/* Separator */
+.vwo-separator{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+.vwo-separator--text{display:flex;align-items:center;gap:1rem;color:var(--text-muted);font-size:var(--text-sm);border:none}
+.vwo-separator--text::before,.vwo-separator--text::after{content:"";flex:1;border-top:1px solid var(--border)}

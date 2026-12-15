@@ -1,0 +1,97 @@
+{/* People and clients: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './people.stories.js';
+
+<Meta title="Components/Custom/People and clients" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">People and clients</h1>
+<p className="dsband-lead">One-initial avatars with a soft tint that stays the same for each name.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-people-and-clients--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-row\"><span class=\"vwo-person__dot vwo-tone-purple\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">O</span><span class=\"vwo-person__dot vwo-tone-teal\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">S</span><span class=\"vwo-person__dot vwo-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">R</span><span class=\"vwo-person__dot vwo-tone-pink\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">M</span><span class=\"vwo-person__dot vwo-tone-green\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">A</span></div></div><figcaption>Tones</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-row\" style=\"gap:20px\"><span class=\"vwo-person\"><span class=\"vwo-person__dot vwo-tone-orange\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">O</span><span>Omar Al Falasi</span></span><span class=\"vwo-person\"><span class=\"vwo-person__dot vwo-tone-teal\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">S</span><span>Sarah Jenkins</span></span></div></div><figcaption>With a name</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><span class=\"vwo-person\"><span class=\"vwo-person__dot vwo-tone-purple\" style=\"width:40px;height:40px;font-size:17px\" aria-hidden=\"true\">A</span><span><b>Al Ghurair Properties</b><small>Reef Mall, Deira</small></span></span></div><figcaption>Client, record header size</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Show the owner, approver or client beside their name.</li><li>In the app: src/components/ui.tsx, src/lib/avatar.ts</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Tones</h3>
+<Canvas of={S.VTones} />
+<h3>With a name</h3>
+<Canvas of={S.VWithAName} />
+<h3>Client, record header size</h3>
+<Canvas of={S.VClientRecordHeaderSize} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Circle with one initial</li><li>Name</li><li>Role or company (optional)</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F1E4FB\"></span><code class=\"ds-token\">--primary-100</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#DFF8FA\"></span><code class=\"ds-token\">--secondary-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFF4E4\"></span><code class=\"ds-token\">--warning-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code class=\"ds-token\">--magenta-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#E6EDDD\"></span><code class=\"ds-token\">--success-50</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Show the owner, approver or client beside their name.</li><li>In the app: src/components/ui.tsx, src/lib/avatar.ts</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Pick the tint from the name, so a person looks the same on every screen.</li><li>Use one initial, also for companies.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t use the tint to mean status.</li><li>Don&#x27;t show an avatar without a name nearby.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>The circle is hidden from screen readers; the name beside it is read.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div className=\"vwo-row\">\n        <span className=\"vwo-person__dot vwo-tone-purple\" aria-hidden=\"true\">O</span>\n        <span className=\"vwo-person__dot vwo-tone-teal\" aria-hidden=\"true\">S</span>\n        <span className=\"vwo-person__dot vwo-tone-orange\" aria-hidden=\"true\">R</span>\n        <span className=\"vwo-person__dot vwo-tone-pink\" aria-hidden=\"true\">M</span>\n        <span className=\"vwo-person__dot vwo-tone-green\" aria-hidden=\"true\">A</span>\n      </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--primary-100</code></td><td><span class=\"ds-sw\" style=\"background:#F1E4FB\"></span><code>#F1E4FB</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-100)\">Copy</button></td></tr><tr><td><code>--secondary-50</code></td><td><span class=\"ds-sw\" style=\"background:#DFF8FA\"></span><code>#DFF8FA</code></td><td><button class=\"ds-copy\" data-copy=\"var(--secondary-50)\">Copy</button></td></tr><tr><td><code>--warning-50</code></td><td><span class=\"ds-sw\" style=\"background:#FFF4E4\"></span><code>#FFF4E4</code></td><td><button class=\"ds-copy\" data-copy=\"var(--warning-50)\">Copy</button></td></tr><tr><td><code>--magenta-50</code></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code>#FEF0F9</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-50)\">Copy</button></td></tr><tr><td><code>--success-50</code></td><td><span class=\"ds-sw\" style=\"background:#E6EDDD\"></span><code>#E6EDDD</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-50)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-person</code> <code>vwo-person__dot</code> <code>vwo-tone-*</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

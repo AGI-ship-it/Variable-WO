@@ -1,0 +1,16 @@
+/* View pills and switches. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-vpills{display:flex;gap:8px;flex-wrap:wrap}
+.vwo-vpills button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:1px solid var(--neutral-200);border-radius:999px;background:var(--surface);color:var(--text-secondary);font:600 13px var(--font-body);cursor:pointer}
+.vwo-vpills button:hover{background:var(--neutral-100);color:var(--text)}
+.vwo-vpills button span{font-weight:500;opacity:.75}
+.vwo-vpills [aria-selected=true],.vwo-vpills [aria-pressed=true]{color:var(--primary-800);background:var(--primary-50);border-color:var(--primary-200)}
+.vwo-vpills button:focus-visible,.vwo-segs button:focus-visible,.vwo-viewsw button:focus-visible,.vwo-choice button:focus-visible{outline:2px solid var(--primary-600);outline-offset:2px}
+.vwo-segs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:12px;background:var(--neutral-200)}
+.vwo-segs button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border:0;border-radius:10px;background:none;font:600 14px var(--font-body);color:var(--text-secondary);cursor:pointer}
+.vwo-segs button span{font-weight:400}.vwo-segs [aria-selected=true]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.vwo-viewsw{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--neutral-300);border-radius:999px;background:var(--surface)}
+.vwo-viewsw button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:26px;padding:0;border:0;border-radius:999px;background:none;color:var(--text-muted);cursor:pointer}
+.vwo-viewsw [aria-checked=true]{background:var(--neutral-100);color:var(--text)}
+.vwo-choice{display:flex;gap:12px;flex-wrap:wrap}
+.vwo-choice button{height:38px;padding:0 18px;border:1px solid var(--neutral-300);border-radius:999px;background:var(--surface);color:var(--text);font:400 14px var(--font-body);cursor:pointer}
+.vwo-choice button:hover{background:var(--neutral-100)}.vwo-choice [aria-checked=true]{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary);font-weight:600}

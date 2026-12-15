@@ -1,0 +1,29 @@
+{/* Forms: pattern page. Yours to edit: never overwritten. */}
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as P from './forms.stories.js';
+
+<Meta title="Patterns/Forms" />
+
+# Forms
+
+<p className="dsdoc-lead">Collect information with clear labels, simple steps and helpful errors.</p>
+
+## Guidelines
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>One question or topic per page for long flows.</li><li>Labels above fields; hints under labels.</li><li>Validate on submit, not while typing.</li><li>Show an error summary at the top and an error at each field.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t use placeholders as labels.</li><li>Don&#x27;t ask for data you already have.</li></ul></div></div>" }} />
+
+## Form page
+
+<Canvas of={P.FormPage} />
+
+## Input formats
+
+<Canvas of={P.InputFormats} />
+
+## Sign in
+
+<Canvas of={P.SignIn} />
+
+## Settings
+
+<Canvas of={P.Settings} />

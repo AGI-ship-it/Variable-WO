@@ -1,0 +1,16 @@
+/* Record sidebar. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-rail{box-sizing:border-box;position:relative;width:232px;min-height:340px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--neutral-200);color:var(--text);font:400 13px/18px var(--font-body)}
+.vwo-rail--closed{width:56px}
+.vwo-rail__brand{display:flex;align-items:center;gap:10px;min-height:60px;box-sizing:border-box;padding:12px 16px;border-bottom:1px solid var(--neutral-200)}
+.vwo-rail--closed .vwo-rail__brand{justify-content:center;padding:12px 0}
+.vwo-rail__brand i{width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00829B,#1DCEDA);color:#fff;font:600 13px var(--font-body)}
+.vwo-rail__brand b{display:block;font-size:14px;font-weight:600}.vwo-rail__brand small{display:block;font-size:11px;line-height:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.vwo-rail__toggle{position:absolute;top:16px;inset-inline-end:-13px;width:26px;height:26px;padding:0;border:1px solid var(--neutral-300);border-radius:50%;background:var(--surface);color:var(--primary-600);box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vwo-rail__scroll{padding:10px 10px 16px}.vwo-rail__scroll hr{border:0;border-top:1px solid var(--neutral-200);margin:8px 6px}.vwo-rail .vwo-eyebrow{margin:0;padding:14px 10px 4px}
+.vwo-rail a{position:relative;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;color:inherit;text-decoration:none}
+.vwo-rail--closed a{justify-content:center;padding:0}
+.vwo-rail a:hover{background:var(--neutral-100)}.vwo-rail a span:not(.vwo-person__dot){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vwo-rail a em{font-style:normal;font-size:12px;color:var(--text-muted)}.vwo-rail .is-quiet{color:var(--text-muted);font-weight:600}
+.vwo-rail a[aria-current]{background:var(--neutral-200);font-weight:600}.vwo-rail a[aria-current]::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;border-start-start-radius:6px;border-end-start-radius:6px;background:var(--neutral-900)}
+.vwo-rail a:focus-visible,.vwo-rail__toggle:focus-visible{outline:2px solid var(--primary-600);outline-offset:1px}
+.vwo-rail__rec{font-size:12px}.vwo-rail__rec>svg{color:var(--primary-600)}

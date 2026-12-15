@@ -1,0 +1,14 @@
+/* Dialogs: modal + drawer */
+.vwo-modal{border:none;border-radius:var(--radius-lg);padding:0;width:min(520px,92vw);box-shadow:var(--shadow-lg);color:var(--text);background:var(--surface)}
+.vwo-modal::backdrop{background:rgb(10 15 20/.55)}
+.vwo-modal__head{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.vwo-modal__head h2{margin:0;font-size:var(--text-xl)}
+.vwo-modal__body{padding:1.5rem;color:var(--text-muted)}
+.vwo-modal__foot{display:flex;gap:.75rem;justify-content:flex-end;padding:1rem 1.5rem;background:var(--surface-muted)}
+.vwo-close{display:inline-grid;place-items:center;background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--text-muted);width:40px;height:40px;border-radius:var(--radius-md)}
+.vwo-close:hover{background:var(--neutral-100)}
+.vwo-drawer{margin:0;margin-inline-start:auto;height:100vh;max-height:100vh;width:min(400px,90vw);border-radius:0}
+.vwo-drawer[open]{animation:vwo-slide .25s ease}
+@keyframes vwo-slide{from{transform:translateX(100%)}}
+[dir=rtl] .vwo-drawer[open]{animation-name:vwo-slide-rtl}
+@keyframes vwo-slide-rtl{from{transform:translateX(-100%)}}

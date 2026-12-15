@@ -1,0 +1,2 @@
+/* Table extras */
+.vwo-table--striped tbody tr:nth-child(even){background:var(--surface-muted)}

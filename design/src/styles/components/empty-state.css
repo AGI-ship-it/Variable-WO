@@ -1,0 +1,20 @@
+/* Empty state */
+.vwo-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-3);padding:var(--space-12) var(--space-6);border:var(--border-width) dashed var(--neutral-300);border-radius:var(--radius-lg);color:var(--text-muted);background:var(--surface)}
+.vwo-empty__art{display:block;max-width:100%;height:auto}
+.vwo-empty__icon{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--surface-muted);color:var(--text);margin-bottom:var(--space-1)}
+.vwo-empty__body{display:grid;justify-items:center;gap:var(--space-2);max-width:44ch}
+.vwo-empty h2,.vwo-empty h3,.vwo-empty__title{margin:0;color:var(--text);font:600 var(--text-lg)/1.3 var(--font-heading)}
+.vwo-empty p,.vwo-empty__text{margin:0;font-size:var(--text-sm);line-height:1.55;color:var(--text-muted)}
+.vwo-empty__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2)}
+.vwo-empty--page{border:0;background:none;padding:var(--space-16) var(--space-6)}
+.vwo-empty--page .vwo-empty__title{font-size:var(--text-2xl)}
+.vwo-empty--page .vwo-empty__text{font-size:var(--text-base)}
+.vwo-empty--compact{flex-direction:row;align-items:center;text-align:start;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-style:solid;border-color:var(--border)}
+.vwo-empty--compact .vwo-empty__body{justify-items:start;gap:var(--space-1)}
+.vwo-empty--compact .vwo-empty__title{font-size:var(--text-base)}
+.vwo-empty--compact .vwo-empty__actions{justify-content:flex-start;margin-top:var(--space-1)}
+.vwo-empty--compact .vwo-empty__icon{width:44px;height:44px;margin:0;flex:none}
+.vwo-empty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--space-4);width:100%}
+.vwo-empty-grid figure{margin:0;display:grid;grid-template-rows:1fr auto;gap:var(--space-2);min-width:0}
+.vwo-empty-grid figcaption{font-size:var(--text-xs);color:var(--text-muted)}
+.vwo-empty-grid .vwo-empty{padding:var(--space-8) var(--space-5)}

@@ -1,0 +1,94 @@
+{/* Badges and tags: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './badges-and-tags.stories.js';
+
+<Meta title="Components/Data display/Badges and tags" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Data display</span><span className="ds-status ds-status--stable">Stable</span></p>
+<h1 className="dsband-title">Badges and tags</h1>
+<p className="dsband-lead">Badges label status or category. Tags can be removed by the user.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-data-display-badges-and-tags--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:flex;gap:.5rem;flex-wrap:wrap\"><span class=\"vwo-badge\">Primary</span><span class=\"vwo-badge vwo-badge--secondary\">Secondary</span><span class=\"vwo-badge vwo-badge--success\">Approved</span><span class=\"vwo-badge vwo-badge--warning\">Pending</span><span class=\"vwo-badge vwo-badge--error\">Rejected</span><span class=\"vwo-badge vwo-badge--neutral\">Draft</span><span class=\"vwo-badge vwo-badge--solid\">New</span></div></div><figcaption>Colours</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Badge: status (Approved, Pending) or a count.</li><li>Tag: a filter or keyword the user can remove.</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-data-display-chips--docs\" target=\"_top\">Chips</a></li><li><a href=\"./?path=/docs/components-data-display-avatars--docs\" target=\"_top\">Avatars</a></li><li><a href=\"./?path=/docs/components-data-display-data-table--docs\" target=\"_top\">Data table</a></li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+<h2>Interaction states</h2>
+<Canvas of={S.States} />
+<h2>Variants and sizes</h2>
+<h3>Colours</h3>
+<Canvas of={S.VColours} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Container</li><li>Icon (optional)</li><li>Label</li><li>Remove button (tags)</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Container</td><td>radius</td><td><code class=\"ds-token\">--badge-radius</code></td></tr><tr><td>Success</td><td>background / text</td><td><code class=\"ds-token\">--success-100 / --success-800</code></td></tr><tr><td>Warning</td><td>background / text</td><td><code class=\"ds-token\">--warning-100 / --warning-900</code></td></tr><tr><td>Error</td><td>background / text</td><td><code class=\"ds-token\">--error-100 / --error-800</code></td></tr><tr><td>Solid</td><td>background / text</td><td><code class=\"ds-token\">--color-primary / --color-on-primary</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Badge: status (Approved, Pending) or a count.</li><li>Tag: a filter or keyword the user can remove.</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Use one or two words.</li><li>Match colour to meaning.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t make badges clickable.</li><li>Don&#x27;t rely on colour alone.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Text carries the meaning, not colour.</li><li>Remove buttons have aria-label=&quot;Remove &lt;label&gt;&quot;.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Tab</kbd></td><td>Moves to a tag&#x27;s remove button</td></tr><tr><td><kbd>Enter</kbd></td><td>Removes the tag</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div>\n        <span className=\"vwo-badge\">Primary</span>\n        <span className=\"vwo-badge vwo-badge--secondary\">Secondary</span>\n        <span className=\"vwo-badge vwo-badge--success\">Approved</span>\n        <span className=\"vwo-badge vwo-badge--warning\">Pending</span>\n        <span className=\"vwo-badge vwo-badge--error\">Rejected</span>\n        <span className=\"vwo-badge vwo-badge--neutral\">Draft</span>\n        <span className=\"vwo-badge vwo-badge--solid\">New</span>\n      </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">label</code></td><td><code>string</code></td><td><code>&quot;Approved&quot;</code></td><td>Badge text.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">tone</code></td><td><span class=\"ds-opt\">primary</span><span class=\"ds-opt\">secondary</span><span class=\"ds-opt\">success</span><span class=\"ds-opt\">warning</span><span class=\"ds-opt\">error</span><span class=\"ds-opt\">neutral</span><span class=\"ds-opt\">solid</span></td><td><code>&quot;success&quot;</code></td><td>Meaning and colour.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Icon</td></tr><tr><td><code class=\"ds-prop\">icon</code></td><td><span class=\"ds-opt\">none</span><span class=\"ds-opt\">check</span><span class=\"ds-opt\">clock</span><span class=\"ds-opt\">x</span><span class=\"ds-opt\">star</span><span class=\"ds-opt\">tag</span></td><td><code>&quot;check&quot;</code></td><td>Lucide icon.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Behaviour</td></tr><tr><td><code class=\"ds-prop\">removable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Adds a remove button (tag).</td></tr></tbody></table>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--badge-radius</code></td><td><code>var(--radius-full)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--badge-radius)\">Copy</button></td></tr><tr><td><code>--success-100</code></td><td><span class=\"ds-sw\" style=\"background:#E6F1DE\"></span><code>#E6F1DE</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-100)\">Copy</button></td></tr><tr><td><code>--success-800</code></td><td><span class=\"ds-sw\" style=\"background:#365314\"></span><code>#365314</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-800)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-badge</code> <code>vwo-badge--secondary</code> <code>vwo-badge--success</code> <code>vwo-badge--warning</code> <code>vwo-badge--error</code> <code>vwo-badge--neutral</code> <code>vwo-badge--solid</code> <code>vwo-tag-remove</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

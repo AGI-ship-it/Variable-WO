@@ -1,0 +1,97 @@
+{/* Command bar: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './command-bar.stories.js';
+
+<Meta title="Components/Custom/Command bar" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Command bar</h1>
+<p className="dsband-lead">A slim row under the top bar with back, page actions, refresh and a More menu.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-command-bar--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div data-tile=\"appbar\" class=\"vwo-cmdbar\" role=\"toolbar\" aria-label=\"Commands\"><button type=\"button\" aria-label=\"Back\"><i data-lucide=\"arrow-left\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><hr><button type=\"button\"><i data-lucide=\"save\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Save</button><button type=\"button\"><i data-lucide=\"pin\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Pin</button><button type=\"button\"><i data-lucide=\"rotate-cw\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Simulate</button><button type=\"button\"><i data-lucide=\"refresh-cw\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Refresh</button><button type=\"button\" aria-label=\"More commands\"><i data-lucide=\"ellipsis\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></div><figcaption>Record page</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><ul class=\"vwo-cmdmenu\" role=\"menu\"><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"share-2\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Share in Teams</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Email a link</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"link-2\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy link</button></li></ul></div><figcaption>More menu</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><ul class=\"vwo-cmdmenu\" role=\"menu\"><li class=\"vwo-eyebrow\" role=\"presentation\">Approvers</li><li role=\"none\"><button type=\"button\" role=\"menuitem\">Site manager approves</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\">Site manager asks a question</button></li><li class=\"vwo-eyebrow\" role=\"presentation\">Time</li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"clock\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Move the clock forward 1 day</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"clock\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Move the clock forward 7 days</button></li></ul></div><figcaption>Simulate menu (demo only)</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>At the top of every page and record.</li><li>In the app: src/components/CommandBar.tsx, requests/SimulateMenu.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Record page</h3>
+<Canvas of={S.VRecordPage} />
+<h3>More menu</h3>
+<Canvas of={S.VMoreMenu} />
+<h3>Simulate menu (demo only)</h3>
+<Canvas of={S.VSimulateMenuDemoOnly} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Back</li><li>Page actions</li><li>Refresh</li><li>More commands (\u2026)</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code class=\"ds-token\">--neutral-200</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--surface</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#3F3F46\"></span><code class=\"ds-token\">--text-secondary</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>At the top of every page and record.</li><li>In the app: src/components/CommandBar.tsx, requests/SimulateMenu.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Keep labels to one or two words.</li><li>Put sharing in the More menu.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t put the main action only here: repeat it as a button on the page.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Use role=toolbar with a label.</li><li>Back and More are icon-only, so they need names.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { ArrowLeft, Ellipsis, Pin, RefreshCw, RotateCw, Save } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <div data-tile=\"appbar\" className=\"vwo-cmdbar\" role=\"toolbar\" aria-label=\"Commands\">\n        <button type=\"button\" aria-label=\"Back\">\n          <ArrowLeft className=\"vwo-icon\" aria-hidden />\n        </button>\n        <hr />\n        <button type=\"button\">\n          <Save className=\"vwo-icon\" aria-hidden />Save</button>\n          <button type=\"button\">\n            <Pin className=\"vwo-icon\" aria-hidden />Pin</button>\n            <button type=\"button\">\n              <RotateCw className=\"vwo-icon\" aria-hidden />Simulate</button>\n              <button type=\"button\">\n                <RefreshCw className=\"vwo-icon\" aria-hidden />Refresh</button>\n                <button type=\"button\" aria-label=\"More commands\">\n                  <Ellipsis className=\"vwo-icon\" aria-hidden />\n                </button>\n              </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--neutral-200</code></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code>#E4E4E7</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-200)\">Copy</button></td></tr><tr><td><code>--surface</code></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code>#FFFFFF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--surface)\">Copy</button></td></tr><tr><td><code>--text-secondary</code></td><td><span class=\"ds-sw\" style=\"background:#3F3F46\"></span><code>#3F3F46</code></td><td><button class=\"ds-copy\" data-copy=\"var(--text-secondary)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-cmdbar</code> <code>vwo-cmdmenu</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

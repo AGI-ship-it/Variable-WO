@@ -1,0 +1,9 @@
+/* People and clients. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-person{display:inline-flex;align-items:center;gap:8px;min-width:0;font:400 13px/18px var(--font-body);color:var(--text)}
+.vwo-person b{display:block;font-weight:600;font-size:14px}.vwo-person small{display:block;font-size:12px;color:var(--text-muted)}
+.vwo-person__dot{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;font-family:var(--font-body);font-weight:600;line-height:1}
+.vwo-tone-purple{background:var(--primary-100);color:var(--primary-800)}
+.vwo-tone-teal{background:var(--secondary-50);color:var(--secondary-700)}
+.vwo-tone-orange{background:var(--warning-50);color:var(--warning-600)}
+.vwo-tone-pink{background:var(--magenta-50);color:var(--magenta-700)}
+.vwo-tone-green{background:var(--success-50);color:var(--success-800)}

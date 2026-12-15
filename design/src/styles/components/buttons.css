@@ -1,0 +1,28 @@
+/* Buttons */
+.vwo-btn{box-sizing:border-box;--_bg:var(--color-primary);--_fg:var(--color-on-primary);--_bd:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:var(--btn-weight) var(--text-base)/1 var(--font-body);text-transform:var(--btn-case);letter-spacing:var(--btn-tracking);padding:var(--btn-py) var(--btn-px);min-height:var(--control-height);border-radius:var(--btn-radius);border:var(--border-width) solid var(--_bd);background:var(--_bg);color:var(--_fg);cursor:pointer;text-decoration:none;transition:background .15s,box-shadow .15s,transform .05s}
+.vwo-btn:hover{--_bg:color-mix(in srgb,var(--color-primary) 82%,#000)}
+.vwo-btn:active{transform:translateY(1px)}
+.vwo-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.vwo-btn--secondary{--_bg:var(--color-secondary);--_fg:var(--color-on-secondary)}
+.vwo-btn--secondary:hover{--_bg:color-mix(in srgb,var(--color-secondary) 85%,#000)}
+.vwo-btn--outline{--_bg:transparent;--_fg:var(--primary-700);--_bd:var(--primary-600)}
+.vwo-btn--outline:hover{--_bg:var(--primary-50)}
+.vwo-btn--ghost{--_bg:transparent;--_fg:var(--primary-700)}
+.vwo-btn--ghost:hover{--_bg:var(--primary-50)}
+.vwo-btn--neutral{--_bg:var(--neutral-900);--_fg:var(--neutral-50)}
+.vwo-btn--neutral:hover{--_bg:var(--neutral-700)}
+.vwo-btn--danger{--_bg:var(--error-600);--_fg:#fff}
+.vwo-btn--danger:hover{--_bg:var(--error-700)}
+.vwo-btn--sm{padding:.5rem .875rem;min-height:36px;font-size:var(--text-sm)}
+.vwo-btn--lg{padding:1rem 1.75rem;min-height:52px;font-size:var(--text-lg)}
+.vwo-btn--icon{padding:0;width:44px}
+.vwo-btn--block{width:100%}
+.vwo-btn[disabled],.vwo-btn[aria-disabled=true]{--_bg:var(--neutral-200);--_fg:var(--neutral-500);--_bd:transparent;cursor:not-allowed}
+.vwo-btn.is-loading::before{content:"";width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:vwo-spin .7s linear infinite}
+@keyframes vwo-spin{to{transform:rotate(360deg)}}
+.vwo-btn-group{display:inline-flex}
+.vwo-btn-group .vwo-btn{border-radius:0}
+.vwo-btn-group .vwo-btn:first-child{border-start-start-radius:var(--btn-radius);border-end-start-radius:var(--btn-radius)}
+.vwo-btn-group .vwo-btn:last-child{border-start-end-radius:var(--btn-radius);border-end-end-radius:var(--btn-radius)}
+.vwo-btn-group .vwo-btn+.vwo-btn{margin-inline-start:-1.5px}
+[dir=rtl] .vwo-flip{transform:scaleX(-1)}

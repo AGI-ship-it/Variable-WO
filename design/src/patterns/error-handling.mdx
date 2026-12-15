@@ -1,0 +1,33 @@
+{/* Error handling: pattern page. Yours to edit: never overwritten. */}
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as P from './error-handling.stories.js';
+
+<Meta title="Patterns/Error handling" />
+
+# Error handling
+
+<p className="dsdoc-lead">Prevent errors first. When they happen, say what went wrong and how to fix it.</p>
+
+## Guidelines
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Say what happened and what to do next.</li><li>Keep the user&#x27;s input.</li><li>Move focus to the error summary on submit.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t blame the user.</li><li>Don&#x27;t show error codes alone.</li><li>Don&#x27;t use a toast for errors that need action.</li></ul></div></div>" }} />
+
+## Error summary
+
+<Canvas of={P.ErrorSummary} />
+
+## Field error
+
+<Canvas of={P.FieldError} />
+
+## Page error
+
+<Canvas of={P.PageError} />
+
+## Toast error
+
+<Canvas of={P.ToastError} />
+
+## Destructive confirmation
+
+<Canvas of={P.DestructiveConfirmation} />

@@ -1,0 +1,4 @@
+/* Reference chain. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-refchain{display:flex;flex-direction:column}.vwo-refchain button{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;padding:10px 6px;border:0;border-radius:var(--radius-md);background:none;color:var(--text);font:400 13px/18px var(--font-body);text-align:start;cursor:pointer}.vwo-refchain button:hover{background:var(--neutral-100)}.vwo-refchain button:focus-visible{outline:2px solid var(--primary-600)}
+.vwo-refchain i{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--neutral-100);color:var(--text-muted)}.vwo-refchain i.is-done{background:var(--primary-50);color:var(--primary-800)}
+.vwo-refchain small{display:block;font-size:12px;line-height:16px;color:var(--text-muted)}.vwo-refchain b{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}

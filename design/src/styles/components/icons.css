@@ -1,0 +1,6 @@
+/* Icons (Lucide) */
+.vwo-icon,svg.lucide{width:var(--icon-size);height:var(--icon-size);stroke-width:var(--icon-stroke);flex:none;vertical-align:middle}
+.vwo-icon--sm{--icon-size:16px}.vwo-icon--lg{--icon-size:24px}.vwo-icon--xl{--icon-size:32px}
+.vwo-btn svg.lucide,.vwo-dropdown svg.lucide,.vwo-pagination svg.lucide{width:1.15em;height:1.15em}
+.vwo-close svg.lucide{width:20px;height:20px}
+.vwo-upload svg.lucide{width:32px;height:32px;color:var(--primary-600)}

@@ -1,0 +1,21 @@
+{/* AI and Copilot interactions: pattern page. Yours to edit: never overwritten. */}
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as P from './ai-and-copilot-interactions.stories.js';
+
+<Meta title="Patterns/AI and Copilot interactions" />
+
+# AI and Copilot interactions
+
+<p className="dsdoc-lead">Make AI help visible, checkable and under the user&#x27;s control.</p>
+
+## Guidelines
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Label AI-generated content.</li><li>Show sources.</li><li>Let people edit, undo and give feedback.</li><li>Offer suggested prompts.</li><li>Show a stop button while generating.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t present AI output as fact without sources.</li><li>Don&#x27;t apply AI changes without confirmation.</li><li>Don&#x27;t give the assistant a human persona.</li></ul></div></div>" }} />
+
+## Copilot conversation
+
+<Canvas of={P.CopilotConversation} />
+
+## AI summary in context
+
+<Canvas of={P.AiSummaryInContext} />

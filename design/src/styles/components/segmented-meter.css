@@ -1,0 +1,7 @@
+/* Segmented meter */
+.vwo-meter{display:grid;gap:.4rem;max-width:420px}
+.vwo-meter__track{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.vwo-meter__seg{height:8px;border-radius:var(--radius-full);background:var(--neutral-200)}
+.vwo-meter__seg.is-on{background:var(--_tone,var(--color-primary))}
+.vwo-meter--success{--_tone:var(--success-600)}.vwo-meter--warning{--_tone:var(--warning-500)}.vwo-meter--error{--_tone:var(--error-600)}.vwo-meter--secondary{--_tone:var(--color-secondary)}
+.vwo-meter__label{display:flex;justify-content:space-between;font-size:var(--text-sm);color:var(--text-muted)}

@@ -1,0 +1,11 @@
+/* Record header. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-rechead{box-sizing:border-box;width:100%;border:1px solid var(--neutral-200);border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow);color:var(--text);font:400 13px/18px var(--font-body)}
+.vwo-rechead__main{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px}
+.vwo-rechead__id{flex:1 1 280px;min-width:0}.vwo-rechead__id>div{display:flex;align-items:center;gap:12px;min-width:0}
+.vwo-rechead h1{margin:0;min-width:0;font:600 18px/24px var(--font-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}.vwo-rechead p{margin:2px 0 0;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vwo-rechead__ref{flex:none;padding:3px 10px;border-radius:999px;background:var(--magenta-50);font:600 11px/16px var(--font-body);letter-spacing:.06em}
+.vwo-rechead dl{display:flex;flex-wrap:wrap;margin:0}.vwo-rechead dl>div{padding:0 16px;border-inline-start:1px solid var(--neutral-200)}.vwo-rechead dl>div:first-child{border:0}.vwo-rechead dd{margin:0;font-weight:600}.vwo-rechead dt{font-size:12px;line-height:16px;color:var(--text-muted)}
+.vwo-rechead__tabs{display:flex;padding:0 12px;border-top:1px solid var(--neutral-200)}
+.vwo-rechead__tabs button{padding:9px 12px;border:0;border-bottom:3px solid transparent;background:none;font:400 14px var(--font-body);color:var(--text-secondary);cursor:pointer}.vwo-rechead__tabs [aria-selected=true]{font-weight:600;color:var(--text);border-color:var(--color-primary)}
+.vwo-rechead__tabs button:focus-visible{outline:2px solid var(--primary-600);outline-offset:-2px}
+.vwo-rechead.is-stuck{box-shadow:var(--shadow-lg)}.is-stuck .vwo-rechead__main{padding-block:10px}.is-stuck h1{font-size:16px;line-height:22px}

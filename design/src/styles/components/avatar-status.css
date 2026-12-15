@@ -1,0 +1,4 @@
+/* Avatar status */
+.vwo-avatar-wrap{position:relative;display:inline-flex}
+.vwo-avatar-status{position:absolute;bottom:0;inset-inline-end:0;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);background:var(--neutral-400)}
+.vwo-avatar-status--online{background:var(--success-500)}.vwo-avatar-status--away{background:var(--warning-500)}.vwo-avatar-status--busy{background:var(--error-500)}

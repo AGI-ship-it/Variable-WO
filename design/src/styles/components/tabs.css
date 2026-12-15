@@ -1,0 +1,7 @@
+/* Tabs */
+.vwo-tabs [role=tablist]{display:flex;gap:.25rem;border-bottom:1px solid var(--border);overflow-x:auto}
+.vwo-tabs [role=tab]{background:none;border:none;border-bottom:3px solid transparent;padding:.75rem 1rem;font:500 var(--text-base) var(--font-body);color:var(--text-muted);cursor:pointer;margin-bottom:-1px}
+.vwo-tabs [role=tab][aria-selected=true]{color:var(--primary-700);border-color:var(--color-primary);font-weight:600}
+.vwo-tabs [role=tab]:focus-visible{outline:3px solid var(--focus-ring)}
+.vwo-tabs [role=tabpanel]{padding:1rem 0;color:var(--text-muted)}
+.vwo-tabs--pills [role=tablist]{border:none}.vwo-tabs--pills [role=tab]{border:none;border-radius:var(--radius-full)}.vwo-tabs--pills [role=tab][aria-selected=true]{background:var(--primary-100)}

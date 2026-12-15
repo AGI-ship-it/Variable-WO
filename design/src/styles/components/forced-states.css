@@ -1,0 +1,9 @@
+/* Forced states (docs previews) */
+.vwo-btn.is-hover{--_bg:color-mix(in srgb,var(--color-primary) 82%,#000)}
+.vwo-btn--outline.is-hover,.vwo-btn--ghost.is-hover{--_bg:var(--primary-50)}
+.vwo-btn.is-focus,.vwo-input.is-focus,.vwo-select.is-focus{outline:3px solid var(--focus-ring);outline-offset:2px}
+.vwo-input.is-hover,.vwo-select.is-hover{border-color:var(--control-border-hover)}
+.vwo-input.is-focus,.vwo-select.is-focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--control-ring),var(--control-shadow)}
+.vwo-input-icon{position:relative}
+.vwo-input-icon>svg.lucide{position:absolute;inset-inline-start:.65rem;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;width:16px;height:16px}
+.vwo-input-icon .vwo-input{padding-inline-start:2.1rem}

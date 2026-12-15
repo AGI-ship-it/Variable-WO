@@ -1,0 +1,29 @@
+{/* Loading experiences: pattern page. Yours to edit: never overwritten. */}
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as P from './loading-experiences.stories.js';
+
+<Meta title="Patterns/Loading experiences" />
+
+# Loading experiences
+
+<p className="dsdoc-lead">Keep people informed while things load.</p>
+
+## Guidelines
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Under 300 ms: show nothing.</li><li>300 ms \u2013 2 s: skeleton or spinner.</li><li>Over 2 s: progress with a label.</li><li>Over 10 s: let people leave and notify them.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t block the whole screen for a small update.</li><li>Don&#x27;t animate when reduced motion is on.</li></ul></div></div>" }} />
+
+## Skeleton
+
+<Canvas of={P.Skeleton} />
+
+## Button loading
+
+<Canvas of={P.ButtonLoading} />
+
+## Upload progress
+
+<Canvas of={P.UploadProgress} />
+
+## Spinner
+
+<Canvas of={P.Spinner} />

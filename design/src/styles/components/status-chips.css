@@ -1,0 +1,20 @@
+/* Status chips. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vwo-tag{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--radius-md);font:600 12px/20px var(--font-body);white-space:nowrap;background:var(--neutral-100);color:var(--text-secondary)}
+.vwo-tag>i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.vwo-tag--good{color:var(--success-600)}
+.vwo-tag--warn{background:var(--warning-50);color:var(--warning-600)}
+.vwo-tag--bad{background:var(--error-50);color:var(--error-700)}
+.vwo-tag--info{background:var(--primary-50);color:var(--primary-800)}
+.vwo-stage{display:inline-block;padding:3px 10px;border-radius:999px;font:600 12px/18px var(--font-body);white-space:nowrap;background:var(--magenta-50);color:var(--text)}
+.vwo-stage--survey{color:var(--secondary-700)}
+.vwo-stage--pricing{background:var(--neutral-200);color:var(--success-800)}
+.vwo-stage--po{background:var(--warning-50);color:var(--warning-600)}
+.vwo-qstate{padding:3px 10px;border:1px solid var(--neutral-300);border-radius:999px;font:700 11px/16px var(--font-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:var(--neutral-100);color:var(--text-secondary)}
+.vwo-qstate--pending{background:var(--warning-50);color:var(--warning-600);border-color:var(--warning-200)}
+.vwo-qstate--ok{background:var(--neutral-200);color:var(--success-800);border-color:var(--neutral-200)}
+.vwo-qstate--bad{background:var(--error-50);color:var(--error-700);border-color:var(--error-50)}
+.vwo-margin{display:inline-flex;padding:3px 8px;border-radius:8px;font:600 12px/18px var(--font-body);white-space:nowrap}
+.vwo-margin--good{background:var(--success-50);color:var(--success-800)}
+.vwo-margin--warn{background:var(--warning-50);color:var(--warning-600)}
+.vwo-margin--bad{background:var(--error-50);color:var(--error-700)}

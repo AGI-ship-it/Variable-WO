@@ -1,0 +1,20 @@
+Variable Work Orders Design System v1.0.0 - storybook build 2026-12-16 - design-system-builder skill v4.2 by Priyamvada Khanolkar
+scale primary: 11 steps from tokens, 0 generated
+scale secondary: 7 steps from tokens, 4 generated
+scale info: 7 steps from tokens, 4 generated
+scale neutral: 11 steps from tokens, 0 generated
+scale success: 6 steps from tokens, 5 generated
+scale warning: 6 steps from tokens, 5 generated
+scale error: 3 steps from tokens, 8 generated
+scale magenta: 6 steps from tokens, 5 generated
+scale gold: 5 steps from tokens, 6 generated
+primary #410266: on-colour #FFFFFF contrast 14.73:1 | vs white 14.73:1 (base step 900)
+secondary #00829B: on-colour #FFFFFF contrast 4.50:1 | vs white 4.50:1 (base step 600)
+primary-700 on white: 11.49:1 OK
+error-700 on white: 6.18:1 OK
+success-700 on white: 7.03:1 OK
+logo: logo.svg -> src/brand/logo.svg
+inside git repo variable-work-order: design system in 'design/', workflow at .github/workflows/deploy-design-system.yml
+Netlify/Vercel: set the base directory to 'design'
+files: regenerated 60, created 59, updated to v4.2 0, kept (your edits) 32
+kept because you edited them (compare with a fresh build to adopt new features): src/styles/custom.css, src/styles/components/status-chips.css, src/styles/components/people.css, src/styles/components/record-cards.css, src/styles/components/view-pills.css, src/styles/components/top-bar.css, src/styles/components/record-sidebar.css, src/styles/components/command-bar.css, src/styles/components/record-header.css, src/styles/components/stage-progress.css, src/styles/components/form-sections.css, src/styles/components/leads-table.css …

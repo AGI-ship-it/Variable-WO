@@ -1,0 +1,7 @@
+/* Static previews (docs) */
+.vwo-modal--static{position:relative;display:block;margin:0;border:1px solid var(--border)}
+.vwo-toast--inline{animation:none}
+.vwo-toast--error{border-inline-start:4px solid var(--error-500)}.vwo-toast--info{border-inline-start:4px solid var(--info-500)}
+.vwo-toast .vwo-toast__action{margin-inline-start:auto;background:none;border:none;color:var(--primary-300);font-weight:600;cursor:pointer}
+.vwo-tooltip--bottom [role=tooltip]{bottom:auto;top:calc(100% + 8px)}
+.vwo-tooltip--static [role=tooltip]{opacity:1}

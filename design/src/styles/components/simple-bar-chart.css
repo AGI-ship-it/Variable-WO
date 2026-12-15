@@ -1,0 +1,7 @@
+/* Simple bar chart */
+.vwo-chart{display:grid;gap:.6rem;max-width:520px}
+.vwo-chart__row{display:grid;grid-template-columns:90px 1fr 48px;gap:.75rem;align-items:center;font-size:var(--text-sm)}
+.vwo-chart__bar{height:12px;border-radius:var(--radius-full);background:var(--_c,var(--color-primary))}
+.vwo-chart__val{text-align:end;font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.vwo-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:var(--text-sm);color:var(--text-muted)}
+.vwo-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:.4rem;background:var(--_c)}

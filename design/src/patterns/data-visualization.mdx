@@ -1,0 +1,119 @@
+{/* Data visualization: pattern page. Yours to edit: never overwritten. */}
+import { Meta, Canvas, Source } from '@storybook/addon-docs/blocks';
+import * as P from './data-visualization.stories.js';
+
+<Meta title="Patterns/Data visualization" />
+
+# Data visualization
+
+<p className="dsdoc-lead">Charts for dashboards and statistics, built on Chart.js and themed by your tokens. They follow light and dark, RTL, and the brand palette.</p>
+
+## Choose a chart
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>You want to show</th><th>Use</th><th>Example</th></tr></thead><tbody><tr><td>Change over time</td><td><b>Line, area, sparkline</b></td><td>Revenue per month, calls per day</td></tr><tr><td>Compare categories</td><td><b>Bar, horizontal bar, combo</b></td><td>Tickets per channel, top agents</td></tr><tr><td>Composition</td><td><b>Stacked bar, doughnut, pie</b></td><td>Tasks by status, contacts by type</td></tr><tr><td>Progress to a target</td><td><b>Concentric rings, gauge, meter</b></td><td>Licenses assigned, service level</td></tr><tr><td>Relationship</td><td><b>Scatter, bubble</b></td><td>Handle time vs satisfaction</td></tr><tr><td>Profile across qualities</td><td><b>Radar</b></td><td>Product scores vs target</td></tr><tr><td>Patterns by two dimensions</td><td><b>Heatmap</b></td><td>Volume by weekday and hour</td></tr></tbody></table>" }} />
+
+## Colour palette
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;margin-bottom:.75rem\"><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-1)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 1</b><code style=\"font-size:.72rem\">--chart-1</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-2)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 2</b><code style=\"font-size:.72rem\">--chart-2</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-3)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 3</b><code style=\"font-size:.72rem\">--chart-3</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-4)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 4</b><code style=\"font-size:.72rem\">--chart-4</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-5)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 5</b><code style=\"font-size:.72rem\">--chart-5</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-6)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 6</b><code style=\"font-size:.72rem\">--chart-6</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-7)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 7</b><code style=\"font-size:.72rem\">--chart-7</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-8)\"></span><span><b style=\"display:block;font-size:.8rem\">Series 8</b><code style=\"font-size:.72rem\">--chart-8</code></span></div></div><div style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem\"><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-positive);border:1px solid var(--ds-line)\"></span><span><b style=\"display:block;font-size:.8rem\">Positive</b><code style=\"font-size:.72rem\">--chart-positive</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-negative);border:1px solid var(--ds-line)\"></span><span><b style=\"display:block;font-size:.8rem\">Negative</b><code style=\"font-size:.72rem\">--chart-negative</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-warning);border:1px solid var(--ds-line)\"></span><span><b style=\"display:block;font-size:.8rem\">Warning</b><code style=\"font-size:.72rem\">--chart-warning</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-track);border:1px solid var(--ds-line)\"></span><span><b style=\"display:block;font-size:.8rem\">Track / remaining</b><code style=\"font-size:.72rem\">--chart-track</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-grid);border:1px solid var(--ds-line)\"></span><span><b style=\"display:block;font-size:.8rem\">Grid lines</b><code style=\"font-size:.72rem\">--chart-grid</code></span></div><div class=\"ds-tile\" style=\"display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem\"><span style=\"width:28px;height:28px;border-radius:8px;background:var(--chart-axis);border:1px solid var(--ds-line)\"></span><span><b style=\"display:block;font-size:.8rem\">Axis labels</b><code style=\"font-size:.72rem\">--chart-axis</code></span></div></div>" }} />
+
+## Guidelines
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Pick the chart from the question it answers.</li><li>Label values directly or show them in the legend.</li><li>Start bar charts at zero.</li><li>Use the palette in order; use positive / negative only for good / bad.</li><li>Keep the hidden data table (it is added for screen readers).</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t use colour alone to tell series apart.</li><li>Don&#x27;t put more than 6 slices in a pie; group the rest as Other.</li><li>Don&#x27;t use 3D, shadows or heavy gradients.</li><li>Don&#x27;t use two value axes unless the units differ.</li></ul></div></div>" }} />
+
+## Trends
+
+### Line chart
+
+<Canvas of={P.LineChart} />
+
+### Area chart
+
+<Canvas of={P.AreaChart} />
+
+### KPI cards with sparklines
+
+<Canvas of={P.KpiCardsWithSparklines} />
+
+## Comparison
+
+### Bar chart
+
+<Canvas of={P.BarChart} />
+
+### Stacked bar chart
+
+<Canvas of={P.StackedBarChart} />
+
+### Horizontal bar chart
+
+<Canvas of={P.HorizontalBarChart} />
+
+### Bar and line (combo)
+
+<Canvas of={P.BarAndLineCombo} />
+
+## Part to whole
+
+### Doughnut with values
+
+<Canvas of={P.DoughnutWithValues} />
+
+### Pie chart
+
+<Canvas of={P.PieChart} />
+
+### Pie with values
+
+<Canvas of={P.PieWithValues} />
+
+### Concentric rings (progress)
+
+<Canvas of={P.ConcentricRingsProgress} />
+
+### Gauge
+
+<Canvas of={P.Gauge} />
+
+## Distribution and relationship
+
+### Scatter plot
+
+<Canvas of={P.ScatterPlot} />
+
+### Bubble chart
+
+<Canvas of={P.BubbleChart} />
+
+### Radar chart
+
+<Canvas of={P.RadarChart} />
+
+### Polar area chart
+
+<Canvas of={P.PolarAreaChart} />
+
+### Heatmap
+
+<Canvas of={P.Heatmap} />
+
+## Use in your app
+
+Install once: `npm i chart.js`. Copy `src/charts/index.js` and the chart CSS (`src/styles/components/charts.css`) with your tokens. Every chart reads its colours and fonts from the CSS tokens, so it follows your brand, dark mode and RTL.
+
+### HTML (no framework)
+
+<Source language="html" code={"<div data-chart='{\"kind\":\"line\",\"title\":\"Sales\",\"labels\":[\"Jan\",\"Feb\",\"Mar\"],\"series\":[{\"label\":\"Sales\",\"data\":[12,19,15]}]}'></div>\n\n<script type=\"module\">\n  import { autoMountCharts } from './charts/index.js';\n  autoMountCharts(); // renders every [data-chart], follows theme and direction\n</script>"} />
+
+### React
+
+<Source language="jsx" code={"import { useEffect, useRef } from 'react';\nimport { createChart, destroyChart } from './charts/index.js';\n\nexport function DsChart({ config }) {\n  const ref = useRef(null);\n  useEffect(() => {\n    createChart(ref.current, config);\n    return () => destroyChart(ref.current);\n  }, [config]);\n  return <div ref={ref} />;\n}"} />
+
+### Vue
+
+<Source language="html" code={"<script setup>\nimport { ref, onMounted, onBeforeUnmount, watch } from 'vue';\nimport { createChart, destroyChart } from './charts/index.js';\nconst props = defineProps({ config: Object });\nconst el = ref(null);\nonMounted(() => createChart(el.value, props.config));\nwatch(() => props.config, (c) => createChart(el.value, c), { deep: true });\nonBeforeUnmount(() => destroyChart(el.value));\n</script>\n\n<template><div ref=\"el\" /></template>"} />
+
+Angular and Svelte work the same way: call `createChart(element, config)` after the view renders and `destroyChart(element)` when it is removed. For anything not covered, `Chart` (Chart.js) and `chartTheme()` are exported too.
+
+### Options
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Option</th><th>Values</th></tr></thead><tbody><tr><td><code>kind</code></td><td>line, area, sparkline, bar, stacked-bar, horizontal-bar, combo, doughnut, pie, polar, rings, gauge, radar, scatter, bubble, heatmap</td></tr><tr><td><code>title</code></td><td>Accessible name of the chart (also the caption of the hidden data table)</td></tr><tr><td><code>labels</code></td><td>Category labels (x axis, slices, or heatmap columns)</td></tr><tr><td><code>series</code></td><td>[{ label, data, color, colors, type: &#x27;bar&#x27;|&#x27;line&#x27;, axis: &#x27;right&#x27;, dashed }]</td></tr><tr><td><code>color / colors</code></td><td>1-8 = palette slot, &#x27;--token&#x27; = any CSS variable, or a colour</td></tr><tr><td><code>items</code></td><td>Rings: [{ label, value, max, color }]</td></tr><tr><td><code>value, max, label</code></td><td>Gauge</td></tr><tr><td><code>rows, data</code></td><td>Heatmap: row labels and a 2D array</td></tr><tr><td><code>legend</code></td><td>inline, list, values, grid or none</td></tr><tr><td><code>legendTitle, legendPosition</code></td><td>Title above the legend; top, bottom, left or right</td></tr><tr><td><code>format</code></td><td>number, percent, currency, compact (+ unit, currency)</td></tr><tr><td><code>stacked</code></td><td>Stack bars or areas</td></tr><tr><td><code>centre</code></td><td>Doughnut / rings centre text: { label, value }</td></tr><tr><td><code>height, size</code></td><td>Plot height; size of round charts in px</td></tr></tbody></table>" }} />

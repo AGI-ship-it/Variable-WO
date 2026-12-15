@@ -1,0 +1,15 @@
+/* Record cards and facts. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-panelcard{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border:1px solid var(--neutral-200);border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow);color:var(--text);font:400 13px/19px var(--font-body)}
+.vwo-panelcard__head{display:flex;align-items:flex-start;gap:12px}
+.vwo-panelcard__head b{display:block;font-size:16px;line-height:22px;font-weight:700}.vwo-panelcard__head small{font-size:13px;line-height:18px;color:var(--text-muted)}
+.vwo-tile{width:36px;height:36px;border-radius:10px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--magenta-50);color:var(--text)}
+.vwo-eyebrow{font:600 11px/16px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.vwo-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:12px;border-radius:14px;background:var(--neutral-100)}
+.vwo-fact{display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px 16px;border-radius:12px;background:var(--surface)}
+.vwo-fact>span,.vwo-fact>small{font-size:12px;line-height:16px;color:var(--text-muted)}
+.vwo-fact>b{font-size:18px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vwo-fact.is-good>small{color:var(--success-600);font-weight:600}
+.vwo-snap{margin:0}.vwo-snap>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--neutral-200)}.vwo-snap>div:last-child{border:0}
+.vwo-snap dt{font:600 11px/16px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}.vwo-snap dd{margin:0;font-weight:600;font-size:14px;text-align:end;font-variant-numeric:tabular-nums}
+.vwo-info{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:help}
+.vwo-info:hover{color:var(--primary-600);background:var(--primary-50)}.vwo-info:focus-visible{outline:2px solid var(--primary-600);outline-offset:1px}

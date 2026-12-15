@@ -1,0 +1,95 @@
+{/* Ask Varia chat: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './ask-varia.stories.js';
+
+<Meta title="Components/Custom/Ask Varia chat" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Ask Varia chat</h1>
+<p className="dsband-lead">The chat drawer for one lead: questions, summaries and drafts, with survey photos attached.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-ask-varia-chat--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-askvaria\" aria-label=\"Ask Varia\"><header><img src=\"./brand/varia.png\" alt=\"\" width=\"36\" height=\"36\"><span><b>Ask Varia</b><small>VWO-2051 \u00b7 Al Ghurair Properties</small></span><button class=\"vwo-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button></header><div class=\"vwo-vpills\" role=\"tablist\" aria-label=\"Varia\"><button role=\"tab\" aria-selected=\"true\">Chat</button><button role=\"tab\" aria-selected=\"false\">Survey report</button><button role=\"tab\" aria-selected=\"false\">Message</button></div><div class=\"vwo-askvaria__log\"><div class=\"vwo-askvaria__me\"><span><img src=\"./brand/rooftop-cooling.jpg\" alt=\"Rooftop cooling unit\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"Corroded pipes\"></span><p>What should we check before pricing this?</p></div><div class=\"vwo-askvaria__ai\"><svg class=\"vwo-spark\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg><div><p>Three points from the survey and photos:</p><ul><li>Confirm the crane can stand in the rear yard.</li><li>Include new isolators for both units.</li><li>Ask for a shutdown window from the mall.</li></ul></div></div><article class=\"vwo-askvaria__draft\"><em>DRAFT \u00b7 NOT SENT</em><b>Survey report</b><p>Two 5-ton package units, past 15 years. Replace both and their isolators.</p><button class=\"vwo-btn vwo-btn--sm\">Review report</button></article></div><footer><div class=\"vwo-row\"><button type=\"button\" class=\"vwo-prompt\">Summarise this lead</button><button type=\"button\" class=\"vwo-prompt\">Draft a client update</button></div><div class=\"vwo-askvaria__box\"><textarea rows=\"1\" aria-label=\"Ask Varia\" placeholder=\"Ask about this lead\u2026\"></textarea><div><button class=\"vwo-askvaria__add\" aria-label=\"Add a photo or file\"><i data-lucide=\"plus\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button class=\"vwo-askvaria__send\" aria-label=\"Send\"><i data-lucide=\"arrow-up\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button></div></div><small>Varia can make mistakes. Check important details.</small></footer></section></div><figcaption>Drawer</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button type=\"button\" class=\"vwo-fab\" aria-label=\"Ask Varia about this lead\"><img src=\"./brand/varia.png\" alt=\"\"></button></div><figcaption>Round button</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Open it from the round button at the bottom of a lead.</li><li>In the app: src/components/requests/LeadCopilot.tsx, requests/RequestForm.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Drawer</h3>
+<Canvas of={S.VDrawer} />
+<h3>Round button</h3>
+<Canvas of={S.VRoundButton} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Title and lead</li><li>Tabs</li><li>Question bubble</li><li>Answer</li><li>Draft card</li><li>Suggestions</li><li>Composer with attachments</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#7200BB\"></span><code class=\"ds-token\">--primary-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F1E4FB\"></span><code class=\"ds-token\">--primary-100</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code class=\"ds-token\">--magenta-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFF8FC\"></span><code class=\"ds-token\">--magenta-25</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Open it from the round button at the bottom of a lead.</li><li>In the app: src/components/requests/LeadCopilot.tsx, requests/RequestForm.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Say which lead Varia is reading.</li><li>Mark drafts as drafts, with the next step as a button.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t send anything to the client from the chat without a review.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>The drawer traps focus and returns it to the button.</li><li>Answers are in a polite live region.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { ArrowUp, Plus, X } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <section className=\"vwo-askvaria\" aria-label=\"Ask Varia\">\n        <header>\n          <img src=\"./brand/varia.png\" alt=\"\" width=\"36\" height=\"36\" />\n          <span>\n            <b>Ask Varia</b>\n            <small>VWO-2051 \u00b7 Al Ghurair Properties</small>\n          </span>\n          <button className=\"vwo-iconbtn\" aria-label=\"Close\">\n            <X className=\"vwo-icon\" aria-hidden />\n          </button>\n        </header>\n        <div className=\"vwo-vpills\" role=\"tablist\" aria-label=\"Varia\">\n          <button role=\"tab\" aria-selected=\"true\">Chat</button>\n          <button role=\"tab\" aria-selected=\"false\">Survey report</button>\n          <button role=\"tab\" aria-selected=\"false\">Message</button>\n        </div>\n        <div className=\"vwo-askvaria__log\">\n          <div className=\"vwo-askvaria__me\">\n            <span>\n              <img src=\"./brand/rooftop-cooling.jpg\" alt=\"Rooftop cooling unit\" />\n              <img src=\"./brand/pipes-corroded.jpg\" alt=\"Corroded pipes\" />\n            </span>\n            <p>What should we check before pricing this?</p>\n          </div>\n          <div className=\"vwo-askvaria__ai\">\n            <svg className=\"vwo-spark\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/>\n              <path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/>\n            </svg>\n            <div>\n              <p>Three points from the survey and photos:</p>\n              <ul>\n                <li>Confirm the crane can stand in the rear yard.</li>\n                <li>Include new isolators for both units.</li>\n                <li>Ask for a shutdown window from the mall.</li>\n              </ul>\n            </div>\n          </div>\n          <article className=\"vwo-askvaria__draft\">\n            <em>DRAFT \u00b7 NOT SENT</em>\n            <b>Survey report</b>\n            <p>Two 5-ton package units, past 15 years. Replace both and their isolators.</p>\n            <button className=\"vwo-btn vwo-btn--sm\">Review report</button>\n          </article>\n        </div>\n        <footer>\n          <div className=\"vwo-row\">\n            <button type=\"button\" className=\"vwo-prompt\">Summarise this lead</button>\n            <button type=\"button\" className=\"vwo-prompt\">Draft a client update</button>\n          </div>\n          <div className=\"vwo-askvaria__box\">\n            <textarea rows=\"1\" aria-label=\"Ask Varia\" placeholder=\"Ask about this lead\u2026\">\n            </textarea>\n            <div>\n              <button className=\"vwo-askvaria__add\" aria-label=\"Add a photo or file\">\n                <Plus className=\"vwo-icon\" aria-hidden />\n              </button>\n              <button className=\"vwo-askvaria__send\" aria-label=\"Send\">\n                <ArrowUp className=\"vwo-icon\" aria-hidden />\n              </button>\n            </div>\n          </div>\n          <small>Varia can make mistakes. Check important details.</small>\n        </footer>\n      </section>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--primary-600</code></td><td><span class=\"ds-sw\" style=\"background:#7200BB\"></span><code>#7200BB</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-600)\">Copy</button></td></tr><tr><td><code>--primary-100</code></td><td><span class=\"ds-sw\" style=\"background:#F1E4FB\"></span><code>#F1E4FB</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-100)\">Copy</button></td></tr><tr><td><code>--magenta-50</code></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code>#FEF0F9</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-50)\">Copy</button></td></tr><tr><td><code>--magenta-25</code></td><td><span class=\"ds-sw\" style=\"background:#FFF8FC\"></span><code>#FFF8FC</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-25)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-askvaria</code> <code>vwo-fab</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

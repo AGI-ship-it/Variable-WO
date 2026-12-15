@@ -1,0 +1,7 @@
+/* SLA gauges. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-gaugecard{--g:var(--success-600);--gt:var(--success-600);position:relative;box-sizing:border-box;height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:12px 8px;border-radius:12px;background:var(--surface);text-align:center}
+.vwo-gaugecard--teal{--g:var(--secondary-400);--gt:var(--secondary-600)}.vwo-gaugecard--orange{--g:var(--warning-500);--gt:var(--warning-600)}.vwo-gaugecard--purple{--g:var(--primary-600);--gt:var(--primary-600)}
+.vwo-gaugecard>span{box-sizing:border-box;max-width:100%;padding-inline:18px;font:600 10px/14px var(--font-body);letter-spacing:.03em;text-transform:uppercase;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vwo-gaugecard>div{position:relative;width:108px;height:60px;margin-top:10px}.vwo-gaugecard>div path{fill:none;stroke:var(--neutral-200);stroke-width:9;stroke-linecap:round}.vwo-gaugecard>div path.v{stroke:var(--g);animation:vwo-gauge 1.1s cubic-bezier(.22,1,.36,1) both}
+.vwo-gaugecard b{position:absolute;inset-inline:0;bottom:6px;font-size:18px;line-height:22px;font-weight:700;color:var(--gt);font-variant-numeric:tabular-nums}.vwo-gaugecard b.big{position:static}.vwo-gaugecard small{font-size:11px;color:var(--text-secondary)}
+@keyframes vwo-gauge{from{stroke-dashoffset:var(--len)}}@media(prefers-reduced-motion:reduce){.vwo-gaugecard>div path.v{animation:none}}

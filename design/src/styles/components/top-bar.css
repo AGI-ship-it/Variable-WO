@@ -1,0 +1,17 @@
+/* Top bar. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-topbar{container-type:inline-size;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;background:#410266;color:#fff;font:400 14px var(--font-body)}
+.vwo-topbar>b,.vwo-topbar__area{flex:none}.vwo-topbar>b{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.vwo-topbar__area{padding-inline-start:12px;border-inline-start:1px solid rgb(255 255 255/.3);color:rgb(255 255 255/.85);white-space:nowrap}
+.vwo-topbar button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
+.vwo-topbar button:hover{background:rgb(255 255 255/.1)}.vwo-topbar button:focus-visible{outline:2px solid #fff}
+.vwo-topbar button em{position:absolute;top:2px;inset-inline-end:0;min-width:16px;height:16px;border-radius:999px;background:#DE0090;font:600 10px/16px var(--font-body);text-align:center}
+.vwo-topbar__search{flex:1 1 200px;max-width:560px;min-width:0;display:flex;align-items:center;gap:8px;height:36px;margin-inline-start:16px;padding:0 12px;border:1px solid rgb(255 255 255/.08);border-radius:8px;background:rgb(255 255 255/.09);box-sizing:border-box}
+.vwo-topbar__search:focus-within{background:#fff;color:#2A2320}
+.vwo-topbar__search input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:400 14px var(--font-body)}.vwo-topbar__search input::placeholder{color:inherit;opacity:.75}
+.vwo-topbar__search kbd{padding:0 6px;border:1px solid currentColor;border-radius:6px;font:400 12px/18px var(--font-body);opacity:.8}
+.vwo-topbar__acts{display:flex;gap:6px;margin-inline-start:auto}
+.vwo-topbar .vwo-topbar__me{flex:none;width:34px;height:34px;background:#DFF8FA;color:#005F74;font:600 14px var(--font-body)}.vwo-topbar .vwo-topbar__me:hover{background:#8AEDF4}
+.vwo-results{box-sizing:border-box;width:100%;max-width:560px;padding:8px;border-radius:var(--radius-lg);background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg);border:1px solid var(--neutral-200);font:400 14px/20px var(--font-body)}
+.vwo-results .vwo-eyebrow{padding:8px 10px 4px}.vwo-results [role=option]{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:var(--radius-md);cursor:pointer}
+.vwo-results [aria-selected=true],.vwo-results [role=option]:hover{background:var(--neutral-100)}.vwo-results b{display:block;font-weight:600}.vwo-results small{display:block;font-size:12px;color:var(--text-muted)}
+@container(max-width:860px){.vwo-topbar__area{display:none}}@container(max-width:560px){.vwo-topbar>b,.vwo-topbar__search kbd{display:none}.vwo-topbar__search{margin:0}}

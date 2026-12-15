@@ -1,0 +1,95 @@
+{/* Outlook and SharePoint dialogs: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './m365-dialogs.stories.js';
+
+<Meta title="Components/Custom/Outlook and SharePoint dialogs" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Outlook and SharePoint dialogs</h1>
+<p className="dsband-lead">Pick an email thread or a file and link it to the record.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-outlook-and-sharepoint-dialogs--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-m365\" role=\"dialog\" aria-label=\"Outlook inbox\"><h2><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>Outlook \u00b7 Inbox</h2><h3>Re: Quote Q-2051</h3><article class=\"vwo-mail\"><header><span class=\"vwo-person__dot vwo-tone-teal\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">K</span><span><b>Khalid Al Suwaidi</b> <small>&lt;khalid@example.com&gt;</small></span><small>16 Dec, 09:12</small></header><p>Thank you. Does the price include the crane?</p></article><article class=\"vwo-mail\"><header><span class=\"vwo-person__dot vwo-tone-purple\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">S</span><span><b>Sarah Jenkins</b> <small>&lt;sarah@example.com&gt;</small></span><small>15 Dec, 16:40</small></header><p>Dear Khalid, please find our quote attached.</p></article><footer><button class=\"vwo-btn vwo-btn--outline\">Cancel</button><button class=\"vwo-btn\">Attach to lead</button></footer></section></div><figcaption>Outlook thread</figcaption></figure><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-m365\" role=\"dialog\" aria-label=\"SharePoint documents\"><h2 class=\"is-sp\"><i data-lucide=\"folder-open\" class=\"vwo-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>SharePoint \u00b7 Documents</h2><nav aria-label=\"Folder path\">Shared Documents \u203a Variable WO \u203a <b>VWO-2051</b></nav><div class=\"vwo-m365__files\"><table><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Modified</th><th scope=\"col\">Size</th><th><span class=\"sr-only\">Actions</span></th></tr></thead><tbody><tr><td><span style=\"color:var(--info-600)\"><i data-lucide=\"file-text\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Survey report.docx</td><td>Yesterday</td><td>1.2 MB</td><td><button class=\"vwo-btn vwo-btn--ghost vwo-btn--sm\">Link to lead</button></td></tr><tr><td><span style=\"color:var(--warning-600)\"><i data-lucide=\"file-type\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Quote Q-2051.pdf</td><td>2 days ago</td><td>340 KB</td><td><button class=\"vwo-btn vwo-btn--ghost vwo-btn--sm\">Link to lead</button></td></tr><tr><td><span style=\"color:var(--success-800)\"><i data-lucide=\"file-spreadsheet\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Cost sheet.xlsx</td><td>3 days ago</td><td>88 KB</td><td><button class=\"vwo-btn vwo-btn--ghost vwo-btn--sm\">Link to lead</button></td></tr></tbody></table></div><footer><button class=\"vwo-btn\">Done</button></footer></section></div><figcaption>SharePoint files</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>To attach an Outlook thread.</li><li>To log a SharePoint file.</li><li>In the app: src/components/OutlookEmailDialog.tsx, SharePointDialog.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Outlook thread</h3>
+<Canvas of={S.VOutlookThread} />
+<h3>SharePoint files</h3>
+<Canvas of={S.VSharepointFiles} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Source icon and name</li><li>Thread or folder path</li><li>Messages or files</li><li>Actions</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#00829B\"></span><code class=\"ds-token\">--info-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#BB3F03\"></span><code class=\"ds-token\">--warning-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#365314\"></span><code class=\"ds-token\">--success-800</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code class=\"ds-token\">--neutral-200</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>To attach an Outlook thread.</li><li>To log a SharePoint file.</li><li>In the app: src/components/OutlookEmailDialog.tsx, SharePointDialog.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Show the folder path so people know where the file lives.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t copy files: link to them.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>The folder path is a labelled breadcrumb.</li><li>Files are in a table with headers.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { Mail } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <section className=\"vwo-m365\" role=\"dialog\" aria-label=\"Outlook inbox\">\n        <h2>\n          <Mail className=\"vwo-icon\" aria-hidden />Outlook \u00b7 Inbox</h2>\n          <h3>Re: Quote Q-2051</h3>\n          <article className=\"vwo-mail\">\n            <header>\n              <span className=\"vwo-person__dot vwo-tone-teal\" aria-hidden=\"true\">K</span>\n              <span>\n                <b>Khalid Al Suwaidi</b> <small>&lt;khalid@example.com&gt;</small>\n              </span>\n              <small>16 Dec, 09:12</small>\n            </header>\n            <p>Thank you. Does the price include the crane?</p>\n          </article>\n          <article className=\"vwo-mail\">\n            <header>\n              <span className=\"vwo-person__dot vwo-tone-purple\" aria-hidden=\"true\">S</span>\n              <span>\n                <b>Sarah Jenkins</b> <small>&lt;sarah@example.com&gt;</small>\n              </span>\n              <small>15 Dec, 16:40</small>\n            </header>\n            <p>Dear Khalid, please find our quote attached.</p>\n          </article>\n          <footer>\n            <button className=\"vwo-btn vwo-btn--outline\">Cancel</button>\n            <button className=\"vwo-btn\">Attach to lead</button>\n          </footer>\n        </section>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--info-600</code></td><td><span class=\"ds-sw\" style=\"background:#00829B\"></span><code>#00829B</code></td><td><button class=\"ds-copy\" data-copy=\"var(--info-600)\">Copy</button></td></tr><tr><td><code>--warning-600</code></td><td><span class=\"ds-sw\" style=\"background:#BB3F03\"></span><code>#BB3F03</code></td><td><button class=\"ds-copy\" data-copy=\"var(--warning-600)\">Copy</button></td></tr><tr><td><code>--success-800</code></td><td><span class=\"ds-sw\" style=\"background:#365314\"></span><code>#365314</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-800)\">Copy</button></td></tr><tr><td><code>--neutral-200</code></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code>#E4E4E7</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-200)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-m365</code> <code>vwo-mail</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

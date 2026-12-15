@@ -1,0 +1,93 @@
+{/* Activity timeline: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './activity-timeline.stories.js';
+
+<Meta title="Components/Custom/Activity timeline" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Activity timeline</h1>
+<p className="dsband-lead">Emails, calls, documents and notes on a lead, newest first.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-activity-timeline--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><ol class=\"vwo-activity\"><li><i style=\"background:var(--secondary-600)\"><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></i><div><span style=\"color:var(--secondary-700)\"><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Outlook</span><small>Sarah Jenkins \u00b7 2 hours ago</small><p>Quote Q-2051 sent to Khalid Al Suwaidi with the PDF attached.</p></div></li><li><i style=\"background:var(--primary-600)\"><i data-lucide=\"phone-call\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></i><div><span style=\"color:var(--primary-600)\"><i data-lucide=\"phone-call\" class=\"vwo-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Teams call</span><small>Omar Al Falasi \u00b7 yesterday</small><p>Client confirmed roof access from 07:00.</p></div></li><li><i style=\"background:var(--secondary-700)\"><i data-lucide=\"file-text\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></i><div><span style=\"color:var(--secondary-700)\"><i data-lucide=\"file-text\" class=\"vwo-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>SharePoint</span><small>Omar Al Falasi \u00b7 2 days ago</small><p>Survey report linked from SharePoint folder \u201cVariable WO/VWO-2051\u201d.</p></div></li><li><i style=\"background:var(--text-muted)\"><i data-lucide=\"sticky-note\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></i><div><span style=\"color:var(--text-muted)\"><i data-lucide=\"sticky-note\" class=\"vwo-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Note</span><small>Sarah Jenkins \u00b7 3 days ago</small><p>Crane permit needed for the lift.</p></div></li></ol></div><figcaption>Default</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>On the Log tab and the Activities page.</li><li>In the app: src/components/ActivityTimeline.tsx, src/components/badges.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Default</h3>
+<Canvas of={S.VDefault} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Type icon</li><li>Connector line</li><li>Type, person and time</li><li>What happened</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#00829B\"></span><code class=\"ds-token\">--secondary-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#7200BB\"></span><code class=\"ds-token\">--primary-600</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#005F74\"></span><code class=\"ds-token\">--secondary-700</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code class=\"ds-token\">--text-muted</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>On the Log tab and the Activities page.</li><li>In the app: src/components/ActivityTimeline.tsx, src/components/badges.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Show relative time, with the full date on hover.</li><li>Keep the icon colour the same for each source.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t edit past entries: add a note.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Use an ordered list. The type is written next to the icon.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { FileText, Mail, PhoneCall, StickyNote } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <ol className=\"vwo-activity\">\n        <li>\n          <i>\n            <Mail className=\"vwo-icon\" aria-hidden />\n          </i>\n          <div>\n            <span>\n              <Mail className=\"vwo-icon\" aria-hidden />Outlook</span>\n              <small>Sarah Jenkins \u00b7 2 hours ago</small>\n              <p>Quote Q-2051 sent to Khalid Al Suwaidi with the PDF attached.</p>\n            </div>\n          </li>\n          <li>\n            <i>\n              <PhoneCall className=\"vwo-icon\" aria-hidden />\n            </i>\n            <div>\n              <span>\n                <PhoneCall className=\"vwo-icon\" aria-hidden />Teams call</span>\n                <small>Omar Al Falasi \u00b7 yesterday</small>\n                <p>Client confirmed roof access from 07:00.</p>\n              </div>\n            </li>\n            <li>\n              <i>\n                <FileText className=\"vwo-icon\" aria-hidden />\n              </i>\n              <div>\n                <span>\n                  <FileText className=\"vwo-icon\" aria-hidden />SharePoint</span>\n                  <small>Omar Al Falasi \u00b7 2 days ago</small>\n                  <p>Survey report linked from SharePoint folder \u201cVariable WO/VWO-2051\u201d.</p>\n                </div>\n              </li>\n              <li>\n                <i>\n                  <StickyNote className=\"vwo-icon\" aria-hidden />\n                </i>\n                <div>\n                  <span>\n                    <StickyNote className=\"vwo-icon\" aria-hidden />Note</span>\n                    <small>Sarah Jenkins \u00b7 3 days ago</small>\n                    <p>Crane permit needed for the lift.</p>\n                  </div>\n                </li>\n              </ol>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--secondary-600</code></td><td><span class=\"ds-sw\" style=\"background:#00829B\"></span><code>#00829B</code></td><td><button class=\"ds-copy\" data-copy=\"var(--secondary-600)\">Copy</button></td></tr><tr><td><code>--primary-600</code></td><td><span class=\"ds-sw\" style=\"background:#7200BB\"></span><code>#7200BB</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-600)\">Copy</button></td></tr><tr><td><code>--secondary-700</code></td><td><span class=\"ds-sw\" style=\"background:#005F74\"></span><code>#005F74</code></td><td><button class=\"ds-copy\" data-copy=\"var(--secondary-700)\">Copy</button></td></tr><tr><td><code>--text-muted</code></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code>#66574F</code></td><td><button class=\"ds-copy\" data-copy=\"var(--text-muted)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-activity</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

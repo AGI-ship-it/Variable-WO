@@ -1,0 +1,8 @@
+/* Command bar. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-cmdbar{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border-bottom:1px solid var(--neutral-200);background:var(--surface);overflow-x:auto}
+.vwo-cmdbar hr{width:1px;height:20px;margin:0 4px;border:0;background:var(--neutral-200)}
+.vwo-cmdbar button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--text-secondary);font:400 12px var(--font-body);white-space:nowrap;cursor:pointer}
+.vwo-cmdbar button:hover{background:var(--neutral-100);color:var(--primary-800)}.vwo-cmdbar button:focus-visible,.vwo-cmdmenu button:focus-visible{outline:2px solid var(--primary-600);outline-offset:-2px}
+.vwo-cmdmenu{width:max-content;min-width:200px;margin:0;padding:4px;list-style:none;border:1px solid var(--neutral-200);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-lg)}
+.vwo-cmdmenu .vwo-eyebrow{padding:8px 10px 4px}
+.vwo-cmdmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--text);font:400 13px var(--font-body);text-align:start;cursor:pointer}.vwo-cmdmenu button:hover{background:var(--neutral-100)}

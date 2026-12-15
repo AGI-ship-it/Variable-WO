@@ -1,0 +1,4 @@
+/* Banner */
+.vwo-banner{display:flex;gap:.75rem;align-items:center;justify-content:center;padding:.75rem 1rem;background:var(--primary-900);color:#fff;font-size:var(--text-sm);border-radius:var(--radius-md)}
+.vwo-banner a{color:#fff;font-weight:600}
+.vwo-banner--secondary{background:var(--secondary-100);color:var(--secondary-900)}.vwo-banner--secondary a{color:inherit}

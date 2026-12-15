@@ -1,0 +1,93 @@
+{/* Form sections: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './form-sections.stories.js';
+
+<Meta title="Components/Custom/Form sections" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Form sections</h1>
+<p className="dsband-lead">Cards that group the fields of a lead under a small uppercase title.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-form-sections--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div data-tile=\"appbar\" class=\"vwo-groups\"><section class=\"vwo-group\"><h3><i><i data-lucide=\"map-pin\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i>Site and contract</h3><div class=\"vwo-group__grid\"><div class=\"vwo-field\" style=\"max-width:none\"><span class=\"vwo-label\">Site<span class=req aria-hidden=true>*</span></span><input class=\"vwo-input\" aria-label=\"Site\" value=\"Reef Mall, Deira\" placeholder=\"\"></div><div class=\"vwo-field\" style=\"max-width:none\"><span class=\"vwo-label\">Contract number</span><input class=\"vwo-input\" aria-label=\"Contract number\" value=\"AGP-FM-2291\" placeholder=\"\" readonly><span class=vwo-hint>Found in D365: active to 31 Dec 2027</span></div></div></section><section class=\"vwo-group\"><h3><i><i data-lucide=\"wrench\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i>Scope</h3><div class=\"vwo-group__grid\"><div class=\"vwo-field\" style=\"max-width:none\"><span class=\"vwo-label\">Scope or work title<span class=req aria-hidden=true>*</span></span><input class=\"vwo-input\" aria-label=\"Scope\" value=\"Replace two rooftop package AC units\" placeholder=\"\"></div><div class=\"vwo-field\" style=\"max-width:none\"><span class=\"vwo-label\">Location on site</span><input class=\"vwo-input\" aria-label=\"Location\" value=\"\" placeholder=\"e.g. roof, Block B\"></div></div></section></div></div><figcaption>Request details</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use on record pages with more than five fields.</li><li>In the app: src/components/requests/RequestTabs.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Request details</h3>
+<Canvas of={S.VRequestDetails} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Section card</li><li>Icon and title</li><li>Two-column field grid</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code class=\"ds-token\">--control-fill</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#71717A\"></span><code class=\"ds-token\">--neutral-500</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code class=\"ds-token\">--magenta-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code class=\"ds-token\">--text-muted</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use on record pages with more than five fields.</li><li>In the app: src/components/requests/RequestTabs.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Group fields by topic: site, scope, people.</li><li>Stack to one column under 700 px.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t put more than eight fields in a section.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Each section has a heading, and each field has a visible label.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { MapPin, Wrench } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <div data-tile=\"appbar\" className=\"vwo-groups\">\n        <section className=\"vwo-group\">\n          <h3>\n            <i>\n              <MapPin className=\"vwo-icon\" aria-hidden />\n            </i>Site and contract</h3>\n            <div className=\"vwo-group__grid\">\n              <div className=\"vwo-field\">\n                <span className=\"vwo-label\">Site<span class=req aria-hidden=true>*</span>\n              </span>\n              <input className=\"vwo-input\" aria-label=\"Site\" defaultValue=\"Reef Mall, Deira\" placeholder=\"\" />\n            </div>\n            <div className=\"vwo-field\">\n              <span className=\"vwo-label\">Contract number</span>\n              <input className=\"vwo-input\" aria-label=\"Contract number\" defaultValue=\"AGP-FM-2291\" placeholder=\"\" readonly />\n              <span class=vwo-hint>Found in D365: active to 31 Dec 2027</span>\n            </div>\n          </div>\n        </section>\n        <section className=\"vwo-group\">\n          <h3>\n            <i>\n              <Wrench className=\"vwo-icon\" aria-hidden />\n            </i>Scope</h3>\n            <div className=\"vwo-group__grid\">\n              <div className=\"vwo-field\">\n                <span className=\"vwo-label\">Scope or work title<span class=req aria-hidden=true>*</span>\n              </span>\n              <input className=\"vwo-input\" aria-label=\"Scope\" defaultValue=\"Replace two rooftop package AC units\" placeholder=\"\" />\n            </div>\n            <div className=\"vwo-field\">\n              <span className=\"vwo-label\">Location on site</span>\n              <input className=\"vwo-input\" aria-label=\"Location\" defaultValue=\"\" placeholder=\"e.g. roof, Block B\" />\n            </div>\n          </div>\n        </section>\n      </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--control-fill</code></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code>var(--neutral-100)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--control-fill)\">Copy</button></td></tr><tr><td><code>--neutral-500</code></td><td><span class=\"ds-sw\" style=\"background:#71717A\"></span><code>#71717A</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-500)\">Copy</button></td></tr><tr><td><code>--magenta-50</code></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code>#FEF0F9</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-50)\">Copy</button></td></tr><tr><td><code>--text-muted</code></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code>#66574F</code></td><td><button class=\"ds-copy\" data-copy=\"var(--text-muted)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-groups</code> <code>vwo-group</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

@@ -1,0 +1,87 @@
+/* Variable Work Orders theme. Loaded last, so it wins over the standard component styles.
+   Source: src/App.tsx, src/index.css, src/design/*.ts and src/components/shell/* in the app. */
+@font-face{font-family:'Dirham';src:url('../brand/dirham-official.woff2') format('woff2');unicode-range:U+20C3;font-display:block}
+[dir=rtl]{--font-heading:'Dirham',var(--font-arabic);--font-body:'Dirham',var(--font-arabic)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Dark theme: #410266 is too dark on dark surfaces, so the brighter purple step takes over. */
+[data-theme=dark]{--color-primary:#9B00FF;--primary-600:#C467FF;--color-on-primary:#FFFFFF;--text:#EDE7E3;--text-primary:#EDE7E3;--text-secondary:#CCC2BC;--text-muted:#AA9D95;--text-tertiary:#AA9D95;--magenta-25:#2A1024}
+
+/* Arrows follow the reading direction */
+[dir=rtl] :is(.lucide-chevron-left,.lucide-chevron-right,.lucide-arrow-left){transform:scaleX(-1)}
+
+/* Buttons: round, 14px semibold. Outline is white with a light purple edge. */
+.vwo-btn{min-height:38px;padding:0 1.125rem;font-size:14px}
+.vwo-btn--sm{min-height:32px;padding:0 .875rem;font-size:13px}
+.vwo-btn--lg{min-height:44px;padding:0 1.5rem;font-size:15px}
+.vwo-btn--icon{width:38px;padding:0}
+.vwo-btn:not(.vwo-btn--outline,.vwo-btn--ghost,.vwo-btn--secondary,.vwo-btn--neutral,.vwo-btn--danger,.vwo-btn--ink,[disabled],[aria-disabled=true]):hover{--_bg:var(--primary-900)}
+[data-theme=dark] .vwo-btn:not(.vwo-btn--outline,.vwo-btn--ghost,.vwo-btn--secondary,.vwo-btn--neutral,.vwo-btn--danger,.vwo-btn--ink,[disabled],[aria-disabled=true]):hover{--_bg:#7200BB}
+.vwo-btn--outline{--_bg:var(--surface);--_fg:var(--primary-600);--_bd:var(--primary-200)}
+.vwo-btn--outline:hover{--_bg:var(--primary-50)}
+.vwo-btn--ghost{--_fg:var(--primary-600)}
+.vwo-btn svg.vwo-icon{flex:none}
+
+/* Fields: grey fill with a grey bottom line, purple when focused. */
+.vwo-label{font-size:13px;font-weight:600;color:var(--text-secondary)}
+.vwo-hint{font-size:12px;color:var(--text-muted)}
+.vwo-input,.vwo-select,.vwo-textarea,.vwo-cselect__trigger,.vwo-dp-trigger,.vwo-input-group{font-size:13px;background-color:var(--control-fill);border-color:transparent;border-bottom-color:var(--neutral-500);border-radius:6px;box-shadow:none}
+.vwo-input:hover,.vwo-select:hover,.vwo-textarea:hover,.vwo-cselect__trigger:hover,.vwo-dp-trigger:hover,.vwo-input-group:hover{border-color:transparent;border-bottom-color:var(--neutral-700)}
+.vwo-input:focus,.vwo-select:focus,.vwo-textarea:focus,.vwo-cselect__trigger:focus-visible,.vwo-cselect__trigger[aria-expanded=true],.vwo-dp-trigger:focus-visible,.vwo-dp-trigger[aria-expanded=true],.vwo-input-group:focus-within{background-color:var(--surface);border-color:var(--color-primary);box-shadow:0 0 0 2px var(--control-ring)}
+.vwo-input[aria-invalid=true],.vwo-select[aria-invalid=true],.vwo-textarea[aria-invalid=true],.vwo-cselect__trigger[aria-invalid=true],.vwo-dp-trigger[aria-invalid=true],.vwo-input-group:has([aria-invalid=true]){border-color:var(--error-600)}
+.vwo-input[readonly]{background-color:var(--neutral-50);border-bottom-color:var(--neutral-300)}
+.vwo-input::placeholder,.vwo-textarea::placeholder{color:var(--neutral-500)}
+.vwo-input-group>.vwo-input,.vwo-input-group>.vwo-input:hover,.vwo-input-group>.vwo-input:focus{background:none;border:0;box-shadow:none}
+.vwo-check input[type=checkbox]{border-radius:6px;border-color:var(--neutral-500)}
+.vwo-check input[type=radio]{border-color:var(--neutral-500)}
+
+/* Date picker: pink hover, today outlined, selected day purple. */
+.vwo-dp-day{border-radius:8px}
+.vwo-dp-day:hover{background:var(--magenta-50)}
+.vwo-dp-day.is-today{box-shadow:inset 0 0 0 1px var(--neutral-400);color:var(--text)}
+.vwo-dp-day.is-sel,.vwo-dp-day.is-sel:hover{background:var(--color-primary);color:var(--color-on-primary)}
+
+/* Status: success sits on grey, as in the app. */
+.vwo-badge{font-size:12px;border-radius:10px}
+.vwo-badge--success,.vwo-chip--success{background:var(--neutral-100);color:var(--success-600)}
+.vwo-chip--success:hover{background:var(--neutral-200)}
+.vwo-badge--warning{background:var(--warning-50);color:var(--warning-600)}
+.vwo-badge--error{background:var(--error-50);color:var(--error-600)}
+
+/* App shell: purple bar, white tools, translucent search. */
+.vwo-appbar{height:52px;background:#410266;border-bottom:0;color:#fff}
+.vwo-appbar__title,.vwo-appbar .vwo-btn{color:#fff}
+.vwo-appbar__title{font-family:var(--font-body);font-size:17px;font-weight:600}
+.vwo-appbar .vwo-btn{--_bg:transparent;--_fg:#fff;--_bd:transparent}
+.vwo-appbar .vwo-btn:hover{--_bg:rgb(255 255 255/.12)!important}
+.vwo-appbar :focus-visible{outline-color:#fff}
+.vwo-appbar .vwo-input,.vwo-appbar .vwo-input-group{height:36px;min-height:36px;background:rgb(255 255 255/.09);border-color:rgb(255 255 255/.08);border-radius:8px;color:#fff}
+.vwo-appbar .vwo-input::placeholder{color:#fff;opacity:.75}
+.vwo-appbar .vwo-input-group svg{color:#fff}
+.vwo-appbar .vwo-input-group>.vwo-input{background:none;border:0}
+.vwo-appbar .vwo-avatar{background:#DFF8FA;color:#005F74}
+.vwo-sidenav{width:232px;padding:10px;background:var(--surface);gap:0}
+.vwo-sidenav a{position:relative;min-height:32px;box-sizing:border-box;padding:0 10px;gap:10px;border-radius:6px;font-size:13px;font-weight:400}
+.vwo-sidenav a[aria-current]{background:var(--neutral-200);color:var(--text);font-weight:600}
+.vwo-sidenav a[aria-current]::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;border-start-start-radius:6px;border-end-start-radius:6px;background:var(--neutral-900)}
+.vwo-sidenav h6{font-size:11px;color:var(--text-muted)}
+.vwo-sidenav--collapsed{width:56px}
+
+/* Tables and tabs */
+.vwo-table th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);background:var(--neutral-100)}
+.vwo-table{font-size:13px}
+.vwo-tabs [role=tab]{font-size:14px;font-weight:400}
+.vwo-tabs [role=tab][aria-selected=true]{color:var(--text);font-weight:600}
+.vwo-modal{border-radius:var(--radius-xl)}
+.vwo-modal__head h2{font-family:var(--font-heading)}
+
+/* Contrast fixes: every label below reaches 4.5:1 */
+.vwo-badge--error{color:var(--error-700)}
+.vwo-cselect__trigger [class*=placeholder],.vwo-cselect__trigger .is-placeholder{color:var(--text-muted)}
+.vwo-toast,.vwo-tooltip [role=tooltip]{background:#18181B;color:#fff}
+.vwo-toast .vwo-toast__action{color:#C467FF}
+[data-theme=dark] .vwo-toast,[data-theme=dark] .vwo-tooltip [role=tooltip]{background:#3F3F46}
+[data-theme=dark] .vwo-toast .vwo-toast__action{color:#E9D5FB}
+[data-theme=dark] .vwo-btn--danger,[data-theme=dark] .vwo-btn--danger:hover{--_bg:#B82A27;--_fg:#fff}
+.vwo-banner{background:#410266;color:#fff}
+.vwo-banner a{color:#fff!important}
