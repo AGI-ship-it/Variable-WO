@@ -25,6 +25,7 @@ import { formatDate } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
 import { useCrm } from '../../state/CrmContext';
 import type { VRStage, VariableRequest } from '../../types/crm';
+import { HEADING_FONT } from '../../design/type';
 
 type Kind = 'followup' | 'transfer' | 'escalate' | 'related' | 'call' | 'email' | 'visit' | 'document' | 'teams';
 
@@ -58,7 +59,7 @@ const STAGE_WORD: Record<VRStage, string> = {
 const useStyles = makeStyles({
   drawer: { width: '520px', maxWidth: '100vw' },
   header: { borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, paddingBottom: tokens.spacingVerticalL },
-  title: { fontSize: '22px', lineHeight: '28px', fontWeight: tokens.fontWeightSemibold },
+  title: { fontFamily: HEADING_FONT, fontSize: '22px', lineHeight: '28px', fontWeight: tokens.fontWeightSemibold },
   subtitle: { display: 'block', color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase300, marginTop: '4px', fontWeight: tokens.fontWeightRegular },
   body: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL, paddingTop: tokens.spacingVerticalXL },
   groupTitle: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '12px', fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground3, marginBottom: '10px', display: 'block' },

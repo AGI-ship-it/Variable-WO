@@ -28,7 +28,6 @@ import {
   VAT_RATE,
   ids,
   lineCost,
-  lineSource,
   linePrice,
   marginOk,
   needsG2,
@@ -43,11 +42,13 @@ import { PricingCopilot } from './PricingCopilot';
 import { ProposalsPanel } from './Proposals';
 import { SurveyPhotos } from './SurveyPhotos';
 import { useCrm } from '../../state/CrmContext';
-import { VR_PRIORITIES, type ActivityType, type Approval, type Contract, type LineSource, type PriceCategory, type PricingLine, type VRPriority, type VRRequestType, type VariableRequest } from '../../types/crm';
+import { VR_PRIORITIES, type ActivityType, type Approval, type Contract, type PriceCategory, type PricingLine, type VRPriority, type VRRequestType, type VariableRequest } from '../../types/crm';
 
 const priorityText = (p: VRPriority) => `${p} · ${VR_PRIORITIES.find((x) => x.id === p)?.hint ?? ''}`;
 import { Chip, Mono } from '../ui';
 import { ds } from '../../design/colors';
+import { HEADING_FONT } from '../../design/type';
+import { personInitial } from '../../lib/avatar';
 
 export type Update = (changes: Partial<VariableRequest>, audit?: string | { summary: string; type: ActivityType }) => void;
 export type Notify = (title: string, body?: string) => void;
@@ -217,12 +218,7 @@ const usePricingStyles = makeStyles({
   tableHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', margin: '-16px -16px 8px', padding: '10px 16px', backgroundColor: ds.neutral200, borderBottom: `1px solid ${ds.neutral300}`, borderRadius: '10px 10px 0 0' },
   tableTitle: { fontSize: '12px', fontWeight: tokens.fontWeightBold, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.inkMuted },
   tableSub: { fontSize: '12px', color: tokens.colorNeutralForeground3 },
-  src: { display: 'inline-block', padding: '2px 8px', borderRadius: '6px', fontSize: '11px', lineHeight: '16px', fontWeight: 600, whiteSpace: 'nowrap' },
   srcNote: { whiteSpace: 'normal', overflow: 'visible' },
-  srcItem: { backgroundColor: ds.purple50, color: ds.purple600 },
-  srcRate: { backgroundColor: ds.neutral200, color: ds.ink },
-  srcOff: { backgroundColor: ds.orange50, color: ds.orange800 },
-  srcHire: { backgroundColor: ds.magenta50, color: ds.magenta800 },
   empty: { color: tokens.colorNeutralForeground3, fontStyle: 'italic' },
   addRow: {
     display: 'grid', gridTemplateColumns: '150px minmax(120px, 1fr) minmax(140px, 1.4fr) 96px 112px 112px auto', gap: '12px', alignItems: 'end',
@@ -243,7 +239,7 @@ const usePricingStyles = makeStyles({
   dTotalNote: { fontSize: '12px', color: ds.inkMuted },
   dSubmit: { backgroundColor: ds.purple800, ':hover': { backgroundColor: ds.purple1000 }, ':hover:active': { backgroundColor: ds.purple1000 } },
   editTag: { padding: '2px 8px', borderRadius: '4px', backgroundColor: ds.neutral1000, color: ds.white, fontSize: '10px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' },
-  editName: { fontSize: '15px', fontWeight: 600, color: ds.ink },
+  editName: { fontFamily: HEADING_FONT, fontSize: '15px', fontWeight: 600, color: ds.ink },
   termLine: { display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: ds.ink },
   totals: { display: 'grid', gridTemplateColumns: '1fr auto', gap: '10px 32px', maxWidth: '420px', marginLeft: 'auto', fontSize: '14px' },
   totKey: { color: tokens.colorNeutralForeground2 },
@@ -388,12 +384,6 @@ const CAT_ICON: Record<PriceCategory | 'All', ReactNode> = {
 };
 const CAT_ONE: Record<PriceCategory, string> = { Services: 'Service', Materials: 'Material', Subcontractor: 'Subcontractor item' };
 
-function SourceChip({ source }: { source: LineSource }) {
-  const p = usePricingStyles();
-  const tone = { 'Item master': p.srcItem, 'Rate card': p.srcRate, 'Off rate card': p.srcOff, 'Framework hire': p.srcHire }[source];
-  return <span className={mergeClasses(p.src, tone)}>{source}</span>;
-}
-
 export function PricingTab({ r, contract, update, notify }: { r: VariableRequest; contract?: Contract; update: Update; notify: Notify }) {
   const s = useTabStyles();
   const p = usePricingStyles();
@@ -514,7 +504,6 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
           <table className={p.table} aria-label={`${cat} lines`}>
             <colgroup>
               <col />
-              <col style={{ width: 112 }} />
               <col style={{ width: 92 }} /><col style={{ width: 82 }} /><col style={{ width: 82 }} />
               <col style={{ width: 86 }} /><col style={{ width: 86 }} /><col style={{ width: 76 }} />
               {editable && <col style={{ width: 48 }} />}
@@ -522,7 +511,6 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
             <thead>
               <tr>
                 <th className={p.th}>Item</th>
-                <th className={p.th}>Source</th>
                 <th className={mergeClasses(p.th, p.r)}>Units</th>
                 <th className={mergeClasses(p.th, p.r)}>Cost price</th>
                 <th className={mergeClasses(p.th, p.r)}>Selling price</th>
@@ -533,13 +521,12 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
               </tr>
             </thead>
             <tbody>
-              {rows.map((l) => { const src = lineSource(l); return (
+              {rows.map((l) => (
                 <tr key={l.id} className={p.row}>
                   <td className={p.td}>
                     <span className={p.itemName} title={`${l.code} · ${l.desc}`}>{l.name}</span>
-                    <span className={mergeClasses(p.itemDesc, p.srcNote)}>{src.note.replace(/-/g, '\u2011')}</span>
+                    <span className={mergeClasses(p.itemDesc, p.srcNote)}>{l.code.replace(/-/g, '\u2011')}</span>
                   </td>
-                  <td className={p.td}><SourceChip source={src.source} /></td>
                   <td className={mergeClasses(p.td, p.r, p.num2)}>
                     {editable
                       ? <Input appearance="outline" className={mergeClasses(p.cellInput, p.unitInput)} size="small" type="number" min={0} value={String(l.qty)} aria-label={`Units: ${l.name}`} contentAfter={<span className={p.unitSfx}>{l.unit}</span>} onChange={(_, d) => patchLine(l.id, { qty: num(d.value) })} />
@@ -564,13 +551,13 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
                     </td>
                   )}
                 </tr>
-              ); })}
+              ))}
               {rows.length === 0 && !editable && (
-                <tr><td className={mergeClasses(p.td, p.empty)} colSpan={8}>No {cat.toLowerCase()}.</td></tr>
+                <tr><td className={mergeClasses(p.td, p.empty)} colSpan={7}>No {cat.toLowerCase()}.</td></tr>
               )}
               {/* Add line: pick the item code, then enter units, cost and selling price */}
               {editable && !it && (
-                <tr className="vwo-addlabel"><td colSpan={9} className={p.addHintIdle}>Add a {CAT_ONE[cat].toLowerCase()}</td></tr>
+                <tr className="vwo-addlabel"><td colSpan={8} className={p.addHintIdle}>Add a {CAT_ONE[cat].toLowerCase()}</td></tr>
               )}
               {editable && (
                 <tr className={mergeClasses(p.addTr, it && p.addTrPending)} onKeyDown={(e) => { if (e.key === 'Enter' && canAdd && (e.target as HTMLElement).tagName === 'INPUT') { e.preventDefault(); addLine(cat); } }}>
@@ -589,7 +576,6 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
                       ))}
                     </Dropdown>
                   </td>
-                  <td className={p.td}>{it ? <SourceChip source={lineSource({ ...it, id: '', qty: 0 }).source} /> : <span className={p.muted2}>—</span>}</td>
                   <td className={mergeClasses(p.td, p.r)}><Input appearance="outline" className={mergeClasses(p.cellInput, p.unitInput)} size="small" type="number" min={0} value={a.qty} placeholder="0" aria-label={`${cat} units`} onChange={(_, d) => setAddFor(cat, { qty: d.value })} contentAfter={<span className={p.unitSfx}>{it?.unit ?? ''}</span>} /></td>
                   <td className={mergeClasses(p.td, p.r)}><Input appearance="outline" className={p.cellInput} size="small" type="number" min={0} value={a.cost} placeholder="0.00" aria-label={`${cat} cost price`} onChange={(_, d) => setAddFor(cat, { cost: d.value })} /></td>
                   <td className={mergeClasses(p.td, p.r)}><Input appearance="outline" className={p.cellInput} size="small" type="number" min={0} value={a.sell} placeholder="0.00" aria-label={`${cat} selling price`} onChange={(_, d) => setAddFor(cat, { sell: d.value })} /></td>
@@ -602,7 +588,7 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
               )}
               {editable && it && (
                 <tr>
-                  <td colSpan={9} className={p.addHintTd}>
+                  <td colSpan={8} className={p.addHintTd}>
                     <div className={p.addHint} role="status">
                       <span className={p.pendDot} />
                       <span className={p.addHintText}>
@@ -620,7 +606,7 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
             {rows.length > 0 && (
               <tfoot>
                 <tr className={p.totalRow}>
-                  <td className={mergeClasses(p.tf, p.strong)} colSpan={5}>{cat} total</td>
+                  <td className={mergeClasses(p.tf, p.strong)} colSpan={4}>{cat} total</td>
                   <td className={mergeClasses(p.tf, p.r, p.num2, p.strong)}>{money(catCost)}</td>
                   <td className={mergeClasses(p.tf, p.r, p.num2, p.strong)}>{money(catSell)}</td>
                   <td className={mergeClasses(p.tf, p.r, p.num2, p.strong)}>
@@ -765,7 +751,7 @@ export function ApprovalsTab({ r, update, notify, embedded }: { r: VariableReque
     const [name] = a.approver.split(' · ');
     return (
       <div className={s.appr}>
-        <Avatar name={name} size={24} color="neutral" />
+        <Avatar name={name} initials={personInitial(name)} size={24} color="colorful" />
         <div className={s.apprText} style={a.status === 'Queried' ? { flexWrap: 'wrap', whiteSpace: 'normal' } : undefined}>
           <Text size={300} weight="semibold" wrap={false}>{name}</Text>{!embedded && <Caption1 className={s.muted} wrap={false}>· {role}</Caption1>}
           {a.status === 'Queried' && (
@@ -819,7 +805,7 @@ export function ApprovalsTab({ r, update, notify, embedded }: { r: VariableReque
       </div>}
       <div className={s.chain}>
         <div className={s.appr}>
-          <Avatar name={PEOPLE.pricing.name} size={24} color="neutral" />
+          <Avatar name={PEOPLE.pricing.name} initials={personInitial(PEOPLE.pricing.name)} size={24} color="colorful" />
           <div className={s.apprText}>
             <Text size={300} weight="semibold" wrap={false}>{r.pricing.submittedBy ?? PEOPLE.pricing.name}</Text>{!embedded && <Caption1 className={s.muted} wrap={false} truncate>· {PEOPLE.pricing.title}</Caption1>}
           </div>

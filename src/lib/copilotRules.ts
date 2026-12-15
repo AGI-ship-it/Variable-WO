@@ -9,7 +9,7 @@ import type {
   commsSchema, taskHelpSchema, leadChatSchema, marginSchema, photoReadSchema, poChanceSchema, poReadSchema, priceLinesSchema, surveyAskSchema, voiceSchema,
 } from './copilot.types';
 import type { z } from 'zod';
-import { draftFromRequest, findGaps, sentences, structureFindings, suggestFromPhotos } from './surveyAi';
+import { draftFromRequest, findGaps, sentences, structureFindings, suggestFromPhotos, surveyReportText } from './surveyAi';
 
 const ok = <T,>(data: T): AiResult<T> => ({ ok: true, data });
 const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
@@ -412,11 +412,15 @@ export function leadChat(d: z.infer<typeof leadChatSchema>): AiResult<string> {
       '\n\nUse **Save to site survey** to add the photos to this lead.');
   }
   const reply =
-    /handover|finance/.test(q) ? email(r, 'finance')
+    /draft from the request|draft.*findings/.test(q) ? `A first draft of the findings from the request. Copy it into **Findings** on the survey screen, then fill in each blank on site.\n\n${draftFromRequest(r, r.survey.photos).split('\n').map((l) => `- ${l}`).join('\n')}`
+    : /survey report/.test(q) ? (r.survey.notes.trim()
+        ? `A draft survey report from the findings. Copy it and attach the signed version on the survey screen.\n\n\`\`\`\n${surveyReportText(r, { surveyor: r.survey.surveyor ?? r.supervisor, date: r.survey.date, notes: r.survey.notes, photos: r.survey.photos })}\n\`\`\``
+        : 'There are no findings yet, so there is nothing to put in a report. **Record the survey** on Survey & Qualify first, then ask again.')
+    : /handover|finance/.test(q) ? email(r, 'finance')
     : /request for the po|\bpo\b.*(draft|email|request)|chase/.test(q) ? email(r, 'po')
     : /update|message|email|draft a client/.test(q) ? email(r, 'update')
     : /checklist/.test(q) ? checklist(r)
-    : /missing.*survey|survey.*missing|gaps?/.test(q) ? (r.surveyGaps.length ? `The survey says nothing yet about:\n\n${r.surveyGaps.map((g) => `- **${g.section}:** ${g.ask}`).join('\n')}` : 'Every topic Pricing needs has details in the survey.')
+    : /still need|missing.*survey|survey.*missing|gaps?/.test(q) ? (r.surveyGaps.length ? `The survey says nothing yet about:\n\n${r.surveyGaps.map((g) => `- **${g.section}:** ${g.ask}`).join('\n')}\n\n${r.survey.completed ? '**Re-record the survey** with these details on Survey & Qualify, so Pricing can price from it.' : 'Add these when you **record the survey** on Survey & Qualify.'}` : 'Every topic Pricing needs has details in the survey.')
     : /access|safety|risk/.test(q) ? (() => {
         const found = sentencesAbout(r.survey.notes, /access|lift|ladder|crane|road|height|harness|isolat|permit|night|safety/i);
         return `${found.length ? `From the survey:\n\n${found.map((x) => `- ${x}`).join('\n')}` : 'The survey says nothing about access or safety yet.'}${r.costDrivers.length ? `\n\nTo plan for:\n\n${r.costDrivers.map((c) => `- **${c.label}:** ${c.hint}`).join('\n')}` : ''}`;

@@ -20,6 +20,7 @@ import { formatDateTime } from '../lib/format';
 import type { EmailContext } from '../data/mockM365Data';
 import type { EmailThread } from '../types/crm';
 import { ds } from '../design/colors';
+import { personInitial } from '../lib/avatar';
 
 const useStyles = makeStyles({
   surface: { maxWidth: '680px', width: 'calc(100vw - 32px)' },
@@ -68,7 +69,7 @@ export function OutlookEmailDialog({ deal, open, onOpenChange, onAttach, thread:
               {thread.messages.map((m, i) => (
                 <div key={i} className={s.message}>
                   <div className={s.msgHeader}>
-                    <Avatar name={m.from} size={32} color="neutral" />
+                    <Avatar name={m.from} initials={personInitial(m.from)} size={32} color="colorful" />
                     <div className={s.msgFrom}>
                       <Body1><strong>{m.from}</strong> <span className={s.muted}>&lt;{m.fromEmail}&gt;</span></Body1>
                       <Caption1 className={s.muted}>To: {m.to}</Caption1>

@@ -9,10 +9,11 @@ import { formatDate } from '../../lib/format';
 import { stageIndex } from '../../lib/vr';
 import type { ActivityType, VariableRequest } from '../../types/crm';
 import { SurveyPhotos } from './SurveyPhotos';
-import { type Section } from '../../lib/surveyAi';
+import { surveyReportText, type Section } from '../../lib/surveyAi';
 import { askSurveyCopilot, briefOf, photosForAi, toBase64, useAi, writeUpVoiceNote } from '../../lib/copilot';
 import { copilotMode } from '../../lib/copilot.functions';
 import { ds } from '../../design/colors';
+import { personInitial } from '../../lib/avatar';
 
 /** What Pricing needs from a survey; Condition is free text and always allowed. */
 
@@ -232,25 +233,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   useEffect(() => { setEditingReport(null); setShowReport(false); }, [r.id]);
   const draft = variaReport && !v.report ? v.reportDraft : undefined;
   /** Writes the report from the findings and photos, as a draft for review. */
-  const buildReport = () => {
-    const findings = v.notes.split('\n').map((l) => l.trim()).filter(Boolean);
-    return [
-      `Site survey report · ${r.ref}`,
-      r.title,
-      `Client: ${r.client}`,
-      `Site: ${r.site}${r.location ? `, ${r.location}` : ''}`,
-      `Surveyed by ${surveyor} on ${formatDate(v.date ?? new Date().toISOString())}`,
-      '',
-      'Findings',
-      ...findings.map((l) => `• ${l}`),
-      '',
-      'Photos',
-      photos.length ? `${photos.length} photo${photos.length === 1 ? '' : 's'} attached to ${r.ref}.` : 'No photos attached.',
-      '',
-      'Next step',
-      'Pricing & Quotation prices the work from these findings.',
-    ].join('\n');
-  };
+  const buildReport = () => surveyReportText(r, { surveyor, date: v.date, notes: v.notes, photos: photos.length });
   const draftReport = () => {
     if (reportBusy || !v.notes.trim()) return;
     setReportBusy(true);
@@ -369,9 +352,9 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
   const saveEdits = () => {
     update(
       { survey: { ...v, photos: photos.length, surveyor } },
-      { summary: `Site survey updated by ${surveyor}: ${photos.length} photo${photos.length === 1 ? '' : 's'}${v.report ? `, ${v.report}${reviewNote}` : ''}.`, type: 'SharePoint Doc' },
+      { summary: `Site survey re-recorded by ${surveyor}: ${photos.length} photo${photos.length === 1 ? '' : 's'}${v.report ? `, ${v.report}${reviewNote}` : ''}.`, type: 'SharePoint Doc' },
     );
-    notify('Site survey updated', r.ref);
+    notify('Site survey re-recorded', r.ref);
   };
 
   return (
@@ -391,7 +374,7 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
         <div className={s.cell}>
           <span className={s.cellKey}>Surveyed by</span>
           <span className={s.person}>
-            <Avatar name={surveyor} size={24} color="neutral" />
+            <Avatar name={surveyor} initials={personInitial(surveyor)} size={24} color="colorful" />
             {(
               <Dropdown className={s.plainDd} expandIcon={<ChevronDown size={14} />} value={surveyor} selectedOptions={[surveyor]} onOptionSelect={(_, d) => d.optionValue && setV({ ...v, surveyor: d.optionValue })} aria-label="Surveyed by">
                 {SITE_SUPERVISORS.map((p) => <Option key={p.name} value={p.name}>{p.name}</Option>)}
@@ -618,11 +601,11 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
       ) : dirty && (
         <div className={s.finish}>
           <span className={s.finishText}>
-            <span className={s.finishTitle}>{canRecord ? 'Unsaved changes to the survey' : draft && missing.length === 1 ? 'Accept or reject the Varia draft to save' : `Add ${missing.join(' and ')} to save`}</span>
+            <span className={s.finishTitle}>{canRecord ? 'Re-record the survey with your changes' : draft && missing.length === 1 ? 'Accept or reject the Varia draft to re-record' : `Add ${missing.join(' and ')} to re-record`}</span>
             <span className={s.finishSub}>{stageIndex(r.stage) > stageIndex('Survey & Qualify') ? 'Pricing is already under way: tell Pricing if the quantities changed.' : 'Saved changes are logged on the request.'}</span>
           </span>
           <Button onClick={() => setV(r.survey)}>Discard</Button>
-          <Button className={s.dark} disabled={!canRecord} icon={<Check size={12} />} onClick={saveEdits} iconPosition="after">Save changes</Button>
+          <Button className={s.dark} disabled={!canRecord} icon={<Check size={12} />} onClick={saveEdits} iconPosition="after">Re-record survey</Button>
         </div>
       )}
     </div>

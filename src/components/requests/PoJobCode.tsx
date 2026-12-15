@@ -15,6 +15,7 @@ import { QuotePreview } from './QuotePreview';
 import { AiButton, useCopilotStyles } from './Copilot';
 import type { Notify, Update } from './RequestTabs';
 import { ds } from '../../design/colors';
+import { SECONDARY } from '../../design/secondaryButton';
 import { Confetti, prefersReducedMotion } from '../Confetti';
 
 const NAVY = ds.neutral1000;
@@ -96,7 +97,7 @@ const useStyles = makeStyles({
   barWarn: { backgroundColor: tokens.colorStatusDangerForeground1 },
   barMark: { position: 'absolute', top: '-3px', width: '3px', height: '12px', borderRadius: '2px', backgroundColor: ds.orange600 },
   legend: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', fontSize: '12px', color: ds.inkMuted },
-  bellBtn: { position: 'relative', overflow: 'visible', minWidth: '28px', width: '28px', height: '28px', padding: 0, borderRadius: '8px', '& .fui-Button__icon': { margin: 0 }, border: `1px solid ${ds.purple600}`, color: ds.purple600, fontWeight: 600, backgroundColor: ds.white, ':hover': { color: ds.purple800, backgroundColor: ds.purple50, border: `1px solid ${ds.purple600}` }, ':hover:active': { color: ds.purple800, backgroundColor: ds.purple100, border: `1px solid ${ds.purple600}` } },
+  bellBtn: { position: 'relative', overflow: 'visible', minWidth: '28px', width: '28px', height: '28px', padding: 0, borderRadius: '8px', fontWeight: 600, ...SECONDARY, '& .fui-Button__icon': { margin: 0, color: 'inherit' } },
   // Days-left badge: green over 7 days, orange 3–7, red under 3 or expired
   bellDot: {
     position: 'absolute', top: '-5px', right: '-5px', minWidth: '15px', height: '15px', padding: '0 3px', boxSizing: 'border-box', borderRadius: '999px',
@@ -503,7 +504,7 @@ function QuoteButton({ r, contract }: { r: VariableRequest; contract?: Contract 
 // ── Approvals log: button in the PO card, with the approval timeline in a popover ──
 const useLogStyles = makeStyles({
   // Secondary button: purple border and text, same as Add in Varia › Comms
-  btn: { flexShrink: 0, height: '28px', minWidth: 'auto', padding: '0 10px', fontSize: '13px', borderRadius: '8px', border: `1px solid ${ds.purple600}`, color: ds.purple600, fontWeight: 600, backgroundColor: ds.white, ':hover': { color: ds.purple800, backgroundColor: ds.purple50, border: `1px solid ${ds.purple600}` }, ':hover:active': { color: ds.purple800, backgroundColor: ds.purple100, border: `1px solid ${ds.purple600}` } },
+  btn: { flexShrink: 0, height: '28px', minWidth: 'auto', padding: '0 10px', fontSize: '13px', borderRadius: '8px', fontWeight: 600, ...SECONDARY },
   quotePop: { width: '320px', padding: 0, overflow: 'hidden', borderRadius: '12px' },
   quoteBox: { backgroundColor: ds.white, borderRadius: 0 },
   pop: { width: '340px', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' },

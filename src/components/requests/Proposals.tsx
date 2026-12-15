@@ -21,7 +21,7 @@ import { useState, type ReactElement } from 'react';
 import { MARGIN_FLOOR, PEOPLE } from '../../data/mockM365Data';
 import { formatAED, formatDate, formatRelative } from '../../lib/format';
 import { approverReply } from '../../lib/simulate';
-import { addDays, marginOk, needsG2, requestMargin, requestValue } from '../../lib/vr';
+import { addDays, marginOk, needsG2, quoteExpired, quoteExpiry, requestMargin, requestValue } from '../../lib/vr';
 import { useCrm } from '../../state/CrmContext';
 import type { Approval, Contract, PriceCategory, PricingLine, Proposal, VariableRequest } from '../../types/crm';
 import { Mono } from '../ui';
@@ -29,6 +29,8 @@ import { approverNames, PILL, quoteState, validityText, type QuoteState } from '
 import { downloadQuote, QuotePreview } from './QuotePreview';
 import { ds } from '../../design/colors';
 import { SECONDARY } from '../../design/secondaryButton';
+import { HEADING_FONT } from '../../design/type';
+import { personInitial } from '../../lib/avatar';
 
 type Update = (patch: Partial<VariableRequest>, audit?: string | { summary: string; type: import('../../types/crm').ActivityType }) => void;
 type Notify = (title: string, body?: string) => void;
@@ -52,16 +54,24 @@ const asProposal = (r: VariableRequest, p: Proposal, quoted: boolean): VariableR
   approvals: quoted ? r.approvals : { g1: { ...r.approvals.g1, status: 'Not requested' }, g2: { ...r.approvals.g2, status: 'Not requested' } },
 });
 
+/** Short validity for the draft card's quote row; the full text stays in its tooltip. */
+const shortValidity = (r: VariableRequest) => {
+  const until = quoteExpiry(r);
+  if (quoteExpired(r)) return `Expired ${until ? formatDate(until) : ''}`;
+  if (r.quote.sentOn) return `Valid until ${until ? formatDate(until) : ''}`;
+  return `${r.quote.validDays} days once sent`;
+};
+
 const useStyles = makeStyles({
   panel: { display: 'flex', flexDirection: 'column', gap: '14px', padding: '18px', borderRadius: '12px', backgroundColor: ds.neutral200 },
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', minHeight: '32px' },
   newBtn: { height: '32px', minWidth: 'auto', padding: '0 12px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, ...SECONDARY },
-  title: { fontSize: '15px', fontWeight: 600, color: ds.ink },
+  title: { fontFamily: HEADING_FONT, fontSize: '15px', fontWeight: 600, color: ds.ink },
   sub: { fontSize: '13px', color: ds.inkMuted, marginTop: '2px' },
-  titleSub: { fontSize: '13px', fontWeight: 400, color: ds.inkMuted, marginLeft: '4px' },
+  titleSub: { fontFamily: tokens.fontFamilyBase, fontSize: '13px', fontWeight: 400, color: ds.inkMuted, marginLeft: '4px' },
   headActs: { display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 },
-  viewSwitch: { display: 'inline-flex', padding: '2px', gap: '2px', borderRadius: '8px', border: `1px solid ${ds.neutral400}`, backgroundColor: ds.white },
-  viewBtn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '26px', padding: 0, border: 'none', borderRadius: '6px', backgroundColor: 'transparent', color: ds.inkMuted, cursor: 'pointer', ':hover': { color: ds.ink, backgroundColor: ds.neutral200 } },
+  viewSwitch: { display: 'inline-flex', padding: '2px', gap: '2px', borderRadius: '999px', border: `1px solid ${ds.neutral400}`, backgroundColor: ds.white },
+  viewBtn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '26px', padding: 0, border: 'none', borderRadius: '999px', backgroundColor: 'transparent', color: ds.inkMuted, cursor: 'pointer', ':hover': { color: ds.ink, backgroundColor: ds.neutral200 } },
   viewOn: { backgroundColor: ds.neutral200, color: ds.ink },
   lWrap: { overflowX: 'auto', borderRadius: '14px', border: `1px solid ${ds.neutral300}`, backgroundColor: ds.white },
   lTable: { width: '100%', minWidth: '560px', borderCollapse: 'collapse', fontSize: '13px' },
@@ -125,19 +135,19 @@ const useStyles = makeStyles({
   stPill: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '999px', boxShadow: '0 2px 8px rgba(24,24,27,0.08)', '& svg': { flexShrink: 0 } },
   pill: { flexShrink: 0, padding: '5px 12px', borderRadius: '10px', fontSize: '12.5px', lineHeight: '16px', fontWeight: 700, backgroundColor: ds.white, color: ds.ink, whiteSpace: 'nowrap', border: `1px solid ${ds.neutral300}`, boxShadow: '0 2px 8px rgba(24,24,27,0.08)' },
   name: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px', fontWeight: 700, color: ds.ink, lineHeight: '22px', minWidth: 0, whiteSpace: 'nowrap' },
-  quoteLine: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '12px', backgroundColor: ds.purple50, color: ds.purple600 },
+  quoteLine: { display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 10px', borderRadius: '8px', backgroundColor: ds.purple50, color: ds.purple600 },
   quoteIcon: { flexShrink: 0 },
-  quoteTxt: { display: 'flex', flexDirection: 'column', minWidth: 0, '& b': { fontSize: '14px', lineHeight: '18px', fontWeight: 700, color: ds.purple800, fontVariantNumeric: 'tabular-nums' } },
-  quoteValid: { fontSize: '12px', lineHeight: '16px', color: ds.neutral800 },
+  quoteTxt: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px', flex: 1, minWidth: 0, '& b': { flexShrink: 0, fontSize: '13px', lineHeight: '18px', fontWeight: 700, color: ds.purple800, fontVariantNumeric: 'tabular-nums' } },
+  quoteValid: { fontSize: '12px', lineHeight: '16px', color: ds.neutral800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 },
   note: { fontSize: '12px', color: ds.inkMuted, lineHeight: '16px', marginTop: '-4px' },
   wave: { position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%', height: '75%', pointerEvents: 'none' },
   priceCol: { position: 'relative', zIndex: 1,  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '8px', minWidth: 0 },
   metaTop: { display: 'flex' },
-  amount: { display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', columnGap: '6px', fontSize: '28px', fontWeight: 800, color: ds.ink, fontVariantNumeric: 'tabular-nums', lineHeight: '32px' },
+  amount: { display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', columnGap: '6px', fontFamily: `'Dirham', ${HEADING_FONT}`, fontSize: '28px', fontWeight: 800, color: ds.ink, fontVariantNumeric: 'tabular-nums', lineHeight: '32px' },
   cur: { color: ds.ink, alignSelf: 'center' },
   meta: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '12.5px', color: ds.inkMuted, marginTop: '-4px' },
   mPill: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 8px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' },
-  vat: { fontSize: '12.5px', fontWeight: 500, color: ds.inkMuted },
+  vat: { fontFamily: tokens.fontFamilyBase, fontSize: '12.5px', fontWeight: 500, color: ds.inkMuted },
   mGood: { backgroundColor: ds.green50, color: ds.green800 },
   mWarn: { backgroundColor: ds.orange50, color: ds.orange800 },
   mBad: { backgroundColor: ds.dangerTint, color: ds.danger },
@@ -148,8 +158,8 @@ const useStyles = makeStyles({
   chips: { display: 'flex', gap: '6px', flexWrap: 'wrap' },
   chip: { padding: '3px 9px', borderRadius: '6px', backgroundColor: ds.neutral200, fontSize: '12px', fontWeight: 500, color: ds.neutral800 },
   bottom: { display: 'flex', flexDirection: 'column', gap: '10px', marginTop: 'auto', paddingTop: '4px' },
-  acts: { display: 'flex', alignItems: 'center', gap: '6px' },
-  act: { minWidth: '32px', width: '32px', height: '32px', padding: 0, flexShrink: 0, ...SECONDARY },
+  acts: { display: 'grid', gridAutoFlow: 'column', gridAutoColumns: 'minmax(0, 1fr)', gap: '8px' },
+  act: { minWidth: 0, width: '100%', maxWidth: 'none', '&.fui-Button': { width: '100%', maxWidth: 'none' }, height: '36px', padding: 0, ...SECONDARY },
   primary: { width: '100%', height: '40px', borderRadius: '12px', fontSize: '13px', padding: '0 12px', ':disabled': { backgroundColor: ds.purple50, color: ds.inkMuted } },
   why: { fontSize: '11.5px', color: tokens.colorStatusDangerForeground1, textAlign: 'center', marginTop: '-4px' },
   banner: { display: 'block', minHeight: '40px', padding: '10px 12px', boxSizing: 'border-box', borderRadius: '10px', fontSize: '12.5px', lineHeight: '20px', fontWeight: 600, textAlign: 'center', textWrap: 'balance', '& > svg': { display: 'inline-block', verticalAlign: '-3px', marginRight: '6px' } },
@@ -190,7 +200,7 @@ const useStyles = makeStyles({
   // Drawer
   drawer: { width: '480px', maxWidth: '100vw' },
   dHead: { borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, paddingBottom: '14px' },
-  dTitle: { fontSize: '20px', fontWeight: 600 },
+  dTitle: { fontFamily: HEADING_FONT, fontSize: '20px', fontWeight: 600 },
   dSub: { fontSize: '13px', color: ds.inkMuted, marginTop: '4px', fontWeight: 400 },
   dBody: { display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '18px' },
   dFoot: { justifyContent: 'flex-end', gap: '8px', borderTop: `1px solid ${tokens.colorNeutralStroke2}`, paddingTop: '14px' },
@@ -210,7 +220,7 @@ const useStyles = makeStyles({
   dlg: { width: '420px', maxWidth: '92vw', padding: '28px 28px 24px', borderRadius: '16px' },
   dlgBody: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center' },
   dlgIcon: { width: '56px', height: '56px', borderRadius: '50%', backgroundColor: ds.magenta50, color: ds.ink, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
-  dlgTitle: { fontSize: '18px', fontWeight: 700, color: ds.ink, margin: 0 },
+  dlgTitle: { fontFamily: HEADING_FONT, fontSize: '18px', fontWeight: 700, color: ds.ink, margin: 0 },
   dlgText: { fontSize: '13px', color: ds.inkMuted, lineHeight: '19px' },
   dlgActs: { display: 'flex', gap: '10px', marginTop: '8px' },
   dlgBtn: { minWidth: '110px', height: '38px', borderRadius: '6px', fontSize: '14px' },
@@ -304,7 +314,7 @@ export function ProposalsPanel({ r, contract, update, notify, reasonGiven, onSub
     return (
       <div className={mergeClasses(s.apprRow, waiting && s.apprRowOn)} key={gate}>
         <span className={s.apprAv}>
-          <Avatar name={name} size={24} color="neutral" />
+          <Avatar name={name} initials={personInitial(name)} size={24} color="colorful" />
           <span className={s.apprDot} style={{ backgroundColor: state.c }} />
         </span>
         <span className={s.apprWho}>
@@ -371,7 +381,7 @@ export function ProposalsPanel({ r, contract, update, notify, reasonGiven, onSub
           {p.note && <span className={s.note} title={p.note}>{p.note}</span>}
           {quoted && (
             <span className={s.quoteLine} title={`${r.quote.number} · ${validityText(r)}`}>
-              <ShieldCheck size={22} className={s.quoteIcon} /><span className={s.quoteTxt}><b>{r.quote.number}</b><span className={s.quoteValid}>{validityText(r)}</span></span>
+              <ShieldCheck size={15} className={s.quoteIcon} /><span className={s.quoteTxt}><b>{r.quote.number}</b><span className={s.quoteValid}>{shortValidity(r)}</span></span>
             </span>
           )}
           {/* Every category with its count, zeros included */}
@@ -403,16 +413,16 @@ export function ProposalsPanel({ r, contract, update, notify, reasonGiven, onSub
             {st === 'Expired' && <div className={mergeClasses(s.banner, s.bannerBad)}><TriangleAlert size={13} />Expired without a PO · submit a new draft to quote again</div>}
             <span className={s.acts}>
               <Tooltip content={quoted ? 'The quotation cannot be edited' : `Edit the lines of ${p.name}`} relationship="description" withArrow>
-                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Pencil size={16} />} disabledFocusable={quoted} aria-label={`Edit ${p.name}`} onClick={() => openIt(p.id)} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Pencil size={18} />} disabledFocusable={quoted} aria-label={`Edit ${p.name}`} onClick={() => openIt(p.id)} />
               </Tooltip>
               <Tooltip content={"Preview"} relationship="description" withArrow>
-                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Eye size={16} />} disabledFocusable={!p.lines.length} aria-label={`View ${p.name}`} onClick={() => setPreview(pr)} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Eye size={18} />} disabledFocusable={!p.lines.length} aria-label={`View ${p.name}`} onClick={() => setPreview(pr)} />
               </Tooltip>
               <Tooltip content={"Download PDF"} relationship="description" withArrow>
-                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Download size={16} />} disabledFocusable={!p.lines.length} aria-label={`Download ${p.name} as PDF`} onClick={() => downloadQuote(pr, contract, file)} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Download size={18} />} disabledFocusable={!p.lines.length} aria-label={`Download ${p.name} as PDF`} onClick={() => downloadQuote(pr, contract, file)} />
               </Tooltip>
               <Tooltip content={quoted ? 'The quotation cannot be archived' : 'Archive draft'} relationship="description" withArrow>
-                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Archive size={16} />} disabledFocusable={quoted} aria-label={`Archive ${p.name}`} onClick={() => archive([p.id])} />
+                <Button size="small" className={mergeClasses(s.act, "vwo-tile")} icon={<Archive size={18} />} disabledFocusable={quoted} aria-label={`Archive ${p.name}`} onClick={() => archive([p.id])} />
               </Tooltip>
             </span>
             {st === 'Draft' && (

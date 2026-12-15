@@ -33,12 +33,13 @@ const tabFill = (set: (v: string) => void) => (e: KeyboardEvent<HTMLInputElement
 const priorityText = (p: VRPriority) => `${p} · ${VR_PRIORITIES.find((x) => x.id === p)?.hint ?? ''}`;
 import { SurveyPhotos } from './SurveyPhotos';
 import { ds } from '../../design/colors';
+import { HEADING_FONT } from '../../design/type';
 
 
 const useStyles = makeStyles({
   drawer: { width: '560px', maxWidth: '100vw' },
   header: { borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, paddingBottom: tokens.spacingVerticalL },
-  title: { fontSize: '20px', lineHeight: '28px', fontWeight: tokens.fontWeightBold, color: ds.ink },
+  title: { fontFamily: HEADING_FONT, fontSize: '20px', lineHeight: '28px', fontWeight: tokens.fontWeightBold, color: ds.ink },
   subtitle: { display: 'block', color: ds.inkMuted, fontSize: '14px', marginTop: '4px', fontWeight: tokens.fontWeightRegular },
   body: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL, paddingTop: tokens.spacingVerticalL, paddingBottom: tokens.spacingVerticalL, '& > *': { flexShrink: 0 } },
   label: { textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground3, display: 'block', marginBottom: '8px' },

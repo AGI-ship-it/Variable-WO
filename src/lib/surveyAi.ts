@@ -3,6 +3,7 @@
  * no model is called. A real build would send the findings, the request and
  * the photo captions to Azure OpenAI and return the same shapes.
  */
+import { formatDate } from './format';
 import type { VariableRequest } from '../types/crm';
 
 export const SECTIONS = ['Measurements', 'Quantities', 'Access', 'Permits', 'Out-of-hours work', 'Safety', 'Condition'] as const;
@@ -168,4 +169,29 @@ export function costDrivers(text: string): CostDriver[] {
     out.push({ id: 'size', tone: 'warn', label: 'No sizes or counts yet', hint: 'Pricing cannot size the labour and materials without them.' });
   }
   return out;
+}
+
+/** The survey report Varia drafts from the findings: used on the survey screen and in Ask Varia. */
+export function surveyReportText(
+  r: { ref: string; title: string; client: string; site: string; location?: string },
+  sv: { surveyor: string; date?: string; notes: string; photos: number },
+): string {
+  const findings = sv.notes.split('\n').map((l) => l.trim()).filter(Boolean);
+  const on = formatDate(sv.date ?? new Date().toISOString());
+  return [
+    `Site survey report · ${r.ref}`,
+    r.title,
+    `Client: ${r.client}`,
+    `Site: ${r.site}${r.location ? `, ${r.location}` : ''}`,
+    `Surveyed by ${sv.surveyor} on ${on}`,
+    '',
+    'Findings',
+    ...findings.map((l) => `• ${l}`),
+    '',
+    'Photos',
+    sv.photos ? `${sv.photos} photo${sv.photos === 1 ? '' : 's'} attached to ${r.ref}.` : 'No photos attached.',
+    '',
+    'Next step',
+    'Pricing & Quotation prices the work from these findings.',
+  ].join('\n');
 }

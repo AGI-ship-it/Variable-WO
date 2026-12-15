@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { SlaTone } from '../lib/vr';
 import type { VRChannel, VRStage } from '../types/crm';
 import { ds } from '../design/colors';
+import { HEADING_FONT } from '../design/type';
 
 export type Tone = SlaTone | 'info' | 'brand';
 
@@ -44,7 +45,7 @@ const useStyles = makeStyles({
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: tokens.fontWeightBold,
   },
   header: { display: 'flex', alignItems: 'baseline', gap: tokens.spacingHorizontalM, flexWrap: 'wrap', margin: '28px 0 16px' },
-  title: { fontSize: '20px', lineHeight: '28px', fontWeight: tokens.fontWeightSemibold, margin: 0, letterSpacing: '-0.01em' },
+  title: { fontFamily: HEADING_FONT, fontSize: '20px', lineHeight: '28px', fontWeight: tokens.fontWeightSemibold, margin: 0, letterSpacing: '-0.01em' },
   muted: { color: tokens.colorNeutralForeground3 },
   // Same look as the tabs in Ask Varia: outlined pills, light purple when selected
   pills: { display: 'flex', gap: '8px', flexWrap: 'wrap' },

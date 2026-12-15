@@ -27,6 +27,7 @@ import { setFeature, useFeature } from '../../lib/features';
 import type { Activity } from '../../types/crm';
 import { ActivityIcon } from '../badges';
 import { ds } from '../../design/colors';
+import { personInitial } from '../../lib/avatar';
 
 export const NAVY = ds.teal1000;
 
@@ -98,8 +99,8 @@ const useStyles = makeStyles({
   right: { display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto' },
   me: {
     width: '34px', height: '34px', borderRadius: '50%', border: 'none', padding: 0, cursor: 'pointer', marginLeft: '4px',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.teal800, color: '#fff', font: 'inherit', fontSize: '13px', fontWeight: tokens.fontWeightSemibold,
-    ':hover': { backgroundColor: ds.teal800 },
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: ds.teal50, color: ds.teal800, font: 'inherit', fontSize: '14px', fontWeight: tokens.fontWeightSemibold,
+    ':hover': { backgroundColor: ds.teal200 },
   },
   hideNarrow: { '@media (max-width: 600px)': { display: 'none' } },
   bellWrap: { position: 'relative', display: 'inline-flex' },
@@ -296,11 +297,11 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
 
         <Popover positioning="below-end">
           <PopoverTrigger disableButtonEnhancement>
-            <button type="button" className={s.me} aria-label={`Signed in as ${CURRENT_USER.name}`}>{CURRENT_USER.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</button>
+            <button type="button" className={s.me} aria-label={`Signed in as ${CURRENT_USER.name}`}>{personInitial(CURRENT_USER.name)}</button>
           </PopoverTrigger>
           <PopoverSurface>
             <div className={s.profile}>
-              <Avatar name={CURRENT_USER.name} size={48} color="brand" badge={{ status: 'available' }} />
+              <Avatar name={CURRENT_USER.name} initials={personInitial(CURRENT_USER.name)} size={48} color="colorful" badge={{ status: 'available' }} />
               <div className={s.profileText}>
                 <Text weight="semibold">{CURRENT_USER.name}</Text>
                 <Caption1>{CURRENT_USER.title}</Caption1>

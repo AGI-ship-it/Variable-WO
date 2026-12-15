@@ -37,7 +37,7 @@ import { exportCsv } from '../../lib/csv';
 import { formatAED, formatAEDCompact, formatDate } from '../../lib/format';
 import { useNotify } from '../../lib/toast';
 import { reminders, requestValue, slaState, stageIndex } from '../../lib/vr';
-import { avatarBg, clientInitials } from '../../lib/avatar';
+import { avatarTone, clientInitials } from '../../lib/avatar';
 import { useCrm } from '../../state/CrmContext';
 import type { VRChannel, VRRequestType, VRStage, VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
@@ -110,7 +110,7 @@ const useStyles = makeStyles({
     ':hover': { backgroundColor: ds.purple1000, color: ds.white }, ':hover:active': { backgroundColor: ds.purple1000, color: ds.white },
   },
   lead: { display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 },
-  avatar: { width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: ds.white, fontSize: '11px', fontWeight: 600 },
+  avatar: { width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 600 },
   danger: { color: ds.danger, ':hover': { color: ds.danger }, '& svg': { color: ds.danger } },
   dangerBtn: { backgroundColor: ds.danger, color: ds.white, border: 'none', ':hover': { backgroundColor: ds.danger, color: ds.white }, ':hover:active': { backgroundColor: ds.dangerHover, color: ds.white } },
   pinMark: { flexShrink: 0, color: ds.inkMuted, transform: 'rotate(30deg)' },
@@ -382,7 +382,7 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
                   </TableCell>
                   <TableCell>
                     <span className={s.lead} title={r.client}>
-                      <span className={s.avatar} style={{ background: avatarBg(r.client) }}>{clientInitials(r.client)}</span>
+                      <span className={s.avatar} style={avatarTone(r.client)}>{clientInitials(r.client)}</span>
                       <span className={s.clientName}>{r.client}</span>
                     </span>
                   </TableCell>

@@ -22,7 +22,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CURRENT_USER } from '../../data/mockM365Data';
 import { useNotify } from '../../lib/toast';
 import { gate, gateComplete, stagePatch, isClosed, runReminder, stageIndex, type NextAction, type TabKey } from '../../lib/vr';
-import { avatarBg, clientInitials } from '../../lib/avatar';
+import { avatarTone, clientInitials, personInitial } from '../../lib/avatar';
 import { useCrm } from '../../state/CrmContext';
 import { VR_STAGES, type DealStage, type EmailThread, type VRStage, type VariableRequest } from '../../types/crm';
 import { CommandBar } from '../CommandBar';
@@ -45,6 +45,7 @@ import { PoTab } from './PoJobCode';
 import { LeadCopilot } from './LeadCopilot';
 import { VariaIcon } from './VariaIcon';
 import { ds } from '../../design/colors';
+import { HEADING_FONT } from '../../design/type';
 
 /** Tab opened by default when a lead moves into each stage. */
 const STAGE_TAB: Record<VRStage, TabKey> = {
@@ -102,13 +103,13 @@ const useStyles = makeStyles({
   header: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalL, padding: '12px 20px', flexWrap: 'wrap' },
   clientAvatar: {
     width: '40px', height: '40px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-    color: '#fff', fontSize: '14px', fontWeight: tokens.fontWeightSemibold,
+    fontSize: '15px', fontWeight: tokens.fontWeightSemibold,
   },
   clientAvatarStuck: { width: '32px', height: '32px', fontSize: '12px' },
   identity: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flex: '1 1 0', minWidth: '280px' },
   idText: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, flex: 1 },
   nameRow: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'nowrap', minWidth: 0, '@media (max-width: 900px)': { flexWrap: 'wrap' } },
-  name: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, color: ds.ink, margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  name: { fontFamily: HEADING_FONT, fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, color: ds.ink, margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   badge: {
     flexShrink: 0, whiteSpace: 'nowrap',
     display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 10px', borderRadius: '999px',
@@ -179,7 +180,7 @@ const useStyles = makeStyles({
   tipTitle: { fontSize: '13px', fontWeight: tokens.fontWeightSemibold },
   tipItem: { display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '12px', lineHeight: '16px', '& svg': { flexShrink: 0, marginTop: '1px' } },
   screenHead: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', paddingTop: '4px' },
-  screenTitle: { fontSize: '18px', fontWeight: tokens.fontWeightBold, color: ds.ink },
+  screenTitle: { fontFamily: HEADING_FONT, fontSize: '18px', fontWeight: tokens.fontWeightBold, color: ds.ink },
   screenNote: { fontSize: '12px', color: ds.green600, fontWeight: tokens.fontWeightSemibold },
   wizard: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingTop: '16px', marginTop: '4px', borderTop: `1px solid ${ds.neutral400}` },
   wizRight: { display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
@@ -403,7 +404,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
         <section className={mergeClasses(s.card, stuck && s.stuckCard)} aria-label="Request header">
           <div className={mergeClasses(s.header, stuck && s.headerStuck)}>
             <div className={s.identity}>
-              <span className={mergeClasses(s.clientAvatar, stuck && s.clientAvatarStuck)} style={{ background: avatarBg(r.client) }} aria-hidden>{clientInitials(r.client)}</span>
+              <span className={mergeClasses(s.clientAvatar, stuck && s.clientAvatarStuck)} style={avatarTone(r.client)} aria-hidden>{clientInitials(r.client)}</span>
               <div className={s.idText}>
                 <div className={s.nameRow}>
                   <h1 className={mergeClasses(s.name, stuck && s.nameStuck)} title={r.client}>{r.client}</h1>
@@ -425,7 +426,7 @@ export function RequestForm({ requestId, initialTab, onClose, onOpen, onCancel }
               </div>
               <div className={s.fact}>
                 <span className={s.owner}>
-                  <Avatar name={r.supervisor} size={stuck ? 28 : 36} color="neutral" badge={{ status: 'available', size: 'extra-small' }} />
+                  <Avatar name={r.supervisor} initials={personInitial(r.supervisor)} size={stuck ? 28 : 36} color="colorful" badge={{ status: 'available', size: 'extra-small' }} />
                   <span style={{ display: 'flex', flexDirection: 'column' }}>
                     <span className={s.factValue}>{r.supervisor}</span>
                     <span className={s.factLabel} title="Site supervisor">Owner</span>

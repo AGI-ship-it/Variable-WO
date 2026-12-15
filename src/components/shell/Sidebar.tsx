@@ -1,7 +1,7 @@
 import { Button, Caption1, CounterBadge, Text, Tooltip, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
 import { ChevronDown, ChevronLeft, ChevronRight, Clock, Pin, PinOff } from 'lucide-react';
 import { useState, type ReactElement } from 'react';
-import { avatarBg, clientInitials } from '../../lib/avatar';
+import { avatarTone, clientInitials } from '../../lib/avatar';
 import { ds } from '../../design/colors';
 
 export interface NavEntry {
@@ -108,8 +108,8 @@ const useStyles = makeStyles({
   label: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   subItem: { height: '30px', paddingLeft: '10px', fontSize: '12px' },
   pinDot: {
-    width: '20px', height: '20px', borderRadius: '50%', flexShrink: 0, backgroundColor: ds.neutral800, color: '#fff',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', fontWeight: tokens.fontWeightSemibold,
+    width: '20px', height: '20px', borderRadius: '50%', flexShrink: 0, backgroundColor: ds.neutral200, color: ds.neutral800,
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: tokens.fontWeightSemibold,
   },
   subRow: { position: 'relative', display: 'flex', alignItems: 'center', '& > button:first-child': { flex: 1, minWidth: 0, paddingRight: '30px' } },
   unpin: {
@@ -175,7 +175,7 @@ export function Sidebar({ open, onToggle, sections, active, onSelect, recent, pi
           : links.map((l) => (
             <div key={l.key} className={s.subRow}>
               <button className={mergeClasses(s.item, s.subItem)} onClick={() => onOpenLink(l.key)} title={l.sub ?? l.label}>
-                <span className={s.pinDot} style={l.client ? { background: avatarBg(l.client), color: '#fff' } : undefined} aria-hidden>{clientInitials(l.client ?? l.sub ?? l.label)}</span>
+                <span className={s.pinDot} style={l.client ? avatarTone(l.client) : undefined} aria-hidden>{clientInitials(l.client ?? l.sub ?? l.label)}</span>
                 <span className={s.label}>{l.label}</span>
               </button>
               {/* Pinned: the pin is the unpin button (shows a crossed pin on hover) */}

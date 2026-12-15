@@ -334,7 +334,7 @@ function makeRequest(s: Seed): VariableRequest {
   };
 }
 const approved = (who: string, days: number) => ({ status: 'Approved' as const, approver: who, requestedOn: ago(days + 1), decidedOn: ago(days) });
-const surveyed = (days: number, by: string, photos: number, notes: string) => ({ date: ago(days), surveyor: by, notes, photos, completed: true });
+const surveyed = (days: number, by: string, photos: number, notes: string) => ({ date: ago(days), surveyor: by, notes, photos, report: 'Signed survey sheet.pdf', completed: true });
 
 const L431 = lines(
   ['Rooftop package AC unit, 15 TR, R410A', 2],

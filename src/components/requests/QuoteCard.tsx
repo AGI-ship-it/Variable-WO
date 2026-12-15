@@ -8,6 +8,7 @@ import type { Contract, PriceCategory, VariableRequest } from '../../types/crm';
 import { Mono } from '../ui';
 import { downloadQuote, QuotePreview } from './QuotePreview';
 import { ds } from '../../design/colors';
+import { HEADING_FONT } from '../../design/type';
 
 export type QuoteState = 'Draft' | 'Pending approval' | 'Approved quote' | 'Sent to client' | 'Expired';
 
@@ -35,7 +36,7 @@ const useStyles = makeStyles({
   panel: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px', borderRadius: '12px', backgroundColor: ds.neutral200 },
   panelHead: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' },
   panelText: { flex: 1, minWidth: 0 },
-  panelTitle: { fontSize: '15px', fontWeight: 600, color: ds.ink },
+  panelTitle: { fontFamily: HEADING_FONT, fontSize: '15px', fontWeight: 600, color: ds.ink },
   panelSub: { fontSize: '13px', color: ds.inkMuted, marginTop: '2px' },
   panelActs: { display: 'flex', gap: '8px', flexShrink: 0 },
 
@@ -60,7 +61,7 @@ const useStyles = makeStyles({
   top: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
   ref: { fontSize: '13px', color: ds.inkMuted },
   pill: { padding: '3px 10px', borderRadius: '999px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', border: '1px solid', whiteSpace: 'nowrap' },
-  title: { fontSize: '18px', fontWeight: 700, color: ds.ink, lineHeight: '24px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  title: { fontFamily: HEADING_FONT, fontSize: '18px', fontWeight: 700, color: ds.ink, lineHeight: '24px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   sub: { fontSize: '13px', color: ds.inkMuted, marginTop: '-6px' },
   amount: { display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' },
   amountVal: { fontSize: '24px', fontWeight: 700, color: ds.ink, fontVariantNumeric: 'tabular-nums' },
@@ -107,7 +108,7 @@ const useStyles = makeStyles({
   dlg: { width: '420px', maxWidth: '92vw', padding: '28px 28px 24px', borderRadius: '16px' },
   dlgBody: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center' },
   dlgIcon: { width: '56px', height: '56px', borderRadius: '50%', backgroundColor: ds.magenta50, color: ds.ink, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
-  dlgTitle: { fontSize: '18px', fontWeight: 700, color: ds.ink, margin: 0 },
+  dlgTitle: { fontFamily: HEADING_FONT, fontSize: '18px', fontWeight: 700, color: ds.ink, margin: 0 },
   dlgText: { fontSize: '13px', color: ds.inkMuted, lineHeight: '19px' },
   dlgActs: { display: 'flex', gap: '10px', marginTop: '8px' },
   dlgBtn: { minWidth: '110px', height: '38px', borderRadius: '6px', fontSize: '14px', fontWeight: 600 },

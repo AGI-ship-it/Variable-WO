@@ -10,10 +10,7 @@ import {
   tokens,
 } from '@fluentui/react-components';
 import { BellRing, CalendarDays, CircleCheck, ClipboardList, ExternalLink, FileText, KeyRound, RotateCw, ShieldCheck } from 'lucide-react';
-import { helpWithTask, useAi } from '../../lib/copilot';
-import { leadContext } from '../../lib/leadCopilot';
-import { AiButton, AiPanel, useCopilotStyles } from './Copilot';
-import { SlaPerformance } from './SlaPerformance';
+import { InfoTip, SlaPerformance } from './SlaPerformance';
 import { DateInput } from '../DateInput';
 import { useMemo, useState, type ReactElement } from 'react';
 import { CURRENT_USER } from '../../data/mockM365Data';
@@ -36,6 +33,7 @@ import { CommandBar } from '../CommandBar';
 import { Chip, Mono, type Tone } from '../ui';
 import { ds } from '../../design/colors';
 import { SECONDARY } from '../../design/secondaryButton';
+import { HEADING_FONT } from '../../design/type';
 
 /** Light grey used for dashboard groupings on the white page. */
 const GROUP_BG = ds.neutral200; // soft grey behind the dashboard's card groups
@@ -49,7 +47,7 @@ const useStyles = makeStyles({
   heroActs: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
   refresh: { minWidth: '36px', width: '36px', height: '36px', padding: 0, borderRadius: '10px', ...SECONDARY },
   hero: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' },
-  hello: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, margin: 0 },
+  hello: { fontFamily: HEADING_FONT, fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold, margin: 0 },
   wave: {
     display: 'inline-block',
     transformOrigin: '70% 70%',
@@ -119,13 +117,6 @@ const useStyles = makeStyles({
     ':hover': { backgroundColor: tokens.colorNeutralBackground1Hover },
     '@media (max-width: 600px)': { gridTemplateColumns: '40px minmax(0, 1fr)' },
   },
-  taskVaria: { padding: '0 12px 12px' },
-  varia: { height: '28px', width: '28px', minWidth: '28px', padding: 0, '& .fui-Button__icon': { width: '18px', height: '18px', margin: 0 } },
-  steps: { margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '2px' },
-  draft: { display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 12px', borderRadius: '8px', backgroundColor: ds.white, border: `1px solid ${ds.neutral300}`, fontSize: '13px', lineHeight: '19px' },
-  draftHead: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '12px', color: ds.inkMuted },
-  draftSubject: { fontWeight: 600, color: ds.ink },
-  draftBody: { whiteSpace: 'pre-wrap', color: ds.ink },
   taskIcon: { width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' },
   taskText: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 },
   taskTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px' },
@@ -137,7 +128,7 @@ const useStyles = makeStyles({
   kpis: {
     display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '10px',
   },
-  kpi: { boxSizing: 'border-box', height: KPI_HEIGHT, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px', padding: '12px 6px', borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, minWidth: 0 },
+  kpi: { position: 'relative', boxSizing: 'border-box', height: KPI_HEIGHT, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px', padding: '12px 6px', borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, minWidth: 0 },
   kpiIcon: { width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '4px', '& svg': { width: '16px', height: '16px' } },
   kpiLabel: { maxWidth: '100%', fontSize: '12px', lineHeight: '16px', color: tokens.colorNeutralForeground3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   kpiValue: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightBold, color: ds.ink, fontVariantNumeric: 'tabular-nums' },
@@ -155,7 +146,7 @@ const useStyles = makeStyles({
   // Table card
   tableCard: { backgroundColor: tokens.colorNeutralBackground1, borderRadius: '16px', border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 2px rgba(0,0,0,0.02)', overflow: 'hidden' },
   tableHead: { display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 24px', flexWrap: 'wrap' },
-  tableTitle: { fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold },
+  tableTitle: { fontFamily: HEADING_FONT, fontSize: '18px', lineHeight: '24px', fontWeight: tokens.fontWeightSemibold },
   countChip: { padding: '3px 12px', borderRadius: '999px', backgroundColor: tokens.colorNeutralBackground3, color: tokens.colorNeutralForeground2, fontSize: '13px' },
   tools: { display: 'flex', alignItems: 'center', gap: '12px', marginLeft: 'auto', flexWrap: 'wrap' },
   search: { width: '240px', '@media (max-width: 600px)': { width: '100%' } },
@@ -195,6 +186,13 @@ const useStyles = makeStyles({
 
 
 const FLOW_HINT = ['New and survey', 'Pricing and approval', 'Waiting for the PO', 'Handed to CAFM'];
+// What each Request flow tile counts. Every lead sits in exactly one tile.
+const FLOW_INFO = [
+  ['Leads at New or Survey & Qualify: not priced yet.', 'The amount below is the value of any pricing already drafted.'],
+  ['Leads at Pricing & Quotation whose quote has not been sent.', 'Includes drafts waiting for approval.'],
+  ['Quotes sent to the client, waiting for the PO.', 'Red when a quote has passed its 14-day validity with no PO.'],
+  ['Leads whose PO is recorded and job code is active.', 'The work is handed to CAFM. The amount is the PO value.'],
+];
 
 type Category = 'all' | 'quote' | 'gates';
 
@@ -217,34 +215,17 @@ const KIND_TAB: Record<ReminderKind, TabKey> = {
 /** The one-click action for a task, or undefined when it needs the record open. */
 function actionLabel(x: Reminder): string | undefined {
   switch (x.kind) {
-    case 'g1': case 'g2': return 'Nudge approver';
+    case 'g1': case 'g2': return 'Remind approver';
     case 'po-mismatch': return 'Raise to Commercial';
     default: return undefined;
   }
 }
 
-/** One Due today item. Varia explains what is holding it up and drafts the message to send. */
+/** One Due today item: what is due, when, and the action to take. */
 function TaskItem({ r, x, onOpen, onRun }: { r: VariableRequest; x: Reminder; onOpen: Props['onOpen']; onRun: () => void }) {
   const s = useStyles();
-  const c = useCopilotStyles();
-  const { contracts, activities, updateRequest } = useCrm();
-  const notify = useNotify();
   const look = KIND_LOOK[x.kind];
   const act = actionLabel(x);
-  const ai = useAi(helpWithTask, `task:${r.id}:${x.kind}`);
-  const [open, setOpen] = useState(false);
-  const ask = () => {
-    setOpen(true);
-    void ai.run({ context: leadContext(r, contracts.find((k) => k.code === r.contract), activities), kind: x.kind, task: x.label, due: formatDue(x.due).toLowerCase() });
-  };
-  const draft = ai.data?.draft;
-  const copy = () => { if (draft) void navigator.clipboard?.writeText(draft.subject ? `${draft.subject}\n\n${draft.body}` : draft.body).then(() => notify('Copied', 'Paste it into Outlook or Teams.')); };
-  const send = () => {
-    if (!draft) return;
-    updateRequest(r.id, {}, { summary: `Varia draft sent by ${draft.channel} to ${draft.to}: ${draft.subject ?? draft.body.slice(0, 120)}`, type: draft.channel === 'Outlook' ? 'Outlook Email' : 'Teams Message' });
-    notify(`Sent in ${draft.channel}`, `${r.ref} · to ${draft.to}`);
-    ai.clear(); setOpen(false);
-  };
   return (
     <div className={s.taskBox}>
       <div className={s.task}>
@@ -255,55 +236,12 @@ function TaskItem({ r, x, onOpen, onRun }: { r: VariableRequest; x: Reminder; on
         </div>
         <div className={s.taskActs}>
           <Chip tone={dueTone(x.due, x.escalated)} dot>{x.escalated ? 'Escalate' : formatDue(x.due)}</Chip>
-          {!open && (
-            <Tooltip content="Ask Varia" relationship="label">
-              <AiButton className={s.varia} busy={ai.busy} busyLabel="" onClick={ai.data ? () => setOpen(true) : ask}>{null}</AiButton>
-            </Tooltip>
-          )}
           {act && <Button size="small" className={daysFromToday(x.due) <= 0 ? s.dark : undefined} style={{ height: 28, fontSize: 13, padding: '0 12px' }} onClick={onRun}>{act}</Button>}
           <Tooltip content={`Open ${r.ref}`} relationship="label">
             <Button size="small" appearance="subtle" icon={<ExternalLink />} onClick={() => onOpen(r.id, KIND_TAB[x.kind])} />
           </Tooltip>
         </div>
       </div>
-      {open && (
-        <div className={s.taskVaria}>
-          <AiPanel
-            label={`Varia on ${r.ref}`}
-            title={x.kind === 'quote-sla' ? 'What is holding up the quote' : draft ? `Draft for ${draft.to}` : 'Varia on this to-do'}
-            busy={ai.busy}
-            busyText="Varia is reading the lead…"
-            error={ai.error}
-            onRetry={ask}
-            onClose={() => setOpen(false)}
-          >
-            {ai.data && (
-              <>
-                <span className={c.row}><span className={c.rowText}>{ai.data.summary}</span></span>
-                {ai.data.steps.length > 0 && (
-                  <span className={c.row}><ol className={s.steps}>{ai.data.steps.map((t) => <li key={t}>{t}</li>)}</ol></span>
-                )}
-                {draft && (
-                  <div className={s.draft}>
-                    <span className={s.draftHead}>{draft.channel} · to {draft.to}</span>
-                    {draft.subject && <span className={s.draftSubject}>{draft.subject}</span>}
-                    <span className={s.draftBody}>{draft.body}</span>
-                  </div>
-                )}
-                <span className={c.actions}>
-                  {draft
-                    ? <>
-                        <Button size="small" appearance="primary" onClick={send}>Send in {draft.channel}</Button>
-                        <Button size="small" onClick={copy}>Copy</Button>
-                      </>
-                    : <Button size="small" appearance="primary" onClick={() => onOpen(r.id, KIND_TAB[x.kind])}>Open {x.kind === 'quote-sla' ? 'pricing' : r.ref}</Button>}
-                  <Button size="small" appearance="subtle" icon={<RotateCw size={13} />} onClick={ask}>Ask again</Button>
-                </span>
-              </>
-            )}
-          </AiPanel>
-        </div>
-      )}
     </div>
   );
 }
@@ -391,15 +329,6 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
           </span>
         </div>
 
-        {/* SLA performance: compliance against each target */}
-        <section className={s.kpiPanel} aria-label="SLA performance">
-          <div className={s.sectionHead}>
-            <span className={s.sectionTitle}>SLA performance</span>
-            <span className={s.sectionSub}>· Compliance vs targets</span>
-          </div>
-          <SlaPerformance requests={live} />
-        </section>
-
         {/* Request flow and At a glance, side by side: four tiles each */}
         <div className={s.pair}>
         {/* Request flow: grey panel with white KPI cards */}
@@ -419,6 +348,11 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
                   className={mergeClasses(s.kpi, critical && s.tileBad)}
                   title={g.alerts > 0 ? `${g.alerts} need${g.alerts === 1 ? 's' : ''} attention` : undefined}
                 >
+                  <InfoTip label={g.label}>
+                    <span style={{ fontWeight: 600 }}>{FLOW_INFO[i][0]}</span>
+                    <span>{FLOW_INFO[i][1]}</span>
+                    <span style={{ color: ds.neutral600 }}>Counts leads open in the period you picked. Values before VAT.</span>
+                  </InfoTip>
                   <span className={s.kpiLabel}>{g.label}</span>
                   <span className={s.kpiValue} style={{ color }}>{g.items.length}</span>
                   <span className={s.tileSub}>{g.value > 0 ? formatAEDCompact(g.value) : FLOW_HINT[i]}</span>
@@ -436,12 +370,16 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
           </div>
           <div className={s.kpis}>
             {[
-              { label: 'Open work value', value: openValue, sub: `${openCount} open lead${openCount === 1 ? '' : 's'}` },
-              { label: 'Being priced', value: pricing, sub: `${groups[1].items.length} lead${groups[1].items.length === 1 ? '' : 's'}` },
-              { label: 'Waiting for a PO', value: awaitingPo, sub: `${groups[2].items.length} quote${groups[2].items.length === 1 ? '' : 's'} sent` },
-              { label: 'PO received', value: poValue, sub: `${groups[3].items.length} job code${groups[3].items.length === 1 ? '' : 's'} issued`, text: ds.green600 },
+              { label: 'Open work value', info: 'Value of every lead without an active job code: New through Quote sent.', value: openValue, sub: `${openCount} open lead${openCount === 1 ? '' : 's'}` },
+              { label: 'Being priced', info: 'Value of the open draft on leads at Pricing & Quotation, not sent yet.', value: pricing, sub: `${groups[1].items.length} lead${groups[1].items.length === 1 ? '' : 's'}` },
+              { label: 'Waiting for a PO', info: 'Value of the quotes sent to clients with no PO yet.', value: awaitingPo, sub: `${groups[2].items.length} quote${groups[2].items.length === 1 ? '' : 's'} sent` },
+              { label: 'PO received', info: 'Value of the client POs on leads with an active job code.', value: poValue, sub: `${groups[3].items.length} job code${groups[3].items.length === 1 ? '' : 's'} issued`, text: ds.green600 },
             ].map((m) => (
               <div key={m.label} className={s.kpi}>
+                <InfoTip label={m.label}>
+                  <span style={{ fontWeight: 600 }}>{m.info}</span>
+                  <span style={{ color: ds.neutral600 }}>Leads open in the period you picked. Before VAT.</span>
+                </InfoTip>
                 <span className={s.kpiLabel}>{m.label}</span>
                 <span className={s.kpiValue} style={{ color: m.text }} title={formatAED(m.value)}>{formatAEDCompact(m.value)}</span>
                 <span className={s.tileSub}>{m.sub}</span>
@@ -483,6 +421,14 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
               )}
             </div>
           </section>
+
+        {/* SLA performance, at the bottom */}
+        <section className={s.kpiPanel} aria-label="SLA performance">
+          <div className={s.sectionHead}>
+            <span className={s.sectionTitle}>SLA performance</span>
+          </div>
+          <SlaPerformance requests={live} />
+        </section>
 
       </div>
     </>

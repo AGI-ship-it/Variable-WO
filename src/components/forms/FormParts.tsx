@@ -26,6 +26,7 @@ import { useNotify } from '../../lib/toast';
 import { useCrm } from '../../state/CrmContext';
 import { ActivityTimeline } from '../ActivityTimeline';
 import { ds } from '../../design/colors';
+import { personInitial } from '../../lib/avatar';
 
 export const useFormStyles = makeStyles({
   card: {
@@ -293,7 +294,7 @@ export function RelatedContacts({ company }: { company: string }) {
         <div className={s.list}>
           {list.map((c) => (
             <div key={c.id} className={s.listRow}>
-              <Avatar name={c.name} color={c.avatarColor} size={32} />
+              <Avatar name={c.name} initials={personInitial(c.name)} color="colorful" size={32} />
               <div className={s.listText}>
                 <Text weight="semibold">{c.name}</Text>
                 <Caption1 className={s.muted}>{c.role} · {c.email}</Caption1>

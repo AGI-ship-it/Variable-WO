@@ -15,7 +15,7 @@ import { placeholderPhoto } from '../lib/photos';
 import { VR_STAGES, type Activity, type ActivityType, type Contact, type Contract, type Deal, type DealStage, type SurveyPhoto, type VariableRequest } from '../types/crm';
 
 /** v4: AGFS variable work orders (Workshop 2 process) with contracts. */
-const STORAGE_KEY = 'm365-crm-prototype:v18';
+const STORAGE_KEY = 'm365-crm-prototype:v19';
 
 interface CrmState {
   deals: Deal[];

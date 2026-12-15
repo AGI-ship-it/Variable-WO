@@ -1,6 +1,6 @@
 /** Varia (Variable Work Order Copilot): a chat drawer scoped to one lead, opened from the "Ask Varia" button on the lead. Ported from the Lovable app. */
 import { Button, Drawer, DrawerBody, Spinner, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { ArrowUp, Check, ClipboardCheck, Copy, ImagePlus, MessageSquare, MessagesSquare, Trash2, X, Calculator } from 'lucide-react';
+import { ArrowUp, Check, ClipboardCheck, Copy, Download, ImagePlus, Paperclip, Pencil, MessageSquare, MessagesSquare, Trash2, X, Calculator } from 'lucide-react';
 import { resizeImage } from '../../lib/photos';
 import { useCrm } from '../../state/CrmContext';
 import { LeadComms } from './LeadComms';
@@ -10,11 +10,12 @@ import ReactMarkdown from 'react-markdown';
 import type { Activity, Contract, VariableRequest } from '../../types/crm';
 import { askLeadCopilot, copilotMode, type LeadMessage } from '../../lib/copilot';
 import { leadContext } from '../../lib/leadCopilot';
-import { findGaps, costDrivers, sentences } from '../../lib/surveyAi';
+import { costDrivers, surveyReportText } from '../../lib/surveyAi';
 import { formatAED, formatDate } from '../../lib/format';
 import { requestValue, requestMargin, requestCost, lineCost, linePrice } from '../../lib/vr';
-import { MARGIN_FLOOR } from '../../data/mockM365Data';
+import { CURRENT_USER, MARGIN_FLOOR } from '../../data/mockM365Data';
 import { ds } from '../../design/colors';
+import { HEADING_FONT } from '../../design/type';
 
 // Chats are kept per lead while the app is open.
 const history = new Map<string, LeadMessage[]>();
@@ -23,7 +24,8 @@ type Section = typeof TABS[number];
 const icons = { Chat: MessageSquare, Survey: ClipboardCheck, Estimator: Calculator, Comms: MessagesSquare };
 const prompts: Record<Section, string[]> = {
   Chat: ['Recap this lead', 'What should I do next?', 'What could delay this job?'],
-  Survey: ['What is missing from this survey?', 'Draft a site survey checklist', 'Review access and safety risks'],
+  // Same names as the survey screen's Varia actions; answered here as drafts to copy.
+  Survey: ['What does Pricing still need?', 'Draft from the request', 'Draft from photos', 'Review access and safety risks'],
   Estimator: ['Review the pricing and margin', 'Compare the pricing drafts', 'What costs might we have missed?'],
   Comms: ['Draft a client progress update', 'Draft a request for the PO', 'Draft a handover to Finance'],
 };
@@ -33,7 +35,7 @@ const useStyles = makeStyles({
   titleText: { display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 },
   subtitle: { fontSize: '12px', color: ds.inkMuted, fontWeight: 400 },
   titleRow: { display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '14px' },
-  title: { fontSize: '20px', fontWeight: 700, margin: 0, lineHeight: '26px', color: ds.ink },
+  title: { fontFamily: HEADING_FONT, fontSize: '20px', fontWeight: 700, margin: 0, lineHeight: '26px', color: ds.ink },
   badge: { padding: '3px 10px', borderRadius: '20px', backgroundColor: ds.purple50, border: `1px solid ${ds.purple200}`, color: ds.purple600, fontSize: '11px', fontWeight: 700 },
   ground: { color: ds.inkMuted, fontSize: '13px', lineHeight: '20px', marginBottom: '12px', '& strong': { color: ds.ink } },
   tags: { display: 'flex', flexWrap: 'wrap', gap: '7px' },
@@ -47,7 +49,7 @@ const useStyles = makeStyles({
   intro: { display: 'flex', gap: '12px', alignItems: 'flex-start', fontSize: '14px', lineHeight: '23px', color: tokens.colorNeutralForeground2 },
   message: { display: 'flex', gap: '10px', marginBottom: '22px', fontSize: '14px', lineHeight: '22px' },
   user: { justifyContent: 'flex-end' },
-  bubble: { padding: '10px 14px', borderRadius: '14px 14px 4px 14px', backgroundColor: ds.neutral1000, color: ds.white, maxWidth: '88%', whiteSpace: 'pre-wrap' },
+  bubble: { padding: '8px 14px', borderRadius: '16px 16px 4px 16px', backgroundColor: ds.purple100, color: ds.purple800, maxWidth: '88%', whiteSpace: 'pre-wrap' },
   answer: { minWidth: 0, flex: 1, overflowWrap: 'anywhere', '& p': { marginTop: 0, marginBottom: '10px' }, '& ul, & ol': { paddingLeft: '22px' }, '& pre': { overflowX: 'auto' }, '& a': { color: ds.purple600 }, '& table': { borderCollapse: 'collapse', marginBottom: '10px' }, '& th, & td': { border: `1px solid ${tokens.colorNeutralStroke2}`, padding: '4px 8px', textAlign: 'left' } },
   footer: { padding: '12px 20px 14px', flexShrink: 0, backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,0), ${ds.white} 18px)` },
   suggestions: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' },
@@ -82,10 +84,7 @@ const useStyles = makeStyles({
   thumbs: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '10px' },
   thumb: { width: '56px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: `1px solid ${ds.magenta50}` },
   subHead: { fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: ds.inkMuted, margin: '4px 0 8px' },
-  concern: { display: 'flex', flexDirection: 'column', gap: '4px', padding: '10px 12px', borderRadius: '10px', backgroundColor: ds.white, border: `1px solid ${ds.magenta50}`, marginBottom: '8px', fontSize: '12.5px', lineHeight: '18px', color: ds.ink },
-  concernMissing: { backgroundColor: ds.orange25, border: `1px solid ${ds.orange200}`, color: ds.orange1000 },
   totalRow: { '& td': { fontWeight: 700, borderBottom: 'none', borderTop: `1px solid ${ds.magenta50}` } },
-  gapRow: { display: 'flex', gap: '8px', padding: '8px 10px', borderRadius: '10px', backgroundColor: ds.orange25, border: `1px solid ${ds.orange200}`, marginBottom: '6px', fontSize: '12.5px', lineHeight: '18px', color: ds.orange1000 },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', '& th': { textAlign: 'left', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: ds.inkMuted, padding: '6px 6px', borderBottom: `1px solid ${ds.magenta50}` }, '& td': { padding: '7px 6px', borderBottom: `1px solid ${ds.magenta25}`, verticalAlign: 'top', color: ds.ink }, '& td.n, & th.n': { textAlign: 'right', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } },
   lineName: { fontWeight: 600 },
   lineMeta: { fontSize: '11.5px', color: ds.inkMuted },
@@ -103,6 +102,27 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState<number>();
+  // Survey report drafted in the Site survey tab, to copy; not saved to the lead.
+  const [report, setReport] = useState<{ text: string; busy: boolean; copied?: boolean; edited?: boolean; editing?: string } | null>(null);
+  const draftReport = () => {
+    setReport({ text: '', busy: true });
+    setTimeout(() => setReport({ busy: false, text: surveyReportText(r, { surveyor: r.survey.surveyor ?? r.supervisor, date: r.survey.date, notes: r.survey.notes, photos: r.survey.photoFiles?.length ?? r.survey.photos }) }), 700);
+  };
+  const downloadReport = () => {
+    if (!report) return;
+    const url = URL.createObjectURL(new Blob([report.text], { type: 'text/plain' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `Survey report ${r.ref}.txt` });
+    a.click(); URL.revokeObjectURL(url);
+  };
+  // Attach: the draft becomes this lead's survey report, as Accept does on the survey screen.
+  const attachReport = () => {
+    if (!report) return;
+    const name = `Survey report ${r.ref}.pdf`;
+    updateRequest(r.id, { survey: { ...r.survey, report: name, reportText: report.text, reportDraft: undefined, reportReview: { by: CURRENT_USER.name, on: new Date().toISOString(), edited: !!report.edited } } },
+      { summary: `Survey report attached from Ask Varia (Varia draft, ${report.edited ? 'edited and ' : ''}accepted by ${CURRENT_USER.name}): ${name}.`, type: 'SharePoint Doc' });
+    setReport(null);
+  };
+  const copyReport = async () => { if (!report) return; try { await navigator.clipboard.writeText(report.text); setReport({ ...report, copied: true }); } catch { setError('Could not copy. Select the report and copy it manually.'); } };
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -132,8 +152,8 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
     if (tab === 'Chat') endRef.current?.scrollIntoView({ block: 'nearest' });
     else if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [messages, busy, tab, open]);
-  const send = async (question = input) => {
-    const photos = attached;
+  const send = async (question = input, withPhotos?: { name: string; url: string }[]) => {
+    const photos = withPhotos ?? attached;
     const text = question.trim() || (photos.length ? 'What can you tell from these site photos?' : '');
     if (!text || lock.current) return;
     lock.current = true;
@@ -152,13 +172,17 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
     } catch { setError('Varia could not be reached. Your question is kept below; try again when connected.'); setInput(question); setAttached(photos); }
     finally { setBusy(false); lock.current = false; }
   };
-  const gaps = findGaps(r.survey.notes, r);
+  // Every chip is answered here in the chat, as a draft to copy. Draft from photos sends the survey photos along.
+  const pick = (p: string) => {
+    if (p === 'Draft from photos') void send(p, (r.survey.photoFiles ?? []).slice(0, 4).map((ph) => ({ name: ph.name, url: ph.url })));
+    else void send(p);
+  };
   return <Drawer type="overlay" position="end" open={open} onOpenChange={(_, d) => { if (!d.open) onClose(); }} className={s.drawer} aria-label="Ask Varia">
     <div className={s.head}>
       <div className={s.titleRow}><VariaIcon size={44} variant="badge" /><span className={s.titleText}><h2 className={s.title}>Ask Varia</h2><span className={s.subtitle}>Variable Work Order Copilot</span></span><span className={s.badge}>{copilotMode() === 'rules' ? 'RULES' : 'AI'}</span><Button appearance="subtle" className={s.close} icon={<X size={20} />} aria-label="Close Varia" onClick={onClose} /></div>
       <div className={s.ground}>Grounded on <strong>{r.client}</strong> · {r.leadId ?? r.ref}<br />{r.title}</div>
     </div>
-    <div className={s.tabs} role="tablist" aria-label="Varia sections">{TABS.map((t) => { const Icon = icons[t]; return <button key={t} id={`copilot-${t}`} role="tab" aria-selected={tab === t} aria-controls="copilot-content" className={mergeClasses(s.tab, tab === t && s.active)} onClick={() => setTab(t)}><Icon size={15} />{t}</button>; })}</div>
+    <div className={s.tabs} role="tablist" aria-label="Varia sections">{TABS.map((t) => { const Icon = icons[t]; return <button key={t} id={`copilot-${t}`} role="tab" aria-selected={tab === t} aria-controls="copilot-content" className={mergeClasses(s.tab, tab === t && s.active)} onClick={() => setTab(t)}><Icon size={15} />{t === 'Survey' ? 'Site survey' : t}</button>; })}</div>
     <DrawerBody className={s.body}>
       <div ref={scrollRef} className={s.scroll} id="copilot-content" role="tabpanel" aria-labelledby={`copilot-${tab}`}>
         {tab === 'Chat' ? <>
@@ -184,25 +208,39 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
             {r.survey.notes.trim() ? <pre className={s.findings}>{r.survey.notes}</pre> : <div className={s.lineMeta}>No findings written yet on the survey screen.</div>}
             {!!r.survey.photoFiles?.length && <div className={s.thumbs}>{r.survey.photoFiles.slice(0, 8).map((ph) => <img key={ph.id} src={ph.url} alt={ph.name} title={ph.name} className={s.thumb} />)}</div>}
           </div>
-          {(['Access', 'Safety'] as const).map((sec) => {
-            const said = sentences(r.survey.notes).filter((x) => x.section === sec).map((x) => x.text);
-            const ask = gaps.find((g) => g.section === sec)?.ask;
-            return (
-              <div key={sec} className={mergeClasses(s.concern, !said.length && s.concernMissing)}>
-                <span className={s.factKey}>{sec === 'Access' ? 'Access constraints' : 'Safety concerns'}</span>
-                {said.length ? said.map((t, i) => <span key={i}>{t}</span>) : <span>Not in the findings yet. {ask}</span>}
-              </div>
-            );
-          })}
-          <div className={s.subHead}>What Pricing still needs · {6 - gaps.length} of 6 covered</div>
-          {gaps.filter((g) => g.section !== 'Access' && g.section !== 'Safety').length ? gaps.filter((g) => g.section !== 'Access' && g.section !== 'Safety').map((g) => <div key={g.section} className={s.gapRow}><b>{g.section}.</b> {g.ask}</div>) : <div className={s.card}>All six topics have written details. This is a coverage check, not a safety approval.</div>}
           {costDrivers(r.survey.notes).length > 0 && <>
             <div className={s.subHead} style={{ marginTop: 12 }}>In the findings, affects the price</div>
             {costDrivers(r.survey.notes).map((d) => <div key={d.id} className={s.card}><div className={s.cardHead}>{d.label}</div>{d.hint}</div>)}
           </>}
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <Button disabled={busy} onClick={() => send('What is missing from this survey?')}>Ask Varia about the survey</Button>
-            <Button disabled={busy || attached.length >= 6} icon={<ImagePlus size={15} />} onClick={() => fileRef.current?.click()}>Attach photos to check</Button>
+          {/* Survey report: drafted here from the findings, to copy */}
+          <div className={s.subHead} style={{ marginTop: 12 }}>Survey report</div>
+          <div className={s.card}>
+            {!r.survey.notes.trim()
+              ? <div className={s.lineMeta}>No findings yet, so there is nothing to put in a report. Record the survey on Survey &amp; Qualify first.</div>
+              : report && !report.busy
+                ? report.editing !== undefined
+                  ? <>
+                      <textarea className={s.findings} style={{ width: '100%', boxSizing: 'border-box', minHeight: 220, resize: 'vertical' }} aria-label="Edit the survey report" value={report.editing} onChange={(e) => setReport({ ...report, editing: e.target.value })} />
+                      <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                        <Button size="small" appearance="primary" disabled={!report.editing.trim()} onClick={() => setReport({ busy: false, text: report.editing!.trim(), edited: report.edited || report.editing!.trim() !== report.text })}>Save</Button>
+                        <Button size="small" onClick={() => setReport({ ...report, editing: undefined })}>Cancel</Button>
+                      </div>
+                    </>
+                  : <>
+                      <pre className={s.findings}>{report.text}</pre>
+                      <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+                        <Button size="small" appearance="primary" icon={<Paperclip size={13} />} onClick={attachReport}>Attach to survey</Button>
+                        <Button size="small" icon={<Pencil size={13} />} onClick={() => setReport({ ...report, editing: report.text })}>Edit</Button>
+                        <Button size="small" icon={<Download size={13} />} onClick={downloadReport}>Download</Button>
+                        <Button size="small" icon={report.copied ? <Check size={13} /> : <Copy size={13} />} onClick={() => void copyReport()}>{report.copied ? 'Copied' : 'Copy'}</Button>
+                        <Button size="small" appearance="subtle" onClick={draftReport}>Draft again</Button>
+                      </div>
+                      <div className={s.lineMeta} style={{ marginTop: 8 }}>A Varia draft from the findings{report.edited ? ', edited' : ''}. Check it before you attach it{r.survey.report ? `; it replaces ${r.survey.report}` : ''}.</div>
+                    </>
+                : <>
+                    <div className={s.lineMeta} style={{ marginBottom: 10 }}>{r.survey.report ? `On file: ${r.survey.report}. Varia can draft a fresh report from the current findings.` : 'Varia drafts the report from the findings, the site and the photos.'}</div>
+                    <Button size="small" appearance="primary" icon={report?.busy ? <Spinner size="extra-tiny" /> : <VariaIcon size={16} />} disabled={report?.busy} onClick={draftReport}>{report?.busy ? 'Drafting…' : 'Draft the survey report'}</Button>
+                  </>}
           </div>
         </> : tab === 'Estimator' ? (() => {
           // One tab per live draft, like the drafts on Pricing & Quotation; defaults to the open draft
@@ -253,7 +291,7 @@ export function LeadCopilot({ r, contract, activities, open, onClose }: { r: Var
         {error && <div className={s.error} role="alert">{error}</div>}<div ref={endRef} />
       </div>
       {tab !== 'Comms' && <div className={s.footer}>
-        <div className={s.suggestions}>{prompts[tab].map((p) => <Button key={p} size="small" className={s.suggestion} disabled={busy} onClick={() => send(p)}>{p}</Button>)}</div>
+        <div className={s.suggestions}>{prompts[tab].filter((p) => p !== 'Draft from photos' || (r.survey.photoFiles?.length ?? 0) > 0).map((p) => <Button key={p} size="small" className={s.suggestion} disabled={busy} onClick={() => pick(p)}>{p}</Button>)}</div>
         <form className={s.composer} onSubmit={(e) => { e.preventDefault(); void send(); }}>
           {attached.length > 0 && <div className={s.attachRow} aria-label="Attached photos">{attached.map((ph, k) => (
             <span key={k} className={s.attachChip} title={ph.name}><img src={ph.url} alt="" className={s.attachThumb} /><span className={s.attachName}>{ph.name}</span>
