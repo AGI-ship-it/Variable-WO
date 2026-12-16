@@ -10,20 +10,32 @@ import * as P from './dashboards.stories.js';
 
 ## Guidelines
 
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Lead with 3\u20136 key numbers.</li><li>Each widget answers one question.</li><li>Link every number to its detail.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t fill the screen with charts nobody uses.</li><li>Don&#x27;t auto-refresh while people read.</li></ul></div></div>" }} />
-
-## Operations dashboard
-
-<Canvas of={P.OperationsDashboard} />
-
-## App shell
-
-<Canvas of={P.AppShell} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Start with what needs action today.</li><li>Keep request flow and money side by side, four tiles each.</li><li>Explain every figure in its info tip.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t add charts or tiles the app does not have.</li><li>Don&#x27;t highlight a tile unless someone must act.</li></ul></div></div>" }} />
 
 ## Dashboard
 
 <Canvas of={P.Dashboard} />
 
-## Key numbers
+## Period picker
 
-<Canvas of={P.KeyNumbers} />
+<Canvas of={P.PeriodPicker} />
+
+## Request flow
+
+<Canvas of={P.RequestFlow} />
+
+## At a glance
+
+<Canvas of={P.AtAGlance} />
+
+## Due today
+
+<Canvas of={P.DueToday} />
+
+## Due today, all clear
+
+<Canvas of={P.DueTodayAllClear} />
+
+## SLA performance
+
+<Canvas of={P.SlaPerformance} />

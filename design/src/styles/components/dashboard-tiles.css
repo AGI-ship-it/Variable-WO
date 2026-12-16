@@ -1,4 +1,7 @@
 /* Dashboard tiles. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-dashpage{container-type:inline-size;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--surface);color:var(--text);font:400 14px/20px var(--font-body);text-align:start}.vwo-dashpage header{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}.vwo-dashpage h1{margin:0;font:600 20px/28px var(--font-heading);color:var(--text)}.vwo-dashpage p{margin:2px 0 0;color:var(--text-secondary)}.vwo-dashpage p b{color:var(--error-700)}
+.vwo-dashpage__pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@container(max-width:900px){.vwo-dashpage__pair{grid-template-columns:1fr}}
+.vwo-dashpage .vwo-segs{width:max-content;max-width:100%;margin-bottom:10px}.vwo-kpis.vwo-kpis h3,.vwo-due.vwo-due h3{margin-top:0}
 .vwo-kpis{box-sizing:border-box;width:100%;padding:16px 18px 18px;border-radius:16px;background:var(--neutral-100);color:var(--text);font:400 12px/16px var(--font-body)}
 .vwo-kpis h3{margin:0 0 14px;font:700 13px/18px var(--font-body);letter-spacing:.08em;text-transform:uppercase}.vwo-kpis h3 small{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-muted)}
 .vwo-kpis>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}

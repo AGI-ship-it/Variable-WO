@@ -26,11 +26,11 @@ import * as S from './tabs.stories.js';
 
 <div className="dstabs-panel p-overview">
 <h2>All variants</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-tabs\" data-tabs><div role=\"tablist\" aria-label=\"Service info\"><button role=\"tab\" aria-selected=\"true\">Overview</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Requirements</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Fees</button></div><div role=\"tabpanel\">What the service is and who it is for.</div><div role=\"tabpanel\" hidden>Documents you need before you start.</div><div role=\"tabpanel\" hidden>The service costs nothing.</div></div></div><figcaption>Underline</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-tabs vwo-tabs--pills\" data-tabs><div role=\"tablist\" aria-label=\"Period\"><button role=\"tab\" aria-selected=\"true\">Monthly</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Yearly</button></div><div role=\"tabpanel\">Monthly view</div><div role=\"tabpanel\" hidden>Yearly view</div></div></div><figcaption>Pills</figcaption></figure></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-tabs\" data-tabs><div role=\"tablist\" aria-label=\"Service info\"><button role=\"tab\" aria-selected=\"true\">Overview</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Requirements</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Fees</button></div><div role=\"tabpanel\">What the service is and who it is for.</div><div role=\"tabpanel\" hidden>Documents you need before you start.</div><div role=\"tabpanel\" hidden>The service costs nothing.</div></div></div><figcaption>Underline</figcaption></figure></div>" }} />
 <h2>When to use</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for 2\u20136 related views of the same item.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for 2\u20136 related views of the same item.</li><li>For the filled pills above the leads list, see View pills.</li></ul>" }} />
 <h2>Related components</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-navigation-navigation--docs\" target=\"_top\">Navigation</a></li><li><a href=\"./?path=/docs/components-data-display-accordion--docs\" target=\"_top\">Accordion</a></li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
 </div>
 
 <div className="dstabs-panel p-playground">
@@ -51,8 +51,6 @@ import * as S from './tabs.stories.js';
 <h2>Variants and sizes</h2>
 <h3>Underline</h3>
 <Canvas of={S.VUnderline} />
-<h3>Pills</h3>
-<Canvas of={S.VPills} />
 </div>
 
 <div className="dstabs-panel p-anatomy">
@@ -65,7 +63,7 @@ import * as S from './tabs.stories.js';
 
 <div className="dstabs-panel p-guidelines">
 <h2>Usage</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for 2\u20136 related views of the same item.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Use for 2\u20136 related views of the same item.</li><li>For the filled pills above the leads list, see View pills.</li></ul>" }} />
 <h2>Do's and Don'ts</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Use short labels.</li><li>Order tabs by importance.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t use tabs for steps in a process.</li><li>Don&#x27;t nest tabs.</li></ul></div></div>" }} />
 </div>
@@ -83,7 +81,7 @@ import * as S from './tabs.stories.js';
 <h2>React</h2>
 <Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div className=\"vwo-tabs\" data-tabs>\n        <div role=\"tablist\" aria-label=\"Service info\">\n          <button role=\"tab\" aria-selected=\"true\">Overview</button>\n          <button role=\"tab\" aria-selected=\"false\" tabIndex=\"-1\">Requirements</button>\n          <button role=\"tab\" aria-selected=\"false\" tabIndex=\"-1\">Fees</button>\n        </div>\n        <div role=\"tabpanel\">What the service is and who it is for.</div>\n        <div role=\"tabpanel\" hidden>Documents you need before you start.</div>\n        <div role=\"tabpanel\" hidden>The service costs nothing.</div>\n      </div>\n    </>\n  );\n}"} />
 <h2>Properties</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">style</code></td><td><span class=\"ds-opt\">underline</span><span class=\"ds-opt\">pills</span></td><td><code>&quot;underline&quot;</code></td><td>Tab style.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">tabs</code></td><td><code>string (comma separated)</code></td><td><code>&quot;Overview, Requirements, Fees&quot;</code></td><td>Tab labels.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">selected</code></td><td><code>number</code></td><td><code>0</code></td><td>Index of the active tab.</td></tr></tbody></table>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">tabs</code></td><td><code>string (comma separated)</code></td><td><code>&quot;Overview, Requirements, Fees&quot;</code></td><td>Tab labels.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">selected</code></td><td><code>number</code></td><td><code>0</code></td><td>Index of the active tab.</td></tr></tbody></table>" }} />
 <h2>Design tokens</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--color-primary</code></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code>#410266</code></td><td><button class=\"ds-copy\" data-copy=\"var(--color-primary)\">Copy</button></td></tr><tr><td><code>--primary-100</code></td><td><span class=\"ds-sw\" style=\"background:#F1E4FB\"></span><code>#F1E4FB</code></td><td><button class=\"ds-copy\" data-copy=\"var(--primary-100)\">Copy</button></td></tr><tr><td><code>--border</code></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code>var(--neutral-200)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--border)\">Copy</button></td></tr></tbody></table>" }} />
 <h2>Classes</h2>

@@ -17,7 +17,7 @@ import * as S from './record-cards.stories.js';
 <div className="dsband-top">
 <p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
 <h1 className="dsband-title">Record cards and facts</h1>
-<p className="dsband-lead">The white card used on record pages, with fact strips and label and value rows.</p>
+<p className="dsband-lead">The white card used on record pages, with fact strips and a label and value row.</p>
 <p className="dsband-meta"><a href="./?path=/story/stories-components-custom-record-cards-and-facts--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
 </div>
 <div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
@@ -26,9 +26,9 @@ import * as S from './record-cards.stories.js';
 
 <div className="dstabs-panel p-overview">
 <h2>All variants</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><section data-tile=\"appbar\" class=\"vwo-panelcard\" aria-label=\"Job code\"><div class=\"vwo-panelcard__head\"><span class=\"vwo-tile\"><i data-lucide=\"key-round\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span><span><b>Job code</b><small>Costs are charged to this code, not the parent code.</small></span></div><div class=\"vwo-facts\"><div class=\"vwo-fact is-good\"><span>Job code</span><b>VJ-20418</b><small>Active \u00b7 opened by Finance</small></div><div class=\"vwo-fact \"><span>PO value</span><b>\u20c3\u202f24,600</b><small>Before VAT</small></div><div class=\"vwo-fact \"><span>Budget</span><b>\u20c3\u202f24,600</b><small>For this job</small></div><div class=\"vwo-fact \"><span>Budget consumed</span><b>\u20c3\u202f9,840</b><small>40% \u00b7 from CAFM</small></div></div></section></div><figcaption>Card with a fact strip</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-panelcard\" style=\"max-width:380px\" aria-label=\"Snapshot\"><dl class=\"vwo-snap\"><div><dt>Contract</dt><dd>AGP-FM-2291</dd></div><div><dt>Owner</dt><dd>Omar Al Falasi</dd></div><div><dt>Quote value</dt><dd>\u20c3\u202f25,830</dd></div></dl></section></div><figcaption>Label and value rows</figcaption></figure></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><section data-tile=\"appbar\" class=\"vwo-panelcard\" aria-label=\"Job code\"><div class=\"vwo-panelcard__head\"><span class=\"vwo-tile\"><i data-lucide=\"key-round\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span><span><b>Job code</b><small>Costs are charged to this code, not the parent code.</small></span></div><div class=\"vwo-facts\"><div class=\"vwo-fact is-good\"><span>Job code</span><b>VJ-20418</b><small>Active \u00b7 opened by Finance</small></div><div class=\"vwo-fact \"><span>PO value</span><b>\u20c3\u202f24,600</b><small>Before VAT</small></div><div class=\"vwo-fact \"><span>Budget</span><b>\u20c3\u202f24,600</b><small>For this job</small></div><div class=\"vwo-fact \"><span>Budget consumed</span><b>\u20c3\u202f9,840</b><small>40% \u00b7 from CAFM</small></div></div></section></div><figcaption>Card with a fact strip</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><section class=\"vwo-panelcard\" style=\"max-width:380px\" aria-label=\"Contract\"><dl class=\"vwo-snap\"><div><dt>Contract</dt><dd>AGP-FM-2291</dd></div></dl></section></div><figcaption>Label and value row</figcaption></figure></div>" }} />
 <h2>When to use</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Group one topic on a record page.</li><li>Show three or four key figures in a strip.</li><li>In the app: src/components/ui.tsx, requests/PoJobCode.tsx, requests/RequestPanel.tsx</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Group one topic on a record page.</li><li>Show three or four key figures in a strip.</li><li>In the app: src/components/requests/PoJobCode.tsx, requests/RequestPanel.tsx</li></ul>" }} />
 <h2>Related components</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
 </div>
@@ -51,21 +51,21 @@ import * as S from './record-cards.stories.js';
 <h2>Variants and sizes</h2>
 <h3>Card with a fact strip</h3>
 <Canvas of={S.VCardWithAFactStrip} />
-<h3>Label and value rows</h3>
-<Canvas of={S.VLabelAndValueRows} />
+<h3>Label and value row</h3>
+<Canvas of={S.VLabelAndValueRow} />
 </div>
 
 <div className="dstabs-panel p-anatomy">
 <Canvas of={S.Playground} sourceState="none" />
 <h2>Parts</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Card</li><li>Icon tile</li><li>Title and note</li><li>Fact strip</li><li>Label and value rows</li></ol>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Card</li><li>Icon tile</li><li>Title and note</li><li>Fact strip</li><li>Label and value row</li></ol>" }} />
 <h2>Style</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--surface</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code class=\"ds-token\">--neutral-200</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code class=\"ds-token\">--neutral-100</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code class=\"ds-token\">--magenta-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code class=\"ds-token\">--text-muted</code></td></tr></tbody></table>" }} />
 </div>
 
 <div className="dstabs-panel p-guidelines">
 <h2>Usage</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Group one topic on a record page.</li><li>Show three or four key figures in a strip.</li><li>In the app: src/components/ui.tsx, requests/PoJobCode.tsx, requests/RequestPanel.tsx</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Group one topic on a record page.</li><li>Show three or four key figures in a strip.</li><li>In the app: src/components/requests/PoJobCode.tsx, requests/RequestPanel.tsx</li></ul>" }} />
 <h2>Do's and Don'ts</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Put the most important fact first.</li><li>Use tabular figures for money and IDs.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t nest a bordered card in another: use the grey strip.</li></ul></div></div>" }} />
 </div>

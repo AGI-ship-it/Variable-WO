@@ -15,9 +15,8 @@ def tag(text, tone="neutral", dot=True):
 
 
 def spark(size=20):
-    """Varia's two sparkles. Flat colour on purpose: gradient ids would clash when a page repeats them."""
-    return (f'<svg class="PFX-spark" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z"/>'
-            '<path d="M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z"/></svg>')
+    """Varia's two sparkles (requests/VariaIcon.tsx). The shape and gradient are in the Varia panel styles."""
+    return f'<span class="PFX-spark" style="width:{size}px;height:{size}px" aria-hidden="true"></span>'
 
 
 def info(label):
@@ -66,7 +65,7 @@ add("status-chips", "Status chips", "src/components/ui.tsx, requests/RequestsVie
 .PFX-margin--bad{background:var(--error-50);color:var(--error-700)}
 """, ["PFX-tag", "PFX-stage", "PFX-qstate", "PFX-margin"])
 
-add("people", "People and clients", "src/components/ui.tsx, src/lib/avatar.ts",
+add("people", "People and clients", "src/lib/avatar.ts, requests/RequestForm.tsx",
     "One-initial avatars with a soft tint that stays the same for each name.",
     ["Show the owner, approver or client beside their name."],
     ["Circle with one initial", "Name", "Role or company (optional)"],
@@ -76,10 +75,12 @@ add("people", "People and clients", "src/components/ui.tsx, src/lib/avatar.ts",
     ["--primary-100", "--secondary-50", "--warning-50", "--magenta-50", "--success-50"],
     [["Tones", '<div class="PFX-row">' + av("O", "purple") + av("S", "teal") + av("R", "orange") + av("M", "pink") + av("A", "green") + '</div>'],
      ["With a name", f'<div class="PFX-row" style="gap:20px"><span class="PFX-person">{av("O", "orange", 24)}<span>Omar Al Falasi</span></span><span class="PFX-person">{av("S", "teal", 24)}<span>Sarah Jenkins</span></span></div>'],
+     ["Online, as in the record header", f'<span class="PFX-person"><span class="PFX-online">{av("F", "pink", 36)}<i></i></span><span><b>Faisal Al Marzooqi</b><small>Owner</small></span></span>'],
      ["Client, record header size", f'<span class="PFX-person">{av("A", "purple", 40)}<span><b>Al Ghurair Properties</b><small>Reef Mall, Deira</small></span></span>']],
     """.PFX-person{display:inline-flex;align-items:center;gap:8px;min-width:0;font:400 13px/18px var(--font-body);color:var(--text)}
 .PFX-person b{display:block;font-weight:600;font-size:14px}.PFX-person small{display:block;font-size:12px;color:var(--text-muted)}
 .PFX-person__dot{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;font-family:var(--font-body);font-weight:600;line-height:1}
+.PFX-online{position:relative;display:inline-flex}.PFX-online i{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;box-sizing:border-box;border:2px solid var(--surface);border-radius:50%;background:var(--success-600)}
 .PFX-tone-purple{background:var(--primary-100);color:var(--primary-800)}
 .PFX-tone-teal{background:var(--secondary-50);color:var(--secondary-700)}
 .PFX-tone-orange{background:var(--warning-50);color:var(--warning-600)}
@@ -92,17 +93,17 @@ def fact(label, value, note="", cls=""):
     return f'<div class="PFX-fact {cls}"><span>{label}</span><b>{value}</b><small>{note}</small></div>'
 
 
-add("record-cards", "Record cards and facts", "src/components/ui.tsx, requests/PoJobCode.tsx, requests/RequestPanel.tsx",
-    "The white card used on record pages, with fact strips and label and value rows.",
+add("record-cards", "Record cards and facts", "src/components/requests/PoJobCode.tsx, requests/RequestPanel.tsx",
+    "The white card used on record pages, with fact strips and a label and value row.",
     ["Group one topic on a record page.", "Show three or four key figures in a strip."],
-    ["Card", "Icon tile", "Title and note", "Fact strip", "Label and value rows"],
+    ["Card", "Icon tile", "Title and note", "Fact strip", "Label and value row"],
     ["Put the most important fact first.", "Use tabular figures for money and IDs."],
     ["Don't nest a bordered card in another: use the grey strip."],
     ["Give each card an aria-label or a heading.", "Keep the reading order: label, value, note."],
     ["--surface", "--neutral-200", "--neutral-100", "--magenta-50", "--text-muted"],
     [["Card with a fact strip", f'<section class="PFX-panelcard" aria-label="Job code"><div class="PFX-panelcard__head"><span class="PFX-tile">{ic("key-round", 18)}</span><span><b>Job code</b><small>Costs are charged to this code, not the parent code.</small></span></div><div class="PFX-facts">'
       + fact("Job code", "VJ-20418", "Active · opened by Finance", "is-good") + fact("PO value", AED + "24,600", "Before VAT") + fact("Budget", AED + "24,600", "For this job") + fact("Budget consumed", AED + "9,840", "40% · from CAFM") + '</div></section>'],
-     ["Label and value rows", f'<section class="PFX-panelcard" style="max-width:380px" aria-label="Snapshot"><dl class="PFX-snap"><div><dt>Contract</dt><dd>AGP-FM-2291</dd></div><div><dt>Owner</dt><dd>Omar Al Falasi</dd></div><div><dt>Quote value</dt><dd>{AED}25,830</dd></div></dl></section>']],
+     ["Label and value row", '<section class="PFX-panelcard" style="max-width:380px" aria-label="Contract"><dl class="PFX-snap"><div><dt>Contract</dt><dd>AGP-FM-2291</dd></div></dl></section>']],
     """.PFX-panelcard{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border:1px solid var(--neutral-200);border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow);color:var(--text);font:400 13px/19px var(--font-body)}
 .PFX-panelcard__head{display:flex;align-items:flex-start;gap:12px}
 .PFX-panelcard__head b{display:block;font-size:16px;line-height:22px;font-weight:700}.PFX-panelcard__head small{font-size:13px;line-height:18px;color:var(--text-muted)}
@@ -151,12 +152,12 @@ add("view-pills", "View pills and switches", "src/components/ui.tsx, requests/Vw
 add("top-bar", "Top bar", "src/components/shell/TopBar.tsx",
     "The purple bar with app launcher, global search, notifications, help and account.",
     ["At the top of every screen."],
-    ["App launcher", "Product and area", "Search with / shortcut", "Help, notifications, settings", "Account"],
+    ["App launcher", "Product and area", "Search with / shortcut", "Notifications, settings, help", "Account"],
     ["Keep it 52 px high.", "Search leads, sites, contracts, quotes and POs from one field."],
     ["Don't put page actions here: use the command bar."],
     ["Every icon button has a name.", "Search is a combobox; arrow keys move, Enter opens, Esc clears."],
     ["--color-primary", "--secondary-50", "--secondary-700", "--magenta-600"],
-    [["Default", f'<header class="PFX-topbar"><button type="button" aria-label="App launcher">{ic("grip", 18)}</button><b>Dynamics 365</b><span class="PFX-topbar__area">AGFS Variable Work Orders</span><label class="PFX-topbar__search">{ic("search")}<input type="search" aria-label="Search" placeholder="Search leads, sites, contracts, quote, PO…"><kbd>/</kbd></label><span class="PFX-topbar__acts"><button type="button" aria-label="Help">{ic("circle-question-mark", 18)}</button><button type="button" aria-label="Notifications, 3 new">{ic("bell", 18)}<em>3</em></button><button type="button" aria-label="Settings">{ic("settings", 18)}</button><button type="button" class="PFX-topbar__me" aria-label="Your account">S</button></span></header>'],
+    [["Default", f'<header class="PFX-topbar"><button type="button" aria-label="App launcher">{ic("grip", 18)}</button><b>Dynamics 365</b><span class="PFX-topbar__area">AGFS Variable Work Orders</span><label class="PFX-topbar__search">{ic("search")}<input type="search" aria-label="Search" placeholder="Search leads, sites, contracts, quote, PO…"><kbd>/</kbd></label><span class="PFX-topbar__acts"><button type="button" aria-label="Notifications, 3 new">{ic("bell", 18)}<em>3</em></button><button type="button" aria-label="Settings">{ic("settings", 18)}</button><button type="button" aria-label="Help">{ic("circle-question-mark", 18)}</button><button type="button" class="PFX-topbar__me" aria-label="Your account">S</button></span></header>'],
      ["Search results", f'<div class="PFX-results" role="listbox" aria-label="Search results"><div class="PFX-eyebrow">Leads</div><div role="option" aria-selected="true">{ic("target")}<span><b>VWO-2051 · Al Ghurair Properties</b><small>Pricing &amp; Quotation · Reef Mall · Replace two rooftop units</small></span></div><div role="option" aria-selected="false">{ic("target")}<span><b>VWO-2047 · Al Ghurair Foods</b><small>New · Jebel Ali plant · Repair loading bay lights</small></span></div></div>']],
     """.PFX-topbar{container-type:inline-size;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;background:#410266;color:#fff;font:400 14px var(--font-body)}
 .PFX-topbar>b,.PFX-topbar__area{flex:none}.PFX-topbar>b{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
@@ -229,7 +230,12 @@ def menu(items):
     return f'<ul class="PFX-cmdmenu" role="menu">{out}</ul>'
 
 
-add("command-bar", "Command bar", "src/components/CommandBar.tsx, requests/SimulateMenu.tsx",
+def cmdbar(actions):
+    return (f'<div class="PFX-cmdbar" role="toolbar" aria-label="Commands"><button type="button" aria-label="Back">{ic("arrow-left")}</button><hr>{actions}'
+            f'<button type="button">{ic("refresh-cw")}Refresh</button><button type="button" aria-label="More commands">{ic("ellipsis")}</button></div>')
+
+
+add("command-bar", "Command bar", "src/components/CommandBar.tsx, requests/RequestsView.tsx",
     "A slim row under the top bar with back, page actions, refresh and a More menu.",
     ["At the top of every page and record."],
     ["Back", "Page actions", "Refresh", "More commands (…)"],
@@ -237,34 +243,44 @@ add("command-bar", "Command bar", "src/components/CommandBar.tsx, requests/Simul
     ["Don't put the main action only here: repeat it as a button on the page."],
     ["Use role=toolbar with a label.", "Back and More are icon-only, so they need names."],
     ["--neutral-200", "--surface", "--text-secondary"],
-    [["Record page", f'<div class="PFX-cmdbar" role="toolbar" aria-label="Commands"><button type="button" aria-label="Back">{ic("arrow-left")}</button><hr><button type="button">{ic("save")}Save</button><button type="button">{ic("pin")}Pin</button><button type="button">{ic("rotate-cw")}Simulate</button><button type="button">{ic("refresh-cw")}Refresh</button><button type="button" aria-label="More commands">{ic("ellipsis")}</button></div>'],
-     ["More menu", menu([("share-2", "Share in Teams"), ("mail", "Email a link"), ("link-2", "Copy link")])],
-     ["Simulate menu (demo only)", menu(["Approvers", ("", "Site manager approves"), ("", "Site manager asks a question"), "Time", ("clock", "Move the clock forward 1 day"), ("clock", "Move the clock forward 7 days")])]],
+    [["Record page", cmdbar('<button type="button" disabled>Save</button>')],
+     ["Leads page", cmdbar(f'<button type="button" class="is-main">{ic("plus")}New lead</button><button type="button">{ic("file-spreadsheet")}Export to Excel</button>')],
+     ["Leads selected", cmdbar(f'<button type="button" class="is-main">{ic("plus")}New lead</button><button type="button">{ic("file-spreadsheet")}Export (2)</button><button type="button">{ic("pin")}Pin (2)</button><button type="button" class="is-danger">{ic("trash-2")}Delete (2)</button><button type="button">{ic("x")}Clear</button>')],
+     ["More menu", menu([("share-2", "Share in Teams"), ("mail", "Email a link"), ("link-2", "Copy link")])]],
     """.PFX-cmdbar{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border-bottom:1px solid var(--neutral-200);background:var(--surface);overflow-x:auto}
 .PFX-cmdbar hr{width:1px;height:20px;margin:0 4px;border:0;background:var(--neutral-200)}
 .PFX-cmdbar button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--text-secondary);font:400 12px var(--font-body);white-space:nowrap;cursor:pointer}
 .PFX-cmdbar button:hover{background:var(--neutral-100);color:var(--primary-800)}.PFX-cmdbar button:focus-visible,.PFX-cmdmenu button:focus-visible{outline:2px solid var(--primary-600);outline-offset:-2px}
+.PFX-cmdbar button:disabled{color:var(--text-muted);cursor:default}.PFX-cmdbar .is-main,.PFX-cmdbar .is-main:hover{background:var(--color-primary);color:#fff}.PFX-cmdbar .is-danger{color:var(--error-700)}
 .PFX-cmdmenu{width:max-content;min-width:200px;margin:0;padding:4px;list-style:none;border:1px solid var(--neutral-200);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-lg)}
+.PFX-cmdmenu.PFX-cmdmenu{margin:0;padding:4px}.PFX-cmdmenu.PFX-cmdmenu li{margin:0}
 .PFX-cmdmenu .PFX-eyebrow{padding:8px 10px 4px}
 .PFX-cmdmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--text);font:400 13px var(--font-body);text-align:start;cursor:pointer}.PFX-cmdmenu button:hover{background:var(--neutral-100)}
 """, ["PFX-cmdbar", "PFX-cmdmenu"])
 
+def rechead(extra="", stuck=False):
+    facts = "".join(f'<div><dd>{v}</dd><dt>{k}</dt></div>' for v, k in [("REQ-26-00431", "Request ID"), ("Al Ghurair Centre, Deira", "Location")])
+    owner = f'<div><span class="PFX-person"><span class="PFX-online">{av("F", "pink", 28 if stuck else 36)}<i></i></span><span><dd>Faisal Al Marzooqi</dd><dt>Owner</dt></span></span></div>'
+    return (f'<section class="PFX-rechead{" is-stuck" if stuck else ""}" aria-label="Request header"><div class="PFX-rechead__main">{av("A", "green", 32 if stuck else 40)}<div class="PFX-rechead__id"><div><h1>Al Ghurair Properties LLC</h1>'
+            f'<span class="PFX-rechead__ref">{ic("wrench", 13)}Variable WO</span>{extra}</div><p>Replace two rooftop package AC units</p></div><dl>{facts}{owner}</dl></div>'
+            '<div class="PFX-rechead__tabs" role="tablist" aria-label="Lead"><button role="tab" aria-selected="true">Main</button><button role="tab" aria-selected="false">Log</button></div></section>')
+
+
 add("record-header", "Record header", "src/components/requests/RequestForm.tsx",
     "Who the lead is for, where it stands and who owns it.",
     ["At the top of a lead. It stays in view and gets smaller when the page scrolls."],
-    ["Client avatar", "Title, reference and stage", "Site and contract line", "Key facts", "Tabs"],
+    ["Client avatar", "Client name and Variable WO label", "The work", "Request ID, location and owner", "Tabs: Main and Log"],
     ["Cut long titles with an ellipsis and show the full text on hover.", "Show no more than four facts."],
     ["Don't repeat the stage in the facts."],
     ["The title is the page's h1.", "Each fact reads as value, then label."],
     ["--surface", "--magenta-50", "--neutral-200", "--primary-800"],
-    [["Default", f'<section class="PFX-rechead"><div class="PFX-rechead__main">{av("A", "purple", 40)}<div class="PFX-rechead__id"><div><h1>Replace two rooftop package AC units</h1><span class="PFX-rechead__ref">VWO-2051</span></div><p>Al Ghurair Properties · Reef Mall, Deira · AGP-FM-2291</p></div><dl><div><dd>{AED}24,600</dd><dt>Value before VAT</dt></div><div><dd>{tag("Due in 2 days", "warn")}</dd><dt>Quote due</dt></div><div><dd><span class="PFX-person">{av("O", "orange", 20)}Omar Al Falasi</span></dd><dt>Owner</dt></div></dl></div><div class="PFX-rechead__tabs" role="tablist" aria-label="Lead"><button role="tab" aria-selected="true">Request</button><button role="tab" aria-selected="false">Log</button></div></section>'],
-     ["Scrolled", f'<section class="PFX-rechead is-stuck"><div class="PFX-rechead__main">{av("A", "purple", 32)}<div class="PFX-rechead__id"><div><h1>Replace two rooftop package AC units</h1><span class="PFX-rechead__ref">VWO-2051</span></div></div><dl><div><dd>{tag("Due in 2 days", "warn")}</dd></div></dl></div></section>']],
+    [["Default", rechead()], ["Unsaved changes", rechead(extra=tag("Unsaved changes", "warn"))], ["Scrolled", rechead(stuck=True)]],
     """.PFX-rechead{box-sizing:border-box;width:100%;border:1px solid var(--neutral-200);border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow);color:var(--text);font:400 13px/18px var(--font-body)}
 .PFX-rechead__main{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px}
-.PFX-rechead__id{flex:1 1 280px;min-width:0}.PFX-rechead__id>div{display:flex;align-items:center;gap:12px;min-width:0}
-.PFX-rechead h1{margin:0;min-width:0;font:600 18px/24px var(--font-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}.PFX-rechead p{margin:2px 0 0;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.PFX-rechead__ref{flex:none;padding:3px 10px;border-radius:999px;background:var(--magenta-50);font:600 11px/16px var(--font-body);letter-spacing:.06em}
-.PFX-rechead dl{display:flex;flex-wrap:wrap;margin:0}.PFX-rechead dl>div{padding:0 16px;border-inline-start:1px solid var(--neutral-200)}.PFX-rechead dl>div:first-child{border:0}.PFX-rechead dd{margin:0;font-weight:600}.PFX-rechead dt{font-size:12px;line-height:16px;color:var(--text-muted)}
+.PFX-rechead__id{flex:1 1 280px;min-width:0}.PFX-rechead__id>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-width:0}
+.PFX-rechead h1{margin:0;min-width:0;max-width:100%;font:600 18px/24px var(--font-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}.PFX-rechead p{margin:2px 0 0;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.PFX-rechead__ref{flex:none;display:inline-flex;align-items:center;gap:5px;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--magenta-50);font:600 11px/16px var(--font-body);letter-spacing:.06em}
+.PFX-rechead dl{display:flex;flex-wrap:wrap;gap:8px 0;max-width:100%;margin:0}.PFX-rechead dl>div{padding:0 16px;border-inline-start:1px solid var(--neutral-200)}.PFX-rechead dl>div:first-child{border:0}.PFX-rechead dd{margin:0;font-weight:600}.PFX-rechead dt{font-size:12px;line-height:16px;color:var(--text-muted)}
 .PFX-rechead__tabs{display:flex;padding:0 12px;border-top:1px solid var(--neutral-200)}
 .PFX-rechead__tabs button{padding:9px 12px;border:0;border-bottom:3px solid transparent;background:none;font:400 14px var(--font-body);color:var(--text-secondary);cursor:pointer}.PFX-rechead__tabs [aria-selected=true]{font-weight:600;color:var(--text);border-color:var(--color-primary)}
 .PFX-rechead__tabs button:focus-visible{outline:2px solid var(--primary-600);outline-offset:-2px}
@@ -354,8 +370,8 @@ add("leads-table", "Leads table", "src/components/requests/RequestsView.tsx, src
     ["Don't colour whole rows at rest.", "Don't wrap text: cut it and show the full text on hover."],
     ["Use a real table with scoped headers.", "The lead name is the link that opens the record."],
     ["--neutral-100", "--neutral-200", "--error-50", "--text-muted"],
-    [["Default", '<div class="PFX-leads"><div class="PFX-leads__tools"><h2>Leads</h2><small>18 open</small><span><label class="PFX-input-group">' + ic("search") + '<input class="PFX-input" type="search" aria-label="Search leads" placeholder="Search leads"></label>'
-      + f'<button class="PFX-btn PFX-btn--outline PFX-btn--sm">{ic("list-filter")}Filter</button><button class="PFX-btn PFX-btn--sm">{ic("plus")}New lead</button></span></div><div class="PFX-leads__scroll"><table><thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Lead</th><th scope="col">Client</th><th scope="col">Request ID</th><th scope="col">Stage</th><th scope="col">Value</th><th scope="col">SLA</th></tr></thead><tbody>'
+    [["Default", '<div class="PFX-leads"><div class="PFX-leads__tools"><h2>Active Leads</h2><small>18 leads</small><span><label class="PFX-input-group">' + ic("search") + '<input class="PFX-input" type="search" aria-label="Search leads" placeholder="Search leads"></label>'
+      + f'<button class="PFX-btn PFX-btn--outline PFX-btn--sm">{ic("list-filter")}Filter</button><button class="PFX-btn PFX-btn--outline PFX-btn--sm">{ic("arrow-down-wide-narrow")}Sort</button><button class="PFX-btn PFX-btn--sm">{ic("plus")}New lead</button></span></div><div class="PFX-leads__scroll"><table><thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Lead</th><th scope="col">Client</th><th scope="col">Request ID</th><th scope="col">Stage</th><th scope="col">Value</th><th scope="col">SLA</th></tr></thead><tbody>'
       + lead("A", "purple", "Al Ghurair Properties", "Replace two rooftop AC units", "Pricing &amp; Quotation", "pricing", "24,600", "Due today", "warn", True) + lead("R", "orange", "Reef Mall", "Repair ceiling leak", "Survey &amp; Qualify", "survey", "6,200", "On track", "good").replace("<tr>", "<tr>")
       + lead("M", "pink", "Masafi Foods", "Loading bay lighting", "New", "new", "3,900", "On track", "good") + lead("B", "green", "BurJuman", "Corroded chilled water pipes", "PO &amp; Job Code", "po", "41,750", "Overdue", "bad").replace("<tr>", '<tr class="is-late">')
       + f'</tbody></table></div><div class="PFX-leads__foot">1–4 of 18<span><button aria-label="Previous page" disabled>{ic("chevron-left")}</button><button aria-label="Next page">{ic("chevron-right")}</button></span></div></div>']],
@@ -383,9 +399,12 @@ add("dashboard-tiles", "Dashboard tiles", "src/components/requests/VwoDashboard.
     ["Don't show more than four tiles in a panel.", "Don't use colour on figures that are fine."],
     ["The info button is reachable by keyboard and shows the same tip."],
     ["--neutral-100", "--surface", "--error-50", "--error-600", "--success-600"],
-    [["Request flow", '<section class="PFX-kpis"><h3>Request flow <small>· Your leads by status</small></h3><div>' + kpi("New and survey", "6", AED + "48k") + kpi("Pricing", "7", AED + "182k") + kpi("Quote sent", "3", AED + "96k", "is-bad") + kpi("Job code active", "5", AED + "210k", "is-good") + '</div></section>'],
-     ["At a glance", '<section class="PFX-kpis"><h3>At a glance <small>· Before VAT</small></h3><div>' + kpi("Open work value", AED + "326k", "16 open leads") + kpi("Being priced", AED + "182k", "7 leads") + kpi("Waiting for a PO", AED + "96k", "3 quotes") + kpi("PO received", AED + "210k", "5 job codes") + '</div></section>']],
-    """.PFX-kpis{box-sizing:border-box;width:100%;padding:16px 18px 18px;border-radius:16px;background:var(--neutral-100);color:var(--text);font:400 12px/16px var(--font-body)}
+    [["Request flow", '<section class="PFX-kpis"><h3>Request flow <small>· Your leads by status</small></h3><div>' + kpi("Lead created", "8", "New and survey") + kpi("Being priced", "4", AED + "130.4K") + kpi("Quote sent", "4", AED + "33K", "is-bad") + kpi("Job code issued", "0", "Handed to CAFM", "is-good") + '</div></section>'],
+     ["At a glance", '<section class="PFX-kpis"><h3>At a glance <small>· Before VAT</small></h3><div>' + kpi("Open work value", AED + "163.4K", "16 open leads") + kpi("Being priced", AED + "130.4K", "4 leads") + kpi("Waiting for a PO", AED + "33K", "4 quotes sent") + kpi("PO received", AED + "0", "0 job codes issued", "is-good") + '</div></section>']],
+    """.PFX-dashpage{container-type:inline-size;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--surface);color:var(--text);font:400 14px/20px var(--font-body);text-align:start}.PFX-dashpage header{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}.PFX-dashpage h1{margin:0;font:600 20px/28px var(--font-heading);color:var(--text)}.PFX-dashpage p{margin:2px 0 0;color:var(--text-secondary)}.PFX-dashpage p b{color:var(--error-700)}
+.PFX-dashpage__pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@container(max-width:900px){.PFX-dashpage__pair{grid-template-columns:1fr}}
+.PFX-dashpage .PFX-segs{width:max-content;max-width:100%;margin-bottom:10px}.PFX-kpis.PFX-kpis h3,.PFX-due.PFX-due h3{margin-top:0}
+.PFX-kpis{box-sizing:border-box;width:100%;padding:16px 18px 18px;border-radius:16px;background:var(--neutral-100);color:var(--text);font:400 12px/16px var(--font-body)}
 .PFX-kpis h3{margin:0 0 14px;font:700 13px/18px var(--font-body);letter-spacing:.08em;text-transform:uppercase}.PFX-kpis h3 small{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-muted)}
 .PFX-kpis>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
 .PFX-kpitile{position:relative;box-sizing:border-box;height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:12px 6px;border-radius:12px;background:var(--surface);box-shadow:0 1px 2px rgb(0 0 0/.02);text-align:center}
@@ -429,14 +448,15 @@ add("due-list", "Due today list", "src/components/requests/VwoDashboard.tsx",
     ["On the dashboard, under the tiles."],
     ["Icon by type", "Task and lead", "Due chip", "Action", "Open button"],
     ["Show five items, then Show all.", "Make the button solid only when the task is due now."],
-    ["Don't list work that is waiting on someone else with no action."],
+    ["Don't list work that is waiting on someone else with no action.", "Don't fill a row grey on hover: it disappears into the grey card. Keep it white and lift it."],
     ["The open button's name includes the lead reference."],
     ["--warning-50", "--primary-50", "--error-50", "--neutral-100"],
     [["Default", '<section class="PFX-due"><h3>Due today <small>· 3 due now</small></h3>' + task("shield-check", "brand", "Site manager approval", "VWO-2051 · Reef Mall", "Due today", "warn", "Remind approver", True) + task("clipboard-list", "bad", "PO value does not match the quote", "VWO-2039 · BurJuman", "Escalate", "bad", "Raise to Commercial", True) + task("file-text", "plain", "Quote due to client", "VWO-2047 · Masafi Foods", "Tomorrow", "neutral") + '</section>'],
+     ["Row on hover", '<section class="PFX-due">' + task("bell-ring", "warn", "Quote past validity, no PO", "REQ-26-00412 · BurJuman Centre", "7 days overdue", "bad").replace('class="PFX-duerow"', 'class="PFX-duerow is-hover"') + task("file-text", "plain", "Send the quote · 3-day quote SLA", "REQ-26-00431 · Al Ghurair Centre, Deira", "3 days overdue", "bad") + '</section>'],
      ["All clear", f'<section class="PFX-due"><div class="PFX-due__clear">{ic("circle-check", 28)}<b>Nothing to do here</b><span>New reminders appear as requests move through the stages.</span></div></section>']],
     """.PFX-due{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:16px;background:var(--neutral-100);color:var(--text);font:400 13px/18px var(--font-body)}
 .PFX-due h3{margin:0 0 6px;font:700 13px/18px var(--font-body);letter-spacing:.08em;text-transform:uppercase}.PFX-due h3 small{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-muted)}
-.PFX-duerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--surface)}.PFX-duerow>i{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--neutral-100);color:var(--text-secondary)}
+.PFX-duerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--surface);transition:box-shadow .12s}.PFX-duerow:is(:hover,.is-hover){box-shadow:0 0 0 1px var(--neutral-300),0 2px 6px rgb(0 0 0/.14)}.PFX-duerow>i{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--neutral-100);color:var(--text-secondary)}
 .PFX-duerow>i.is-brand{background:var(--primary-50);color:var(--primary-800)}.PFX-duerow>i.is-bad{background:var(--error-50);color:var(--error-700)}.PFX-duerow>i.is-warn{background:var(--warning-50);color:var(--warning-600)}
 .PFX-duerow>span:first-of-type{flex:1 1 200px;min-width:0}.PFX-duerow b{display:block;font-size:14px;font-weight:600}.PFX-duerow small{font-size:12px;color:var(--text-muted)}.PFX-duerow__acts{display:flex;align-items:center;gap:8px}
 .PFX-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:var(--text-secondary);cursor:pointer}.PFX-iconbtn:hover{background:var(--neutral-100);color:var(--primary-800)}.PFX-iconbtn:focus-visible{outline:2px solid var(--primary-600)}

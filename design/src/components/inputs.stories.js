@@ -240,13 +240,7 @@ export const VInputStates = {
 export const VInputIconsPrefixAndSuffix = {
   name: "Input: Icons, prefix and suffix",
   parameters: { controls: { disable: true } },
-  render: () => "<div style=\"display:grid;gap:1.1rem;width:100%;max-width:360px\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in6\">Email</label><div class=\"vwo-input-group\"><i data-lucide=\"mail\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in6\" type=\"email\" placeholder=\"name@company.com\"></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in7\">Website</label><div class=\"vwo-input-group\"><span class=\"vwo-addon\">https://</span><input class=\"vwo-input\" id=\"in7\" placeholder=\"orbit.app\"></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in8\">Budget</label><div class=\"vwo-input-group\"><input class=\"vwo-input\" id=\"in8\" inputmode=\"decimal\" value=\"12,500\" style=\"text-align:end\"><span class=\"vwo-addon vwo-addon--end\">AED</span></div><span class=\"vwo-hint\">Excluding VAT</span></div></div>",
-};
-
-export const VInputSearchPasswordClearAndCounter = {
-  name: "Input: Search, password, clear and counter",
-  parameters: { controls: { disable: true } },
-  render: () => "<div style=\"display:grid;gap:1.1rem;width:100%;max-width:360px\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in9\">Search</label><div class=\"vwo-input-group\"><i data-lucide=\"search\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in9\" type=\"search\" placeholder=\"Search requests\"><kbd class=\"vwo-kbd\">\u2318K</kbd></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in10\">Password</label><div class=\"vwo-input-group\"><i data-lucide=\"lock\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in10\" type=\"password\" value=\"orbit-2026\"><button type=\"button\" class=\"vwo-input-btn\" data-reveal aria-label=\"Show password\" aria-pressed=\"false\"><i data-lucide=\"eye\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div><span class=\"vwo-hint\">At least 8 characters</span></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in11\">Tag</label><div class=\"vwo-input-group\"><input class=\"vwo-input\" id=\"in11\" value=\"Priority customer\"><button type=\"button\" class=\"vwo-input-btn\" data-clear aria-label=\"Clear\"><i data-lucide=\"x\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in12\">Notes</label><textarea class=\"vwo-textarea\" id=\"in12\" maxlength=\"200\" data-count placeholder=\"Add a short note\" aria-describedby=\"in12c\"></textarea><span class=\"vwo-count\" id=\"in12c\" aria-live=\"polite\">0 / 200</span></div></div>",
+  render: () => "<div style=\"display:grid;gap:1.1rem;width:100%;max-width:360px\"><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in6\">Email</label><div class=\"vwo-input-group\"><i data-lucide=\"mail\" class=\"vwo-icon\" aria-hidden=\"true\"></i><input class=\"vwo-input\" id=\"in6\" type=\"email\" placeholder=\"name@company.com\"></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in7\">Website</label><div class=\"vwo-input-group\"><span class=\"vwo-addon\">https://</span><input class=\"vwo-input\" id=\"in7\" placeholder=\"orbit.app\"></div></div><div class=\"vwo-field\"><label class=\"vwo-label\" for=\"in8\">Budget</label><div class=\"vwo-input-group\"><input class=\"vwo-input\" id=\"in8\" inputmode=\"decimal\" value=\"12,500\" style=\"text-align:end\"><span class=\"vwo-addon vwo-addon--end\">\u20c3</span></div><span class=\"vwo-hint\">Excluding VAT</span></div></div>",
 };
 
 export const VFormFieldDefaultAndError = {
@@ -259,24 +253,6 @@ export const VTextareaDefault = {
   name: "Textarea: Default",
   parameters: { controls: { disable: true } },
   render: () => "<div class=\"vwo-field\"><label class=\"vwo-label\" for=\"ta1\">Describe the problem</label><span class=\"vwo-hint\" id=\"ta1h\">Up to 500 characters</span><textarea class=\"vwo-textarea\" id=\"ta1\" aria-describedby=\"ta1h\"></textarea></div>",
-};
-
-export const VOtp6Digits = {
-  name: "OTP: 6 digits",
-  parameters: { controls: { disable: true } },
-  render: () => "<div class=\"vwo-field\"><span class=\"vwo-label\" id=\"otpl\">Enter the code we sent to your phone</span><div class=\"vwo-otp\" role=\"group\" aria-labelledby=\"otpl\" data-otp><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 1\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 2\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 3\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 4\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 5\" autocomplete=\"one-time-code\"><input inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit 6\" autocomplete=\"one-time-code\"></div><a class=\"vwo-link\" href=\"#\">Send a new code</a></div>",
-};
-
-export const VRangeDefault = {
-  name: "Range: Default",
-  parameters: { controls: { disable: true } },
-  render: () => "<div class=\"vwo-field\"><label class=\"vwo-label\" for=\"rg1\">Budget: <output id=\"rgo\">50</output>%</label><input class=\"vwo-range\" type=\"range\" id=\"rg1\" value=\"50\" oninput=\"rgo.value=this.value\"></div>",
-};
-
-export const VFileUploadDefault = {
-  name: "File upload: Default",
-  parameters: { controls: { disable: true } },
-  render: () => "<label class=\"vwo-upload\"><input type=\"file\" multiple data-upload><i data-lucide=\"upload\" class=\"vwo-icon\" aria-hidden=\"true\"></i><strong>Choose files</strong> or drag them here<span class=\"vwo-hint\">PDF, JPG or PNG. Max 5 MB each.</span><span class=\"vwo-hint\" data-upload-list></span></label>",
 };
 
 export const VLabelDefault = {

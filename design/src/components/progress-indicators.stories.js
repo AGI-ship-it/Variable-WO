@@ -17,9 +17,7 @@ const defaults = {
   "type": "bar",
   "value": 60,
   "label": "Uploading",
-  "tone": "primary",
-  "steps": "Details, Documents, Payment, Review",
-  "current": 2
+  "tone": "primary"
 };
 
 export default {
@@ -31,7 +29,7 @@ export default {
     "description": "Indicator type.",
     "table": {
       "type": {
-        "summary": "'bar' | 'steps' | 'spinner'"
+        "summary": "'bar' | 'spinner'"
       },
       "defaultValue": {
         "summary": "\"bar\""
@@ -41,7 +39,6 @@ export default {
     "control": "inline-radio",
     "options": [
       "bar",
-      "steps",
       "spinner"
     ]
   },
@@ -92,32 +89,6 @@ export default {
       "primary",
       "secondary"
     ]
-  },
-  "steps": {
-    "description": "Step names (steps).",
-    "table": {
-      "type": {
-        "summary": "string (comma separated)"
-      },
-      "defaultValue": {
-        "summary": "\"Details, Documents, Payment, Review\""
-      },
-      "category": "Content"
-    },
-    "control": "text"
-  },
-  "current": {
-    "description": "Current step index (steps).",
-    "table": {
-      "type": {
-        "summary": "number"
-      },
-      "defaultValue": {
-        "summary": "2"
-      },
-      "category": "State"
-    },
-    "control": "number"
   },
   "dir": {
     "control": "inline-radio",
@@ -171,17 +142,17 @@ export const Playground = {};
 export const States = {
   name: 'Interaction states',
   parameters: { controls: { disable: true } },
-  render: () => `<div class="ds-states">${[["0%", {"value": 0}], ["60%", {}], ["100%", {"value": 100, "label": "Done"}], ["Steps", {"type": "steps"}], ["Spinner", {"type": "spinner", "label": "Loading"}]].map(([l, o]) => `<figure><div>${template({ ...defaults, ...o })}</div><figcaption>${l}</figcaption></figure>`).join('')}</div>`,
+  render: () => `<div class="ds-states">${[["0%", {"value": 0}], ["60%", {}], ["100%", {"value": 100, "label": "Done"}], ["Spinner", {"type": "spinner", "label": "Loading"}]].map(([l, o]) => `<figure><div>${template({ ...defaults, ...o })}</div><figcaption>${l}</figcaption></figure>`).join('')}</div>`,
 };
 
-export const VProgressBarAndSteps = {
-  name: "Progress: Bar and steps",
+export const VBar = {
+  name: "Bar",
   parameters: { controls: { disable: true } },
-  render: () => "<div style=\"display:grid;gap:1.5rem;max-width:520px\"><div><div class=\"vwo-hint\" id=\"pg-l\">Uploading: 60%</div><div class=\"vwo-progress\" role=\"progressbar\" aria-labelledby=\"pg-l\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span style=\"width:60%\"></span></div></div><ol class=\"vwo-steps\"><li class=\"is-done\">Details</li><li class=\"is-done\">Documents</li><li aria-current=\"step\">Payment</li><li>Review</li></ol></div>",
+  render: () => "<div style=\"max-width:420px\"><div class=\"vwo-hint\" id=\"pgb\">2 of 3 checks done</div><div class=\"vwo-progress\" role=\"progressbar\" aria-labelledby=\"pgb\" aria-valuenow=\"67\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span style=\"width:67%\"></span></div></div>",
 };
 
-export const VTimelineDefault = {
-  name: "Timeline: Default",
+export const VSpinner = {
+  name: "Spinner",
   parameters: { controls: { disable: true } },
-  render: () => "<ol class=\"vwo-timeline\"><li><time>Mar 2026</time><h4>Application received</h4><p class=\"vwo-hint\">We checked your documents.</p></li><li><time>Apr 2026</time><h4>Under review</h4><p class=\"vwo-hint\">A specialist is reviewing your case.</p></li><li><time>May 2026</time><h4>Decision</h4></li></ol>",
+  render: () => "<div style=\"display:flex;gap:.75rem;align-items:center\"><div class=\"vwo-spinner\" role=\"status\" aria-label=\"Reading the PO\"></div><span>Varia is reading the PO\u2026</span></div>",
 };

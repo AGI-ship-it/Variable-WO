@@ -1,0 +1,105 @@
+{/* Attach file: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './attach-file.stories.js';
+
+<Meta title="Components/Custom/Attach file" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Attach file</h1>
+<p className="dsband-lead">One way to add photos and files, used in New lead, the site survey and the purchase order.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-attach-file--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><button data-tile=\"appbar\" type=\"button\" class=\"vwo-drop\"><i><i data-lucide=\"image-plus\" class=\"vwo-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag photos here, or browse</b><small>JPG or PNG. Several at once. Resized automatically.</small></button></div><figcaption>Photos: New lead and site survey</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button type=\"button\" class=\"vwo-drop is-over\"><i><i data-lucide=\"image-plus\" class=\"vwo-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag photos here, or browse</b><small>JPG or PNG. Several at once. Resized automatically.</small></button></div><figcaption>File dragged over</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button type=\"button\" class=\"vwo-drop\" disabled><i><span class=\"vwo-spinner\" style=\"width:18px;height:18px\" role=\"status\" aria-label=\"Adding\"></span></i><b>Adding photos\u2026</b><small>JPG or PNG. Several at once. Resized automatically.</small></button></div><figcaption>Adding</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"width:100%\"><div class=\"vwo-photos\"><div><button type=\"button\" class=\"vwo-photo\" aria-label=\"Open photo: Water stain on the ceiling\"><img src=\"./brand/ceiling-water-stain.jpg\" alt=\"\"></button><button type=\"button\" class=\"vwo-photo__x\" aria-label=\"Remove photo: Water stain on the ceiling\"><i data-lucide=\"trash-2\" class=\"vwo-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"vwo-photo\" aria-label=\"Open photo: Corroded pipes\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"\"></button><button type=\"button\" class=\"vwo-photo__x\" aria-label=\"Remove photo: Corroded pipes\"><i data-lucide=\"trash-2\" class=\"vwo-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><button type=\"button\" class=\"vwo-photos__add\"><i data-lucide=\"image-plus\" class=\"vwo-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>Add photos<small>or drop them here</small></button></div><small class=\"vwo-hint\" style=\"display:block;margin-top:8px\">2 photos \u00b7 click to view</small></div></div><figcaption>Photos added</figcaption></figure><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><div data-tile=\"appbar\" class=\"vwo-attachrow\"><i><i data-lucide=\"file-up\" class=\"vwo-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Attach the survey report</b><small>Required. Attach or drop the signed sheet, or let Varia draft it from your findings.</small></span><button type=\"button\" class=\"vwo-aibtn\"><span class=\"vwo-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Draft with Varia</button><button type=\"button\" class=\"vwo-btn vwo-btn--outline vwo-btn--sm\">Attach survey report<i data-lucide=\"paperclip\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></div></div><figcaption>Document: survey report</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button type=\"button\" class=\"vwo-drop\"><i><i data-lucide=\"file-up\" class=\"vwo-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag the client's PO here, or browse</b><small>PDF or photo. Varia checks the number and value.</small></button></div><figcaption>Document: client PO</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-filerow\"><i aria-hidden=\"true\">PDF</i><span><b>Survey report signed.pdf</b><small class=\"\">SharePoint \u00b7 REQ-26-00405 / Survey</small></span><button class=\"vwo-iconbtn\" aria-label=\"Remove Survey report signed.pdf\"><i data-lucide=\"x\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></div><figcaption>Document attached</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>New lead: the Attachments field.</li><li>Site survey: site photos and the survey report.</li><li>PO &amp; Job Code: the client&#x27;s PO.</li><li>In the app: src/components/requests/SurveyPhotos.tsx, requests/NewRequestDialog.tsx, requests/SiteSurvey.tsx, requests/PoJobCode.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Photos: New lead and site survey</h3>
+<Canvas of={S.VPhotosNewLeadAndSiteSurvey} />
+<h3>File dragged over</h3>
+<Canvas of={S.VFileDraggedOver} />
+<h3>Adding</h3>
+<Canvas of={S.VAdding} />
+<h3>Photos added</h3>
+<Canvas of={S.VPhotosAdded} />
+<h3>Document: survey report</h3>
+<Canvas of={S.VDocumentSurveyReport} />
+<h3>Document: client PO</h3>
+<Canvas of={S.VDocumentClientPo} />
+<h3>Document attached</h3>
+<Canvas of={S.VDocumentAttached} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Dashed drop area</li><li>Icon</li><li>Title: what to add</li><li>Hint: file types and limits</li><li>Added photos or file row</li><li>Remove button</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code class=\"ds-token\">--neutral-100</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#A1A1AA\"></span><code class=\"ds-token\">--neutral-400</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFF8FC\"></span><code class=\"ds-token\">--magenta-25</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code class=\"ds-token\">--magenta-50</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#18181B\"></span><code class=\"ds-token\">--neutral-900</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>New lead: the Attachments field.</li><li>Site survey: site photos and the survey report.</li><li>PO &amp; Job Code: the client&#x27;s PO.</li><li>In the app: src/components/requests/SurveyPhotos.tsx, requests/NewRequestDialog.tsx, requests/SiteSurvey.tsx, requests/PoJobCode.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Use the large area while nothing is attached, then show the photos or the file.</li><li>Say which file types work and whether several are allowed.</li><li>Let people drop files or browse for them.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t build a new upload area for one screen: use this one.</li><li>Don&#x27;t hide the area after the first photo: keep an Add photos tile.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>The area is a button, so Enter and Space open the file picker.</li><li>Dropping a file is never the only way.</li><li>Remove buttons name the photo or file.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { ImagePlus } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <button data-tile=\"appbar\" type=\"button\" className=\"vwo-drop\">\n        <i>\n          <ImagePlus className=\"vwo-icon\" aria-hidden />\n        </i>\n        <b>Drag photos here, or browse</b>\n        <small>JPG or PNG. Several at once. Resized automatically.</small>\n      </button>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--neutral-100</code></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code>#F4F4F5</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-100)\">Copy</button></td></tr><tr><td><code>--neutral-400</code></td><td><span class=\"ds-sw\" style=\"background:#A1A1AA\"></span><code>#A1A1AA</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-400)\">Copy</button></td></tr><tr><td><code>--magenta-25</code></td><td><span class=\"ds-sw\" style=\"background:#FFF8FC\"></span><code>#FFF8FC</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-25)\">Copy</button></td></tr><tr><td><code>--magenta-50</code></td><td><span class=\"ds-sw\" style=\"background:#FEF0F9\"></span><code>#FEF0F9</code></td><td><button class=\"ds-copy\" data-copy=\"var(--magenta-50)\">Copy</button></td></tr><tr><td><code>--neutral-900</code></td><td><span class=\"ds-sw\" style=\"background:#18181B\"></span><code>#18181B</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-900)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-drop</code> <code>vwo-attachrow</code> <code>vwo-filerow</code> <code>vwo-photos</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

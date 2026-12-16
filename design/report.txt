@@ -16,5 +16,5 @@ success-700 on white: 7.03:1 OK
 logo: logo.svg -> src/brand/logo.svg
 inside git repo variable-work-order: design system in 'design/', workflow at .github/workflows/deploy-design-system.yml
 Netlify/Vercel: set the base directory to 'design'
-files: regenerated 60, created 59, updated to v4.2 0, kept (your edits) 32
-kept because you edited them (compare with a fresh build to adopt new features): src/styles/custom.css, src/styles/components/status-chips.css, src/styles/components/people.css, src/styles/components/record-cards.css, src/styles/components/view-pills.css, src/styles/components/top-bar.css, src/styles/components/record-sidebar.css, src/styles/components/command-bar.css, src/styles/components/record-header.css, src/styles/components/stage-progress.css, src/styles/components/form-sections.css, src/styles/components/leads-table.css …
+files: regenerated 52, created 101, updated to v4.2 0, kept (your edits) 42
+kept because you edited them (compare with a fresh build to adopt new features): src/styles/components/empty-state.css, src/styles/custom.css, src/styles/components/status-chips.css, src/styles/components/people.css, src/styles/components/record-cards.css, src/styles/components/view-pills.css, src/styles/components/top-bar.css, src/styles/components/record-sidebar.css, src/styles/components/command-bar.css, src/styles/components/record-header.css, src/styles/components/stage-progress.css, src/styles/components/form-sections.css …

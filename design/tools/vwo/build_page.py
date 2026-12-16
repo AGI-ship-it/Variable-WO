@@ -11,7 +11,10 @@ sys.dont_write_bytecode = True
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools/design-system"), str(ROOT / "tools/vwo")]
 import build_artifact as BA  # noqa: E402
-from components_b import COMPONENTS as APP  # noqa: E402
+import mails  # noqa: E402
+import scope  # noqa: E402
+import visuals  # noqa: E402
+from components_c import COMPONENTS as APP  # noqa: E402
 
 MIME = {".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2"}
 
@@ -30,6 +33,8 @@ def styles():
 
 def main():
     out = ROOT / "index.html"
+    visuals.apply()
+    scope.apply()
     for c in APP:
         BA.COMPONENTS.append(dict(c, demos=[tuple(d) for d in c["demos"]]))
         BA.PAGES.append(dict(slug=c["slug"], title=c["name"], maturity=c["maturity"], summary=c["summary"], when=c["when"], anatomy=c["anatomy"], args=[],
@@ -46,6 +51,7 @@ def main():
     BA.main()
 
     page = out.read_text(encoding="utf-8")
+    page = re.sub(r"Every account, sign-in, password and notification email,[^<]*", lambda m: mails.INTRO + " Files with merge tags are in src/emails/.", page)
     # App components have fixed examples, so they get no playground tab
     for c in APP:
         start = page.index(f'id="v-c-{c["slug"]}"')
@@ -60,7 +66,7 @@ def main():
     page = re.sub(r'src="\./brand/([\w.-]+)"', r'data-brand="\1"', page)
     store = ",".join(f"'{n}':'{uri(ROOT / 'src/brand' / n)}'" for n in used)
     page = page.replace("</body>", "<script>(function(){var B={" + store + "};document.querySelectorAll('[data-brand]').forEach(function(i){i.src=B[i.dataset.brand]})})();</script>\n</body>")
-    out.write_text(page, encoding="utf-8")
+    out.write_text(scope.theme.one_page(page), encoding="utf-8")
     print(f"index.html: {len(page) // 1024} KB, {len(APP)} app components, {len(used)} images")
 
 

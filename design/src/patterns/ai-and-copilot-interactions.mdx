@@ -6,16 +6,44 @@ import * as P from './ai-and-copilot-interactions.stories.js';
 
 # AI and Copilot interactions
 
-<p className="dsdoc-lead">Make AI help visible, checkable and under the user&#x27;s control.</p>
+<p className="dsdoc-lead">Varia, the Variable Work Order Copilot: where it appears, and how people stay in control.</p>
 
 ## Guidelines
 
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Label AI-generated content.</li><li>Show sources.</li><li>Let people edit, undo and give feedback.</li><li>Offer suggested prompts.</li><li>Show a stop button while generating.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t present AI output as fact without sources.</li><li>Don&#x27;t apply AI changes without confirmation.</li><li>Don&#x27;t give the assistant a human persona.</li></ul></div></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Say which lead Varia is reading.</li><li>Show the AI-generated note on every answer.</li><li>Let people edit, copy or ignore a draft.</li><li>Offer suggested questions for each tab.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t send anything to a client on its own.</li><li>Don&#x27;t add items or change prices until a person confirms.</li><li>Don&#x27;t use the purple to pink surface for anything that is not AI.</li></ul></div></div>" }} />
 
-## Copilot conversation
+## Ask Varia: chat
 
-<Canvas of={P.CopilotConversation} />
+<Canvas of={P.AskVariaChat} />
 
-## AI summary in context
+## Ask Varia: site survey
 
-<Canvas of={P.AiSummaryInContext} />
+<Canvas of={P.AskVariaSiteSurvey} />
+
+## Ask Varia: estimator
+
+<Canvas of={P.AskVariaEstimator} />
+
+## Ask Varia: comms
+
+<Canvas of={P.AskVariaComms} />
+
+## Suggested items on pricing
+
+<Canvas of={P.SuggestedItemsOnPricing} />
+
+## Margin guidance
+
+<Canvas of={P.MarginGuidance} />
+
+## Waiting
+
+<Canvas of={P.Waiting} />
+
+## Could not finish
+
+<Canvas of={P.CouldNotFinish} />
+
+## Open Varia from a lead
+
+<Canvas of={P.OpenVariaFromALead} />

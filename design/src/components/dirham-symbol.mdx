@@ -1,0 +1,103 @@
+{/* Dirham symbol: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './dirham-symbol.stories.js';
+
+<Meta title="Components/Custom/Dirham symbol" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Dirham symbol</h1>
+<p className="dsband-lead">The official UAE dirham symbol, for every amount people see on screen.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-dirham-symbol--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-dhs\"><b class=\"vwo-dhs__big\" role=\"img\" aria-label=\"UAE dirham symbol\">\u20c3</b><dl><dt>Unicode</dt><dd>U+20C3</dd><dt>HTML</dt><dd>&amp;#x20C3;</dd><dt>JavaScript</dt><dd>\\u20C3</dd><dt>Font</dt><dd>dirham-official.woff2</dd><dt>SVG</dt><dd>src/brand/dirham.svg</dd></dl></div></div><figcaption>Symbol</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-dhlist\"><div><small>Draft total, 28</small><span class=\"vwo-dh is-xl\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>121,293</span> <small>before VAT</small></div><div><small>Dashboard tile, 20</small><span class=\"vwo-dh is-lg\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>163.4K</span></div><div><small>Table and text, 14</small><span class=\"vwo-dh\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>16,903</span></div><div><small>Small note, 12</small><span class=\"vwo-dh is-sm\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>3,990</span></div></div></div><figcaption>Sizes</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-dhlist\"><div><small>Whole amount</small><span class=\"vwo-dh\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>5,510</span></div><div><small>Short, for tiles</small><span class=\"vwo-dh\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>130.4K</span></div><div><small>Range</small><span class=\"vwo-dh\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>25k\u2013100k</span></div><div><small>Zero</small><span class=\"vwo-dh\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>0</span></div></div></div><figcaption>Formats</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-dhlist\"><div><small>Normal</small><span class=\"vwo-dh is-lg\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>33,000</span></div><div><small>PO received</small><span class=\"vwo-dh is-lg is-good\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>16,903</span></div><div><small>Muted</small><span class=\"vwo-dh is-lg is-muted\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>1,250</span></div></div></div><figcaption>Colours</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-field\" style=\"width:100%;max-width:320px\"><label class=\"vwo-label\" for=\"dhf\">PO value before VAT (AED)</label><div class=\"vwo-input-group\"><span class=\"vwo-addon\" aria-hidden=\"true\">\u20c3</span><input class=\"vwo-input\" id=\"dhf\" inputmode=\"decimal\" value=\"16,903\"></div></div></div><figcaption>In a field</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-dhlist\"><div><small>On screen: the symbol</small><span class=\"vwo-dh\"><span aria-hidden=\"true\">\u20c3\u202f</span><span class=\"vwo-dh__sr\">AED </span>121,293</span></div><div><small>Email, WhatsApp, PDF, Excel: AED</small><span>AED 121,293</span></div></div></div><figcaption>On screen or sent out</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Every amount in the app: tiles, tables, quotes, drafts and totals.</li><li>As the prefix of a field for an amount.</li><li>Use AED instead in text that leaves the app: emails, WhatsApp, PDFs and Excel. Most devices don&#x27;t have the symbol yet.</li><li>In the app: src/lib/format.ts, public/fonts/dirham-official.woff2</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>Symbol</h3>
+<Canvas of={S.VSymbol} />
+<h3>Sizes</h3>
+<Canvas of={S.VSizes} />
+<h3>Formats</h3>
+<Canvas of={S.VFormats} />
+<h3>Colours</h3>
+<Canvas of={S.VColours} />
+<h3>In a field</h3>
+<Canvas of={S.VInAField} />
+<h3>On screen or sent out</h3>
+<Canvas of={S.VOnScreenOrSentOut} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Symbol: Unicode U+20C3, from a one-symbol font</li><li>Narrow space (U+202F), so the symbol and number stay on one line</li><li>Number with thousands separators</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><code class=\"ds-token\">--font-body</code></td></tr><tr><td>Component</td><td></td><td><code class=\"ds-token\">--font-heading</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#2A2320\"></span><code class=\"ds-token\">--text</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code class=\"ds-token\">--text-muted</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#3D6309\"></span><code class=\"ds-token\">--success-700</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Every amount in the app: tiles, tables, quotes, drafts and totals.</li><li>As the prefix of a field for an amount.</li><li>Use AED instead in text that leaves the app: emails, WhatsApp, PDFs and Excel. Most devices don&#x27;t have the symbol yet.</li><li>In the app: src/lib/format.ts, public/fonts/dirham-official.woff2</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Put the symbol before the number, in Arabic too.</li><li>Give it the same size, weight and colour as the number.</li><li>Say before VAT or with VAT next to the amount.</li><li>In the app, use formatAED(). It adds the symbol and the space.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t show the symbol and AED together.</li><li>Don&#x27;t redraw, stretch or tilt the symbol.</li><li>Don&#x27;t use Dhs, DH or \u062f.\u0625.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Screen readers may skip the symbol: hide it from them and add the word AED, as in these examples.</li><li>Keep the contrast of normal text: 4.5:1 or more.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div className=\"vwo-dhs\">\n        <b className=\"vwo-dhs__big\" role=\"img\" aria-label=\"UAE dirham symbol\">\u20c3</b>\n        <dl>\n          <dt>Unicode</dt>\n          <dd>U+20C3</dd>\n          <dt>HTML</dt>\n          <dd>&amp;#x20C3;</dd>\n          <dt>JavaScript</dt>\n          <dd>\\u20C3</dd>\n          <dt>Font</dt>\n          <dd>dirham-official.woff2</dd>\n          <dt>SVG</dt>\n          <dd>src/brand/dirham.svg</dd>\n        </dl>\n      </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--font-body</code></td><td><code>&#x27;Dirham&#x27;,&#x27;Inter&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,Roboto,sans-serif</code></td><td><button class=\"ds-copy\" data-copy=\"var(--font-body)\">Copy</button></td></tr><tr><td><code>--font-heading</code></td><td><code>&#x27;Dirham&#x27;,&#x27;Outfit&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,Roboto,sans-serif</code></td><td><button class=\"ds-copy\" data-copy=\"var(--font-heading)\">Copy</button></td></tr><tr><td><code>--text</code></td><td><span class=\"ds-sw\" style=\"background:#2A2320\"></span><code>#2A2320</code></td><td><button class=\"ds-copy\" data-copy=\"var(--text)\">Copy</button></td></tr><tr><td><code>--text-muted</code></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code>#66574F</code></td><td><button class=\"ds-copy\" data-copy=\"var(--text-muted)\">Copy</button></td></tr><tr><td><code>--success-700</code></td><td><span class=\"ds-sw\" style=\"background:#3D6309\"></span><code>#3D6309</code></td><td><button class=\"ds-copy\" data-copy=\"var(--success-700)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-dh</code> <code>vwo-dhlist</code> <code>vwo-dhs</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

@@ -1,0 +1,99 @@
+{/* Top bar menus: docs page. Yours to edit: the generator never overwrites this file. */}
+import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as S from './top-bar-menus.stories.js';
+
+<Meta title="Components/Custom/Top bar menus" parameters={{ docs: { toc: { disable: true } } }} />
+
+<div className="dsdoc">
+<div className="dstabs">
+<input type="radio" name="dstab" id="dst-overview" defaultChecked />
+<input type="radio" name="dstab" id="dst-playground" />
+<input type="radio" name="dstab" id="dst-variants" />
+<input type="radio" name="dstab" id="dst-anatomy" />
+<input type="radio" name="dstab" id="dst-guidelines" />
+<input type="radio" name="dstab" id="dst-accessibility" />
+<input type="radio" name="dstab" id="dst-code" />
+<div className="dsband">
+<div className="dsband-top">
+<p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Custom</span><span className="ds-status ds-status--beta">Beta</span></p>
+<h1 className="dsband-title">Top bar menus</h1>
+<p className="dsband-lead">What opens from the top bar: apps, notifications, settings and your account.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-custom-top-bar-menus--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+</div>
+<div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
+</div>
+<div className="dstabs-panels">
+
+<div className="dstabs-panel p-overview">
+<h2>All variants</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-pop\" role=\"dialog\" aria-label=\"Microsoft 365 apps\" style=\"width:340px\"><b>Microsoft 365 apps</b><div class=\"vwo-apps\"><button type=\"button\"><i class=\"is-teal\"><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Outlook</button><button type=\"button\"><i class=\"is-purple\"><i data-lucide=\"messages-square\" class=\"vwo-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Teams</button><button type=\"button\"><i class=\"is-teal\"><i data-lucide=\"folder-open\" class=\"vwo-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>SharePoint</button><button type=\"button\"><i class=\"is-green\"><i data-lucide=\"file-spreadsheet\" class=\"vwo-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Excel</button><button type=\"button\"><i class=\"is-ink\"><i data-lucide=\"target\" class=\"vwo-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Sales CRM</button><button type=\"button\"><i class=\"is-pink\"><i data-lucide=\"users\" class=\"vwo-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>People</button></div></div></div><figcaption>App launcher</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-pop\" role=\"dialog\" aria-label=\"Notifications\" style=\"width:390px\"><b>Notifications</b><ul class=\"vwo-notes\"><li><button type=\"button\"><i class=\"is-ink\"><i data-lucide=\"file-text\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i><span>Lead LEAD-26-00421 created in D365.<small>Power Automate \u00b7 1d ago</small></span></button></li><li><button type=\"button\"><i class=\"is-purple\"><i data-lucide=\"messages-square\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i><span>Omar Al Falasi approved QUO-26-00352. Sent to Mariam Al Shamsi to approve.<small>Omar Al Falasi \u00b7 2d ago</small></span></button></li><li><button type=\"button\"><i class=\"is-teal\"><i data-lucide=\"mail\" class=\"vwo-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i><span>Follow-up 2 sent to the client: work completed, PO still missing.<small>Power Automate \u00b7 2d ago</small></span></button></li></ul></div></div><figcaption>Notifications</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><ul class=\"vwo-cmdmenu\" role=\"menu\"><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"moon\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Switch to Teams dark theme</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"eye-off\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Hide Varia survey report drafts</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"rotate-ccw\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Reset Demo Data</button></li></ul></div><figcaption>Settings</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-pop\" role=\"dialog\" aria-label=\"Account\" style=\"width:280px\"><span class=\"vwo-person\"><span class=\"vwo-online\"><span class=\"vwo-person__dot vwo-tone-teal\" style=\"width:48px;height:48px;font-size:21px\" aria-hidden=\"true\">S</span><i></i></span><span><b>Sarah Jenkins</b>Senior Account Executive<small>sarah.jenkins@example.com</small></span></span></div></div><figcaption>Account</figcaption></figure></div>" }} />
+<h2>When to use</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Opened from the icons in the top bar.</li><li>In the app: src/components/shell/TopBar.tsx</li></ul>" }} />
+<h2>Related components</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
+</div>
+
+<div className="dstabs-panel p-playground">
+<div className="ds-play">
+<div className="ds-play-stage">
+<Canvas of={S.Playground} sourceState="shown" />
+<p className="ds-hint">The preview and the code update as you change properties. For viewport, background and fullscreen, open the full playground.</p>
+</div>
+<div className="ds-play-props">
+<p className="ds-play-h">Properties</p>
+<Controls of={S.Playground} />
+</div>
+</div>
+</div>
+
+<div className="dstabs-panel p-variants">
+
+<h2>Variants and sizes</h2>
+<h3>App launcher</h3>
+<Canvas of={S.VAppLauncher} />
+<h3>Notifications</h3>
+<Canvas of={S.VNotifications} />
+<h3>Settings</h3>
+<Canvas of={S.VSettings} />
+<h3>Account</h3>
+<Canvas of={S.VAccount} />
+</div>
+
+<div className="dstabs-panel p-anatomy">
+<Canvas of={S.Playground} sourceState="none" />
+<h2>Parts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Surface</li><li>Title</li><li>App tiles, messages or menu items</li><li>Name, role and email (account)</li></ol>" }} />
+<h2>Style</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code class=\"ds-token\">--surface</code></td></tr><tr><td>Component</td><td></td><td><code class=\"ds-token\">--shadow-lg</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code class=\"ds-token\">--neutral-100</code></td></tr><tr><td>Component</td><td></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code class=\"ds-token\">--text-muted</code></td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-guidelines">
+<h2>Usage</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Opened from the icons in the top bar.</li><li>In the app: src/components/shell/TopBar.tsx</li></ul>" }} />
+<h2>Do's and Don'ts</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Open the lead when a notification is pressed.</li><li>Keep rare demo settings in the Settings menu.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t open two menus at once.</li></ul></div></div>" }} />
+</div>
+
+<div className="dstabs-panel p-accessibility">
+<h2>Requirements</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Esc closes the menu and focus goes back to its button.</li><li>Notification icons are decorative; the text says what happened.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<h2>Keyboard</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td colspan=2>No keyboard interaction.</td></tr></tbody></table>" }} />
+</div>
+
+<div className="dstabs-panel p-code">
+<h2>HTML (synced with the playground)</h2>
+<Source of={S.Playground} />
+<h2>React</h2>
+<Source language="jsx" code={"import { FileSpreadsheet, FolderOpen, Mail, MessagesSquare, Target, Users } from 'lucide-react';\n\nexport function Example() {\n  return (\n    <>\n      <div className=\"vwo-pop\" role=\"dialog\" aria-label=\"Microsoft 365 apps\">\n        <b>Microsoft 365 apps</b>\n        <div className=\"vwo-apps\">\n          <button type=\"button\">\n            <i className=\"is-teal\">\n              <Mail className=\"vwo-icon\" aria-hidden />\n            </i>Outlook</button>\n            <button type=\"button\">\n              <i className=\"is-purple\">\n                <MessagesSquare className=\"vwo-icon\" aria-hidden />\n              </i>Teams</button>\n              <button type=\"button\">\n                <i className=\"is-teal\">\n                  <FolderOpen className=\"vwo-icon\" aria-hidden />\n                </i>SharePoint</button>\n                <button type=\"button\">\n                  <i className=\"is-green\">\n                    <FileSpreadsheet className=\"vwo-icon\" aria-hidden />\n                  </i>Excel</button>\n                  <button type=\"button\">\n                    <i className=\"is-ink\">\n                      <Target className=\"vwo-icon\" aria-hidden />\n                    </i>Sales CRM</button>\n                    <button type=\"button\">\n                      <i className=\"is-pink\">\n                        <Users className=\"vwo-icon\" aria-hidden />\n                      </i>People</button>\n                    </div>\n                  </div>\n    </>\n  );\n}"} />
+<h2>Properties</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">This component has no properties. Use the classes below.</p>" }} />
+<h2>Design tokens</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--surface</code></td><td><span class=\"ds-sw\" style=\"background:#FFFFFF\"></span><code>#FFFFFF</code></td><td><button class=\"ds-copy\" data-copy=\"var(--surface)\">Copy</button></td></tr><tr><td><code>--shadow-lg</code></td><td><code>0 12px 24px -4px rgb(16 24 40/.12),0 4px 8px -4px rgb(16 24 40/.06)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--shadow-lg)\">Copy</button></td></tr><tr><td><code>--neutral-100</code></td><td><span class=\"ds-sw\" style=\"background:#F4F4F5\"></span><code>#F4F4F5</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-100)\">Copy</button></td></tr><tr><td><code>--text-muted</code></td><td><span class=\"ds-sw\" style=\"background:#66574F\"></span><code>#66574F</code></td><td><button class=\"ds-copy\" data-copy=\"var(--text-muted)\">Copy</button></td></tr></tbody></table>" }} />
+<h2>Classes</h2>
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-classes\"><code>vwo-pop</code> <code>vwo-apps</code> <code>vwo-notes</code></p>" }} />
+</div>
+
+</div>
+</div>
+</div>

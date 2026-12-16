@@ -13,7 +13,7 @@ def run(*args):
 
 had_workflow = WORKFLOW.exists()
 run("tools/vwo/make_config.py")
-run("tools/design-system/build_storybook.py", "design-system.config.json", ".")
+run("tools/vwo/visuals.py", "design-system.config.json", ".")
 # The builder adds a GitHub Pages workflow at the repo root. Publishing is not switched on here, so remove a new one.
 if WORKFLOW.exists() and not had_workflow:
     WORKFLOW.unlink()

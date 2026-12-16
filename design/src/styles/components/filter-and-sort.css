@@ -1,0 +1,2 @@
+/* Filter and sort. Generated from tools/vwo: edit there, then run `npm run components`. */
+.vwo-filters{display:flex;flex-direction:column;gap:12px}.vwo-filters fieldset{margin:0}.vwo-filters legend{margin-bottom:4px;font:600 14px/20px var(--font-body)}

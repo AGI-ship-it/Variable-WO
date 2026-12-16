@@ -7,11 +7,10 @@ const strip = (code) => code.replace(/^<div class="ds-preview"[^>]*>/, '').repla
 
 const template = (a) => {
   const t = csv(a.tabs); const s = Math.min(Number(a.selected) || 0, t.length - 1);
-  return `<div class="vwo-tabs${a.style === 'pills' ? ' vwo-tabs--pills' : ''}" data-tabs><div role="tablist" aria-label="Tabs">${t.map((x, i) => `<button role="tab" aria-selected="${i === s}"${i === s ? '' : ' tabindex="-1"'}>${x}</button>`).join('')}</div>${t.map((x, i) => `<div role="tabpanel"${i === s ? '' : ' hidden'}>Content for ${x}.</div>`).join('')}</div>`;
+  return `<div class="vwo-tabs${'underline' === 'pills' ? ' vwo-tabs--pills' : ''}" data-tabs><div role="tablist" aria-label="Tabs">${t.map((x, i) => `<button role="tab" aria-selected="${i === s}"${i === s ? '' : ' tabindex="-1"'}>${x}</button>`).join('')}</div>${t.map((x, i) => `<div role="tabpanel"${i === s ? '' : ' hidden'}>Content for ${x}.</div>`).join('')}</div>`;
 };
 
 const defaults = {
-  "style": "underline",
   "tabs": "Overview, Requirements, Fees",
   "selected": 0
 };
@@ -21,23 +20,6 @@ export default {
   tags: ['!dev', '!autodocs', "stable"],
   args: { ...defaults, dir: 'auto', theme: 'auto' },
   argTypes: {
-  "style": {
-    "description": "Tab style.",
-    "table": {
-      "type": {
-        "summary": "'underline' | 'pills'"
-      },
-      "defaultValue": {
-        "summary": "\"underline\""
-      },
-      "category": "Appearance"
-    },
-    "control": "inline-radio",
-    "options": [
-      "underline",
-      "pills"
-    ]
-  },
   "tabs": {
     "description": "Tab labels.",
     "table": {
@@ -117,10 +99,4 @@ export const VUnderline = {
   name: "Underline",
   parameters: { controls: { disable: true } },
   render: () => "<div class=\"vwo-tabs\" data-tabs><div role=\"tablist\" aria-label=\"Service info\"><button role=\"tab\" aria-selected=\"true\">Overview</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Requirements</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Fees</button></div><div role=\"tabpanel\">What the service is and who it is for.</div><div role=\"tabpanel\" hidden>Documents you need before you start.</div><div role=\"tabpanel\" hidden>The service costs nothing.</div></div>",
-};
-
-export const VPills = {
-  name: "Pills",
-  parameters: { controls: { disable: true } },
-  render: () => "<div class=\"vwo-tabs vwo-tabs--pills\" data-tabs><div role=\"tablist\" aria-label=\"Period\"><button role=\"tab\" aria-selected=\"true\">Monthly</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Yearly</button></div><div role=\"tabpanel\">Monthly view</div><div role=\"tabpanel\" hidden>Yearly view</div></div>",
 };

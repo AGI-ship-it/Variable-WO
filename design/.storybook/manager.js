@@ -7,28 +7,38 @@ const LINKS = {};
 const VERSION = "1.0.0";
 const VERSIONS = [];
 
-addons.setConfig({
-  panelPosition: 'right',
-  sidebar: { showRoots: true, collapsedRoots: [] },
-  theme: create({
-    base: 'light',
+const portalTheme = (dark) => create({
+    base: dark ? 'dark' : 'light',
     brandTitle: "<span style=\"display:inline-flex;align-items:center;gap:12px;padding:6px 2px\"><img src=\"./brand/logo.svg\" alt=\"\" style=\"height:32px;width:auto;max-width:120px;border-radius:8px\">" + "Variable Work Orders" + ' <small style="opacity:.6;font-weight:500">v' + VERSION + '</small></span>',
     brandUrl: LINKS.docs || './',
 
     colorPrimary: "#410266",
-    colorSecondary: '#18181B',
-    appBg: '#F4F4F5', appContentBg: '#FFFFFF', appBorderColor: '#ECECEC', appBorderRadius: 8,
-    textColor: '#18181B', textMutedColor: '#71717A', barBg: '#FFFFFF', barSelectedColor: '#18181B', barTextColor: '#52525B',
+    colorSecondary: dark ? '#F4F4F5' : '#18181B',
+    ...(dark
+      ? { appBg: '#0E0F11', appContentBg: '#09090B', appPreviewBg: '#09090B', appBorderColor: '#27272A', appBorderRadius: 8, textColor: '#F4F4F5', textInverseColor: '#18181B', textMutedColor: '#A1A1AA', barBg: '#09090B', barSelectedColor: '#F4F4F5', barHoverColor: '#F4F4F5', barTextColor: '#B4B4BB', inputBg: '#18181B', inputBorder: '#3F3F46', inputTextColor: '#F4F4F5' }
+      : { appBg: '#F4F4F5', appContentBg: '#FFFFFF', appBorderColor: '#ECECEC', appBorderRadius: 8, textColor: '#18181B', textMutedColor: '#71717A', barBg: '#FFFFFF', barSelectedColor: '#18181B', barTextColor: '#52525B' }),
     fontBase: "'Inter', system-ui, sans-serif",
     fontCode: "'Geist Mono', monospace",
-  }),
 });
+const setTheme = (dark) => {
+  document.documentElement.classList.toggle('ds-dark', dark);
+  addons.setConfig({ panelPosition: 'right', sidebar: { showRoots: true, collapsedRoots: [] }, theme: portalTheme(dark) });
+};
+let startDark = false;
+try { startDark = localStorage.getItem('vwo-ds-theme') === 'dark'; } catch { /* private window */ }
+const inUrl = /theme:(dark|light)/.exec(decodeURIComponent(window.location.search));
+setTheme(inUrl ? inUrl[1] === 'dark' : startDark);
 
 const h = React.createElement;
 const PANEL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 3v18"/></svg>';
-const pill = { display: 'inline-flex', alignItems: 'center', height: 28, padding: '0 10px', margin: '0 2px', borderRadius: 6, fontSize: 12, fontWeight: 600, textDecoration: 'none', color: 'inherit', border: '1px solid #ececec' };
+const pill = { display: 'inline-flex', alignItems: 'center', height: 28, padding: '0 10px', margin: '0 2px', borderRadius: 6, fontSize: 12, fontWeight: 600, textDecoration: 'none', color: 'inherit', border: '1px solid color-mix(in srgb, currentColor 18%, transparent)' };
 
 addons.register('ds/portal', (api) => {
+  // The Theme switch in the toolbar also changes the sidebar and toolbar
+  let last;
+  const follow = ({ globals }) => { const dark = globals?.theme === 'dark'; if (globals?.theme && dark !== last) { last = dark; setTheme(dark); } };
+  api.on('setGlobals', follow);
+  api.on('globalsUpdated', follow);
   // Sidebar toggle in the sidebar header (replaces the settings menu). Alt+S works too.
   const ensureToggle = () => {
     document.body.classList.toggle('ds-nav-hidden', !api.getIsNavShown());

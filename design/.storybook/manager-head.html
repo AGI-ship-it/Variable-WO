@@ -24,6 +24,16 @@
   @media (max-width: 599px) { div:has(> .sb-bar + #storybook-preview-region) { margin: 0; width: 100%; height: 100%; border: 0; border-radius: 0; } }
 </style>
 <style>
+  html.ds-dark { color-scheme: dark; }
+  .ds-dark .sidebar-item svg, .ds-dark .ds-navtoggle, .ds-dark .ds-navshow { color: #A1A1AA !important; }
+  .ds-dark .sidebar-item[aria-selected="true"] svg { color: #18181B !important; }
+  .ds-dark .sidebar-item[aria-selected="true"], .ds-dark .sidebar-item[aria-selected="true"] :is(a, button) { color: #18181B !important; }
+  .ds-dark :is(.ds-navtoggle, .ds-navshow):hover { background: #27272A; color: #F4F4F5 !important; }
+  .ds-dark :is(.ds-navtoggle, .ds-navshow):focus-visible { outline-color: #F4F4F5; }
+  .ds-dark div:has(> .sb-bar + #storybook-preview-region) { border-color: #27272A; background: #09090B; }
+  .ds-dark div:has(> .sb-bar + #storybook-preview-region) > .sb-bar { border-bottom-color: #27272A; }
+</style>
+<style>
   /* the Storybook UI uses the design-system body font */
   body, #root, #root button, #root input { font-family: 'Inter', system-ui, sans-serif; }
   #root code, #root pre { font-family: 'Geist Mono', ui-monospace, monospace; }

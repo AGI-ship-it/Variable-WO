@@ -75,6 +75,12 @@ export const VWithAName = {
   render: () => "<div class=\"vwo-row\" style=\"gap:20px\"><span class=\"vwo-person\"><span class=\"vwo-person__dot vwo-tone-orange\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">O</span><span>Omar Al Falasi</span></span><span class=\"vwo-person\"><span class=\"vwo-person__dot vwo-tone-teal\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">S</span><span>Sarah Jenkins</span></span></div>",
 };
 
+export const VOnlineAsInTheRecordHeader = {
+  name: "Online, as in the record header",
+  parameters: { controls: { disable: true } },
+  render: () => "<span class=\"vwo-person\"><span class=\"vwo-online\"><span class=\"vwo-person__dot vwo-tone-pink\" style=\"width:36px;height:36px;font-size:15px\" aria-hidden=\"true\">F</span><i></i></span><span><b>Faisal Al Marzooqi</b><small>Owner</small></span></span>",
+};
+
 export const VClientRecordHeaderSize = {
   name: "Client, record header size",
   parameters: { controls: { disable: true } },

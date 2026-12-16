@@ -1,8 +1,8 @@
-{/* Toast notifications: docs page. Yours to edit: the generator never overwrites this file. */}
+{/* Toasts and messages: docs page. Yours to edit: the generator never overwrites this file. */}
 import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
 import * as S from './toast-notifications.stories.js';
 
-<Meta title="Components/Feedback/Toast notifications" parameters={{ docs: { toc: { disable: true } } }} />
+<Meta title="Components/Feedback/Toasts and messages" parameters={{ docs: { toc: { disable: true } } }} />
 
 <div className="dsdoc">
 <div className="dstabs">
@@ -16,9 +16,9 @@ import * as S from './toast-notifications.stories.js';
 <div className="dsband">
 <div className="dsband-top">
 <p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Feedback</span><span className="ds-status ds-status--stable">Stable</span></p>
-<h1 className="dsband-title">Toast notifications</h1>
-<p className="dsband-lead">Toasts confirm an action, then disappear. Callouts and banners stay on the page.</p>
-<p className="dsband-meta"><a href="./?path=/story/stories-components-feedback-toast-notifications--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+<h1 className="dsband-title">Toasts and messages</h1>
+<p className="dsband-lead">Toasts confirm an action, then disappear. A message stays on the page.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-feedback-toasts-and-messages--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
 </div>
 <div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
 </div>
@@ -26,11 +26,11 @@ import * as S from './toast-notifications.stories.js';
 
 <div className="dstabs-panel p-overview">
 <h2>All variants</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button class=\"vwo-btn vwo-btn--outline\" data-toast=\"Changes saved\">Show toast</button></div><figcaption>Toast: Trigger</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:.75rem\"><div class=\"vwo-callout\" role=\"note\"><i data-lucide=\"info\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>Before you start</strong>Have your national ID and a recent photo ready.</div></div><div class=\"vwo-callout vwo-callout--success\" role=\"status\"><i data-lucide=\"circle-check\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>Application sent</strong>We will email you within 3 working days.</div></div><div class=\"vwo-callout vwo-callout--warning\" role=\"note\"><i data-lucide=\"triangle-alert\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>Your licence expires soon</strong>Renew before the end of the month to avoid a fine.</div></div><div class=\"vwo-callout vwo-callout--error\" role=\"alert\"><i data-lucide=\"circle-x\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>There is a problem</strong>Enter a valid email address.</div></div></div></div><figcaption>Callout: Types</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:.75rem\"><div class=\"vwo-banner\" role=\"region\" aria-label=\"Notice\">This is a new service. <a href=\"#\">Give feedback</a></div><div class=\"vwo-banner vwo-banner--secondary\" role=\"region\" aria-label=\"Notice\">Planned maintenance on Friday from 22:00. <a href=\"#\">Details</a></div></div></div><figcaption>Banner: Default and secondary</figcaption></figure></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><button class=\"vwo-btn vwo-btn--outline\" data-toast=\"Changes saved\">Show toast</button></div><figcaption>Toast</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div class=\"vwo-callout vwo-callout--warning\" role=\"note\"><i data-lucide=\"triangle-alert\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><div><strong>This request no longer exists</strong>Go back to the leads list.</div></div></div><figcaption>Warning message</figcaption></figure></div>" }} />
 <h2>When to use</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Toast: confirm a completed action.</li><li>Callout: a message inside the page.</li><li>Banner: a site-wide notice.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Toast: confirm a completed action.</li><li>Message: a warning inside the page, such as a low margin.</li></ul>" }} />
 <h2>Related components</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-overlays-dialogs-and-modals--docs\" target=\"_top\">Dialogs and modals</a></li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-overlays-dialogs--docs\" target=\"_top\">Dialogs</a></li></ul>" }} />
 </div>
 
 <div className="dstabs-panel p-playground">
@@ -50,12 +50,10 @@ import * as S from './toast-notifications.stories.js';
 <h2>Interaction states</h2>
 <Canvas of={S.States} />
 <h2>Variants and sizes</h2>
-<h3>Toast: Trigger</h3>
-<Canvas of={S.VToastTrigger} />
-<h3>Callout: Types</h3>
-<Canvas of={S.VCalloutTypes} />
-<h3>Banner: Default and secondary</h3>
-<Canvas of={S.VBannerDefaultAndSecondary} />
+<h3>Toast</h3>
+<Canvas of={S.VToast} />
+<h3>Warning message</h3>
+<Canvas of={S.VWarningMessage} />
 </div>
 
 <div className="dstabs-panel p-anatomy">
@@ -68,7 +66,7 @@ import * as S from './toast-notifications.stories.js';
 
 <div className="dstabs-panel p-guidelines">
 <h2>Usage</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Toast: confirm a completed action.</li><li>Callout: a message inside the page.</li><li>Banner: a site-wide notice.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Toast: confirm a completed action.</li><li>Message: a warning inside the page, such as a low margin.</li></ul>" }} />
 <h2>Do's and Don'ts</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Confirm what happened in a few words.</li><li>Offer Undo for reversible actions.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t put errors that need action in a toast. Use a callout.</li><li>Don&#x27;t stack more than three toasts.</li></ul></div></div>" }} />
 </div>

@@ -26,11 +26,11 @@ import * as S from './progress-indicators.stories.js';
 
 <div className="dstabs-panel p-overview">
 <h2>All variants</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:grid;gap:1.5rem;max-width:520px\"><div><div class=\"vwo-hint\" id=\"pg-l\">Uploading: 60%</div><div class=\"vwo-progress\" role=\"progressbar\" aria-labelledby=\"pg-l\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span style=\"width:60%\"></span></div></div><ol class=\"vwo-steps\"><li class=\"is-done\">Details</li><li class=\"is-done\">Documents</li><li aria-current=\"step\">Payment</li><li>Review</li></ol></div></div><figcaption>Progress: Bar and steps</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><ol class=\"vwo-timeline\"><li><time>Mar 2026</time><h4>Application received</h4><p class=\"vwo-hint\">We checked your documents.</p></li><li><time>Apr 2026</time><h4>Under review</h4><p class=\"vwo-hint\">A specialist is reviewing your case.</p></li><li><time>May 2026</time><h4>Decision</h4></li></ol></div><figcaption>Timeline: Default</figcaption></figure></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"max-width:420px\"><div class=\"vwo-hint\" id=\"pgb\">2 of 3 checks done</div><div class=\"vwo-progress\" role=\"progressbar\" aria-labelledby=\"pgb\" aria-valuenow=\"67\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span style=\"width:67%\"></span></div></div></div><figcaption>Bar</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><div style=\"display:flex;gap:.75rem;align-items:center\"><div class=\"vwo-spinner\" role=\"status\" aria-label=\"Reading the PO\"></div><span>Varia is reading the PO\u2026</span></div></div><figcaption>Spinner</figcaption></figure></div>" }} />
 <h2>When to use</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Bar: known progress (uploads).</li><li>Steps: multi-step flows.</li><li>Spinner: short, unknown waits.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Bar: checks done on a step.</li><li>Spinner: short waits, such as Varia reading a file.</li></ul>" }} />
 <h2>Related components</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-feedback-segmented-meters--docs\" target=\"_top\">Segmented meters</a></li><li><a href=\"./?path=/docs/components-feedback-skeleton-loaders--docs\" target=\"_top\">Skeleton loaders</a></li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>None</li></ul>" }} />
 </div>
 
 <div className="dstabs-panel p-playground">
@@ -50,23 +50,23 @@ import * as S from './progress-indicators.stories.js';
 <h2>Interaction states</h2>
 <Canvas of={S.States} />
 <h2>Variants and sizes</h2>
-<h3>Progress: Bar and steps</h3>
-<Canvas of={S.VProgressBarAndSteps} />
-<h3>Timeline: Default</h3>
-<Canvas of={S.VTimelineDefault} />
+<h3>Bar</h3>
+<Canvas of={S.VBar} />
+<h3>Spinner</h3>
+<Canvas of={S.VSpinner} />
 </div>
 
 <div className="dstabs-panel p-anatomy">
 <Canvas of={S.Playground} sourceState="none" />
 <h2>Parts</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Track</li><li>Bar</li><li>Label</li><li>Steps (optional)</li></ol>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ol class=\"ds-list ds-anatomy\"><li>Track</li><li>Bar</li><li>Label</li></ol>" }} />
 <h2>Style</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-style\"><thead><tr><th>Element</th><th>Property</th><th>Token</th></tr></thead><tbody><tr><td>Track</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code class=\"ds-token\">--neutral-200</code></td></tr><tr><td>Bar</td><td>background</td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code class=\"ds-token\">--color-primary</code></td></tr><tr><td>Step:done</td><td>border</td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code class=\"ds-token\">--color-primary</code></td></tr><tr><td>Step:current</td><td>border</td><td><span class=\"ds-sw\" style=\"background:#00829B\"></span><code class=\"ds-token\">--color-secondary</code></td></tr></tbody></table>" }} />
 </div>
 
 <div className="dstabs-panel p-guidelines">
 <h2>Usage</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Bar: known progress (uploads).</li><li>Steps: multi-step flows.</li><li>Spinner: short, unknown waits.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Bar: checks done on a step.</li><li>Spinner: short waits, such as Varia reading a file.</li></ul>" }} />
 <h2>Do's and Don'ts</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Say what is happening: Uploading, Saving.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t show progress for tasks under 1 second.</li></ul></div></div>" }} />
 </div>
@@ -82,9 +82,9 @@ import * as S from './progress-indicators.stories.js';
 <h2>HTML (synced with the playground)</h2>
 <Source of={S.Playground} />
 <h2>React</h2>
-<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div>\n        <div>\n          <div className=\"vwo-hint\" id=\"pg-l\">Uploading: 60%</div>\n          <div className=\"vwo-progress\" role=\"progressbar\" aria-labelledby=\"pg-l\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n            <span>\n            </span>\n          </div>\n        </div>\n        <ol className=\"vwo-steps\">\n          <li className=\"is-done\">Details</li>\n          <li className=\"is-done\">Documents</li>\n          <li aria-current=\"step\">Payment</li>\n          <li>Review</li>\n        </ol>\n      </div>\n    </>\n  );\n}"} />
+<Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <div>\n        <div className=\"vwo-hint\" id=\"pgb\">2 of 3 checks done</div>\n        <div className=\"vwo-progress\" role=\"progressbar\" aria-labelledby=\"pgb\" aria-valuenow=\"67\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n          <span>\n          </span>\n        </div>\n      </div>\n    </>\n  );\n}"} />
 <h2>Properties</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">type</code></td><td><span class=\"ds-opt\">bar</span><span class=\"ds-opt\">steps</span><span class=\"ds-opt\">spinner</span></td><td><code>&quot;bar&quot;</code></td><td>Indicator type.</td></tr><tr><td><code class=\"ds-prop\">tone</code></td><td><span class=\"ds-opt\">primary</span><span class=\"ds-opt\">secondary</span></td><td><code>&quot;primary&quot;</code></td><td>Bar colour.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">value</code></td><td><code>number (0\u2013100)</code></td><td><code>60</code></td><td>Progress value (bar).</td></tr><tr><td><code class=\"ds-prop\">label</code></td><td><code>string</code></td><td><code>&quot;Uploading&quot;</code></td><td>Visible label.</td></tr><tr><td><code class=\"ds-prop\">steps</code></td><td><code>string (comma separated)</code></td><td><code>&quot;Details, Documents, Payment, Review&quot;</code></td><td>Step names (steps).</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">current</code></td><td><code>number</code></td><td><code>2</code></td><td>Current step index (steps).</td></tr></tbody></table>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">type</code></td><td><span class=\"ds-opt\">bar</span><span class=\"ds-opt\">spinner</span></td><td><code>&quot;bar&quot;</code></td><td>Indicator type.</td></tr><tr><td><code class=\"ds-prop\">tone</code></td><td><span class=\"ds-opt\">primary</span><span class=\"ds-opt\">secondary</span></td><td><code>&quot;primary&quot;</code></td><td>Bar colour.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">value</code></td><td><code>number (0\u2013100)</code></td><td><code>60</code></td><td>Progress value (bar).</td></tr><tr><td><code class=\"ds-prop\">label</code></td><td><code>string</code></td><td><code>&quot;Uploading&quot;</code></td><td>Visible label.</td></tr></tbody></table>" }} />
 <h2>Design tokens</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--color-primary</code></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code>#410266</code></td><td><button class=\"ds-copy\" data-copy=\"var(--color-primary)\">Copy</button></td></tr><tr><td><code>--neutral-200</code></td><td><span class=\"ds-sw\" style=\"background:#E4E4E7\"></span><code>#E4E4E7</code></td><td><button class=\"ds-copy\" data-copy=\"var(--neutral-200)\">Copy</button></td></tr><tr><td><code>--radius-full</code></td><td><code>999px</code></td><td><button class=\"ds-copy\" data-copy=\"var(--radius-full)\">Copy</button></td></tr></tbody></table>" }} />
 <h2>Classes</h2>

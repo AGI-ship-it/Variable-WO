@@ -85,3 +85,4 @@
 [data-theme=dark] .vwo-btn--danger,[data-theme=dark] .vwo-btn--danger:hover{--_bg:#B82A27;--_fg:#fff}
 .vwo-banner{background:#410266;color:#fff}
 .vwo-banner a{color:#fff!important}
+.vwo-modal .vwo-modal__head.vwo-modal__head h2{margin:0}

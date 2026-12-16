@@ -33,7 +33,12 @@ Copy `src/tokens/tokens.css` and `src/styles/` into the app, or load them from y
 - **Open without installing:** double-click `index.html`. Fonts load from Google Fonts, so use it online.
 - **Storybook:** `npm install`, then `npm run storybook` (http://localhost:6006).
 - **Colours, fonts, radius:** edit `tools/vwo/foundations.py`, not `design-system.config.json`, which is generated.
-- **App components** (Components > Custom): edit `tools/vwo/components_a.py` or `components_b.py`.
+- **Banners:** replace `src/brand/welcome-hero.jpg` or `src/brand/principles-hero.jpg`.
+- **Which standard components are shown:** `tools/vwo/scope.py`. It keeps only what the app uses and says why each other one is left out.
+- **Dashboards page:** built in `scope.py` from the app's own dashboard components.
+- **App components** (Components > Custom): edit `tools/vwo/components_a.py`, `components_b.py` or `components_c.py`.
+- **Emails:** edit `tools/vwo/mails.py`.
+- **Dark mode of the pages and toolbar:** `tools/vwo/theme.py`. The component colours come from the dark tokens.
 - After either change run `npm run rebuild`. It updates Storybook and `index.html`. It needs Python 3.12 or newer.
 - The app components are HTML and CSS copies of `../src/components`. A change in the app does not change them.
 - Survey photos are CC0 or public domain, see `../public/survey/CREDITS.md`.

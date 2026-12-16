@@ -1,8 +1,8 @@
-{/* Checkbox and radio: docs page. Yours to edit: the generator never overwrites this file. */}
+{/* Checkbox: docs page. Yours to edit: the generator never overwrites this file. */}
 import { Meta, Canvas, Controls, Source, ArgTypes } from '@storybook/addon-docs/blocks';
 import * as S from './checkbox-and-radio.stories.js';
 
-<Meta title="Components/Forms/Checkbox and radio" parameters={{ docs: { toc: { disable: true } } }} />
+<Meta title="Components/Forms/Checkbox" parameters={{ docs: { toc: { disable: true } } }} />
 
 <div className="dsdoc">
 <div className="dstabs">
@@ -16,9 +16,9 @@ import * as S from './checkbox-and-radio.stories.js';
 <div className="dsband">
 <div className="dsband-top">
 <p className="dsband-eyebrow"><span>Components</span><span aria-hidden="true">/</span><span>Forms</span><span className="ds-status ds-status--stable">Stable</span></p>
-<h1 className="dsband-title">Checkbox and radio</h1>
-<p className="dsband-lead">Checkboxes pick zero or more options. Radios pick exactly one.</p>
-<p className="dsband-meta"><a href="./?path=/story/stories-components-forms-checkbox-and-radio--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
+<h1 className="dsband-title">Checkbox</h1>
+<p className="dsband-lead">Pick zero or more options, as in the leads filter.</p>
+<p className="dsband-meta"><a href="./?path=/story/stories-components-forms-checkbox--playground" target="_top"><i data-lucide="square-play" aria-hidden="true"></i>Open playground</a></p>
 </div>
 <div className="dstabs-bar" role="presentation"><label htmlFor="dst-overview">Overview</label><label htmlFor="dst-playground">Playground</label><label htmlFor="dst-variants">Variants</label><label htmlFor="dst-anatomy">Anatomy</label><label htmlFor="dst-guidelines">Guidelines</label><label htmlFor="dst-accessibility">Accessibility</label><label htmlFor="dst-code">Code</label></div>
 </div>
@@ -26,11 +26,11 @@ import * as S from './checkbox-and-radio.stories.js';
 
 <div className="dstabs-panel p-overview">
 <h2>All variants</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><fieldset class=\"vwo-fieldset\"><legend>How should we contact you?</legend><label class=\"vwo-check\"><input type=\"checkbox\" checked> Email</label><label class=\"vwo-check\"><input type=\"checkbox\"> SMS</label><label class=\"vwo-check\"><input type=\"checkbox\" disabled> Post (not available)</label></fieldset></div><figcaption>Checkbox: Group</figcaption></figure><figure class=\"ds-gallery__item\"><div class=\"ds-gallery__stage sb-unstyled\"><fieldset class=\"vwo-fieldset\"><legend>Delivery method</legend><label class=\"vwo-check\"><input type=\"radio\" name=\"rd\" checked> Collect in person</label><label class=\"vwo-check\"><input type=\"radio\" name=\"rd\"> Courier (2 to 3 days)</label></fieldset></div><figcaption>Radio: Group</figcaption></figure></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-gallery\"><figure class=\"ds-gallery__item ds-gallery__item--wide\"><div class=\"ds-gallery__stage sb-unstyled\"><fieldset class=\"vwo-fieldset\"><legend>How should we contact you?</legend><label class=\"vwo-check\"><input type=\"checkbox\" checked> Email</label><label class=\"vwo-check\"><input type=\"checkbox\"> SMS</label><label class=\"vwo-check\"><input type=\"checkbox\" disabled> Post (not available)</label></fieldset></div><figcaption>Checkbox: Group</figcaption></figure></div>" }} />
 <h2>When to use</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Checkbox: several answers allowed, or a single opt-in.</li><li>Radio: one answer from 2\u20136 options.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Several answers allowed, as in the leads filter and the row selection.</li></ul>" }} />
 <h2>Related components</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-forms-toggle-and-switch--docs\" target=\"_top\">Toggle and switch</a></li><li><a href=\"./?path=/docs/components-forms-select-and-dropdown--docs\" target=\"_top\">Select and dropdown</a></li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li><a href=\"./?path=/docs/components-forms-select-and-dropdown--docs\" target=\"_top\">Select and dropdown</a></li></ul>" }} />
 </div>
 
 <div className="dstabs-panel p-playground">
@@ -52,8 +52,6 @@ import * as S from './checkbox-and-radio.stories.js';
 <h2>Variants and sizes</h2>
 <h3>Checkbox: Group</h3>
 <Canvas of={S.VCheckboxGroup} />
-<h3>Radio: Group</h3>
-<Canvas of={S.VRadioGroup} />
 </div>
 
 <div className="dstabs-panel p-anatomy">
@@ -66,16 +64,16 @@ import * as S from './checkbox-and-radio.stories.js';
 
 <div className="dstabs-panel p-guidelines">
 <h2>Usage</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Checkbox: several answers allowed, or a single opt-in.</li><li>Radio: one answer from 2\u20136 options.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Several answers allowed, as in the leads filter and the row selection.</li></ul>" }} />
 <h2>Do's and Don'ts</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Group related options in a fieldset with a legend.</li><li>Make the label clickable.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t pre-select consent boxes.</li><li>Don&#x27;t use one checkbox for two meanings.</li></ul></div></div>" }} />
 </div>
 
 <div className="dstabs-panel p-accessibility">
 <h2>Requirements</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>fieldset + legend for groups.</li><li>Radios move with arrow keys.</li><li>Use native inputs.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list ds-checks\"><li>Use fieldset and legend for groups.</li><li>Use native inputs.</li><li>Meets WCAG 2.2 AA colour contrast.</li><li>Checked in RTL.</li></ul>" }} />
 <h2>Keyboard</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Space</kbd></td><td>Toggles the checkbox</td></tr><tr><td><kbd>Arrow keys</kbd></td><td>Move between radios</td></tr></tbody></table>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Space</kbd></td><td>Toggles the checkbox</td></tr></tbody></table>" }} />
 </div>
 
 <div className="dstabs-panel p-code">
@@ -84,7 +82,7 @@ import * as S from './checkbox-and-radio.stories.js';
 <h2>React</h2>
 <Source language="jsx" code={"export function Example() {\n  return (\n    <>\n      <fieldset className=\"vwo-fieldset\">\n        <legend>How should we contact you?</legend>\n        <label className=\"vwo-check\">\n          <input type=\"checkbox\" defaultChecked /> Email</label>\n          <label className=\"vwo-check\">\n            <input type=\"checkbox\" /> SMS</label>\n            <label className=\"vwo-check\">\n              <input type=\"checkbox\" disabled /> Post (not available)</label>\n            </fieldset>\n    </>\n  );\n}"} />
 <h2>Properties</h2>
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">type</code></td><td><span class=\"ds-opt\">checkbox</span><span class=\"ds-opt\">radio</span></td><td><code>&quot;checkbox&quot;</code></td><td>Control type.</td></tr><tr><td><code class=\"ds-prop\">layout</code></td><td><span class=\"ds-opt\">vertical</span><span class=\"ds-opt\">horizontal</span></td><td><code>&quot;vertical&quot;</code></td><td>Direction of the list.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">legend</code></td><td><code>string</code></td><td><code>&quot;How should we contact you?&quot;</code></td><td>Group question.</td></tr><tr><td><code class=\"ds-prop\">options</code></td><td><code>string (comma separated)</code></td><td><code>&quot;Email, SMS, Phone call&quot;</code></td><td>Options.</td></tr><tr><td><code class=\"ds-prop\">checked</code></td><td><code>number</code></td><td><code>0</code></td><td>Index of the checked option (-1 for none).</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Disables the group.</td></tr></tbody></table>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table ds-props\"><thead><tr><th>Property</th><th>Type / options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr class=\"ds-props-cat\"><td colspan=\"4\">Content</td></tr><tr><td><code class=\"ds-prop\">legend</code></td><td><code>string</code></td><td><code>&quot;How should we contact you?&quot;</code></td><td>Group question.</td></tr><tr><td><code class=\"ds-prop\">options</code></td><td><code>string (comma separated)</code></td><td><code>&quot;Email, SMS, Phone call&quot;</code></td><td>Options.</td></tr><tr><td><code class=\"ds-prop\">checked</code></td><td><code>number</code></td><td><code>0</code></td><td>Index of the checked option (-1 for none).</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">Appearance</td></tr><tr><td><code class=\"ds-prop\">layout</code></td><td><span class=\"ds-opt\">vertical</span><span class=\"ds-opt\">horizontal</span></td><td><code>&quot;vertical&quot;</code></td><td>Direction of the list.</td></tr><tr class=\"ds-props-cat\"><td colspan=\"4\">State</td></tr><tr><td><code class=\"ds-prop\">disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Disables the group.</td></tr></tbody></table>" }} />
 <h2>Design tokens</h2>
 <div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody><tr><td><code>--color-primary</code></td><td><span class=\"ds-sw\" style=\"background:#410266\"></span><code>#410266</code></td><td><button class=\"ds-copy\" data-copy=\"var(--color-primary)\">Copy</button></td></tr><tr><td><code>--focus-ring</code></td><td><code>color-mix(in srgb,var(--color-primary) 45%,transparent)</code></td><td><button class=\"ds-copy\" data-copy=\"var(--focus-ring)\">Copy</button></td></tr></tbody></table>" }} />
 <h2>Classes</h2>

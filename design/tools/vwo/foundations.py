@@ -40,6 +40,7 @@ CONFIG = {
     "extra_tokens": {
         "text": "#2A2320", "text-muted": "#66574F", "text-primary": "#2A2320", "text-secondary": "#3F3F46", "text-tertiary": "#66574F",
         "control-height": "38px", "control-fill": "var(--neutral-100)", "magenta-25": "#FFF8FC",
+        "font-heading": "'Dirham','Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
         "font-body": "'Dirham','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
         "varia-surface": "linear-gradient(135deg,var(--primary-50) 0%,var(--magenta-25) 100%)",
     },

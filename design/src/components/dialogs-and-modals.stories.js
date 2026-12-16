@@ -1,4 +1,4 @@
-// Dialogs and modals: stories. Yours to edit: the generator never overwrites this file.
+// Dialogs: stories. Yours to edit: the generator never overwrites this file.
 import { init } from '../../.storybook/interactions.js';
 
 const ic = (n, x = '') => `<i data-lucide="${n}" class="vwo-icon${x ? ' ' + x : ''}" aria-hidden="true"></i>`;
@@ -18,7 +18,7 @@ const defaults = {
 };
 
 export default {
-  title: "Stories/Components/Overlays/Dialogs and modals",
+  title: "Stories/Components/Overlays/Dialogs",
   tags: ['!dev', '!autodocs', "stable"],
   args: { ...defaults, dir: 'auto', theme: 'auto' },
   argTypes: {
@@ -124,7 +124,7 @@ export default {
 },
   render: (a) => template(a),
   parameters: {
-    docs: { toc: { disable: true }, source: { transform: strip }, description: { component: "Dialogs ask for a decision before people continue. Drawers hold side tasks." } },
+    docs: { toc: { disable: true }, source: { transform: strip }, description: { component: "Ask for a decision before people continue." } },
   },
   decorators: [
     (story, ctx) => {
@@ -140,14 +140,20 @@ export default {
 
 export const Playground = {};
 
-export const VModalDefault = {
-  name: "Modal: Default",
+export const VUnsavedChanges = {
+  name: "Unsaved changes",
   parameters: { controls: { disable: true } },
-  render: () => "<button class=\"vwo-btn\" data-open=\"demo-modal\">Open modal</button><dialog id=\"demo-modal\" class=\"vwo-modal\" aria-labelledby=\"md-t\"><div class=\"vwo-modal__head\"><h2 id=\"md-t\">Cancel application?</h2><button class=\"vwo-close\" data-close aria-label=\"Close\"><i data-lucide=\"x\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div><div class=\"vwo-modal__body\">Your answers will not be saved.</div><div class=\"vwo-modal__foot\"><button class=\"vwo-btn vwo-btn--outline\" data-close>Keep editing</button><button class=\"vwo-btn vwo-btn--danger\" data-close>Cancel application</button></div></dialog>",
+  render: () => "<div class=\"vwo-modal vwo-modal--static\" data-tile=\"appbar\" style=\"max-width:480px;margin-inline:auto\" role=\"dialog\" aria-label=\"Unsaved changes\"><div class=\"vwo-modal__head\"><h2>Unsaved changes</h2></div><div class=\"vwo-modal__body\">This record has changes that haven't been saved. Save them before leaving?</div><div class=\"vwo-modal__foot\"><button type=\"button\" class=\"vwo-btn vwo-btn--outline\">Cancel</button><button type=\"button\" class=\"vwo-btn vwo-btn--outline\">Discard</button><button type=\"button\" class=\"vwo-btn\">Save and continue</button></div></div>",
 };
 
-export const VDrawerDefault = {
-  name: "Drawer: Default",
+export const VDeleteLeads = {
+  name: "Delete leads",
   parameters: { controls: { disable: true } },
-  render: () => "<button class=\"vwo-btn vwo-btn--outline\" data-open=\"demo-drawer\">Open drawer</button><dialog id=\"demo-drawer\" class=\"vwo-modal vwo-drawer\" aria-labelledby=\"dr-t\"><div class=\"vwo-modal__head\"><h2 id=\"dr-t\">Filters</h2><button class=\"vwo-close\" data-close aria-label=\"Close\"><i data-lucide=\"x\" class=\"vwo-icon\" aria-hidden=\"true\"></i></button></div><div class=\"vwo-modal__body\"><fieldset class=\"vwo-fieldset\"><legend>Status</legend><label class=\"vwo-check\"><input type=\"checkbox\" checked> Open</label><label class=\"vwo-check\"><input type=\"checkbox\"> Closed</label></fieldset></div><div class=\"vwo-modal__foot\"><button class=\"vwo-btn\" data-close>Apply</button></div></dialog>",
+  render: () => "<div class=\"vwo-modal vwo-modal--static\" data-tile=\"appbar\" style=\"max-width:480px;margin-inline:auto\" role=\"dialog\" aria-label=\"Delete 2 leads?\"><div class=\"vwo-modal__head\"><h2>Delete 2 leads?</h2></div><div class=\"vwo-modal__body\"><b>LEAD-26-00421</b> \u00b7 Install bollards at loading bay 3<br><b>LEAD-26-00425</b> \u00b7 Replace gym flooring tiles<br><br>Their quotes, survey and activity log are removed too.</div><div class=\"vwo-modal__foot\"><button type=\"button\" class=\"vwo-btn vwo-btn--outline\">Cancel</button><button type=\"button\" class=\"vwo-btn vwo-btn--danger\">Delete</button></div></div>",
+};
+
+export const VSendTheQuote = {
+  name: "Send the quote",
+  parameters: { controls: { disable: true } },
+  render: () => "<div class=\"vwo-modal vwo-modal--static\" data-tile=\"appbar\" style=\"max-width:480px;margin-inline:auto\" role=\"dialog\" aria-label=\"Send quote to the client?\"><div class=\"vwo-modal__head\"><h2>Send quote to the client?</h2></div><div class=\"vwo-modal__body\"><b>QUO-26-00352</b> goes to Khalid Al Suwaidi by email with the PDF attached. It is valid for 14 days, until 30 Dec 2026.</div><div class=\"vwo-modal__foot\"><button type=\"button\" class=\"vwo-btn vwo-btn--outline\">Cancel</button><button type=\"button\" class=\"vwo-btn\">Send</button></div></div>",
 };

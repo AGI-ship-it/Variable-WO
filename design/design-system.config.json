@@ -141,6 +141,7 @@
     "control-height": "38px",
     "control-fill": "var(--neutral-100)",
     "magenta-25": "#FFF8FC",
+    "font-heading": "'Dirham','Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
     "font-body": "'Dirham','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
     "varia-surface": "linear-gradient(135deg,var(--primary-50) 0%,var(--magenta-25) 100%)"
   },
@@ -295,7 +296,7 @@
         "summary": "One-initial avatars with a soft tint that stays the same for each name.",
         "when": [
           "Show the owner, approver or client beside their name.",
-          "In the app: src/components/ui.tsx, src/lib/avatar.ts"
+          "In the app: src/lib/avatar.ts, requests/RequestForm.tsx"
         ],
         "anatomy": [
           "Circle with one initial",
@@ -330,6 +331,10 @@
             "<div class=\"PFX-row\" style=\"gap:20px\"><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">O</span><span>Omar Al Falasi</span></span><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">S</span><span>Sarah Jenkins</span></span></div>"
           ],
           [
+            "Online, as in the record header",
+            "<span class=\"PFX-person\"><span class=\"PFX-online\"><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:36px;height:36px;font-size:15px\" aria-hidden=\"true\">F</span><i></i></span><span><b>Faisal Al Marzooqi</b><small>Owner</small></span></span>"
+          ],
+          [
             "Client, record header size",
             "<span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:40px;height:40px;font-size:17px\" aria-hidden=\"true\">A</span><span><b>Al Ghurair Properties</b><small>Reef Mall, Deira</small></span></span>"
           ]
@@ -345,18 +350,18 @@
         "name": "Record cards and facts",
         "group": "custom",
         "maturity": "beta",
-        "summary": "The white card used on record pages, with fact strips and label and value rows.",
+        "summary": "The white card used on record pages, with fact strips and a label and value row.",
         "when": [
           "Group one topic on a record page.",
           "Show three or four key figures in a strip.",
-          "In the app: src/components/ui.tsx, requests/PoJobCode.tsx, requests/RequestPanel.tsx"
+          "In the app: src/components/requests/PoJobCode.tsx, requests/RequestPanel.tsx"
         ],
         "anatomy": [
           "Card",
           "Icon tile",
           "Title and note",
           "Fact strip",
-          "Label and value rows"
+          "Label and value row"
         ],
         "do": [
           "Put the most important fact first.",
@@ -382,8 +387,8 @@
             "<section data-tile=\"appbar\" class=\"PFX-panelcard\" aria-label=\"Job code\"><div class=\"PFX-panelcard__head\"><span class=\"PFX-tile\"><i data-lucide=\"key-round\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span><span><b>Job code</b><small>Costs are charged to this code, not the parent code.</small></span></div><div class=\"PFX-facts\"><div class=\"PFX-fact is-good\"><span>Job code</span><b>VJ-20418</b><small>Active · opened by Finance</small></div><div class=\"PFX-fact \"><span>PO value</span><b>⃃ 24,600</b><small>Before VAT</small></div><div class=\"PFX-fact \"><span>Budget</span><b>⃃ 24,600</b><small>For this job</small></div><div class=\"PFX-fact \"><span>Budget consumed</span><b>⃃ 9,840</b><small>40% · from CAFM</small></div></div></section>"
           ],
           [
-            "Label and value rows",
-            "<section class=\"PFX-panelcard\" style=\"max-width:380px\" aria-label=\"Snapshot\"><dl class=\"PFX-snap\"><div><dt>Contract</dt><dd>AGP-FM-2291</dd></div><div><dt>Owner</dt><dd>Omar Al Falasi</dd></div><div><dt>Quote value</dt><dd>⃃ 25,830</dd></div></dl></section>"
+            "Label and value row",
+            "<section class=\"PFX-panelcard\" style=\"max-width:380px\" aria-label=\"Contract\"><dl class=\"PFX-snap\"><div><dt>Contract</dt><dd>AGP-FM-2291</dd></div></dl></section>"
           ]
         ],
         "classes": [
@@ -469,7 +474,7 @@
           "App launcher",
           "Product and area",
           "Search with / shortcut",
-          "Help, notifications, settings",
+          "Notifications, settings, help",
           "Account"
         ],
         "do": [
@@ -492,7 +497,7 @@
         "demos": [
           [
             "Default",
-            "<header data-tile=\"appbar\" class=\"PFX-topbar\"><button type=\"button\" aria-label=\"App launcher\"><i data-lucide=\"grip\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button><b>Dynamics 365</b><span class=\"PFX-topbar__area\">AGFS Variable Work Orders</span><label class=\"PFX-topbar__search\"><i data-lucide=\"search\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><input type=\"search\" aria-label=\"Search\" placeholder=\"Search leads, sites, contracts, quote, PO…\"><kbd>/</kbd></label><span class=\"PFX-topbar__acts\"><button type=\"button\" aria-label=\"Help\"><i data-lucide=\"circle-question-mark\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button><button type=\"button\" aria-label=\"Notifications, 3 new\"><i data-lucide=\"bell\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i><em>3</em></button><button type=\"button\" aria-label=\"Settings\"><i data-lucide=\"settings\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-topbar__me\" aria-label=\"Your account\">S</button></span></header>"
+            "<header data-tile=\"appbar\" class=\"PFX-topbar\"><button type=\"button\" aria-label=\"App launcher\"><i data-lucide=\"grip\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button><b>Dynamics 365</b><span class=\"PFX-topbar__area\">AGFS Variable Work Orders</span><label class=\"PFX-topbar__search\"><i data-lucide=\"search\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><input type=\"search\" aria-label=\"Search\" placeholder=\"Search leads, sites, contracts, quote, PO…\"><kbd>/</kbd></label><span class=\"PFX-topbar__acts\"><button type=\"button\" aria-label=\"Notifications, 3 new\"><i data-lucide=\"bell\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i><em>3</em></button><button type=\"button\" aria-label=\"Settings\"><i data-lucide=\"settings\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button><button type=\"button\" aria-label=\"Help\"><i data-lucide=\"circle-question-mark\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-topbar__me\" aria-label=\"Your account\">S</button></span></header>"
           ],
           [
             "Search results",
@@ -562,7 +567,7 @@
         "summary": "A slim row under the top bar with back, page actions, refresh and a More menu.",
         "when": [
           "At the top of every page and record.",
-          "In the app: src/components/CommandBar.tsx, requests/SimulateMenu.tsx"
+          "In the app: src/components/CommandBar.tsx, requests/RequestsView.tsx"
         ],
         "anatomy": [
           "Back",
@@ -589,15 +594,19 @@
         "demos": [
           [
             "Record page",
-            "<div data-tile=\"appbar\" class=\"PFX-cmdbar\" role=\"toolbar\" aria-label=\"Commands\"><button type=\"button\" aria-label=\"Back\"><i data-lucide=\"arrow-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><hr><button type=\"button\"><i data-lucide=\"save\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Save</button><button type=\"button\"><i data-lucide=\"pin\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Pin</button><button type=\"button\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Simulate</button><button type=\"button\"><i data-lucide=\"refresh-cw\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Refresh</button><button type=\"button\" aria-label=\"More commands\"><i data-lucide=\"ellipsis\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div>"
+            "<div data-tile=\"appbar\" class=\"PFX-cmdbar\" role=\"toolbar\" aria-label=\"Commands\"><button type=\"button\" aria-label=\"Back\"><i data-lucide=\"arrow-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><hr><button type=\"button\" disabled>Save</button><button type=\"button\"><i data-lucide=\"refresh-cw\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Refresh</button><button type=\"button\" aria-label=\"More commands\"><i data-lucide=\"ellipsis\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div>"
+          ],
+          [
+            "Leads page",
+            "<div data-tile=\"appbar\" class=\"PFX-cmdbar\" role=\"toolbar\" aria-label=\"Commands\"><button type=\"button\" aria-label=\"Back\"><i data-lucide=\"arrow-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><hr><button type=\"button\" class=\"is-main\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>New lead</button><button type=\"button\"><i data-lucide=\"file-spreadsheet\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Export to Excel</button><button type=\"button\"><i data-lucide=\"refresh-cw\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Refresh</button><button type=\"button\" aria-label=\"More commands\"><i data-lucide=\"ellipsis\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div>"
+          ],
+          [
+            "Leads selected",
+            "<div data-tile=\"appbar\" class=\"PFX-cmdbar\" role=\"toolbar\" aria-label=\"Commands\"><button type=\"button\" aria-label=\"Back\"><i data-lucide=\"arrow-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><hr><button type=\"button\" class=\"is-main\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>New lead</button><button type=\"button\"><i data-lucide=\"file-spreadsheet\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Export (2)</button><button type=\"button\"><i data-lucide=\"pin\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Pin (2)</button><button type=\"button\" class=\"is-danger\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Delete (2)</button><button type=\"button\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Clear</button><button type=\"button\"><i data-lucide=\"refresh-cw\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Refresh</button><button type=\"button\" aria-label=\"More commands\"><i data-lucide=\"ellipsis\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div>"
           ],
           [
             "More menu",
             "<ul class=\"PFX-cmdmenu\" role=\"menu\"><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"share-2\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Share in Teams</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Email a link</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"link-2\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy link</button></li></ul>"
-          ],
-          [
-            "Simulate menu (demo only)",
-            "<ul class=\"PFX-cmdmenu\" role=\"menu\"><li class=\"PFX-eyebrow\" role=\"presentation\">Approvers</li><li role=\"none\"><button type=\"button\" role=\"menuitem\">Site manager approves</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\">Site manager asks a question</button></li><li class=\"PFX-eyebrow\" role=\"presentation\">Time</li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"clock\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Move the clock forward 1 day</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"clock\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Move the clock forward 7 days</button></li></ul>"
           ]
         ],
         "classes": [
@@ -617,10 +626,10 @@
         ],
         "anatomy": [
           "Client avatar",
-          "Title, reference and stage",
-          "Site and contract line",
-          "Key facts",
-          "Tabs"
+          "Client name and Variable WO label",
+          "The work",
+          "Request ID, location and owner",
+          "Tabs: Main and Log"
         ],
         "do": [
           "Cut long titles with an ellipsis and show the full text on hover.",
@@ -642,11 +651,15 @@
         "demos": [
           [
             "Default",
-            "<section data-tile=\"appbar\" class=\"PFX-rechead\"><div class=\"PFX-rechead__main\"><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:40px;height:40px;font-size:17px\" aria-hidden=\"true\">A</span><div class=\"PFX-rechead__id\"><div><h1>Replace two rooftop package AC units</h1><span class=\"PFX-rechead__ref\">VWO-2051</span></div><p>Al Ghurair Properties · Reef Mall, Deira · AGP-FM-2291</p></div><dl><div><dd>⃃ 24,600</dd><dt>Value before VAT</dt></div><div><dd><span class=\"PFX-tag PFX-tag--warn\"><i></i>Due in 2 days</span></dd><dt>Quote due</dt></div><div><dd><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:20px;height:20px;font-size:9px\" aria-hidden=\"true\">O</span>Omar Al Falasi</span></dd><dt>Owner</dt></div></dl></div><div class=\"PFX-rechead__tabs\" role=\"tablist\" aria-label=\"Lead\"><button role=\"tab\" aria-selected=\"true\">Request</button><button role=\"tab\" aria-selected=\"false\">Log</button></div></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-rechead\" aria-label=\"Request header\"><div class=\"PFX-rechead__main\"><span class=\"PFX-person__dot PFX-tone-green\" style=\"width:40px;height:40px;font-size:17px\" aria-hidden=\"true\">A</span><div class=\"PFX-rechead__id\"><div><h1>Al Ghurair Properties LLC</h1><span class=\"PFX-rechead__ref\"><i data-lucide=\"wrench\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Variable WO</span></div><p>Replace two rooftop package AC units</p></div><dl><div><dd>REQ-26-00431</dd><dt>Request ID</dt></div><div><dd>Al Ghurair Centre, Deira</dd><dt>Location</dt></div><div><span class=\"PFX-person\"><span class=\"PFX-online\"><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:36px;height:36px;font-size:15px\" aria-hidden=\"true\">F</span><i></i></span><span><dd>Faisal Al Marzooqi</dd><dt>Owner</dt></span></span></div></dl></div><div class=\"PFX-rechead__tabs\" role=\"tablist\" aria-label=\"Lead\"><button role=\"tab\" aria-selected=\"true\">Main</button><button role=\"tab\" aria-selected=\"false\">Log</button></div></section>"
+          ],
+          [
+            "Unsaved changes",
+            "<section data-tile=\"appbar\" class=\"PFX-rechead\" aria-label=\"Request header\"><div class=\"PFX-rechead__main\"><span class=\"PFX-person__dot PFX-tone-green\" style=\"width:40px;height:40px;font-size:17px\" aria-hidden=\"true\">A</span><div class=\"PFX-rechead__id\"><div><h1>Al Ghurair Properties LLC</h1><span class=\"PFX-rechead__ref\"><i data-lucide=\"wrench\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Variable WO</span><span class=\"PFX-tag PFX-tag--warn\"><i></i>Unsaved changes</span></div><p>Replace two rooftop package AC units</p></div><dl><div><dd>REQ-26-00431</dd><dt>Request ID</dt></div><div><dd>Al Ghurair Centre, Deira</dd><dt>Location</dt></div><div><span class=\"PFX-person\"><span class=\"PFX-online\"><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:36px;height:36px;font-size:15px\" aria-hidden=\"true\">F</span><i></i></span><span><dd>Faisal Al Marzooqi</dd><dt>Owner</dt></span></span></div></dl></div><div class=\"PFX-rechead__tabs\" role=\"tablist\" aria-label=\"Lead\"><button role=\"tab\" aria-selected=\"true\">Main</button><button role=\"tab\" aria-selected=\"false\">Log</button></div></section>"
           ],
           [
             "Scrolled",
-            "<section data-tile=\"appbar\" class=\"PFX-rechead is-stuck\"><div class=\"PFX-rechead__main\"><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">A</span><div class=\"PFX-rechead__id\"><div><h1>Replace two rooftop package AC units</h1><span class=\"PFX-rechead__ref\">VWO-2051</span></div></div><dl><div><dd><span class=\"PFX-tag PFX-tag--warn\"><i></i>Due in 2 days</span></dd></div></dl></div></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-rechead is-stuck\" aria-label=\"Request header\"><div class=\"PFX-rechead__main\"><span class=\"PFX-person__dot PFX-tone-green\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">A</span><div class=\"PFX-rechead__id\"><div><h1>Al Ghurair Properties LLC</h1><span class=\"PFX-rechead__ref\"><i data-lucide=\"wrench\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Variable WO</span></div><p>Replace two rooftop package AC units</p></div><dl><div><dd>REQ-26-00431</dd><dt>Request ID</dt></div><div><dd>Al Ghurair Centre, Deira</dd><dt>Location</dt></div><div><span class=\"PFX-person\"><span class=\"PFX-online\"><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">F</span><i></i></span><span><dd>Faisal Al Marzooqi</dd><dt>Owner</dt></span></span></div></dl></div><div class=\"PFX-rechead__tabs\" role=\"tablist\" aria-label=\"Lead\"><button role=\"tab\" aria-selected=\"true\">Main</button><button role=\"tab\" aria-selected=\"false\">Log</button></div></section>"
           ]
         ],
         "classes": [
@@ -793,7 +806,7 @@
         "demos": [
           [
             "Default",
-            "<div class=\"PFX-leads\"><div class=\"PFX-leads__tools\"><h2>Leads</h2><small>18 open</small><span><label class=\"PFX-input-group\"><i data-lucide=\"search\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><input class=\"PFX-input\" type=\"search\" aria-label=\"Search leads\" placeholder=\"Search leads\"></label><button class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Filter</button><button class=\"PFX-btn PFX-btn--sm\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>New lead</button></span></div><div class=\"PFX-leads__scroll\"><table><thead><tr><th scope=\"col\"><span class=\"sr-only\">Select</span></th><th scope=\"col\">Lead</th><th scope=\"col\">Client</th><th scope=\"col\">Request ID</th><th scope=\"col\">Stage</th><th scope=\"col\">Value</th><th scope=\"col\">SLA</th></tr></thead><tbody><tr><td><input type=\"checkbox\" aria-label=\"Select Al Ghurair Properties\" checked></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">A</span><b>Replace two rooftop AC units</b></span></td><td>Al Ghurair Properties</td><td class=\"n\">VWO-2051</td><td><span class=\"PFX-stage PFX-stage--pricing\">Pricing &amp; Quotation</span></td><td class=\"n\">⃃ 24,600</td><td><span class=\"PFX-tag PFX-tag--warn\"><i></i>Due today</span></td></tr><tr><td><input type=\"checkbox\" aria-label=\"Select Reef Mall\"></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">R</span><b>Repair ceiling leak</b></span></td><td>Reef Mall</td><td class=\"n\">VWO-2049</td><td><span class=\"PFX-stage PFX-stage--survey\">Survey &amp; Qualify</span></td><td class=\"n\">⃃ 6,200</td><td><span class=\"PFX-tag PFX-tag--good\"><i></i>On track</span></td></tr><tr><td><input type=\"checkbox\" aria-label=\"Select Masafi Foods\"></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">M</span><b>Loading bay lighting</b></span></td><td>Masafi Foods</td><td class=\"n\">VWO-2047</td><td><span class=\"PFX-stage PFX-stage--new\">New</span></td><td class=\"n\">⃃ 3,900</td><td><span class=\"PFX-tag PFX-tag--good\"><i></i>On track</span></td></tr><tr class=\"is-late\"><td><input type=\"checkbox\" aria-label=\"Select BurJuman\"></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-green\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">B</span><b>Corroded chilled water pipes</b></span></td><td>BurJuman</td><td class=\"n\">VWO-2039</td><td><span class=\"PFX-stage PFX-stage--po\">PO &amp; Job Code</span></td><td class=\"n\">⃃ 41,750</td><td><span class=\"PFX-tag PFX-tag--bad\"><i></i>Overdue</span></td></tr></tbody></table></div><div class=\"PFX-leads__foot\">1–4 of 18<span><button aria-label=\"Previous page\" disabled><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button aria-label=\"Next page\"><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div></div>"
+            "<div class=\"PFX-leads\"><div class=\"PFX-leads__tools\"><h2>Active Leads</h2><small>18 leads</small><span><label class=\"PFX-input-group\"><i data-lucide=\"search\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><input class=\"PFX-input\" type=\"search\" aria-label=\"Search leads\" placeholder=\"Search leads\"></label><button class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Filter</button><button class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"arrow-down-wide-narrow\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Sort</button><button class=\"PFX-btn PFX-btn--sm\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>New lead</button></span></div><div class=\"PFX-leads__scroll\"><table><thead><tr><th scope=\"col\"><span class=\"sr-only\">Select</span></th><th scope=\"col\">Lead</th><th scope=\"col\">Client</th><th scope=\"col\">Request ID</th><th scope=\"col\">Stage</th><th scope=\"col\">Value</th><th scope=\"col\">SLA</th></tr></thead><tbody><tr><td><input type=\"checkbox\" aria-label=\"Select Al Ghurair Properties\" checked></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">A</span><b>Replace two rooftop AC units</b></span></td><td>Al Ghurair Properties</td><td class=\"n\">VWO-2051</td><td><span class=\"PFX-stage PFX-stage--pricing\">Pricing &amp; Quotation</span></td><td class=\"n\">⃃ 24,600</td><td><span class=\"PFX-tag PFX-tag--warn\"><i></i>Due today</span></td></tr><tr><td><input type=\"checkbox\" aria-label=\"Select Reef Mall\"></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">R</span><b>Repair ceiling leak</b></span></td><td>Reef Mall</td><td class=\"n\">VWO-2049</td><td><span class=\"PFX-stage PFX-stage--survey\">Survey &amp; Qualify</span></td><td class=\"n\">⃃ 6,200</td><td><span class=\"PFX-tag PFX-tag--good\"><i></i>On track</span></td></tr><tr><td><input type=\"checkbox\" aria-label=\"Select Masafi Foods\"></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">M</span><b>Loading bay lighting</b></span></td><td>Masafi Foods</td><td class=\"n\">VWO-2047</td><td><span class=\"PFX-stage PFX-stage--new\">New</span></td><td class=\"n\">⃃ 3,900</td><td><span class=\"PFX-tag PFX-tag--good\"><i></i>On track</span></td></tr><tr class=\"is-late\"><td><input type=\"checkbox\" aria-label=\"Select BurJuman\"></td><td><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-green\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">B</span><b>Corroded chilled water pipes</b></span></td><td>BurJuman</td><td class=\"n\">VWO-2039</td><td><span class=\"PFX-stage PFX-stage--po\">PO &amp; Job Code</span></td><td class=\"n\">⃃ 41,750</td><td><span class=\"PFX-tag PFX-tag--bad\"><i></i>Overdue</span></td></tr></tbody></table></div><div class=\"PFX-leads__foot\">1–4 of 18<span><button aria-label=\"Previous page\" disabled><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button aria-label=\"Next page\"><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div></div>"
           ]
         ],
         "classes": [
@@ -838,11 +851,11 @@
         "demos": [
           [
             "Request flow",
-            "<section data-tile=\"appbar\" class=\"PFX-kpis\"><h3>Request flow <small>· Your leads by status</small></h3><div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About New and survey\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>New and survey</span><b>6</b><small>⃃ 48k</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Pricing\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Pricing</span><b>7</b><small>⃃ 182k</small></div><div class=\"PFX-kpitile is-bad\"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Quote sent\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Quote sent</span><b>3</b><small>⃃ 96k</small></div><div class=\"PFX-kpitile is-good\"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Job code active\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Job code active</span><b>5</b><small>⃃ 210k</small></div></div></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-kpis\"><h3>Request flow <small>· Your leads by status</small></h3><div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Lead created\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Lead created</span><b>8</b><small>New and survey</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Being priced\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Being priced</span><b>4</b><small>⃃ 130.4K</small></div><div class=\"PFX-kpitile is-bad\"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Quote sent\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Quote sent</span><b>4</b><small>⃃ 33K</small></div><div class=\"PFX-kpitile is-good\"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Job code issued\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Job code issued</span><b>0</b><small>Handed to CAFM</small></div></div></section>"
           ],
           [
             "At a glance",
-            "<section data-tile=\"appbar\" class=\"PFX-kpis\"><h3>At a glance <small>· Before VAT</small></h3><div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Open work value\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Open work value</span><b>⃃ 326k</b><small>16 open leads</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Being priced\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Being priced</span><b>⃃ 182k</b><small>7 leads</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Waiting for a PO\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Waiting for a PO</span><b>⃃ 96k</b><small>3 quotes</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About PO received\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>PO received</span><b>⃃ 210k</b><small>5 job codes</small></div></div></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-kpis\"><h3>At a glance <small>· Before VAT</small></h3><div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Open work value\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Open work value</span><b>⃃ 163.4K</b><small>16 open leads</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Being priced\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Being priced</span><b>⃃ 130.4K</b><small>4 leads</small></div><div class=\"PFX-kpitile \"><button type=\"button\" class=\"PFX-info\" aria-label=\"About Waiting for a PO\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>Waiting for a PO</span><b>⃃ 33K</b><small>4 quotes sent</small></div><div class=\"PFX-kpitile is-good\"><button type=\"button\" class=\"PFX-info\" aria-label=\"About PO received\"><i data-lucide=\"info\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><span>PO received</span><b>⃃ 0</b><small>0 job codes issued</small></div></div></section>"
           ]
         ],
         "classes": [
@@ -917,7 +930,8 @@
           "Make the button solid only when the task is due now."
         ],
         "dont": [
-          "Don't list work that is waiting on someone else with no action."
+          "Don't list work that is waiting on someone else with no action.",
+          "Don't fill a row grey on hover: it disappears into the grey card. Keep it white and lift it."
         ],
         "a11y": [
           "The open button's name includes the lead reference."
@@ -932,6 +946,10 @@
           [
             "Default",
             "<section data-tile=\"appbar\" class=\"PFX-due\"><h3>Due today <small>· 3 due now</small></h3><div class=\"PFX-duerow\"><i class=\"is-brand\"><i data-lucide=\"shield-check\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Site manager approval</b><small>VWO-2051 · Reef Mall</small></span><span class=\"PFX-duerow__acts\"><span class=\"PFX-tag PFX-tag--warn\"><i></i>Due today</span><button class=\"PFX-btn PFX-btn--sm\">Remind approver</button><button class=\"PFX-iconbtn\" aria-label=\"Open lead\"><i data-lucide=\"external-link\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div><div class=\"PFX-duerow\"><i class=\"is-bad\"><i data-lucide=\"clipboard-list\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>PO value does not match the quote</b><small>VWO-2039 · BurJuman</small></span><span class=\"PFX-duerow__acts\"><span class=\"PFX-tag PFX-tag--bad\"><i></i>Escalate</span><button class=\"PFX-btn PFX-btn--sm\">Raise to Commercial</button><button class=\"PFX-iconbtn\" aria-label=\"Open lead\"><i data-lucide=\"external-link\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div><div class=\"PFX-duerow\"><i class=\"is-plain\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Quote due to client</b><small>VWO-2047 · Masafi Foods</small></span><span class=\"PFX-duerow__acts\"><span class=\"PFX-tag PFX-tag--neutral\"><i></i>Tomorrow</span><button class=\"PFX-iconbtn\" aria-label=\"Open lead\"><i data-lucide=\"external-link\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div></section>"
+          ],
+          [
+            "Row on hover",
+            "<section class=\"PFX-due\"><div class=\"PFX-duerow is-hover\"><i class=\"is-warn\"><i data-lucide=\"bell-ring\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Quote past validity, no PO</b><small>REQ-26-00412 · BurJuman Centre</small></span><span class=\"PFX-duerow__acts\"><span class=\"PFX-tag PFX-tag--bad\"><i></i>7 days overdue</span><button class=\"PFX-iconbtn\" aria-label=\"Open lead\"><i data-lucide=\"external-link\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div><div class=\"PFX-duerow\"><i class=\"is-plain\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Send the quote · 3-day quote SLA</b><small>REQ-26-00431 · Al Ghurair Centre, Deira</small></span><span class=\"PFX-duerow__acts\"><span class=\"PFX-tag PFX-tag--bad\"><i></i>3 days overdue</span><button class=\"PFX-iconbtn\" aria-label=\"Open lead\"><i data-lucide=\"external-link\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></span></div></section>"
           ],
           [
             "All clear",
@@ -1249,48 +1267,81 @@
         ]
       },
       {
-        "slug": "approval-list",
-        "name": "Approvals",
+        "slug": "attach-file",
+        "name": "Attach file",
         "group": "custom",
         "maturity": "beta",
-        "summary": "Who has to approve a quote, in order, and where each one stands.",
+        "summary": "One way to add photos and files, used in New lead, the site survey and the purchase order.",
         "when": [
-          "On a submitted draft and in the approvals log of the PO step.",
-          "In the app: src/components/requests/RequestTabs.tsx, requests/Proposals.tsx"
+          "New lead: the Attachments field.",
+          "Site survey: site photos and the survey report.",
+          "PO & Job Code: the client's PO.",
+          "In the app: src/components/requests/SurveyPhotos.tsx, requests/NewRequestDialog.tsx, requests/SiteSurvey.tsx, requests/PoJobCode.tsx"
         ],
         "anatomy": [
-          "Avatar",
-          "Name and role",
-          "State or action",
-          "Query message"
+          "Dashed drop area",
+          "Icon",
+          "Title: what to add",
+          "Hint: file types and limits",
+          "Added photos or file row",
+          "Remove button"
         ],
         "do": [
-          "List approvers in the order they decide.",
-          "Show the approver's question in full."
+          "Use the large area while nothing is attached, then show the photos or the file.",
+          "Say which file types work and whether several are allowed.",
+          "Let people drop files or browse for them."
         ],
         "dont": [
-          "Don't ask the second approver until the first has approved."
+          "Don't build a new upload area for one screen: use this one.",
+          "Don't hide the area after the first photo: keep an Add photos tile."
         ],
         "a11y": [
-          "Use an ordered list. Nudge buttons include the person's name."
+          "The area is a button, so Enter and Space open the file picker.",
+          "Dropping a file is never the only way.",
+          "Remove buttons name the photo or file."
         ],
         "tokens": [
-          "--success-600",
-          "--warning-50",
-          "--warning-600"
+          "--neutral-100",
+          "--neutral-400",
+          "--magenta-25",
+          "--magenta-50",
+          "--neutral-900"
         ],
         "demos": [
           [
-            "Waiting for the site manager",
-            "<ol class=\"PFX-approvals\"><li><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">S</span><span><b>Sarah Jenkins</b><small>Pricing</small></span><span class=\"PFX-tag PFX-tag--good\"><i></i>Approved 14 Dec</span></li><li><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">O</span><span><b>Omar Farouk</b><small>Site manager</small></span><span class=\"PFX-tag PFX-tag--warn\"><i></i>Waiting for approval</span><button class=\"PFX-iconbtn\" aria-label=\"Nudge Omar Farouk in Teams\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></li><li><span class=\"PFX-person__dot PFX-tone-pink\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">L</span><span><b>Layla Haddad</b><small>Commercial</small></span><span class=\"PFX-tag PFX-tag--neutral\">Waiting for site manager</span></li></ol>"
+            "Photos: New lead and site survey",
+            "<button data-tile=\"appbar\" type=\"button\" class=\"PFX-drop\"><i><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag photos here, or browse</b><small>JPG or PNG. Several at once. Resized automatically.</small></button>"
           ],
           [
-            "Question from the approver",
-            "<ol class=\"PFX-approvals\"><li><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">O</span><span><b>Omar Farouk</b><small>Site manager</small></span><button class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Mark answered</button></li><li class=\"PFX-approvals__q\"><i data-lucide=\"triangle-alert\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Query: “Does the price include the crane?”</li></ol>"
+            "File dragged over",
+            "<button type=\"button\" class=\"PFX-drop is-over\"><i><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag photos here, or browse</b><small>JPG or PNG. Several at once. Resized automatically.</small></button>"
+          ],
+          [
+            "Adding",
+            "<button type=\"button\" class=\"PFX-drop\" disabled><i><span class=\"PFX-spinner\" style=\"width:18px;height:18px\" role=\"status\" aria-label=\"Adding\"></span></i><b>Adding photos…</b><small>JPG or PNG. Several at once. Resized automatically.</small></button>"
+          ],
+          [
+            "Photos added",
+            "<div style=\"width:100%\"><div class=\"PFX-photos\"><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Water stain on the ceiling\"><img src=\"./brand/ceiling-water-stain.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Water stain on the ceiling\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Corroded pipes\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Corroded pipes\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><button type=\"button\" class=\"PFX-photos__add\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>Add photos<small>or drop them here</small></button></div><small class=\"PFX-hint\" style=\"display:block;margin-top:8px\">2 photos · click to view</small></div>"
+          ],
+          [
+            "Document: survey report",
+            "<div data-tile=\"appbar\" class=\"PFX-attachrow\"><i><i data-lucide=\"file-up\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Attach the survey report</b><small>Required. Attach or drop the signed sheet, or let Varia draft it from your findings.</small></span><button type=\"button\" class=\"PFX-aibtn\"><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Draft with Varia</button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Attach survey report<i data-lucide=\"paperclip\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></div>"
+          ],
+          [
+            "Document: client PO",
+            "<button type=\"button\" class=\"PFX-drop\"><i><i data-lucide=\"file-up\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag the client's PO here, or browse</b><small>PDF or photo. Varia checks the number and value.</small></button>"
+          ],
+          [
+            "Document attached",
+            "<div class=\"PFX-filerow\"><i aria-hidden=\"true\">PDF</i><span><b>Survey report signed.pdf</b><small class=\"\">SharePoint · REQ-26-00405 / Survey</small></span><button class=\"PFX-iconbtn\" aria-label=\"Remove Survey report signed.pdf\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div>"
           ]
         ],
         "classes": [
-          "PFX-approvals"
+          "PFX-drop",
+          "PFX-attachrow",
+          "PFX-filerow",
+          "PFX-photos"
         ]
       },
       {
@@ -1330,7 +1381,7 @@
         "demos": [
           [
             "Waiting for the PO",
-            "<section data-tile=\"appbar\" class=\"PFX-panelcard\" aria-label=\"Client PO\"><div class=\"PFX-panelcard__head\"><span class=\"PFX-tile\"><i data-lucide=\"receipt-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span><span><b>PO</b><span class=\"PFX-tag PFX-tag--warn\"><i></i>Waiting for PO</span></span></div><div class=\"PFX-group__grid\"><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">Client PO number<span class=req aria-hidden=true>*</span></span><input class=\"PFX-input\" aria-label=\"Client PO number\" value=\"\" placeholder=\"e.g. 4500771214\"></div><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">PO value before VAT<span class=req aria-hidden=true>*</span></span><input class=\"PFX-input\" aria-label=\"PO value\" value=\"24,600\" placeholder=\"\"></div></div><div class=\"PFX-drop\" role=\"button\" tabindex=\"0\" aria-label=\"Attach the client's PO\"><i><i data-lucide=\"file-up\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag the client's PO here, or browse</b><small>PDF or photo. Varia checks the number and value.</small></div><button class=\"PFX-btn\" disabled>Record PO &amp; Generate Job Code</button></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-panelcard\" aria-label=\"Client PO\"><div class=\"PFX-panelcard__head\"><span class=\"PFX-tile\"><i data-lucide=\"receipt-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span><span><b>PO</b><span class=\"PFX-tag PFX-tag--warn\"><i></i>Waiting for PO</span></span></div><div class=\"PFX-group__grid\"><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">Client PO number<span class=req aria-hidden=true>*</span></span><input class=\"PFX-input\" aria-label=\"Client PO number\" value=\"\" placeholder=\"e.g. 4500771214\"></div><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">PO value before VAT<span class=req aria-hidden=true>*</span></span><input class=\"PFX-input\" aria-label=\"PO value\" value=\"24,600\" placeholder=\"\"></div></div><button type=\"button\" class=\"PFX-drop\"><i><i data-lucide=\"file-up\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag the client's PO here, or browse</b><small>PDF or photo. Varia checks the number and value.</small></button><button class=\"PFX-btn\" disabled>Record PO &amp; Generate Job Code</button></section>"
           ],
           [
             "Attached and checked",
@@ -1342,8 +1393,6 @@
           ]
         ],
         "classes": [
-          "PFX-drop",
-          "PFX-filerow",
           "PFX-validity"
         ]
       },
@@ -1355,6 +1404,7 @@
         "summary": "Photo grid for a site survey, with adding, removing and a full-size viewer.",
         "when": [
           "On Survey & Qualify. Varia can use these photos when asked.",
+          "To add photos, see Attach file.",
           "In the app: src/components/requests/SurveyPhotos.tsx"
         ],
         "anatomy": [
@@ -1382,11 +1432,11 @@
         "demos": [
           [
             "Grid",
-            "<div data-tile=\"appbar\" class=\"PFX-photos\"><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Water stain on the ceiling\"><img src=\"./brand/ceiling-water-stain.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Water stain on the ceiling\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Corroded pipes\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Corroded pipes\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Rooftop cooling unit\"><img src=\"./brand/rooftop-cooling.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Rooftop cooling unit\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Open wall with a breaker box\"><img src=\"./brand/wall-electrical.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Open wall with a breaker box\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><button type=\"button\" class=\"PFX-photos__add\"><i data-lucide=\"camera\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i>Add photos<small>or drop them here</small></button></div>"
+            "<div data-tile=\"appbar\" class=\"PFX-photos\"><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Water stain on the ceiling\"><img src=\"./brand/ceiling-water-stain.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Water stain on the ceiling\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Corroded pipes\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Corroded pipes\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Rooftop cooling unit\"><img src=\"./brand/rooftop-cooling.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Rooftop cooling unit\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Open wall with a breaker box\"><img src=\"./brand/wall-electrical.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Open wall with a breaker box\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><button type=\"button\" class=\"PFX-photos__add\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>Add photos<small>or drop them here</small></button></div>"
           ],
           [
-            "Empty",
-            "<div class=\"PFX-drop\" role=\"button\" tabindex=\"0\"><i><i data-lucide=\"camera\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Add site photos</b><small>Drag photos here, or browse</small></div>"
+            "Read only",
+            "<div class=\"PFX-photos is-readonly\"><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Water stain on the ceiling\"><img src=\"./brand/ceiling-water-stain.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Water stain on the ceiling\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div><div><button type=\"button\" class=\"PFX-photo\" aria-label=\"Open photo: Corroded pipes\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"\"></button><button type=\"button\" class=\"PFX-photo__x\" aria-label=\"Remove photo: Corroded pipes\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></div></div>"
           ],
           [
             "Viewer",
@@ -1401,57 +1451,11 @@
         ]
       },
       {
-        "slug": "survey-card",
-        "name": "Site survey",
-        "group": "custom",
-        "maturity": "beta",
-        "summary": "Surveyor, visit date, findings and progress for the site visit.",
-        "when": [
-          "On Survey & Qualify.",
-          "In the app: src/components/requests/SiteSurvey.tsx"
-        ],
-        "anatomy": [
-          "Header strip: surveyor, date, progress",
-          "Findings card",
-          "Prompt chips",
-          "Notes",
-          "Varia button"
-        ],
-        "do": [
-          "Offer prompts for what a pricer needs: size, access, condition.",
-          "Keep the surveyor's own words next to Varia's report."
-        ],
-        "dont": [
-          "Don't let a Varia report replace the notes."
-        ],
-        "a11y": [
-          "Prompts are buttons that add text to the notes.",
-          "Steps say done in text for screen readers."
-        ],
-        "tokens": [
-          "--neutral-100",
-          "--surface",
-          "--magenta-50",
-          "--success-800"
-        ],
-        "demos": [
-          [
-            "Default",
-            "<section class=\"PFX-survey\" aria-label=\"Site survey\"><div class=\"PFX-survey__strip\"><div><span class=\"PFX-eyebrow\">Surveyor</span><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:28px;height:28px;font-size:12px\" aria-hidden=\"true\">O</span><b>Omar Al Falasi</b></span></div><div><span class=\"PFX-eyebrow\">Visit date</span><b>15 Dec 2026</b></div><div><span class=\"PFX-eyebrow\">Progress</span><span class=\"PFX-row\"><span class=\"PFX-surveystep is-on\"><i><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:10px;height:10px\" aria-hidden=\"true\"></i></i>Assigned</span><span class=\"PFX-surveystep is-on\"><i><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:10px;height:10px\" aria-hidden=\"true\"></i></i>Findings</span><span class=\"PFX-surveystep\"><i></i>Report</span></span></div></div><div class=\"PFX-survey__card\"><header><span class=\"PFX-tile\"><i data-lucide=\"clipboard-list\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></span><span><b>Findings</b><small>What you saw, measured and agreed on site</small></span><button type=\"button\" class=\"PFX-aibtn\"><svg class=\"PFX-spark\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg>Write report</button></header><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Measurements</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Access</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Condition</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i>Safety</button></div><textarea class=\"PFX-textarea\" aria-label=\"Findings\" rows=\"4\">Two 5-ton package units on the roof, both past 15 years. Crane access from the rear yard. Isolators need replacing.</textarea></div></section>"
-          ]
-        ],
-        "classes": [
-          "PFX-survey",
-          "PFX-surveystep",
-          "PFX-prompt"
-        ]
-      },
-      {
         "slug": "varia-panel",
         "name": "Varia panel and button",
         "group": "custom",
         "maturity": "beta",
-        "summary": "How AI help looks: a soft purple to pink surface, the sparkles and a note that it is AI-generated.",
+        "summary": "How AI help looks: a soft purple to pink surface, the two sparkles and a note that it is AI-generated.",
         "when": [
           "For anything Varia writes, suggests or checks.",
           "In the app: src/components/requests/Copilot.tsx, requests/VariaIcon.tsx, requests/PricingCopilot.tsx"
@@ -1478,33 +1482,43 @@
         "tokens": [
           "--varia-surface",
           "--primary-50",
-          "--primary-600",
+          "--primary-500",
           "--primary-800"
         ],
         "demos": [
           [
-            "Button",
-            "<div class=\"PFX-row\"><button type=\"button\" class=\"PFX-aibtn\"><svg class=\"PFX-spark\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg>Suggest items</button><button type=\"button\" class=\"PFX-aibtn\"><svg class=\"PFX-spark\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg>Check margin</button><button type=\"button\" class=\"PFX-aibtn\" disabled><svg class=\"PFX-spark\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg>Reading the survey…</button></div>"
+            "Buttons",
+            "<div data-tile=\"appbar\" class=\"PFX-aibar\"><small>Varia</small><button type=\"button\" class=\"PFX-aibtn\"><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Suggested items</button><button type=\"button\" class=\"PFX-aibtn\"><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Check margin</button></div>"
           ],
           [
             "Suggested items",
-            "<section class=\"PFX-aipanel\" aria-label=\"2 items suggested from the survey\"><header><svg class=\"PFX-spark\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg><b>2 items suggested from the survey</b><small>AI-generated · check quantities and prices</small><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><label class=\"PFX-ailine\"><input type=\"checkbox\" checked><span><b>Package AC unit, 5 ton</b><small>Two units past 15 years</small></span><span><b>⃃ 15,200</b><small>2 nos × ⃃ 7,600</small></span></label><label class=\"PFX-ailine\"><input type=\"checkbox\" checked><span><b>Mobile crane, half day</b><small>Lift to roof from the rear yard</small></span><span><b>⃃ 1,500</b><small>1 no × ⃃ 1,500</small></span></label><div class=\"PFX-row\"><button class=\"PFX-btn PFX-btn--sm\">Add 2 items to Draft 2</button><small>⃃ 16,700 before VAT</small></div></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-aipanel\" aria-label=\"3 items suggested from the survey\"><header><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><b>3 items suggested from the survey</b><small>AI-generated · check quantities and prices</small><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><label class=\"PFX-ailine\"><input type=\"checkbox\" checked><span><b>Rooftop package AC unit</b> <code>MAT-90015</code><small>Two units to replace.</small></span><span><b>⃃ 90,860</b><small>2 nr × ⃃ 45,430</small></span></label><label class=\"PFX-ailine\"><input type=\"checkbox\" checked><span><b>Mobile crane hire</b> <code>SUB-5001</code><small>A crane day to lift the old and new units on the roof.</small></span><span><b>⃃ 5,520</b><small>1 day × ⃃ 5,520</small></span></label><label class=\"PFX-ailine\"><input type=\"checkbox\" checked disabled><span><b>Removal and disposal</b> <code>SRV-2001</code> <em>In the draft</em><small>Remove and dispose of the old units.</small></span><span><b>⃃ 2,300</b><small>1 lot × ⃃ 2,300</small></span></label><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Add 2 items to Draft 1</button><small>⃃ 96,380 before VAT</small><button type=\"button\" class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Suggest again</button></div></section>"
           ],
           [
             "Margin guidance",
-            "<section class=\"PFX-aipanel\" aria-label=\"Compared with similar past jobs\"><header><svg class=\"PFX-spark\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg><b>Compared with similar past jobs</b><small>AI-generated · a guide, not a rule</small><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><div class=\"PFX-ailine\"><span><b>Within range.</b> This quote is close to four similar AC jobs.</span></div><div class=\"PFX-marginrange\" role=\"img\" aria-label=\"This quote 28.4%; similar jobs 22% to 31%; floor 15%\"><i style=\"left:44%;width:18%\"></i><u style=\"left:30%\"></u><s style=\"left:57%\"></s></div><small class=\"PFX-marginlegend\"><span class=\"q\">This quote 28.4%</span><span class=\"j\">Similar jobs 22% to 31%</span><span class=\"f\">Floor 15%</span></small></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-aipanel\" aria-label=\"Compared with similar past jobs\"><header><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><b>Compared with similar past jobs</b><small>AI-generated · a guide, not a rule</small><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><div class=\"PFX-ailine\"><span><b>Within range.</b> This quote is close to four similar AC jobs.</span></div><div class=\"PFX-marginrange\" role=\"img\" aria-label=\"This quote 22.0%; similar jobs 19% to 31%; floor 15%\"><i style=\"left:49%;width:31%\"></i><u style=\"left:39%\"></u><s style=\"left:57%\"></s></div><small class=\"PFX-marginlegend\"><span class=\"q\">This quote 22.0%</span><span class=\"j\">Similar jobs 19% to 31%</span><span class=\"f\">Floor 15%</span></small><div class=\"PFX-ailine\"><span><b>Suggestion.</b> Keep the margin and confirm the crane rate.</span></div><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Check again</button></div></section>"
+          ],
+          [
+            "Waiting",
+            "<section data-tile=\"appbar\" class=\"PFX-aipanel\" aria-label=\"Suggested items\" aria-live=\"polite\"><header><span class=\"PFX-aispin\" aria-hidden=\"true\"></span><b>Varia is reading the survey and the item master…</b></header></section>"
           ],
           [
             "Could not finish",
-            "<section class=\"PFX-aipanel\" aria-label=\"Varia could not suggest items\"><header><svg class=\"PFX-spark\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg><b>Varia could not suggest items</b><small></small><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><div class=\"PFX-aierror\"><i data-lucide=\"triangle-alert\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><span>Varia did not answer in time. Nothing was changed.</span><button class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Try again</button></div></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-aipanel\" aria-label=\"Varia could not suggest items\"><header><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><b>Varia could not suggest items</b><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><div class=\"PFX-aierror\" role=\"alert\"><span>Varia did not answer in time. Nothing was changed.</span><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Try again</button></div></section>"
+          ],
+          [
+            "Icons",
+            "<div class=\"PFX-row\" style=\"gap:20px\"><img src=\"./brand/varia.png\" alt=\"Varia badge\" width=\"44\" height=\"44\"><span class=\"PFX-spark\" style=\"width:32px;height:32px\" aria-hidden=\"true\"></span><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><span class=\"PFX-spark\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></span></div>"
           ]
         ],
         "classes": [
           "PFX-aibtn",
+          "PFX-aibar",
           "PFX-aipanel",
           "PFX-ailine",
           "PFX-marginrange",
           "PFX-aierror",
+          "PFX-aispin",
           "PFX-spark"
         ]
       },
@@ -1513,41 +1527,69 @@
         "name": "Ask Varia chat",
         "group": "custom",
         "maturity": "beta",
-        "summary": "The chat drawer for one lead: questions, summaries and drafts, with survey photos attached.",
+        "summary": "The Copilot drawer for one lead, with four tabs: Chat, Site survey, Estimator and Comms.",
         "when": [
           "Open it from the round button at the bottom of a lead.",
           "In the app: src/components/requests/LeadCopilot.tsx, requests/RequestForm.tsx"
         ],
         "anatomy": [
-          "Title and lead",
+          "Varia badge, title and AI label",
+          "The lead Varia is reading",
           "Tabs",
-          "Question bubble",
-          "Answer",
-          "Draft card",
-          "Suggestions",
-          "Composer with attachments"
+          "Question and answer",
+          "Suggested questions",
+          "Message box: photos, clear chat, send",
+          "AI-generated note"
         ],
         "do": [
           "Say which lead Varia is reading.",
-          "Mark drafts as drafts, with the next step as a button."
+          "Keep every answer a draft until a person confirms it.",
+          "Show RULES instead of AI when the answer comes from rules."
         ],
         "dont": [
-          "Don't send anything to the client from the chat without a review."
+          "Don't send anything to the client from the chat."
         ],
         "a11y": [
           "The drawer traps focus and returns it to the button.",
-          "Answers are in a polite live region."
+          "Waiting is announced as a status, errors as an alert."
         ],
         "tokens": [
-          "--primary-600",
+          "--primary-50",
           "--primary-100",
+          "--primary-200",
+          "--primary-600",
+          "--primary-800",
           "--magenta-50",
-          "--magenta-25"
+          "--neutral-100"
         ],
         "demos": [
           [
-            "Drawer",
-            "<section class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><img src=\"./brand/varia.png\" alt=\"\" width=\"36\" height=\"36\"><span><b>Ask Varia</b><small>VWO-2051 · Al Ghurair Properties</small></span><button class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button></header><div class=\"PFX-vpills\" role=\"tablist\" aria-label=\"Varia\"><button role=\"tab\" aria-selected=\"true\">Chat</button><button role=\"tab\" aria-selected=\"false\">Survey report</button><button role=\"tab\" aria-selected=\"false\">Message</button></div><div class=\"PFX-askvaria__log\"><div class=\"PFX-askvaria__me\"><span><img src=\"./brand/rooftop-cooling.jpg\" alt=\"Rooftop cooling unit\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"Corroded pipes\"></span><p>What should we check before pricing this?</p></div><div class=\"PFX-askvaria__ai\"><svg class=\"PFX-spark\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 5.5Q11.2 12.3 18 14Q11.2 15.7 9.5 22.5Q7.8 15.7 1 14Q7.8 12.3 9.5 5.5Z\"/><path d=\"M18.5 1Q19.4 4.6 23 5.5Q19.4 6.4 18.5 10Q17.6 6.4 14 5.5Q17.6 4.6 18.5 1Z\"/></svg><div><p>Three points from the survey and photos:</p><ul><li>Confirm the crane can stand in the rear yard.</li><li>Include new isolators for both units.</li><li>Ask for a shutdown window from the mall.</li></ul></div></div><article class=\"PFX-askvaria__draft\"><em>DRAFT · NOT SENT</em><b>Survey report</b><p>Two 5-ton package units, past 15 years. Replace both and their isolators.</p><button class=\"PFX-btn PFX-btn--sm\">Review report</button></article></div><footer><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-prompt\">Summarise this lead</button><button type=\"button\" class=\"PFX-prompt\">Draft a client update</button></div><div class=\"PFX-askvaria__box\"><textarea rows=\"1\" aria-label=\"Ask Varia\" placeholder=\"Ask about this lead…\"></textarea><div><button class=\"PFX-askvaria__add\" aria-label=\"Add a photo or file\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button class=\"PFX-askvaria__send\" aria-label=\"Send\"><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button></div></div><small>Varia can make mistakes. Check important details.</small></footer></section>"
+            "Chat: start",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><div class=\"PFX-askvaria__ai\"><span class=\"PFX-spark\" style=\"width:32px;height:32px\" aria-hidden=\"true\"></span><div><p>I’m Varia, your Variable Work Order Copilot. Ask me about this lead, survey findings, pricing or a client message. Everything I suggest is a draft until you confirm it.</p></div></div></div><footer><div class=\"PFX-askvaria__asks\"><button type=\"button\">Recap this lead</button><button type=\"button\">What should I do next?</button><button type=\"button\">What could delay this job?</button></div><div class=\"PFX-askvaria__box\"><textarea rows=\"2\" aria-label=\"Ask Varia about this lead\" placeholder=\"Ask Varia about this lead…\"></textarea><div><button type=\"button\" class=\"PFX-askvaria__add\" aria-label=\"Attach site photos\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askvaria__clear\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Clear chat</button><button type=\"button\" class=\"PFX-askvaria__send\" aria-label=\"Send to Varia\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div></div><small>AI-generated · review before use · session-only chat</small></footer></section>"
+          ],
+          [
+            "Chat: answer about photos",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><div class=\"PFX-askvaria__me\"><span><img src=\"./brand/rooftop-cooling.jpg\" alt=\"Rooftop cooling unit\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"Corroded pipes\"></span><p>What could delay this job?</p><button type=\"button\" class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Save to site survey</button></div><div class=\"PFX-askvaria__ai\"><span class=\"PFX-spark\" style=\"width:32px;height:32px\" aria-hidden=\"true\"></span><div><p><strong>Two things could delay it.</strong></p><ul><li>The units are not in the item master, so a vendor quote is needed.</li><li>The crane needs the service road, so book access first.</li></ul><button type=\"button\" class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\"><i data-lucide=\"copy\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Copy draft</button></div></div></div><footer><div class=\"PFX-askvaria__asks\"><button type=\"button\">Recap this lead</button><button type=\"button\">What should I do next?</button><button type=\"button\">What could delay this job?</button></div><div class=\"PFX-askvaria__box\"><div class=\"PFX-askvaria__files\"><span><img src=\"./brand/rooftop-cooling.jpg\" alt=\"\"><b>rooftop-unit.jpg</b><button type=\"button\" aria-label=\"Remove rooftop-unit.jpg\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></button></span></div><textarea rows=\"2\" aria-label=\"Ask Varia about this lead\" placeholder=\"Ask about these photos…\"></textarea><div><button type=\"button\" class=\"PFX-askvaria__add\" aria-label=\"Attach site photos\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askvaria__clear\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Clear chat</button><button type=\"button\" class=\"PFX-askvaria__send\" aria-label=\"Send to Varia\"><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div></div><small>AI-generated · review before use · session-only chat</small></footer></section>"
+          ],
+          [
+            "Site survey",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><article class=\"PFX-vcard\"><header>Site survey · Recorded</header><div class=\"PFX-vfacts\"><span><small>Surveyed by</small><b>Faisal Al Marzooqi</b></span><span><small>Visit date</small><b>Dec 11, 2026</b></span><span><small>Photos · report</small><b>4 · Yes</b></span></div><h4>Findings</h4><div class=\"PFX-vcard__text\">Unit size 15 TR each. Crane access from the service road. Old units to be removed. Units are not in the item master, so a vendor quote is needed (new item).</div><div class=\"PFX-vcard__thumbs\"><img src=\"./brand/rooftop-cooling.jpg\" alt=\"Rooftop cooling unit\"><img src=\"./brand/pipes-corroded.jpg\" alt=\"Corroded pipes\"><img src=\"./brand/ceiling-water-stain.jpg\" alt=\"Water stain on a ceiling\"><img src=\"./brand/wall-electrical.jpg\" alt=\"Electrical box on a wall\"></div></article><h4>In the findings, affects the price</h4><article class=\"PFX-vcard\"><b>Access to plan</b>Allow time to move people and materials to the work area.</article><h4>Survey report</h4><article class=\"PFX-vcard\"><div class=\"PFX-vcard__text\">Site survey report · REQ-26-00431<br>Client: Al Ghurair Properties LLC<br>Site: Al Ghurair Centre, Deira, roof, Block B<br>Surveyed by Faisal Al Marzooqi on Dec 11, 2026</div><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\"><i data-lucide=\"paperclip\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Attach to survey</button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"pencil\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Edit</button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"download\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Download</button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"copy\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Copy</button><button type=\"button\" class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Draft again</button></div><small>A Varia draft from the findings. Check it before you attach it.</small></article></div><footer><div class=\"PFX-askvaria__asks\"><button type=\"button\">What does Pricing still need?</button><button type=\"button\">Draft from the request</button><button type=\"button\">Draft from photos</button><button type=\"button\">Draft the survey report</button><button type=\"button\">Review access and safety risks</button></div><div class=\"PFX-askvaria__box\"><textarea rows=\"2\" aria-label=\"Ask Varia about this lead\" placeholder=\"Ask Varia about this lead…\"></textarea><div><button type=\"button\" class=\"PFX-askvaria__add\" aria-label=\"Attach site photos\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askvaria__clear\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Clear chat</button><button type=\"button\" class=\"PFX-askvaria__send\" aria-label=\"Send to Varia\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div></div><small>AI-generated · review before use · session-only chat</small></footer></section>"
+          ],
+          [
+            "Estimator",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><article class=\"PFX-vcard\"><header>Draft 1 · Before VAT</header><div class=\"PFX-vfacts\"><span><small>Cost</small><b>⃃ 88,000</b></span><span><small>Selling</small><b>⃃ 103,510</b></span><span><small>Margin on cost</small><b class=is-good>17.6%</b></span></div><small>3 items · no quote yet · margin floor 15%</small></article><div class=\"PFX-aibar\"><small>Varia</small><button type=\"button\" class=\"PFX-aibtn\"><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Suggested items</button><button type=\"button\" class=\"PFX-aibtn\"><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Check margin</button></div><article class=\"PFX-vcard\"><table class=\"PFX-vtable\"><thead><tr><th>Item</th><th class=\"n\">Qty</th><th class=\"n\">Cost</th><th class=\"n\">Selling</th></tr></thead><tbody><tr><td><b>Rooftop package AC unit</b><small>MAT-90015 · Materials</small></td><td class=\"n\">2 nr</td><td class=\"n\">⃃ 77,000</td><td class=\"n\">⃃ 90,860</td></tr><tr><td><b>Duct connections</b><small>MAT-30110 · Materials</small></td><td class=\"n\">1 lot</td><td class=\"n\">⃃ 6,200</td><td class=\"n\">⃃ 7,130</td></tr><tr><td><b>Mobile crane hire</b><small>SUB-5001 · Subcontractor</small></td><td class=\"n\">1 day</td><td class=\"n\">⃃ 4,800</td><td class=\"n\">⃃ 5,520</td></tr><tr class=\"is-total\"><td>Total before VAT</td><td></td><td class=\"n\">⃃ 88,000</td><td class=\"n\">⃃ 103,510</td></tr></tbody></table></article><button type=\"button\" class=\"PFX-btn PFX-btn--outline\">Ask Varia to review Draft 1</button></div><footer><div class=\"PFX-askvaria__asks\"><button type=\"button\">Review the pricing and margin</button><button type=\"button\">Compare the pricing drafts</button><button type=\"button\">What costs might we have missed?</button></div><div class=\"PFX-askvaria__box\"><textarea rows=\"2\" aria-label=\"Ask Varia about this lead\" placeholder=\"Ask Varia about this lead…\"></textarea><div><button type=\"button\" class=\"PFX-askvaria__add\" aria-label=\"Attach site photos\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askvaria__clear\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Clear chat</button><button type=\"button\" class=\"PFX-askvaria__send\" aria-label=\"Send to Varia\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div></div><small>AI-generated · review before use · session-only chat</small></footer></section>"
+          ],
+          [
+            "Comms",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><section class=\"PFX-composer\" aria-label=\"Client message\"><div class=\"PFX-vtabs\" role=\"group\" aria-label=\"Channel\"><button type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/></svg>WhatsApp</button><button type=\"button\" aria-pressed=\"true\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Email</button></div><div class=\"PFX-vtabs is-sq\" role=\"group\" aria-label=\"Message\"><button type=\"button\" aria-pressed=\"false\">Client update</button><button type=\"button\" aria-pressed=\"true\">PO request</button><button type=\"button\" aria-pressed=\"false\">Finance handover</button></div><div class=\"PFX-row\"><span class=\"PFX-point\"><span>Contact: Khalid Al Suwaidi</span><button type=\"button\" aria-label=\"Remove Contact\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Site: Al Ghurair Centre, Deira, roof, Block B</span><button type=\"button\" aria-label=\"Remove Site\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Stage: Pricing &amp; Quotation</span><button type=\"button\" aria-label=\"Remove Stage\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Quote: QUO-26-00352 · AED 121,293</span><button type=\"button\" aria-label=\"Remove Quote\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></div><div class=\"PFX-composer__add\"><input aria-label=\"Add context\" placeholder=\"Add context…\"><button type=\"button\" class=\"PFX-composer__plus\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Add</button><button type=\"button\" class=\"PFX-composer__go\"><i data-lucide=\"sparkles\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Generate</button></div></section><section class=\"PFX-composer is-result\" aria-label=\"Draft message\"><header><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i><b>Email · PO request</b><span><button type=\"button\" aria-label=\"Previous version\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button>v2/2<button type=\"button\" aria-label=\"Next version\" disabled><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></header><span class=\"PFX-composer__key\">Subject</span><div class=\"PFX-composer__text is-subject\">Purchase order for QUO-26-00352: replace two rooftop package AC units</div><div class=\"PFX-composer__text\">Dear Khalid Al Suwaidi,<br><br>We sent quotation QUO-26-00352 for the two rooftop package AC units at Al Ghurair Centre, at AED 121,293 before VAT. Could you let us know when we can expect the purchase order, so we can book the team?<br><br>Kind regards,<br>Faisal Al Marzooqi, AGFS</div><div class=\"PFX-composer__act\"><button type=\"button\" class=\"PFX-btn PFX-btn--outline\"><i data-lucide=\"copy\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy</button><button type=\"button\" class=\"PFX-composer__vote\" aria-label=\"Good draft\" aria-pressed=\"true\"><i data-lucide=\"thumbs-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-composer__vote\" aria-label=\"Poor draft\" aria-pressed=\"false\"><i data-lucide=\"thumbs-down\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div><footer><span>255 characters · 44 words</span><span>AI-generated · nothing is sent</span></footer></section></div></section>"
+          ],
+          [
+            "Chat: waiting",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><div class=\"PFX-askvaria__me\"><p>Recap this lead</p></div><div class=\"PFX-askvaria__ai\" role=\"status\"><span class=\"PFX-spark\" style=\"width:32px;height:32px\" aria-hidden=\"true\"></span><div class=\"PFX-askvaria__wait\"><span class=\"PFX-aispin\" aria-hidden=\"true\"></span>Reviewing this lead…</div></div></div><footer><div class=\"PFX-askvaria__asks\"><button type=\"button\">Recap this lead</button><button type=\"button\">What should I do next?</button><button type=\"button\">What could delay this job?</button></div><div class=\"PFX-askvaria__box\"><textarea rows=\"2\" aria-label=\"Ask Varia about this lead\" placeholder=\"Ask Varia about this lead…\"></textarea><div><button type=\"button\" class=\"PFX-askvaria__add\" aria-label=\"Attach site photos\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askvaria__clear\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Clear chat</button><button type=\"button\" class=\"PFX-askvaria__send\" aria-label=\"Send to Varia\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div></div><small>AI-generated · review before use · session-only chat</small></footer></section>"
+          ],
+          [
+            "Chat: not reached",
+            "<section data-tile=\"appbar\" class=\"PFX-askvaria\" aria-label=\"Ask Varia\"><header><div><img src=\"./brand/varia.png\" alt=\"\" width=\"44\" height=\"44\"><span><b>Ask Varia</b><small>Variable Work Order Copilot</small></span><em>AI</em><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close Varia\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i></button></div><p>Grounded on <strong>Al Ghurair Properties LLC</strong> · LEAD-26-00417<br>Replace two rooftop package AC units, Block B retail corridor</p></header><div class=\"PFX-vtabs\" role=\"tablist\" aria-label=\"Varia sections\"><button type=\"button\" role=tab aria-selected=\"true\"><i data-lucide=\"message-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Chat</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"clipboard-check\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Site survey</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"calculator\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Estimator</button><button type=\"button\" role=tab aria-selected=\"false\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Comms</button></div><div class=\"PFX-askvaria__log\"><div class=\"PFX-askvaria__error\" role=\"alert\">Varia could not be reached. Your question is kept below; try again when connected.</div></div><footer><div class=\"PFX-askvaria__asks\"><button type=\"button\">Recap this lead</button><button type=\"button\">What should I do next?</button><button type=\"button\">What could delay this job?</button></div><div class=\"PFX-askvaria__box\"><textarea rows=\"2\" aria-label=\"Ask Varia about this lead\" placeholder=\"Ask Varia about this lead…\"></textarea><div><button type=\"button\" class=\"PFX-askvaria__add\" aria-label=\"Attach site photos\"><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askvaria__clear\"><i data-lucide=\"trash-2\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Clear chat</button><button type=\"button\" class=\"PFX-askvaria__send\" aria-label=\"Send to Varia\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div></div><small>AI-generated · review before use · session-only chat</small></footer></section>"
           ],
           [
             "Round button",
@@ -1556,6 +1598,10 @@
         ],
         "classes": [
           "PFX-askvaria",
+          "PFX-vtabs",
+          "PFX-vcard",
+          "PFX-vfacts",
+          "PFX-vtable",
           "PFX-fab"
         ]
       },
@@ -1564,17 +1610,18 @@
         "name": "Client message",
         "group": "custom",
         "maturity": "beta",
-        "summary": "Writes an email or WhatsApp message to the client, then lets people check, copy or rate it.",
+        "summary": "Drafts an email or WhatsApp message from the lead's facts. Nothing is sent: people copy the draft.",
         "when": [
-          "In the Message tab of Ask Varia.",
+          "In the Comms tab of Ask Varia.",
           "In the app: src/components/requests/LeadComms.tsx"
         ],
         "anatomy": [
           "Channel",
-          "Purpose",
-          "Points to include",
-          "Generate button",
-          "Result with versions"
+          "Message type",
+          "Facts to include",
+          "Add context",
+          "Generate",
+          "Draft with versions, copy and rating"
         ],
         "do": [
           "Keep earlier versions so people can go back.",
@@ -1584,22 +1631,32 @@
           "Don't send straight from here: people copy it after a check."
         ],
         "a11y": [
-          "Channel and purpose are radio groups.",
+          "Channel and message type are button groups with a pressed state.",
           "The rating buttons say what they mean."
         ],
         "tokens": [
           "--primary-50",
+          "--primary-200",
           "--primary-600",
+          "--primary-800",
           "--neutral-50"
         ],
         "demos": [
           [
             "Write",
-            "<section class=\"PFX-composer\"><div class=\"PFX-vpills\" role=\"group\" aria-label=\"Channel\"><button type=\"button\" aria-pressed=\"true\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i>Email</button><button type=\"button\" aria-pressed=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/></svg>WhatsApp</button></div><div class=\"PFX-vpills is-sq\" role=\"group\" aria-label=\"Purpose\"><button type=\"button\" aria-pressed=\"true\">Quote follow-up</button><button type=\"button\" aria-pressed=\"false\">Survey booking</button><button type=\"button\" aria-pressed=\"false\">PO reminder</button></div><div class=\"PFX-row\"><span class=\"PFX-point\">Quote expires on 30 Dec<button type=\"button\" aria-label=\"Remove point: Quote expires on 30 Dec\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\">Crane included<button type=\"button\" aria-label=\"Remove point: Crane included\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></span></div><button class=\"PFX-btn\"><i data-lucide=\"sparkles\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Write message</button></section>"
+            "<section data-tile=\"appbar\" class=\"PFX-composer\" aria-label=\"Client message\"><div class=\"PFX-vtabs\" role=\"group\" aria-label=\"Channel\"><button type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/></svg>WhatsApp</button><button type=\"button\" aria-pressed=\"true\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Email</button></div><div class=\"PFX-vtabs is-sq\" role=\"group\" aria-label=\"Message\"><button type=\"button\" aria-pressed=\"false\">Client update</button><button type=\"button\" aria-pressed=\"true\">PO request</button><button type=\"button\" aria-pressed=\"false\">Finance handover</button></div><div class=\"PFX-row\"><span class=\"PFX-point\"><span>Contact: Khalid Al Suwaidi</span><button type=\"button\" aria-label=\"Remove Contact\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Site: Al Ghurair Centre, Deira, roof, Block B</span><button type=\"button\" aria-label=\"Remove Site\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Stage: Pricing &amp; Quotation</span><button type=\"button\" aria-label=\"Remove Stage\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Quote: QUO-26-00352 · AED 121,293</span><button type=\"button\" aria-label=\"Remove Quote\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></div><div class=\"PFX-composer__add\"><input aria-label=\"Add context\" placeholder=\"Add context…\"><button type=\"button\" class=\"PFX-composer__plus\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Add</button><button type=\"button\" class=\"PFX-composer__go\"><i data-lucide=\"sparkles\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Generate</button></div></section>"
           ],
           [
-            "Result",
-            "<section class=\"PFX-composer\"><header><b>Email draft</b><span><button class=\"PFX-iconbtn\" aria-label=\"Earlier version\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button>2 / 2<button class=\"PFX-iconbtn\" aria-label=\"Later version\" disabled><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></header><span class=\"PFX-eyebrow\">Subject</span><div class=\"PFX-composer__text\">Quote Q-2051 for the rooftop AC units</div><span class=\"PFX-eyebrow\">Message</span><div class=\"PFX-composer__text\">Dear Khalid,<br><br>Our quote for the two rooftop units is valid until 30 December. It includes the crane and new isolators. Please send your PO when you are ready.<br><br>Regards,<br>Sarah Jenkins</div><div class=\"PFX-row\"><button class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"copy\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy</button><button class=\"PFX-iconbtn\" aria-label=\"Good draft\"><i data-lucide=\"thumbs-up\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button class=\"PFX-iconbtn\" aria-label=\"Poor draft\"><i data-lucide=\"thumbs-down\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></section>"
+            "Email draft",
+            "<section data-tile=\"appbar\" class=\"PFX-composer is-result\" aria-label=\"Draft message\"><header><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i><b>Email · PO request</b><span><button type=\"button\" aria-label=\"Previous version\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button>v2/2<button type=\"button\" aria-label=\"Next version\" disabled><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></header><span class=\"PFX-composer__key\">Subject</span><div class=\"PFX-composer__text is-subject\">Purchase order for QUO-26-00352: replace two rooftop package AC units</div><div class=\"PFX-composer__text\">Dear Khalid Al Suwaidi,<br><br>We sent quotation QUO-26-00352 for the two rooftop package AC units at Al Ghurair Centre, at AED 121,293 before VAT. Could you let us know when we can expect the purchase order, so we can book the team?<br><br>Kind regards,<br>Faisal Al Marzooqi, AGFS</div><div class=\"PFX-composer__act\"><button type=\"button\" class=\"PFX-btn PFX-btn--outline\"><i data-lucide=\"copy\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy</button><button type=\"button\" class=\"PFX-composer__vote\" aria-label=\"Good draft\" aria-pressed=\"true\"><i data-lucide=\"thumbs-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-composer__vote\" aria-label=\"Poor draft\" aria-pressed=\"false\"><i data-lucide=\"thumbs-down\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div><footer><span>255 characters · 44 words</span><span>AI-generated · nothing is sent</span></footer></section>"
+          ],
+          [
+            "WhatsApp draft",
+            "<section data-tile=\"appbar\" class=\"PFX-composer is-result\" aria-label=\"Draft message\"><header><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/></svg><b>WhatsApp · PO request</b><span><button type=\"button\" aria-label=\"Previous version\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button>v2/2<button type=\"button\" aria-label=\"Next version\" disabled><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></header><div class=\"PFX-composer__text\">Hello Khalid, we sent quotation QUO-26-00352 for the two rooftop AC units, AED 121,293 before VAT. When can we expect the purchase order? Thank you, Faisal, AGFS</div><div class=\"PFX-composer__act\"><button type=\"button\" class=\"PFX-btn PFX-btn--outline\"><i data-lucide=\"copy\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Copy</button><button type=\"button\" class=\"PFX-composer__vote\" aria-label=\"Good draft\" aria-pressed=\"true\"><i data-lucide=\"thumbs-up\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-composer__vote\" aria-label=\"Poor draft\" aria-pressed=\"false\"><i data-lucide=\"thumbs-down\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></button></div><footer><span>152 characters · 26 words</span><span>AI-generated · nothing is sent</span></footer></section>"
+          ],
+          [
+            "Writing",
+            "<div data-tile=\"appbar\"><section class=\"PFX-composer\" aria-label=\"Client message\"><div class=\"PFX-vtabs\" role=\"group\" aria-label=\"Channel\"><button type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#1FAF54\" d=\"M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.13l-.3-.18-2.92.77.78-2.85-.19-.3A8 8 0 1 1 12 20z\"/></svg>WhatsApp</button><button type=\"button\" aria-pressed=\"true\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Email</button></div><div class=\"PFX-vtabs is-sq\" role=\"group\" aria-label=\"Message\"><button type=\"button\" aria-pressed=\"false\">Client update</button><button type=\"button\" aria-pressed=\"true\">PO request</button><button type=\"button\" aria-pressed=\"false\">Finance handover</button></div><div class=\"PFX-row\"><span class=\"PFX-point\"><span>Contact: Khalid Al Suwaidi</span><button type=\"button\" aria-label=\"Remove Contact\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Site: Al Ghurair Centre, Deira, roof, Block B</span><button type=\"button\" aria-label=\"Remove Site\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Stage: Pricing &amp; Quotation</span><button type=\"button\" aria-label=\"Remove Stage\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-point\"><span>Quote: QUO-26-00352 · AED 121,293</span><button type=\"button\" aria-label=\"Remove Quote\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></span></div><div class=\"PFX-composer__add\"><input aria-label=\"Add context\" placeholder=\"Add context…\"><button type=\"button\" class=\"PFX-composer__plus\"><i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Add</button><button type=\"button\" class=\"PFX-composer__go\" disabled><span class=\"PFX-aispin\" aria-hidden=\"true\"></span>Writing…</button></div></section><section class=\"PFX-composer is-result\" aria-live=\"polite\"><div class=\"PFX-composer__busy\"><span class=\"PFX-aispin\" aria-hidden=\"true\"></span>Varia is writing your email…</div></section></div>"
           ]
         ],
         "classes": [
@@ -1643,7 +1700,7 @@
         "demos": [
           [
             "New lead",
-            "<section class=\"PFX-side\" role=\"dialog\" aria-label=\"New lead\" style=\"max-width:560px\"><header><span><h2>New lead</h2><small>Takes about a minute. You can add details later.</small></span><button class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button></header><div><p class=\"PFX-eyebrow\">Request type</p><div class=\"PFX-choice\" role=\"radiogroup\" aria-label=\"Request type\"><button role=\"radio\" aria-checked=\"true\">Additional service</button><button role=\"radio\" aria-checked=\"false\">Full project (AC, MEP)</button></div><p class=\"PFX-eyebrow\">Client</p><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">Client<span class=req aria-hidden=true>*</span></span><input class=\"PFX-input\" aria-label=\"Client\" value=\"Al Ghurair Properties\" placeholder=\"\"></div><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">What is needed<span class=req aria-hidden=true>*</span></span><textarea class=\"PFX-textarea\" aria-label=\"What is needed\" rows=\"3\" placeholder=\"e.g. Replace two rooftop AC units\"></textarea></div></div><footer><button class=\"PFX-btn PFX-btn--outline\">Cancel</button><button class=\"PFX-btn\">Create lead</button></footer></section>"
+            "<section class=\"PFX-side\" role=\"dialog\" aria-label=\"New lead\" style=\"max-width:560px\"><header><span><h2>New lead</h2><small>Takes about a minute. You can add details later.</small></span><button class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></button></header><div><p class=\"PFX-eyebrow\">Request type</p><div class=\"PFX-choice\" role=\"radiogroup\" aria-label=\"Request type\"><button role=\"radio\" aria-checked=\"true\">Additional service</button><button role=\"radio\" aria-checked=\"false\">Full project (AC, MEP)</button></div><p class=\"PFX-eyebrow\">Client</p><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">Client<span class=req aria-hidden=true>*</span></span><input class=\"PFX-input\" aria-label=\"Client\" value=\"Al Ghurair Properties\" placeholder=\"\"></div><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">What is needed<span class=req aria-hidden=true>*</span></span><textarea class=\"PFX-textarea\" aria-label=\"What is needed\" rows=\"3\" placeholder=\"e.g. Replace two rooftop AC units\"></textarea></div><div class=\"PFX-field\" style=\"max-width:none\"><span class=\"PFX-label\">Attachments</span><button type=\"button\" class=\"PFX-drop\"><i><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag photos here, or browse</b><small>JPG or PNG. Several at once. Resized automatically.</small></button></div></div><footer><button class=\"PFX-btn PFX-btn--outline\">Cancel</button><button class=\"PFX-btn\">Create lead</button></footer></section>"
           ],
           [
             "Log activity",
@@ -1692,16 +1749,616 @@
         "demos": [
           [
             "Outlook thread",
-            "<section class=\"PFX-m365\" role=\"dialog\" aria-label=\"Outlook inbox\"><h2><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>Outlook · Inbox</h2><h3>Re: Quote Q-2051</h3><article class=\"PFX-mail\"><header><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">K</span><span><b>Khalid Al Suwaidi</b> <small>&lt;khalid@example.com&gt;</small></span><small>16 Dec, 09:12</small></header><p>Thank you. Does the price include the crane?</p></article><article class=\"PFX-mail\"><header><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">S</span><span><b>Sarah Jenkins</b> <small>&lt;sarah@example.com&gt;</small></span><small>15 Dec, 16:40</small></header><p>Dear Khalid, please find our quote attached.</p></article><footer><button class=\"PFX-btn PFX-btn--outline\">Cancel</button><button class=\"PFX-btn\">Attach to lead</button></footer></section>"
+            "<section class=\"PFX-m365\" role=\"dialog\" aria-label=\"Outlook inbox\"><h2><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>Outlook · Inbox</h2><h3>Re: Quotation QUO-26-00352</h3><article class=\"PFX-mail\"><header><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">K</span><span><b>Khalid Al Suwaidi</b> <small>&lt;khalid@example.com&gt;</small></span><small>16 Dec, 09:12</small></header><p>Thank you. Does the price include the crane?</p></article><article class=\"PFX-mail\"><header><span class=\"PFX-person__dot PFX-tone-purple\" style=\"width:32px;height:32px;font-size:14px\" aria-hidden=\"true\">S</span><span><b>Sarah Jenkins</b> <small>&lt;sarah@example.com&gt;</small></span><small>15 Dec, 16:40</small></header><p>Dear Khalid, please find our quote attached.</p></article><footer><button class=\"PFX-btn PFX-btn--outline\">Cancel</button><button class=\"PFX-btn\">Attach to lead</button></footer></section>"
           ],
           [
             "SharePoint files",
-            "<section class=\"PFX-m365\" role=\"dialog\" aria-label=\"SharePoint documents\"><h2 class=\"is-sp\"><i data-lucide=\"folder-open\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>SharePoint · Documents</h2><nav aria-label=\"Folder path\">Shared Documents › Variable WO › <b>VWO-2051</b></nav><div class=\"PFX-m365__files\"><table><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Modified</th><th scope=\"col\">Size</th><th><span class=\"sr-only\">Actions</span></th></tr></thead><tbody><tr><td><span style=\"color:var(--info-600)\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Survey report.docx</td><td>Yesterday</td><td>1.2 MB</td><td><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Link to lead</button></td></tr><tr><td><span style=\"color:var(--warning-600)\"><i data-lucide=\"file-type\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Quote Q-2051.pdf</td><td>2 days ago</td><td>340 KB</td><td><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Link to lead</button></td></tr><tr><td><span style=\"color:var(--success-800)\"><i data-lucide=\"file-spreadsheet\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Cost sheet.xlsx</td><td>3 days ago</td><td>88 KB</td><td><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Link to lead</button></td></tr></tbody></table></div><footer><button class=\"PFX-btn\">Done</button></footer></section>"
+            "<section class=\"PFX-m365\" role=\"dialog\" aria-label=\"SharePoint documents\"><h2 class=\"is-sp\"><i data-lucide=\"folder-open\" class=\"PFX-icon\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></i>SharePoint · Documents</h2><nav aria-label=\"Folder path\">Shared Documents › Variable WO › <b>REQ-26-00431</b></nav><div class=\"PFX-m365__files\"><table><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Modified</th><th scope=\"col\">Size</th><th><span class=\"sr-only\">Actions</span></th></tr></thead><tbody><tr><td><span style=\"color:var(--info-600)\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Survey report.docx</td><td>Yesterday</td><td>1.2 MB</td><td><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Link to lead</button></td></tr><tr><td><span style=\"color:var(--warning-600)\"><i data-lucide=\"file-type\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>QUO-26-00352.pdf</td><td>2 days ago</td><td>340 KB</td><td><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Link to lead</button></td></tr><tr><td><span style=\"color:var(--success-800)\"><i data-lucide=\"file-spreadsheet\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></span>Cost sheet.xlsx</td><td>3 days ago</td><td>88 KB</td><td><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Link to lead</button></td></tr></tbody></table></div><footer><button class=\"PFX-btn\">Done</button></footer></section>"
           ]
         ],
         "classes": [
           "PFX-m365",
           "PFX-mail"
+        ]
+      },
+      {
+        "slug": "top-bar-menus",
+        "name": "Top bar menus",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "What opens from the top bar: apps, notifications, settings and your account.",
+        "when": [
+          "Opened from the icons in the top bar.",
+          "In the app: src/components/shell/TopBar.tsx"
+        ],
+        "anatomy": [
+          "Surface",
+          "Title",
+          "App tiles, messages or menu items",
+          "Name, role and email (account)"
+        ],
+        "do": [
+          "Open the lead when a notification is pressed.",
+          "Keep rare demo settings in the Settings menu."
+        ],
+        "dont": [
+          "Don't open two menus at once."
+        ],
+        "a11y": [
+          "Esc closes the menu and focus goes back to its button.",
+          "Notification icons are decorative; the text says what happened."
+        ],
+        "tokens": [
+          "--surface",
+          "--shadow-lg",
+          "--neutral-100",
+          "--text-muted"
+        ],
+        "demos": [
+          [
+            "App launcher",
+            "<div class=\"PFX-pop\" role=\"dialog\" aria-label=\"Microsoft 365 apps\" style=\"width:340px\"><b>Microsoft 365 apps</b><div class=\"PFX-apps\"><button type=\"button\"><i class=\"is-teal\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Outlook</button><button type=\"button\"><i class=\"is-purple\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Teams</button><button type=\"button\"><i class=\"is-teal\"><i data-lucide=\"folder-open\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>SharePoint</button><button type=\"button\"><i class=\"is-green\"><i data-lucide=\"file-spreadsheet\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Excel</button><button type=\"button\"><i class=\"is-ink\"><i data-lucide=\"target\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>Sales CRM</button><button type=\"button\"><i class=\"is-pink\"><i data-lucide=\"users\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></i>People</button></div></div>"
+          ],
+          [
+            "Notifications",
+            "<div class=\"PFX-pop\" role=\"dialog\" aria-label=\"Notifications\" style=\"width:390px\"><b>Notifications</b><ul class=\"PFX-notes\"><li><button type=\"button\"><i class=\"is-ink\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i><span>Lead LEAD-26-00421 created in D365.<small>Power Automate · 1d ago</small></span></button></li><li><button type=\"button\"><i class=\"is-purple\"><i data-lucide=\"messages-square\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i><span>Omar Al Falasi approved QUO-26-00352. Sent to Mariam Al Shamsi to approve.<small>Omar Al Falasi · 2d ago</small></span></button></li><li><button type=\"button\"><i class=\"is-teal\"><i data-lucide=\"mail\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></i><span>Follow-up 2 sent to the client: work completed, PO still missing.<small>Power Automate · 2d ago</small></span></button></li></ul></div>"
+          ],
+          [
+            "Settings",
+            "<ul class=\"PFX-cmdmenu\" role=\"menu\"><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"moon\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Switch to Teams dark theme</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"eye-off\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Hide Varia survey report drafts</button></li><li role=\"none\"><button type=\"button\" role=\"menuitem\"><i data-lucide=\"rotate-ccw\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Reset Demo Data</button></li></ul>"
+          ],
+          [
+            "Account",
+            "<div class=\"PFX-pop\" role=\"dialog\" aria-label=\"Account\" style=\"width:280px\"><span class=\"PFX-person\"><span class=\"PFX-online\"><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:48px;height:48px;font-size:21px\" aria-hidden=\"true\">S</span><i></i></span><span><b>Sarah Jenkins</b>Senior Account Executive<small>sarah.jenkins@example.com</small></span></span></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-pop",
+          "PFX-apps",
+          "PFX-notes"
+        ]
+      },
+      {
+        "slug": "filter-and-sort",
+        "name": "Filter and sort",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "Narrow the leads list by channel, type, supervisor or SLA, and change its order.",
+        "when": [
+          "Above the leads list, beside the view pills.",
+          "In the app: src/components/requests/RequestsView.tsx"
+        ],
+        "anatomy": [
+          "Filter button with a count",
+          "Groups of checkboxes",
+          "Clear filters",
+          "Sort menu with one choice"
+        ],
+        "do": [
+          "Show how many filters are on: Filter (2).",
+          "Apply each choice at once."
+        ],
+        "dont": [
+          "Don't hide that a filter is on."
+        ],
+        "a11y": [
+          "Each group is a fieldset with a legend.",
+          "Sort choices use role=menuitemradio with aria-checked."
+        ],
+        "tokens": [
+          "--surface",
+          "--shadow-lg",
+          "--color-primary"
+        ],
+        "demos": [
+          [
+            "Filter",
+            "<div class=\"PFX-pop\" role=\"dialog\" aria-label=\"Filter leads\" style=\"width:260px\"><div class=\"PFX-filters\"><fieldset class=\"PFX-fieldset\"><legend>Channel</legend><label class=\"PFX-check\"><input type=\"checkbox\"> Client form</label><label class=\"PFX-check\"><input type=\"checkbox\" checked> Site app</label></fieldset><fieldset class=\"PFX-fieldset\"><legend>Request type</legend><label class=\"PFX-check\"><input type=\"checkbox\"> Full project</label><label class=\"PFX-check\"><input type=\"checkbox\"> Additional service</label></fieldset><fieldset class=\"PFX-fieldset\"><legend>Site supervisor</legend><label class=\"PFX-check\"><input type=\"checkbox\"> Faisal Al Marzooqi</label><label class=\"PFX-check\"><input type=\"checkbox\"> Sanjay Pillai</label><label class=\"PFX-check\"><input type=\"checkbox\"> Noura Al Hammadi</label></fieldset><fieldset class=\"PFX-fieldset\"><legend>SLA</legend><label class=\"PFX-check\"><input type=\"checkbox\" checked> Breached only</label></fieldset><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Clear filters</button></div></div>"
+          ],
+          [
+            "Sort",
+            "<ul class=\"PFX-cmdmenu\" role=\"menu\" aria-label=\"Sort\"><li role=\"none\"><button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><span style=\"width:16px;display:inline-flex\"><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></span>SLA urgency</button></li><li role=\"none\"><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span style=\"width:16px;display:inline-flex\"></span>Newest first</button></li><li role=\"none\"><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span style=\"width:16px;display:inline-flex\"></span>Oldest first</button></li><li role=\"none\"><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span style=\"width:16px;display:inline-flex\"></span>Value: high to low</button></li></ul>"
+          ],
+          [
+            "Buttons",
+            "<div class=\"PFX-row\"><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\" aria-label=\"Filter by keyword\"><i data-lucide=\"search\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Filter (2)</button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\"><i data-lucide=\"arrow-down-wide-narrow\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Sort</button></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-filters",
+          "PFX-cmdmenu"
+        ]
+      },
+      {
+        "slug": "period-picker",
+        "name": "Period picker",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "Chooses the dates the dashboard counts: today, this week, this month or your own range.",
+        "when": [
+          "At the top of the dashboard.",
+          "In the app: src/components/requests/VwoDashboard.tsx, src/components/DateInput.tsx"
+        ],
+        "anatomy": [
+          "Calendar icon",
+          "Three ready periods",
+          "Custom Range",
+          "From and To",
+          "Cancel and Apply"
+        ],
+        "do": [
+          "Show the dates on the button once a custom range is set.",
+          "Start the week on Monday."
+        ],
+        "dont": [
+          "Don't change the figures before Apply is pressed."
+        ],
+        "a11y": [
+          "The periods are a radio group.",
+          "From and To have visible labels."
+        ],
+        "tokens": [
+          "--color-primary",
+          "--neutral-300",
+          "--neutral-200"
+        ],
+        "demos": [
+          [
+            "Default",
+            "<div data-tile=\"appbar\" class=\"PFX-period\" role=\"radiogroup\" aria-label=\"Dashboard period\"><i data-lucide=\"calendar-days\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><button type=\"button\" role=\"radio\" aria-checked=\"true\">Today</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">This Week</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">This Month</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">Custom Range</button></div>"
+          ],
+          [
+            "Custom range set",
+            "<div data-tile=\"appbar\" class=\"PFX-period\" role=\"radiogroup\" aria-label=\"Dashboard period\"><i data-lucide=\"calendar-days\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><button type=\"button\" role=\"radio\" aria-checked=\"false\">Today</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">This Week</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">This Month</button><button type=\"button\" role=\"radio\" aria-checked=\"true\">1 Dec – 16 Dec</button></div>"
+          ],
+          [
+            "Choosing a range",
+            "<div class=\"PFX-pop\" role=\"dialog\" aria-label=\"Custom range\" style=\"width:340px\"><b>Custom range</b><div class=\"PFX-range2\"><label>From<input class=\"PFX-input\" aria-label=\"From\" value=\"01/12/2026\" placeholder=\"\"></label><label>To<input class=\"PFX-input\" aria-label=\"To\" value=\"16/12/2026\" placeholder=\"\"></label></div><div class=\"PFX-row\" style=\"justify-content:flex-end\"><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Cancel</button><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Apply</button></div></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-period",
+          "PFX-range2"
+        ]
+      },
+      {
+        "slug": "approvals",
+        "name": "Approvals",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "Who has to approve a quote, in order, and what happened so far.",
+        "when": [
+          "On a submitted draft, and behind the Approvals button on the PO step.",
+          "In the app: src/components/requests/Proposals.tsx, requests/PoJobCode.tsx"
+        ],
+        "anatomy": [
+          "Count",
+          "Avatar and name",
+          "State: Approved, Waiting, Next or Query",
+          "Timeline of events"
+        ],
+        "do": [
+          "List approvers in the order they decide.",
+          "Highlight only the person it is waiting for."
+        ],
+        "dont": [
+          "Don't ask the second approver until the first has approved."
+        ],
+        "a11y": [
+          "Both lists are ordered lists.",
+          "The state is written out, not only coloured."
+        ],
+        "tokens": [
+          "--success-600",
+          "--warning-50",
+          "--warning-600",
+          "--neutral-200"
+        ],
+        "demos": [
+          [
+            "On a draft",
+            "<section class=\"PFX-approvals\" aria-label=\"Approvals\"><header>Approvals<span>1 of 2</span></header><ol><li class=\"\"><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">O</span><b>Omar Al Falasi</b><span class=\"PFX-tag PFX-tag--good\">Approved</span></li><li class=\"is-now\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">M</span><b>Mariam Al Shamsi</b><span class=\"PFX-tag PFX-tag--warn\">Waiting</span><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Simulate: Mariam Al Shamsi approves\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></li></ol></section>"
+          ],
+          [
+            "First approver waiting",
+            "<section class=\"PFX-approvals\" aria-label=\"Approvals\"><header>Approvals<span>0 of 2</span></header><ol><li class=\"is-now\"><span class=\"PFX-person__dot PFX-tone-teal\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">O</span><b>Omar Al Falasi</b><span class=\"PFX-tag PFX-tag--warn\">Waiting</span><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Simulate: Omar Al Falasi approves\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></button></li><li class=\"\"><span class=\"PFX-person__dot PFX-tone-orange\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">M</span><b>Mariam Al Shamsi</b><span class=\"PFX-tag PFX-tag--neutral\">Next</span></li></ol></section>"
+          ],
+          [
+            "Approval timeline",
+            "<div class=\"PFX-pop\" role=\"dialog\" aria-label=\"Approval timeline\" style=\"width:340px\"><b>Approval timeline</b><ol class=\"PFX-events\"><li><i class=\"is-idle\"><i data-lucide=\"arrow-right\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></i><span>QUO-26-00352 submitted for approval by Arjun Menon<small>13 Dec 2026</small></span></li><li><i class=\"is-ok\"><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></i><span>Approved by Omar Al Falasi<small>14 Dec 2026</small></span></li><li><i class=\"is-warn\"><i data-lucide=\"clock-3\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></i><span>Waiting for Mariam Al Shamsi</span></li></ol></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-approvals",
+          "PFX-events"
+        ]
+      },
+      {
+        "slug": "survey-card",
+        "name": "Site survey",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "The site visit on one page: who and when, photos, findings, report and the record button.",
+        "when": [
+          "On Survey & Qualify.",
+          "In the app: src/components/requests/SiteSurvey.tsx"
+        ],
+        "anatomy": [
+          "Header strip: surveyor, visit date, ready to record",
+          "Site photos",
+          "Findings and quantities",
+          "Ask Varia box",
+          "Survey report",
+          "Finish bar"
+        ],
+        "do": [
+          "Say what is still missing beside the record button.",
+          "Keep the surveyor's own words: Varia only adds or suggests."
+        ],
+        "dont": [
+          "Don't record a Varia report until a person accepts it."
+        ],
+        "a11y": [
+          "Steps say done in text for screen readers.",
+          "The microphone button changes its name while recording."
+        ],
+        "tokens": [
+          "--neutral-100",
+          "--surface",
+          "--magenta-50",
+          "--success-800",
+          "--varia-surface"
+        ],
+        "demos": [
+          [
+            "Full page",
+            "<div data-tile=\"appbar\" class=\"PFX-survey\"><div class=\"PFX-survey__strip\"><div><span class=\"PFX-eyebrow\">Surveyed by</span><span class=\"PFX-person\"><span class=\"PFX-person__dot PFX-tone-green\" style=\"width:24px;height:24px;font-size:10px\" aria-hidden=\"true\">N</span><b>Noura Al Hammadi</b></span></div><div><span class=\"PFX-eyebrow\">Visit date</span><b>15 Dec 2026</b></div><div><span class=\"PFX-eyebrow\">Ready to record · 2 of 3</span><span class=\"PFX-row\"><span class=\"PFX-surveystep is-on\"><i><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:10px;height:10px\" aria-hidden=\"true\"></i></i>Photos<span class=sr-only> done</span></span><span class=\"PFX-surveystep is-on\"><i><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:10px;height:10px\" aria-hidden=\"true\"></i></i>Findings<span class=sr-only> done</span></span><span class=\"PFX-surveystep\"><i></i>Report</span></span></div></div><section class=\"PFX-survey__card\" aria-label=\"Site photos\"><header><span class=\"PFX-tile\"><i data-lucide=\"camera\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></span><span><b>Site photos</b><small>Overview, close-ups and access. They go with the quote to Pricing.</small></span></header><button type=\"button\" class=\"PFX-drop\"><i><i data-lucide=\"image-plus\" class=\"PFX-icon\" style=\"width:22px;height:22px\" aria-hidden=\"true\"></i></i><b>Drag photos here, or browse</b><small>JPG or PNG. Several at once. Resized automatically.</small></button></section><section class=\"PFX-survey__card\" aria-label=\"Findings and quantities\"><header><span class=\"PFX-tile\"><i data-lucide=\"clipboard-list\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></span><span><b>Findings and quantities<span class=\"req\" aria-hidden=\"true\">*</span></b><small>What Pricing needs to price the work: sizes, counts, access and anything unusual.</small></span></header><textarea class=\"PFX-textarea\" aria-label=\"Findings and quantities\" rows=\"3\">Measurements: 5 levels, about 640 m² of wall\nAccess: service lift, out of hours only</textarea><div class=\"PFX-askbox\"><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"wand-sparkles\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Tidy into sections</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"list-checks\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>What does Pricing still need?</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Draft from the request</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"camera\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Draft from photos</button></div><div><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><input aria-label=\"Ask Varia about the survey\" placeholder=\"Ask Varia\"><button type=\"button\" class=\"PFX-askbox__mic\" aria-label=\"Record a voice note\"><i data-lucide=\"mic\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askbox__send\" aria-label=\"Send to Varia\"><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></div></section><section class=\"PFX-survey__card\" aria-label=\"Survey report\"><header><span class=\"PFX-tile\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:17px;height:17px\" aria-hidden=\"true\"></i></span><span><b>Survey report<span class=\"req\" aria-hidden=\"true\">*</span></b><small>The signed survey sheet or drawing, saved to SharePoint.</small></span></header><div class=\"PFX-attachrow\"><i><i data-lucide=\"file-up\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><span><b>Attach the survey report</b><small>Required. Attach or drop the signed sheet, or let Varia draft it from your findings.</small></span><button type=\"button\" class=\"PFX-aibtn\"><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span>Draft with Varia</button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Attach survey report<i data-lucide=\"paperclip\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></div></section><div class=\"PFX-finish\"><span><b>Add the survey report to record the survey</b><small>Findings and the survey report are required. Photos are optional.</small><u role=\"progressbar\" aria-label=\"Ready to record\" aria-valuenow=\"2\" aria-valuemin=\"0\" aria-valuemax=\"3\"><s style=\"width:67%\"></s></u></span><button type=\"button\" class=\"PFX-btn\" disabled>Record site survey</button></div></div>"
+          ],
+          [
+            "Ask Varia box",
+            "<div class=\"PFX-askbox\"><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"wand-sparkles\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Tidy into sections</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"list-checks\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>What does Pricing still need?</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Draft from the request</button><button type=\"button\" class=\"PFX-prompt\"><i data-lucide=\"camera\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i>Draft from photos</button></div><div><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><input aria-label=\"Ask Varia about the survey\" placeholder=\"Ask Varia\"><button type=\"button\" class=\"PFX-askbox__mic\" aria-label=\"Record a voice note\"><i data-lucide=\"mic\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askbox__send\" aria-label=\"Send to Varia\"><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></div>"
+          ],
+          [
+            "Recording a voice note",
+            "<div class=\"PFX-askbox\"><div><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><input aria-label=\"Ask Varia about the survey\" placeholder=\"Recording… say what you see, then press stop\" disabled><button type=\"button\" class=\"PFX-askbox__mic is-on\" aria-label=\"Stop recording\"><i data-lucide=\"square\" class=\"PFX-icon\" style=\"width:15px;height:15px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-askbox__send\" aria-label=\"Send to Varia\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div></div>"
+          ],
+          [
+            "Varia draft to review",
+            "<section class=\"PFX-draftreview\" aria-label=\"Varia draft of the survey report\"><header><span class=\"PFX-spark\" style=\"width:20px;height:20px\" aria-hidden=\"true\"></span><b>Varia draft · needs your review</b><small>Drafted from your findings and photos · check before you accept</small></header><p>Roof drains on Buildings A and B are blocked with leaves and sand. Access is by the service lift, outside working hours.</p><div class=\"PFX-row\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Accept<i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-btn PFX-btn--outline PFX-btn--sm\">Edit<i data-lucide=\"pencil\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Reject<i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i></button></div></section>"
+          ],
+          [
+            "Finish bar",
+            "<div class=\"PFX-finish\"><span><b>Add the survey report to record the survey</b><small>Findings and the survey report are required. Photos are optional.</small><u role=\"progressbar\" aria-label=\"Ready to record\" aria-valuenow=\"2\" aria-valuemin=\"0\" aria-valuemax=\"3\"><s style=\"width:67%\"></s></u></span><button type=\"button\" class=\"PFX-btn\" disabled>Record site survey</button></div>"
+          ],
+          [
+            "Recorded",
+            "<div class=\"PFX-recorded\"><i><i data-lucide=\"check\" class=\"PFX-icon\" style=\"width:13px;height:13px\" aria-hidden=\"true\"></i></i><b>Survey recorded on 15 Dec 2026</b><span>· Noura Al Hammadi · 4 photos</span></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-survey",
+          "PFX-surveystep",
+          "PFX-prompt",
+          "PFX-askbox",
+          "PFX-draftreview",
+          "PFX-finish",
+          "PFX-recorded"
+        ]
+      },
+      {
+        "slug": "page-title",
+        "name": "Page title and pager",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "The page name with its count, the folder path and the pager under a list.",
+        "when": [
+          "At the top of Leads and Activities.",
+          "Folder path: in the SharePoint dialog.",
+          "Pager: under the leads list, 25 leads a page.",
+          "In the app: src/components/ui.tsx, requests/RequestsView.tsx, src/components/SharePointDialog.tsx"
+        ],
+        "anatomy": [
+          "Title",
+          "Count or short note",
+          "Folder path",
+          "Range, selected count and page buttons"
+        ],
+        "do": [
+          "Update the title when a stage filter is on: Leads at New."
+        ],
+        "dont": [
+          "Don't put buttons in the title row: use the list toolbar."
+        ],
+        "a11y": [
+          "The title is the page's h1.",
+          "Page buttons are icon-only, so they need names."
+        ],
+        "tokens": [
+          "--font-heading",
+          "--text-muted",
+          "--neutral-200"
+        ],
+        "demos": [
+          [
+            "Title with count",
+            "<div class=\"PFX-pagetitle\"><h1>Active Leads</h1><span>21 leads</span></div>"
+          ],
+          [
+            "Title with a note",
+            "<div class=\"PFX-pagetitle\"><h1>Activities</h1><span>Outlook, Teams and SharePoint activity</span></div>"
+          ],
+          [
+            "Folder path",
+            "<nav class=\"PFX-folderpath\" aria-label=\"SharePoint folder path\"><a href=\"#\">Contoso Sales</a><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i><a href=\"#\">Shared Documents</a><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:12px;height:12px\" aria-hidden=\"true\"></i><span aria-current=\"page\">Variable WO</span></nav>"
+          ],
+          [
+            "Pager",
+            "<div data-tile=\"appbar\" class=\"PFX-pager\"><span>1–25 of 42 · 0 selected</span><button type=\"button\" aria-label=\"Previous page\" disabled><i data-lucide=\"chevron-left\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button><span>Page 1 of 2</span><button type=\"button\" aria-label=\"Next page\"><i data-lucide=\"chevron-right\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-pagetitle",
+          "PFX-folderpath",
+          "PFX-pager"
+        ]
+      },
+      {
+        "slug": "empty-state",
+        "name": "Empty states",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "Say what is missing, why, and what to do next. One look for every empty place in the app.",
+        "when": [
+          "Large: a whole list, such as Leads.",
+          "Medium: a section, card or drawer, such as drafts or the activity log.",
+          "Small: one row in a small area, such as search results or photos.",
+          "In the app: src/components/EmptyState.tsx"
+        ],
+        "anatomy": [
+          "Picture: a stack of work order cards with one Lucide icon",
+          "Title: what is missing",
+          "Text: why, or how to fill it",
+          "Button: the next step, when there is one"
+        ],
+        "do": [
+          "Name the thing that is missing: No drafts yet, not No data.",
+          "Give one main button when people can fix it here.",
+          "After a search, repeat the words people typed and offer to clear them.",
+          "Use green only when empty is good news, and the Varia colours only for Varia."
+        ],
+        "dont": [
+          "Don't blame people or joke about it.",
+          "Don't use a button that repeats one right next to it.",
+          "Don't use the large size inside a card or drawer."
+        ],
+        "a11y": [
+          "The picture is hidden from screen readers: the title says it all.",
+          "After a search or a filter, the state is announced with role=status.",
+          "The button is a real button in the normal tab order."
+        ],
+        "tokens": [
+          "--primary-50",
+          "--primary-200",
+          "--primary-800",
+          "--success-50",
+          "--success-800",
+          "--magenta-50",
+          "--neutral-200",
+          "--text-muted",
+          "--font-heading"
+        ],
+        "demos": [
+          [
+            "Large: no leads yet",
+            "<div data-tile=\"appbar\" class=\"PFX-empt is-lg is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"clipboard-list\" class=\"PFX-icon\" style=\"width:30px;height:30px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No leads yet</h3><p>Create a lead when a client asks for work outside the contract. Requests from the site app appear here too.</p></div><div class=\"PFX-empt__acts\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">New lead<i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></div></div>"
+          ],
+          [
+            "Large: no search match",
+            "<div data-tile=\"appbar\" class=\"PFX-empt is-lg is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"search-x\" class=\"PFX-icon\" style=\"width:30px;height:30px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No leads match “elevator”</h3><p>Check the spelling, or try a client, site, lead ID or quote number.</p></div><div class=\"PFX-empt__acts\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Clear search</button></div></div>"
+          ],
+          [
+            "Large: nothing at this step",
+            "<div data-tile=\"appbar\" class=\"PFX-empt is-lg is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"clipboard-list\" class=\"PFX-icon\" style=\"width:30px;height:30px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No leads at Pricing &amp; approval</h3><p>Leads appear here when they reach this step.</p></div><div class=\"PFX-empt__acts\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Show all leads</button></div></div>"
+          ],
+          [
+            "Medium: no drafts yet",
+            "<div class=\"PFX-empt is-md is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"file-plus-2\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No drafts yet</h3><p>Create a draft to start pricing. You can add more than one, for example repair and replace, then submit one for approval.</p></div><div class=\"PFX-empt__acts\"><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">New draft<i data-lucide=\"plus\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button></div></div>"
+          ],
+          [
+            "Medium: no archived drafts",
+            "<div class=\"PFX-empt is-md is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"archive\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No archived drafts</h3><p>Archive a draft you no longer need from its card or the ⋯ menu in the list. You can restore it here any time.</p></div></div>"
+          ],
+          [
+            "Medium: no activity yet",
+            "<div class=\"PFX-empt is-md is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"history\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No activity yet</h3><p>Notes, calls, emails and step changes are listed here, newest first.</p></div></div>"
+          ],
+          [
+            "Medium: no notifications",
+            "<div class=\"PFX-empt is-md is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"bell-off\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No notifications</h3><p>Approvals, client replies and overdue quotes appear here.</p></div></div>"
+          ],
+          [
+            "Good news: all caught up",
+            "<div class=\"PFX-empt is-md is-good is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"circle-check\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>You’re all caught up</h3><p>Nothing is due today. Reminders appear here as leads move through the steps.</p></div></div>"
+          ],
+          [
+            "Varia: no message yet",
+            "<div class=\"PFX-empt is-md is-ai is-card\"><i class=\"PFX-empt__art\" aria-hidden=\"true\"><s><u></u><u></u></s><s><u></u><u></u></s><em><i data-lucide=\"message-square-text\" class=\"PFX-icon\" style=\"width:26px;height:26px\" aria-hidden=\"true\"></i></em></i><div class=\"PFX-empt__text\"><h3>No message yet</h3><p>Choose the channel and message, keep the facts you want, then press <strong>Generate</strong>. Nothing is sent: you copy the draft.</p></div></div>"
+          ],
+          [
+            "Small: no search results",
+            "<div class=\"PFX-empt is-sm is-card\"><i class=\"PFX-empt__tile\" aria-hidden=\"true\"><i data-lucide=\"search-x\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><div class=\"PFX-empt__text\"><b>No results for “elevator”</b><p>Check the spelling, or try a client, site, lead ID or quote number.</p></div></div>"
+          ],
+          [
+            "Small: no photos",
+            "<div class=\"PFX-empt is-sm is-card\"><i class=\"PFX-empt__tile\" aria-hidden=\"true\"><i data-lucide=\"image-off\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><div class=\"PFX-empt__text\"><b>No photos</b><p>None were added to this survey.</p></div></div>"
+          ],
+          [
+            "Small: Varia has no suggestions",
+            "<div class=\"PFX-empt is-sm is-ai is-card\"><i class=\"PFX-empt__tile\" aria-hidden=\"true\"><i data-lucide=\"package-search\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i></i><div class=\"PFX-empt__text\"><b>No items to suggest</b><p>Nothing in the findings matches the item master. Add sizes or quantities to the findings, or add the items yourself.</p></div></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-empt"
+        ]
+      },
+      {
+        "slug": "quote-preview",
+        "name": "Quote preview",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "The quotation as the client receives it, in a large dialog with a download button.",
+        "when": [
+          "When someone presses a quote's page thumbnail or View PDF.",
+          "In the app: src/components/requests/QuotePreview.tsx"
+        ],
+        "anatomy": [
+          "Quote number",
+          "Validity chip",
+          "Client and site",
+          "Download PDF",
+          "Close",
+          "PDF viewer"
+        ],
+        "do": [
+          "Show the real PDF, not a copy of it."
+        ],
+        "dont": [
+          "Don't allow editing here."
+        ],
+        "a11y": [
+          "The viewer frame has a title with the quote number.",
+          "Esc closes the dialog."
+        ],
+        "tokens": [
+          "--surface",
+          "--neutral-800",
+          "--success-600",
+          "--error-700"
+        ],
+        "demos": [
+          [
+            "Valid quote",
+            "<div data-tile=\"appbar\" class=\"PFX-qpreview\" role=\"dialog\" aria-label=\"Quotation preview\"><header><b><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i>QUO-26-00352</b><span class=\"PFX-tag PFX-tag--good\"><i></i>Valid until 30 Dec 2026</span><small>Al Ghurair Properties LLC · Al Ghurair Centre</small><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Download PDF<i data-lucide=\"download\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><div><div class=\"PFX-paper\" role=\"img\" aria-label=\"First page of the quotation\"><u></u><i style=\"width:45%\"></i><i style=\"width:70%\"></i><i style=\"width:60%\"></i><i style=\"width:0%\"></i><i style=\"width:100%\"></i><i style=\"width:92%\"></i><i style=\"width:96%\"></i><i style=\"width:84%\"></i><i style=\"width:0%\"></i><i style=\"width:100%\"></i><i style=\"width:88%\"></i><s></s></div></div></div>"
+          ],
+          [
+            "Expired quote",
+            "<div class=\"PFX-qpreview\" role=\"dialog\" aria-label=\"Quotation preview, expired\"><header><b><i data-lucide=\"file-text\" class=\"PFX-icon\" style=\"width:18px;height:18px\" aria-hidden=\"true\"></i>QUO-26-00318</b><span class=\"PFX-tag PFX-tag--bad\"><i></i>Expired 9 Dec 2026</span><small>BurJuman Centre Management LLC</small><button type=\"button\" class=\"PFX-btn PFX-btn--sm\">Download PDF<i data-lucide=\"download\" class=\"PFX-icon\" style=\"width:14px;height:14px\" aria-hidden=\"true\"></i></button><button type=\"button\" class=\"PFX-iconbtn\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i></button></header><div><div class=\"PFX-paper\" role=\"img\" aria-label=\"First page of the quotation\"><u></u><i style=\"width:45%\"></i><i style=\"width:70%\"></i><i style=\"width:60%\"></i><i style=\"width:0%\"></i><i style=\"width:100%\"></i><i style=\"width:92%\"></i><i style=\"width:96%\"></i><i style=\"width:84%\"></i><i style=\"width:0%\"></i><i style=\"width:100%\"></i><i style=\"width:88%\"></i><s></s></div></div></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-qpreview",
+          "PFX-paper"
+        ]
+      },
+      {
+        "slug": "confetti",
+        "name": "Confetti",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "A one-second burst around the button when a PO is recorded and the job code opens.",
+        "when": [
+          "Only when a PO is recorded: the end of the process.",
+          "In the app: src/components/Confetti.tsx, requests/PoJobCode.tsx"
+        ],
+        "anatomy": [
+          "Coloured paper around the pressed button"
+        ],
+        "do": [
+          "Keep it to about one second.",
+          "Show the result in words as well."
+        ],
+        "dont": [
+          "Don't use it for everyday actions such as Save."
+        ],
+        "a11y": [
+          "It is hidden from screen readers and ignores the mouse.",
+          "Don't play it when the person prefers reduced motion."
+        ],
+        "tokens": [
+          "--color-primary",
+          "--secondary-600",
+          "--magenta-600",
+          "--warning-500"
+        ],
+        "demos": [
+          [
+            "Around the button",
+            "<div><div class=\"PFX-confetti\"><span aria-hidden=\"true\"><i style=\"left:6%;top:20%;background:#9B00FF;transform:rotate(20deg)\"></i><i style=\"left:14%;top:74%;background:#00829B;transform:rotate(60deg)\"></i><i style=\"left:22%;top:8%;background:#DE0090;transform:rotate(110deg)\"></i><i style=\"left:32%;top:88%;background:#FF9411;transform:rotate(30deg)\"></i><i style=\"left:43%;top:6%;background:#3D6309;transform:rotate(75deg)\"></i><i style=\"left:56%;top:92%;background:#9B00FF;transform:rotate(140deg)\"></i><i style=\"left:66%;top:8%;background:#FF9411;transform:rotate(15deg)\"></i><i style=\"left:77%;top:86%;background:#DE0090;transform:rotate(95deg)\"></i><i style=\"left:86%;top:14%;background:#00829B;transform:rotate(45deg)\"></i><i style=\"left:94%;top:66%;background:#3D6309;transform:rotate(120deg)\"></i></span><button type=\"button\" class=\"PFX-btn\"><i data-lucide=\"circle-check\" class=\"PFX-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i>Job code created</button></div></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-confetti"
+        ]
+      },
+      {
+        "slug": "dirham-symbol",
+        "name": "Dirham symbol",
+        "group": "custom",
+        "maturity": "beta",
+        "summary": "The official UAE dirham symbol, for every amount people see on screen.",
+        "when": [
+          "Every amount in the app: tiles, tables, quotes, drafts and totals.",
+          "As the prefix of a field for an amount.",
+          "Use AED instead in text that leaves the app: emails, WhatsApp, PDFs and Excel. Most devices don't have the symbol yet.",
+          "In the app: src/lib/format.ts, public/fonts/dirham-official.woff2"
+        ],
+        "anatomy": [
+          "Symbol: Unicode U+20C3, from a one-symbol font",
+          "Narrow space (U+202F), so the symbol and number stay on one line",
+          "Number with thousands separators"
+        ],
+        "do": [
+          "Put the symbol before the number, in Arabic too.",
+          "Give it the same size, weight and colour as the number.",
+          "Say before VAT or with VAT next to the amount.",
+          "In the app, use formatAED(). It adds the symbol and the space."
+        ],
+        "dont": [
+          "Don't show the symbol and AED together.",
+          "Don't redraw, stretch or tilt the symbol.",
+          "Don't use Dhs, DH or د.إ."
+        ],
+        "a11y": [
+          "Screen readers may skip the symbol: hide it from them and add the word AED, as in these examples.",
+          "Keep the contrast of normal text: 4.5:1 or more."
+        ],
+        "tokens": [
+          "--font-body",
+          "--font-heading",
+          "--text",
+          "--text-muted",
+          "--success-700"
+        ],
+        "demos": [
+          [
+            "Symbol",
+            "<div class=\"PFX-dhs\"><b class=\"PFX-dhs__big\" role=\"img\" aria-label=\"UAE dirham symbol\">⃃</b><dl><dt>Unicode</dt><dd>U+20C3</dd><dt>HTML</dt><dd>&amp;#x20C3;</dd><dt>JavaScript</dt><dd>\\u20C3</dd><dt>Font</dt><dd>dirham-official.woff2</dd><dt>SVG</dt><dd>src/brand/dirham.svg</dd></dl></div>"
+          ],
+          [
+            "Sizes",
+            "<div class=\"PFX-dhlist\"><div><small>Draft total, 28</small><span class=\"PFX-dh is-xl\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>121,293</span> <small>before VAT</small></div><div><small>Dashboard tile, 20</small><span class=\"PFX-dh is-lg\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>163.4K</span></div><div><small>Table and text, 14</small><span class=\"PFX-dh\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>16,903</span></div><div><small>Small note, 12</small><span class=\"PFX-dh is-sm\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>3,990</span></div></div>"
+          ],
+          [
+            "Formats",
+            "<div class=\"PFX-dhlist\"><div><small>Whole amount</small><span class=\"PFX-dh\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>5,510</span></div><div><small>Short, for tiles</small><span class=\"PFX-dh\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>130.4K</span></div><div><small>Range</small><span class=\"PFX-dh\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>25k–100k</span></div><div><small>Zero</small><span class=\"PFX-dh\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>0</span></div></div>"
+          ],
+          [
+            "Colours",
+            "<div class=\"PFX-dhlist\"><div><small>Normal</small><span class=\"PFX-dh is-lg\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>33,000</span></div><div><small>PO received</small><span class=\"PFX-dh is-lg is-good\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>16,903</span></div><div><small>Muted</small><span class=\"PFX-dh is-lg is-muted\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>1,250</span></div></div>"
+          ],
+          [
+            "In a field",
+            "<div class=\"PFX-field\" style=\"width:100%;max-width:320px\"><label class=\"PFX-label\" for=\"dhf\">PO value before VAT (AED)</label><div class=\"PFX-input-group\"><span class=\"PFX-addon\" aria-hidden=\"true\">⃃</span><input class=\"PFX-input\" id=\"dhf\" inputmode=\"decimal\" value=\"16,903\"></div></div>"
+          ],
+          [
+            "On screen or sent out",
+            "<div class=\"PFX-dhlist\"><div><small>On screen: the symbol</small><span class=\"PFX-dh\"><span aria-hidden=\"true\">⃃ </span><span class=\"PFX-dh__sr\">AED </span>121,293</span></div><div><small>Email, WhatsApp, PDF, Excel: AED</small><span>AED 121,293</span></div></div>"
+          ]
+        ],
+        "classes": [
+          "PFX-dh",
+          "PFX-dhlist",
+          "PFX-dhs"
         ]
       }
     ]

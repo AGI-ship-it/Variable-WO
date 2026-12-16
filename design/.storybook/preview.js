@@ -3,6 +3,10 @@ import '../src/tokens/tokens.css';
 import '../src/styles/components/index.css';
 import '../src/styles/custom.css';
 import './docs.css';
+import React from 'react';
+import { addons } from 'storybook/preview-api';
+import { create } from 'storybook/theming';
+import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { createIcons, icons } from 'lucide';
 import { mountIconGallery } from '../src/icons/gallery.js';
 import LUCIDE_NAMES, { version as LUCIDE_VERSION } from '../src/icons/lucide-names.js';
@@ -51,28 +55,51 @@ document.addEventListener('input', (e) => {
   const empty = document.querySelector('.ds-cat-empty'); if (empty) empty.hidden = n > 0;
 });
 
+// Theme: one switch for documentation pages and stories. The choice is kept on this device.
+const THEME_KEY = 'vwo-ds-theme';
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const applyTheme = (theme) => {
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+  try { localStorage.setItem(THEME_KEY, document.documentElement.dataset.theme); } catch { /* private window */ }
+};
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch { /* private window */ }
+const startTheme = /theme:(dark|light)/.exec(decodeURIComponent(window.location.search))?.[1] || savedTheme;
+applyTheme(startTheme);
+addons.ready().then((channel) => channel.on('globalsUpdated', ({ globals }) => { if (globals?.theme) applyTheme(globals.theme); }));
+
+const docsTheme = (base) => create({ base, fontBase: 'var(--font-body)', fontCode: 'var(--font-mono)', ...(base === 'dark' ? { appContentBg: '#09090B', appPreviewBg: '#09090B', appBg: '#18181B', barBg: '#18181B', textColor: '#EDE7E3' } : {}) });
+const DOCS_THEMES = { light: docsTheme('light'), dark: docsTheme('dark') };
+function ThemedDocs(props) {
+  const [dark, setDark] = React.useState(isDark);
+  React.useEffect(() => {
+    const seen = new MutationObserver(() => setDark(isDark()));
+    seen.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => seen.disconnect();
+  }, []);
+  return React.createElement(DocsContainer, { ...props, theme: DOCS_THEMES[dark ? 'dark' : 'light'] });
+}
+
 export default {
   parameters: {
     layout: 'padded',
     controls: { expanded: true, sort: 'none' },
     a11y: { test: 'todo' },
-    docs: { toc: { headingSelector: 'h2, h3', ignoreSelector: '.docs-story h2, .docs-story h3, .ds-preview h2, .ds-preview h3, .ds-preview h4, .ds-cat-prev h2, .ds-cat-prev h3, .dsdoc-html .ds-cat-card h3', title: 'On this page', disable: false } },
+    docs: { container: ThemedDocs, toc: { headingSelector: 'h2, h3', ignoreSelector: '.docs-story h2, .docs-story h3, .ds-preview h2, .ds-preview h3, .ds-preview h4, .ds-cat-prev h2, .ds-cat-prev h3, .dsdoc-html .ds-cat-card h3', title: 'On this page', disable: false } },
     backgrounds: { options: { light: { name: 'Light', value: '#FFFFFF' }, muted: { name: 'Muted', value: 'var(--surface-muted)' }, dark: { name: 'Dark', value: '#0B0F14' } } },
   },
   globalTypes: {
     direction: { description: 'Text direction', toolbar: { title: 'Direction', icon: 'transfer', items: [{ value: 'ltr', title: 'LTR (English)' }, { value: 'rtl', title: 'RTL (Arabic)' }], dynamicTitle: true } },
     theme: { description: 'Theme', toolbar: { title: 'Theme', icon: 'mirror', items: [{ value: 'light', title: 'Light' }, { value: 'dark', title: 'Dark' }], dynamicTitle: true } },
   },
-  initialGlobals: { direction: 'ltr', theme: 'light' },
+  initialGlobals: { direction: 'ltr', theme: startTheme },
   decorators: [
     (story, ctx) => {
       const html = story();
       const dir = ctx.globals.direction || 'ltr';
-      const theme = ctx.globals.theme || 'light';
       if (ctx.viewMode === 'story') {
         document.documentElement.dir = dir;
         document.documentElement.lang = dir === 'rtl' ? 'ar' : 'en';
-        document.body.dataset.theme = theme;
         return html;
       }
       return html;

@@ -46,7 +46,7 @@ export function demoConfig() {
       { key: 'emirate', label: 'Emirate', sortable: true },
       { key: 'closing', label: 'Closing date', sortable: true, render: (r, e) => { const b = closingBucket(r.closing); const tone = b === 'Closed' ? 'neutral' : b === 'Next 7 days' ? 'warning' : 'success';
         return `<span class="vwo-badge vwo-badge--${tone}">${e(new Date(r.closing + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span>`; } },
-      { key: 'value', label: 'Value (AED)', sortable: true, align: 'end', render: (r) => r.value.toLocaleString('en-GB') },
+      { key: 'value', label: 'Value', sortable: true, align: 'end', render: (r) => `⃃ ${r.value.toLocaleString('en-GB')}` },
     ],
     actions: '<button type="button" class="vwo-btn vwo-btn--sm"><i data-lucide="plus" style="width:16px;height:16px" aria-hidden="true"></i> New request</button>',
   };

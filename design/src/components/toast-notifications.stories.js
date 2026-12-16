@@ -1,4 +1,4 @@
-// Toast notifications: stories. Yours to edit: the generator never overwrites this file.
+// Toasts and messages: stories. Yours to edit: the generator never overwrites this file.
 import { init } from '../../.storybook/interactions.js';
 
 const ic = (n, x = '') => `<i data-lucide="${n}" class="vwo-icon${x ? ' ' + x : ''}" aria-hidden="true"></i>`;
@@ -15,7 +15,7 @@ const defaults = {
 };
 
 export default {
-  title: "Stories/Components/Feedback/Toast notifications",
+  title: "Stories/Components/Feedback/Toasts and messages",
   tags: ['!dev', '!autodocs', "stable"],
   args: { ...defaults, dir: 'auto', theme: 'auto' },
   argTypes: {
@@ -97,7 +97,7 @@ export default {
 },
   render: (a) => template(a),
   parameters: {
-    docs: { toc: { disable: true }, source: { transform: strip }, description: { component: "Toasts confirm an action, then disappear. Callouts and banners stay on the page." } },
+    docs: { toc: { disable: true }, source: { transform: strip }, description: { component: "Toasts confirm an action, then disappear. A message stays on the page." } },
   },
   decorators: [
     (story, ctx) => {
@@ -119,20 +119,14 @@ export const States = {
   render: () => `<div class="ds-states">${[["Success", {}], ["Error", {"tone": "error", "message": "Could not save", "action": "Retry"}], ["Info", {"tone": "info", "message": "New version available", "action": ""}]].map(([l, o]) => `<figure><div>${template({ ...defaults, ...o })}</div><figcaption>${l}</figcaption></figure>`).join('')}</div>`,
 };
 
-export const VToastTrigger = {
-  name: "Toast: Trigger",
+export const VToast = {
+  name: "Toast",
   parameters: { controls: { disable: true } },
   render: () => "<button class=\"vwo-btn vwo-btn--outline\" data-toast=\"Changes saved\">Show toast</button>",
 };
 
-export const VCalloutTypes = {
-  name: "Callout: Types",
+export const VWarningMessage = {
+  name: "Warning message",
   parameters: { controls: { disable: true } },
-  render: () => "<div style=\"display:grid;gap:.75rem\"><div class=\"vwo-callout\" role=\"note\"><i data-lucide=\"info\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>Before you start</strong>Have your national ID and a recent photo ready.</div></div><div class=\"vwo-callout vwo-callout--success\" role=\"status\"><i data-lucide=\"circle-check\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>Application sent</strong>We will email you within 3 working days.</div></div><div class=\"vwo-callout vwo-callout--warning\" role=\"note\"><i data-lucide=\"triangle-alert\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>Your licence expires soon</strong>Renew before the end of the month to avoid a fine.</div></div><div class=\"vwo-callout vwo-callout--error\" role=\"alert\"><i data-lucide=\"circle-x\" class=\"vwo-icon\" aria-hidden=\"true\"></i><div><strong>There is a problem</strong>Enter a valid email address.</div></div></div>",
-};
-
-export const VBannerDefaultAndSecondary = {
-  name: "Banner: Default and secondary",
-  parameters: { controls: { disable: true } },
-  render: () => "<div style=\"display:grid;gap:.75rem\"><div class=\"vwo-banner\" role=\"region\" aria-label=\"Notice\">This is a new service. <a href=\"#\">Give feedback</a></div><div class=\"vwo-banner vwo-banner--secondary\" role=\"region\" aria-label=\"Notice\">Planned maintenance on Friday from 22:00. <a href=\"#\">Details</a></div></div>",
+  render: () => "<div class=\"vwo-callout vwo-callout--warning\" role=\"note\"><i data-lucide=\"triangle-alert\" class=\"vwo-icon\" style=\"width:16px;height:16px\" aria-hidden=\"true\"></i><div><strong>This request no longer exists</strong>Go back to the leads list.</div></div>",
 };

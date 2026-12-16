@@ -1,4 +1,4 @@
-// Checkbox and radio: stories. Yours to edit: the generator never overwrites this file.
+// Checkbox: stories. Yours to edit: the generator never overwrites this file.
 import { init } from '../../.storybook/interactions.js';
 
 const ic = (n, x = '') => `<i data-lucide="${n}" class="vwo-icon${x ? ' ' + x : ''}" aria-hidden="true"></i>`;
@@ -7,12 +7,11 @@ const strip = (code) => code.replace(/^<div class="ds-preview"[^>]*>/, '').repla
 
 const template = (a) => {
   const name = 'g-' + Math.random().toString(36).slice(2, 7);
-  const items = csv(a.options).map((o, i) => `<label class="vwo-check"><input type="${a.type}" name="${name}"${i === Number(a.checked) ? ' checked' : ''}${a.disabled ? ' disabled' : ''}> ${o}</label>`).join('');
+  const items = csv(a.options).map((o, i) => `<label class="vwo-check"><input type="${'checkbox'}" name="${name}"${i === Number(a.checked) ? ' checked' : ''}${a.disabled ? ' disabled' : ''}> ${o}</label>`).join('');
   return `<fieldset class="vwo-fieldset"><legend>${a.legend}</legend><div style="display:flex;gap:1rem 1.5rem;flex-direction:${a.layout === 'horizontal' ? 'row;flex-wrap:wrap' : 'column'}">${items}</div></fieldset>`;
 };
 
 const defaults = {
-  "type": "checkbox",
   "legend": "How should we contact you?",
   "options": "Email, SMS, Phone call",
   "checked": 0,
@@ -21,27 +20,10 @@ const defaults = {
 };
 
 export default {
-  title: "Stories/Components/Forms/Checkbox and radio",
+  title: "Stories/Components/Forms/Checkbox",
   tags: ['!dev', '!autodocs', "stable"],
   args: { ...defaults, dir: 'auto', theme: 'auto' },
   argTypes: {
-  "type": {
-    "description": "Control type.",
-    "table": {
-      "type": {
-        "summary": "'checkbox' | 'radio'"
-      },
-      "defaultValue": {
-        "summary": "\"checkbox\""
-      },
-      "category": "Appearance"
-    },
-    "control": "inline-radio",
-    "options": [
-      "checkbox",
-      "radio"
-    ]
-  },
   "legend": {
     "description": "Group question.",
     "table": {
@@ -144,7 +126,7 @@ export default {
 },
   render: (a) => template(a),
   parameters: {
-    docs: { toc: { disable: true }, source: { transform: strip }, description: { component: "Checkboxes pick zero or more options. Radios pick exactly one." } },
+    docs: { toc: { disable: true }, source: { transform: strip }, description: { component: "Pick zero or more options, as in the leads filter." } },
   },
   decorators: [
     (story, ctx) => {
@@ -163,17 +145,11 @@ export const Playground = {};
 export const States = {
   name: 'Interaction states',
   parameters: { controls: { disable: true } },
-  render: () => `<div class="ds-states">${[["Unchecked", {"checked": -1, "options": "Option"}], ["Checked", {"checked": 0, "options": "Option"}], ["Disabled", {"disabled": true, "options": "Option"}], ["Radio", {"type": "radio", "options": "Option A, Option B"}]].map(([l, o]) => `<figure><div>${template({ ...defaults, ...o })}</div><figcaption>${l}</figcaption></figure>`).join('')}</div>`,
+  render: () => `<div class="ds-states">${[["Unchecked", {"checked": -1, "options": "Option"}], ["Checked", {"checked": 0, "options": "Option"}], ["Disabled", {"disabled": true, "options": "Option"}]].map(([l, o]) => `<figure><div>${template({ ...defaults, ...o })}</div><figcaption>${l}</figcaption></figure>`).join('')}</div>`,
 };
 
 export const VCheckboxGroup = {
   name: "Checkbox: Group",
   parameters: { controls: { disable: true } },
   render: () => "<fieldset class=\"vwo-fieldset\"><legend>How should we contact you?</legend><label class=\"vwo-check\"><input type=\"checkbox\" checked> Email</label><label class=\"vwo-check\"><input type=\"checkbox\"> SMS</label><label class=\"vwo-check\"><input type=\"checkbox\" disabled> Post (not available)</label></fieldset>",
-};
-
-export const VRadioGroup = {
-  name: "Radio: Group",
-  parameters: { controls: { disable: true } },
-  render: () => "<fieldset class=\"vwo-fieldset\"><legend>Delivery method</legend><label class=\"vwo-check\"><input type=\"radio\" name=\"rd\" checked> Collect in person</label><label class=\"vwo-check\"><input type=\"radio\" name=\"rd\"> Courier (2 to 3 days)</label></fieldset>",
 };
