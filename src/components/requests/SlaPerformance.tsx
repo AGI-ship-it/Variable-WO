@@ -60,7 +60,6 @@ const useStyles = makeStyles({
   },
   tip: { display: 'flex', flexDirection: 'column', gap: '6px', maxWidth: '260px', fontSize: '12px', lineHeight: '17px' },
   tipHead: { fontWeight: 600 },
-  tipFoot: { color: ds.neutral600 },
   big: { fontSize: '18px', lineHeight: '22px', fontWeight: 700, color: ds.orange800 },
 });
 
@@ -142,7 +141,6 @@ export function SlaPerformance({ requests }: { requests: VariableRequest[] }) {
               <span className={s.tipHead}>On time: {m.rule.charAt(0).toLowerCase() + m.rule.slice(1)}.</span>
               {m.note && <span>{m.note}</span>}
               <span>Target: {m.target}% on time. Now {m.hit} of {m.total} ({pct}%).</span>
-              <span className={s.tipFoot}>Fixed in the prototype; targets to be confirmed with AGFS.</span>
             </InfoTip>
             <span className={s.label}>{m.label}</span>
             <div className={s.gauge} role="img" aria-label={`${m.label}: ${pct}% against a target of ${m.target}%`}>
@@ -157,7 +155,6 @@ export function SlaPerformance({ requests }: { requests: VariableRequest[] }) {
         <InfoTip label="Open leads > 7 days">
           <span className={s.tipHead}>Open leads that have not moved to the next step for more than 7 days.</span>
           <span>A count to follow up, with no target.</span>
-          <span className={s.tipFoot}>Fixed in the prototype; to be confirmed with AGFS.</span>
         </InfoTip>
         <span className={s.big}>{stuck}</span>
         <span className={s.label}>Open leads &gt; 7 days</span>
