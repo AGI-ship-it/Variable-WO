@@ -10,7 +10,7 @@ import * as P from './app-shell.stories.js';
 
 ## Guidelines
 
-<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Keep the same shell on every screen.</li><li>Mark the current page in the navigation.</li><li>Keep 5\u20139 top-level items.</li><li>Collapse to icons on narrow screens; use a menu button on mobile.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t put page actions in the app bar.</li><li>Don&#x27;t change navigation order between screens.</li><li>Don&#x27;t hide the current location.</li></ul></div></div>" }} />
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div class=\"ds-dd\"><div class=\"ds-do\"><h4>Do</h4><ul><li>Keep the same shell on every screen.</li><li>Mark the current page in the navigation.</li><li>Keep 5\u20139 top-level items.</li><li>Collapse to icons on narrow windows.</li></ul></div><div class=\"ds-dont\"><h4>Don&#39;t</h4><ul><li>Don&#x27;t put page actions in the app bar.</li><li>Don&#x27;t change navigation order between screens.</li><li>Don&#x27;t hide the current location.</li></ul></div></div>" }} />
 
 ## Shell specification
 
@@ -23,10 +23,6 @@ import * as P from './app-shell.stories.js';
 ## Collapsed navigation
 
 <Canvas of={P.CollapsedNavigation} />
-
-## Mobile
-
-<Canvas of={P.Mobile} />
 
 ## Arabic (RTL)
 

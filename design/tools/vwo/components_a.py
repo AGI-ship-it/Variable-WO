@@ -195,7 +195,7 @@ def side(closed=False):
 
 add("record-sidebar", "Record sidebar", "src/components/shell/Sidebar.tsx",
     "Main navigation with recent and pinned leads. Collapses to icons.",
-    ["On every screen wider than 768 px. On mobile it opens as a drawer."],
+    ["On every screen. It can collapse to icons."],
     ["Brand tile", "Collapse button on the edge", "Sections", "Recent and pinned leads", "Current item with a dark edge"],
     ["Keep the list highlighted while one of its records is open.", "Show a tooltip with the name when collapsed."],
     ["Don't go over two levels.", "Don't hide the number of open leads."],

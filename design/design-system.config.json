@@ -516,7 +516,7 @@
         "maturity": "beta",
         "summary": "Main navigation with recent and pinned leads. Collapses to icons.",
         "when": [
-          "On every screen wider than 768 px. On mobile it opens as a drawer.",
+          "On every screen. It can collapse to icons.",
           "In the app: src/components/shell/Sidebar.tsx"
         ],
         "anatomy": [

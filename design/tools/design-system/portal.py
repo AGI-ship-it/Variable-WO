@@ -495,8 +495,7 @@ def foundations(cfg, scales, light, dark, pfx):
         ("Breakpoints", '<table class="ds-table"><thead><tr><th>Name</th><th>Min width</th><th>Columns</th></tr></thead><tbody><tr><td>sm</td><td>640px</td><td>4</td></tr><tr><td>md</td><td>768px</td><td>8</td></tr><tr><td>lg</td><td>1024px</td><td>12</td></tr><tr><td>xl</td><td>1280px</td><td>12</td></tr></tbody></table>'),
         ("Grid", '<div class="ds-cols">' + "<span></span>" * 12 + '</div><p class="ds-hint">12 columns, 24 px gutter, max container 1280 px. App shell: 248 px side navigation + fluid content.</p>'),
         ("Aspect ratios", f'<div class="ds-grid3"><div class="{pfx}-ratio {pfx}-ratio--16x9"></div><div class="{pfx}-ratio {pfx}-ratio--4x3"></div><div class="{pfx}-ratio {pfx}-ratio--1x1" style="max-width:160px"></div></div>'),
-        ("Separator", f'<p>Section one</p><hr class="{pfx}-separator"><p>Section two</p><div class="{pfx}-separator--text" role="separator">or</div>'),
-        ("Mobile apps", '<ul class="ds-list"><li>Touch targets 44 × 44 pt.</li><li>Bottom tab bar with 3–5 items.</li><li>Primary actions within thumb reach.</li></ul>')])
+        ("Separator", f'<p>Section one</p><hr class="{pfx}-separator"><p>Section two</p><div class="{pfx}-separator--text" role="separator">or</div>')])
     sh = "".join(f'<div class="ds-tile" style="box-shadow:var(--shadow-{k});border:none"><b>Shadow {k}</b><p><code>--shadow-{k}</code></p>{copy_btn("var(--shadow-" + k + ")")}<p class="ds-hint">{u}</p></div>'
                  for k, u in [("sm", "Cards, inputs"), ("md", "Hover, sticky headers"), ("lg", "Menus, dialogs, toasts")])
     F["Elevation and shadows"] = ("Three shadow levels. Use borders first; add shadow only for layers.", [
@@ -859,8 +858,8 @@ def shell_pattern(shell, cfg):
             f'<tr><td>Header</td><td>{esc(", ".join(k for k, v in (shell.get("header") or {}).items() if v) or "notifications, avatar")}</td></tr>'
             f'<tr><td>Sidebar width</td><td>{shell.get("sidebar_width") or 248}px</td></tr><tr><td>Header height</td><td>{shell.get("header_height") or 64}px</td></tr></tbody></table>')
     ex = [("Desktop", shell_html(shell, cfg)), ("Collapsed navigation", shell_html(shell, cfg, collapsed=True, active=1)),
-          ("Mobile", shell_html(shell, cfg, mobile=True)), ("Arabic (RTL)", shell_html(shell, cfg, rtl=True))]
-    do = ["Keep the same shell on every screen.", "Mark the current page in the navigation.", "Keep 5–9 top-level items.", "Collapse to icons on narrow screens; use a menu button on mobile."]
+          ("Arabic (RTL)", shell_html(shell, cfg, rtl=True))]
+    do = ["Keep the same shell on every screen.", "Mark the current page in the navigation.", "Keep 5–9 top-level items.", "Collapse to icons on narrow windows."]
     dont = ["Don't put page actions in the app bar.", "Don't change navigation order between screens.", "Don't hide the current location."]
     return intro, [("Shell specification", spec)] + ex, do, dont
 
