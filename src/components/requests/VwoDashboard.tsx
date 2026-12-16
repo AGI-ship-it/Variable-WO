@@ -354,7 +354,6 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
                   <InfoTip label={g.label}>
                     <span style={{ fontWeight: 600 }}>{FLOW_INFO[i][0]}</span>
                     <span>{FLOW_INFO[i][1]}</span>
-                    <span style={{ color: ds.neutral600 }}>Counts leads open in the period you picked. Values before VAT.</span>
                   </InfoTip>
                   <span className={s.kpiLabel}>{g.label}</span>
                   <span className={s.kpiValue} style={{ color }}>{g.items.length}</span>
@@ -381,7 +380,6 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
               <div key={m.label} className={s.kpi}>
                 <InfoTip label={m.label}>
                   <span style={{ fontWeight: 600 }}>{m.info}</span>
-                  <span style={{ color: ds.neutral600 }}>Leads open in the period you picked. Before VAT.</span>
                 </InfoTip>
                 <span className={s.kpiLabel}>{m.label}</span>
                 <span className={s.kpiValue} style={{ color: m.text }} title={formatAED(m.value)}>{formatAEDCompact(m.value)}</span>
