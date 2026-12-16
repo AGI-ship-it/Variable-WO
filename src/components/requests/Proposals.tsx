@@ -17,6 +17,7 @@ import {
   MenuTrigger,
 } from '@fluentui/react-components';
 import { Archive, ArchiveRestore, BadgeCheck, Clock3, LayoutGrid, List, MoreHorizontal, TrendingDown, TrendingUp, Check, Download, Eye, FilePlus2, RotateCw, Pencil, Plus, Send, ShieldCheck, SquareCheck, TriangleAlert, Stamp } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { useState, type ReactElement } from 'react';
 import { MARGIN_FLOOR, PEOPLE } from '../../data/mockM365Data';
 import { formatAED, formatDate, formatRelative } from '../../lib/format';
@@ -178,15 +179,6 @@ const useStyles = makeStyles({
   apprState: { flexShrink: 0, padding: '1px 7px', borderRadius: '999px', fontSize: '10.5px', lineHeight: '15px', fontWeight: 600, whiteSpace: 'nowrap' },
   apprSim: { flexShrink: 0, minWidth: '26px', width: '26px', height: '26px', padding: 0, borderRadius: '8px', color: ds.inkMuted },
 
-  // Empty
-  empty: {
-    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '30px 16px', borderRadius: '12px',
-    border: `1.5px dashed ${tokens.colorNeutralStroke1}`, backgroundColor: ds.white, textAlign: 'center',
-  },
-  emptyIcon: { width: '44px', height: '44px', borderRadius: '50%', backgroundColor: ds.magenta50, color: ds.ink, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: { fontSize: '14px', fontWeight: 600, color: ds.ink },
-  emptyText: { fontSize: '12px', color: ds.inkMuted, maxWidth: '380px', lineHeight: '17px' },
-
   // Archived
   archived: { display: 'flex', flexDirection: 'column', borderRadius: '10px', backgroundColor: ds.white, border: `1px solid ${ds.neutral300}`, boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)' },
   archRow: { display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 12px', fontSize: '13px', borderTop: `1px solid ${tokens.colorNeutralStroke3}`, ':first-child': { borderTop: 'none' } },
@@ -194,7 +186,6 @@ const useStyles = makeStyles({
   scopeTab: { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '30px', padding: '0 12px', borderRadius: '8px', border: '1px solid transparent', backgroundColor: 'transparent', color: ds.inkMuted, fontFamily: 'inherit', fontSize: '13px', fontWeight: 600, cursor: 'pointer', ':hover': { backgroundColor: ds.neutral300, color: ds.ink }, ':focus-visible': { outline: `2px solid ${ds.purple600}`, outlineOffset: '2px' } },
   scopeOn: { backgroundColor: ds.white, border: `1px solid ${ds.neutral300}`, color: ds.ink, ':hover': { backgroundColor: ds.white } },
   scopeN: { minWidth: '18px', padding: '0 5px', borderRadius: '999px', backgroundColor: ds.neutral200, fontSize: '11px', lineHeight: '18px', textAlign: 'center', color: ds.neutral800 },
-  archEmpty: { display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '16px', borderRadius: '12px', border: `1px dashed ${ds.neutral400}`, backgroundColor: ds.white, fontSize: '13px', lineHeight: '20px', color: ds.neutral800, '& svg': { flexShrink: 0, color: ds.inkMuted, marginTop: '1px' }, '& b': { color: ds.ink } },
   archName: { flex: 1, minWidth: 0, color: ds.neutral800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
 
   // Drawer
@@ -547,18 +538,13 @@ export function ProposalsPanel({ r, contract, update, notify, reasonGiven, onSub
             ))}
           </div>
         ) : (
-          <div className={s.archEmpty}>
-            <Archive size={20} />
-            <span><b>No archived drafts.</b> To archive a draft, use the archive button on its card, the ⋯ menu in the list, or tick several drafts and choose Archive. Archived drafts appear here and can be restored any time.</span>
-          </div>
+          <EmptyState card icon={Archive} title="No archived drafts">Archive a draft you no longer need from its card or the ⋯ menu in the list. You can restore it here any time.</EmptyState>
         )
       ) : live.length === 0 ? (
-        <div className={s.empty}>
-          <span className={s.emptyIcon}><FilePlus2 size={22} /></span>
-          <span className={s.emptyTitle}>No drafts yet</span>
-          <span className={s.emptyText}>Create a draft to start pricing. Add as many drafts as you need, for example repair or replace, and submit one for approval.</span>
-          {<Button className={s.dark} icon={<Plus size={16} />} onClick={newProposal} style={{ marginTop: 4 }} iconPosition="after">New draft</Button>}
-        </div>
+        <EmptyState card icon={FilePlus2} title="No drafts yet"
+          actions={<Button className={s.dark} icon={<Plus size={16} />} onClick={newProposal} iconPosition="after">New draft</Button>}>
+          Create a draft to start pricing. You can add more than one, for example repair and replace, then submit one for approval.
+        </EmptyState>
       ) : (
         <>
           {picked.size > 0 && (

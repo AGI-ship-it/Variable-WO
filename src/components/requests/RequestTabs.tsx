@@ -20,7 +20,8 @@ import {
   tokens,
 } from '@fluentui/react-components';
 import { DateInput } from '../DateInput';
-import { Building2, ClipboardList, MapPin, UserRound, RotateCw, HardHat, LayoutList, Package, Wrench, ChevronDown, Circle, CircleCheck, CircleExclamationPoint, MessagesSquare, Plus, Trash, X } from 'lucide-react';
+import { PackageOpen, Building2, ClipboardList, MapPin, UserRound, RotateCw, HardHat, LayoutList, Package, Wrench, ChevronDown, Circle, CircleCheck, CircleExclamationPoint, MessagesSquare, Plus, Trash, X } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { MARGIN_FLOOR, PEOPLE, ITEM_MASTER, SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { formatAED, formatDate } from '../../lib/format';
@@ -684,7 +685,7 @@ export function PricingTab({ r, contract, update, notify }: { r: VariableRequest
       {catView === 'All'
         ? (editable ? CATS : CATS.filter((c) => eLines.some((l) => l.cat === c))).map((c) => <Fragment key={c}>{renderTable(c)}</Fragment>)
         : renderTable(catView)}
-      {catView === 'All' && !editable && eLines.length === 0 && <div className={p.card}><span className={p.empty}>No line items.</span></div>}
+      {catView === 'All' && !editable && eLines.length === 0 && <EmptyState card icon={PackageOpen} title="No items in this draft">Nothing was priced, so there are no totals to show.</EmptyState>}
 
       {/* Totals below both tables */}
       <section className={p.card} aria-label="Quote totals">

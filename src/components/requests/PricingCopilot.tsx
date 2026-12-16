@@ -1,6 +1,7 @@
 /** Varia on the pricing step: draft quote lines from the site survey, and a margin check against similar jobs. */
 import { Button, Checkbox, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
-import { RotateCw } from 'lucide-react';
+import { PackageSearch, RotateCw } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { useEffect, useState } from 'react';
 import { ITEM_MASTER, MARGIN_FLOOR } from '../../data/mockM365Data';
 import { adviseOnMargin, briefOf, photosForAi, suggestPriceLines, useAi } from '../../lib/copilot';
@@ -155,7 +156,7 @@ export function PricingCopilot({ r, update, notify, onEdit, draft }: { r: Variab
                 </span>
               );
             })}
-            {suggested.length === 0 && <span className={c.muted}>Varia found nothing in the findings it could price from the item master.</span>}
+            {suggested.length === 0 && <EmptyState size="sm" tone="ai" icon={PackageSearch} title="No items to suggest">Nothing in the findings matches the item master. Add sizes or quantities to the findings, or add the items yourself.</EmptyState>}
             {!!lines.data?.assumptions.length && (
               <div><span className={c.muted} style={{ fontWeight: 600 }}>Assumptions to check</span><ul className={s.list}>{lines.data.assumptions.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
             )}

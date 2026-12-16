@@ -30,7 +30,8 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { ArrowDownWideNarrow, ChevronLeft, ChevronRight, Copy, FileSpreadsheet, ListFilter, Pin, PinOff, Plus, Search, SquareArrowOutUpRight, Trash2, X } from 'lucide-react';
+import { ClipboardList, SearchX, ArrowDownWideNarrow, ChevronLeft, ChevronRight, Copy, FileSpreadsheet, ListFilter, Pin, PinOff, Plus, Search, SquareArrowOutUpRight, Trash2, X } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { exportCsv } from '../../lib/csv';
@@ -191,6 +192,10 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
   const allOnPage = pageRows.length > 0 && pageRows.every((r) => selected.has(r.id));
   const someOnPage = pageRows.some((r) => selected.has(r.id));
   const filterCount = channels.size + types.size + supervisors.size + (breachedOnly ? 1 : 0);
+
+  const clearAll = () => {
+    setQuery(''); setSearchOpen(false); setChannels(new Set()); setTypes(new Set()); setSupervisors(new Set()); setBreachedOnly(false);
+  };
 
   const toggle = <T,>(set: Set<T>, v: T) => {
     const n = new Set(set);
@@ -421,7 +426,24 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
             })}
           </TableBody>
         </Table>
-        {pageRows.length === 0 && <div className={t.empty}>No leads match. Try another group or clear filters.</div>}
+        {pageRows.length === 0 && (
+          active.length === 0 ? (
+            <EmptyState size="lg" icon={ClipboardList} title="No leads yet"
+              actions={<Button appearance="primary" icon={<Plus size={16} />} iconPosition="after" onClick={onNew}>New lead</Button>}>
+              Create a lead when a client asks for work outside the contract. Requests from the site app appear here too.
+            </EmptyState>
+          ) : query.trim() || filterCount > 0 ? (
+            <EmptyState size="lg" announce icon={SearchX} title={query.trim() ? <>No leads match “{query.trim()}”</> : 'No leads match these filters'}
+              actions={<Button appearance="primary" onClick={clearAll}>{query.trim() && filterCount ? 'Clear search and filters' : query.trim() ? 'Clear search' : 'Clear filters'}</Button>}>
+              {query.trim() ? 'Check the spelling, or try a client, site, lead ID or quote number.' : `${filterCount} filter${filterCount === 1 ? ' is' : 's are'} on. Remove some to see more leads.`}
+            </EmptyState>
+          ) : (
+            <EmptyState size="lg" announce icon={ClipboardList} title={`No leads at ${stageFilter ?? GROUPS[group].label}`}
+              actions={<Button appearance="primary" onClick={() => { setGroup('all'); if (stageFilter) onClearStageFilter(); }}>Show all leads</Button>}>
+              Leads appear here when they reach this step.
+            </EmptyState>
+          )
+        )}
         <div className={t.footer}>
           <Caption1>{rows.length ? `${(safePage - 1) * PAGE_SIZE + 1}–${Math.min(safePage * PAGE_SIZE, rows.length)} of ${rows.length}` : '0 of 0'} · {selected.size} selected</Caption1>
           <div className={s.pager}>
@@ -431,9 +453,11 @@ export function RequestsView({ stageFilter, onClearStageFilter, onOpen, onNew, o
           </div>
         </div>
       </div>
-      <Caption1 className={s.muted} style={{ display: 'block', marginTop: 10 }}>
-        Created dates range {rows.length ? `${formatDate(rows.reduce((m, r) => (r.createdOn < m ? r.createdOn : m), rows[0].createdOn))} to ${formatDate(rows.reduce((m, r) => (r.createdOn > m ? r.createdOn : m), rows[0].createdOn))}` : 'n/a'}. Value excludes VAT.
-      </Caption1>
+      {rows.length > 0 && (
+        <Caption1 className={s.muted} style={{ display: 'block', marginTop: 10 }}>
+          Created dates range {`${formatDate(rows.reduce((m, r) => (r.createdOn < m ? r.createdOn : m), rows[0].createdOn))} to ${formatDate(rows.reduce((m, r) => (r.createdOn > m ? r.createdOn : m), rows[0].createdOn))}`}. Value excludes VAT.
+        </Caption1>
+      )}
     </>
   );
 }

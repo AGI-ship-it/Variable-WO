@@ -18,7 +18,8 @@ import {
   mergeClasses,
   tokens,
 } from '@fluentui/react-components';
-import { Bell, CircleHelp, Eye, EyeOff, FileSpreadsheet, FolderOpen, Grip, Mail, Menu as MenuIcon, MessagesSquare, Moon, RotateCcw, Search, Settings, Sun, Target, Users } from 'lucide-react';
+import { BellOff, SearchX, Bell, CircleHelp, Eye, EyeOff, FileSpreadsheet, FolderOpen, Grip, Mail, Menu as MenuIcon, MessagesSquare, Moon, RotateCcw, Search, Settings, Sun, Target, Users } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { CURRENT_USER } from '../../data/mockM365Data';
 import { formatRelative } from '../../lib/format';
@@ -224,7 +225,7 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
         </div>
         {focused && q.trim().length >= 2 && (
           <div className={s.results} id="global-search-results" role="listbox">
-            {hits.length === 0 && <Caption1 className={s.muted} style={{ padding: 10, display: 'block' }}>No results for “{q}”.</Caption1>}
+            {hits.length === 0 && <EmptyState size="sm" announce icon={SearchX} title={<>No results for “{q.trim()}”</>}>Check the spelling, or try a client, site, lead ID or quote number.</EmptyState>}
             {hits.map((h, i) => {
               const header = h.group !== lastGroup ? <div className={s.group}>{h.group}</div> : null;
               lastGroup = h.group;
@@ -263,6 +264,7 @@ export function TopBar({ isNarrow, isDark, onToggleTheme, onOpenNav, onReset, se
           <PopoverSurface>
             <div className={s.popList}>
               <Text weight="semibold">Notifications</Text>
+              {notifications.length === 0 && <EmptyState icon={BellOff} title="No notifications">Approvals, client replies and overdue quotes appear here.</EmptyState>}
               {notifications.map((a) => (
                 <button key={a.id} className={s.popItem} onClick={() => onOpenRecord(a.dealId)}>
                   <ActivityIcon type={a.type} />

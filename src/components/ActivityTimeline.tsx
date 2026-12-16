@@ -2,6 +2,8 @@ import { Caption1, Link, Text, makeStyles, tokens } from '@fluentui/react-compon
 import { formatDateTime, formatRelative } from '../lib/format';
 import type { Activity } from '../types/crm';
 import { ActivityIcon, ActivityTypeBadge } from './badges';
+import { History } from 'lucide-react';
+import { EmptyState } from './EmptyState';
 
 const useStyles = makeStyles({
   list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
@@ -26,7 +28,6 @@ const useStyles = makeStyles({
   meta: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: tokens.spacingHorizontalS, marginBottom: '2px' },
   summary: { display: 'block', color: tokens.colorNeutralForeground1 },
   sub: { color: tokens.colorNeutralForeground3 },
-  empty: { color: tokens.colorNeutralForeground3, padding: tokens.spacingVerticalM },
 });
 
 interface Props {
@@ -39,7 +40,7 @@ interface Props {
 export function ActivityTimeline({ activities, recordLabel, onOpenRecord }: Props) {
   const s = useStyles();
   if (activities.length === 0) {
-    return <Text className={s.empty}>No activity yet. Use the Microsoft 365 actions above to log your first touchpoint.</Text>;
+    return <EmptyState icon={History} title="No activity yet">Notes, calls, emails and step changes are listed here, newest first.</EmptyState>;
   }
   return (
     <ol className={s.list}>

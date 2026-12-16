@@ -3,9 +3,10 @@
  * Pick the channel (WhatsApp or email), keep or remove the facts
  * that go in, add your own context, then Generate. A first draft is written automatically for each channel and message; each Generate adds a version.
  */
-import { Button, Input, Spinner, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
+import { Button, Input, Spinner, makeStyles, mergeClasses } from '@fluentui/react-components';
 import { WhatsAppLogo } from '../WhatsAppLogo';
-import { ChevronLeft, ChevronRight, Copy, Mail, Plus, Sparkles, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { MessageSquareText, ChevronLeft, ChevronRight, Copy, Mail, Plus, Sparkles, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { useEffect, useRef, useState } from 'react';
 import type { Activity, Contract, VariableRequest } from '../../types/crm';
 import { copilotMode, draftLeadMessage, type CommsDraft, type CommsInput } from '../../lib/copilot';
@@ -73,7 +74,6 @@ const useStyles = makeStyles({
   voteOn: { color: ds.purple800, backgroundColor: ds.purple50, border: `1px solid ${ds.purple150}`, ':hover': { backgroundColor: ds.purple100, color: ds.purple800 } },
   meta: { display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '12px', color: ds.inkMuted },
   busy: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: 600, color: ds.purple800 },
-  empty: { marginTop: '16px', padding: '22px', borderRadius: '16px', border: `1px dashed ${ds.neutral400}`, textAlign: 'center', fontSize: '13px', lineHeight: '20px', color: tokens.colorNeutralForeground3 },
   error: { marginTop: '12px', padding: '10px 12px', borderRadius: '10px', backgroundColor: ds.orange50, color: ds.orange800, fontSize: '13px' },
 });
 
@@ -204,7 +204,7 @@ export function LeadComms({ r, contract, activities }: { r: VariableRequest; con
           <div className={s.meta}><span>{v.body.length} characters · {words} words</span><span>{v.ai ? 'AI-generated' : 'Rule-based, no AI'} · nothing is sent</span></div>
         </div>
       ) : (
-        <div className={s.empty}>Choose the channel and message, keep the facts you want, then press <b>Generate</b>. Nothing is sent: you copy the draft.</div>
+        <div style={{ marginTop: 16 }}><EmptyState card tone="ai" icon={MessageSquareText} title="No message yet">Choose the channel and message, keep the facts you want, then press <b>Generate</b>. Nothing is sent: you copy the draft.</EmptyState></div>
       )}
     </>
   );

@@ -1,5 +1,6 @@
 import { Button, Dialog, DialogBody, DialogSurface, DialogTitle, makeStyles, mergeClasses, Spinner, tokens } from '@fluentui/react-components';
-import { ChevronLeft, ChevronRight, ImagePlus, Trash2, X } from 'lucide-react';
+import { ImageOff, ChevronLeft, ChevronRight, ImagePlus, Trash2, X } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { useRef, useState, type DragEvent } from 'react';
 import { formatDate } from '../../lib/format';
 import { resizeImage } from '../../lib/photos';
@@ -41,7 +42,6 @@ const useStyles = makeStyles({
   addHint: { fontSize: '11px', fontWeight: 400, color: ds.inkMuted },
   dragOn: { outline: `2px dashed ${ds.neutral1000}`, outlineOffset: '4px', borderRadius: '10px', backgroundColor: ds.magenta25 },
   foot: { fontSize: '12px', color: ds.inkMuted },
-  empty: { fontSize: '13px', color: ds.inkMuted },
 
   // Viewer
   viewer: { width: 'min(920px, 94vw)', maxWidth: 'none', padding: 0, overflow: 'hidden', borderRadius: '12px', backgroundColor: ds.neutral1000 },
@@ -110,7 +110,7 @@ export function SurveyPhotos({ photos, editable, large, onChange, onError }: {
       onDrop={onDrop}
     >
       {photos.length === 0 && !editable ? (
-        <span className={s.empty}>No photos.</span>
+        <EmptyState size="sm" icon={ImageOff} title="No photos">None were added to this survey.</EmptyState>
       ) : photos.length === 0 && large ? (
         <button type="button" className={mergeClasses(s.bigDrop, drag && s.bigDropOn)} onClick={() => input.current?.click()} disabled={busy}>
           <span className={s.bigIcon}>{busy ? <Spinner size="tiny" /> : <ImagePlus size={22} />}</span>

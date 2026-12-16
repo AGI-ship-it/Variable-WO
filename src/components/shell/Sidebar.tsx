@@ -221,7 +221,7 @@ export function Sidebar({ open, onToggle, sections, active, onSelect, recent, pi
         ))}
         {sections.some((sec) => sec.top) && (open ? <div className={s.section}>Quick access</div> : <div className={s.sectionRule} />)}
         {group('Recent', <Clock />, recent, recentOpen, setRecentOpen, 'Records you open appear here')}
-        {group('Pinned', <Pin />, pinned, pinnedOpen, setPinnedOpen, 'Nothing pinned')}
+        {group('Pinned', <Pin />, pinned, pinnedOpen, setPinnedOpen, 'Pin leads from the Leads list')}
         {sections.filter((sec) => !sec.top).map((sec, i) => (
           <div key={sec.title ?? i}>
             {sec.title && (open ? <div className={s.section}>{sec.title}</div> : <div className={s.sectionRule} />)}

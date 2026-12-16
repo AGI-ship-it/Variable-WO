@@ -10,6 +10,7 @@ import {
   tokens,
 } from '@fluentui/react-components';
 import { BellRing, CalendarDays, CircleCheck, ClipboardList, ExternalLink, FileText, KeyRound, RotateCw, ShieldCheck } from 'lucide-react';
+import { EmptyState } from '../EmptyState';
 import { InfoTip, SlaPerformance } from './SlaPerformance';
 import { DateInput } from '../DateInput';
 import { useMemo, useState, type ReactElement } from 'react';
@@ -111,10 +112,13 @@ const useStyles = makeStyles({
   segCount: { color: tokens.colorNeutralForeground3, fontWeight: tokens.fontWeightRegular },
   todo: { display: 'flex', flexDirection: 'column', gap: '8px' },
   // One to-do: the row, and Varia's answer under it when asked
-  taskBox: { borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, overflow: 'hidden' },
+  // Hover lifts the row like the tiles above; a grey hover would match the grey card behind it and hide the row
+  taskBox: {
+    borderRadius: '12px', backgroundColor: tokens.colorNeutralBackground1, overflow: 'hidden', transitionProperty: 'box-shadow', transitionDuration: '120ms',
+    ':hover': { boxShadow: `0 0 0 1px ${tokens.colorNeutralStroke1}, ${tokens.shadow4}` },
+  },
   task: {
     display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr) auto', gap: '12px', alignItems: 'center', padding: '10px 12px',
-    ':hover': { backgroundColor: tokens.colorNeutralBackground1Hover },
     '@media (max-width: 600px)': { gridTemplateColumns: '40px minmax(0, 1fr)' },
   },
   taskIcon: { width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' },
@@ -122,8 +126,7 @@ const useStyles = makeStyles({
   taskTitle: { fontWeight: tokens.fontWeightSemibold, fontSize: '14px' },
   taskSub: { color: tokens.colorNeutralForeground3, fontSize: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   taskActs: { display: 'flex', alignItems: 'center', gap: '8px', '@media (max-width: 600px)': { gridColumn: '2' } },
-  allClear: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', padding: '28px', color: tokens.colorNeutralForeground3, textAlign: 'center', backgroundColor: tokens.colorNeutralBackground1, borderRadius: '14px' },
-  more: { alignSelf: 'center' },
+  more: { alignSelf: 'center', ':hover': { backgroundColor: tokens.colorNeutralBackground1 }, ':hover:active': { backgroundColor: tokens.colorNeutralBackground1 } },
   pair: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '16px', alignItems: 'stretch', '@media (max-width: 900px)': { gridTemplateColumns: 'minmax(0, 1fr)' } },
   kpis: {
     display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '10px',
@@ -407,11 +410,14 @@ export function VwoDashboard({ onOpen, onNew }: Props) {
             </div>
             <div className={s.todo}>
               {visibleTasks.length === 0 && (
-                <div className={s.allClear}>
-                  <CircleCheck style={{ fontSize: 28, color: tokens.colorStatusSuccessForeground1 }} />
-                  <span style={{ fontWeight: 600, color: tokens.colorNeutralForeground1 }}>Nothing to do here</span>
-                  <span style={{ fontSize: 13 }}>New reminders appear as requests move through the stages.</span>
-                </div>
+                tasks.length === 0 ? (
+                  <EmptyState card tone="good" icon={CircleCheck} title="You’re all caught up">Nothing is due today. Reminders appear here as leads move through the steps.</EmptyState>
+                ) : (
+                  <EmptyState card tone="good" icon={CircleCheck} title={category === 'quote' ? 'No quotes due' : 'No approvals or checks due'}
+                    actions={<Button onClick={() => setCategory('all')}>See all {tasks.length}</Button>}>
+                    You still have {tasks.length} other item{tasks.length === 1 ? '' : 's'} to look at.
+                  </EmptyState>
+                )
               )}
               {visibleTasks.map(({ r, x }) => <TaskItem key={`${r.id}-${x.kind}`} r={r} x={x} onOpen={onOpen} onRun={() => run(r, x)} />)}
               {shownTasks.length > 5 && (
