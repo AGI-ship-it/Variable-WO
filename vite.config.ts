@@ -1,3 +1,5 @@
+import { copyFileSync, mkdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
@@ -30,11 +32,36 @@ function copilotApi(): Plugin {
   }
 }
 
+/**
+ * Opens the design system portal (design/index.html, one self-contained page) at /design:
+ * redirects /design to /design/ in the dev server, and copies the page into the build.
+ */
+function designPortal(): Plugin {
+  let root = ''
+  let outDir = ''
+  return {
+    name: 'design-portal',
+    configResolved(config) { root = config.root; outDir = resolve(config.root, config.build.outDir) },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0] !== '/design') { next(); return }
+        res.statusCode = 302
+        res.setHeader('Location', '/design/')
+        res.end()
+      })
+    },
+    writeBundle() {
+      mkdirSync(resolve(outDir, 'design'), { recursive: true })
+      copyFileSync(resolve(root, 'design/index.html'), resolve(outDir, 'design/index.html'))
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Make ANTHROPIC_API_KEY from .env.local visible to the dev-server Copilot (never to the browser).
   const env = loadEnv(mode, process.cwd(), '')
   if (env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY) process.env.ANTHROPIC_API_KEY = env.ANTHROPIC_API_KEY
   if (env.COPILOT_MODE && !process.env.COPILOT_MODE) process.env.COPILOT_MODE = env.COPILOT_MODE
-  return { plugins: [react(), copilotApi()] }
+  return { plugins: [react(), copilotApi(), designPortal()] }
 })
