@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CURRENT_USER, SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { useFeature } from '../../lib/features';
 import { formatDate } from '../../lib/format';
+import { exampleFindings, tabFill } from '../../lib/tabFill';
 import { stageIndex } from '../../lib/vr';
 import type { ActivityType, VariableRequest } from '../../types/crm';
 import { SurveyPhotos } from './SurveyPhotos';
@@ -438,8 +439,9 @@ export function SurveyTab({ r, update, notify }: { r: VariableRequest; update: U
               className={s.notes}
               resize="vertical"
               value={v.notes}
-              placeholder={'Measurements: 5 levels, about 640 m² of wall\nAccess: service lift, out of hours only'}
+              placeholder={exampleFindings(r)}
               onChange={(_, d) => setV({ ...v, notes: d.value })}
+              onKeyDown={tabFill((notes) => setV({ ...v, notes }))}
             />
             <div className={s.askBox}>
               {!ai && !aiBusy && (

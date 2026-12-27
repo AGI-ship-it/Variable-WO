@@ -7,6 +7,7 @@ import { photoForAi, readClientPo, toBase64, useAi, type PoReading } from '../..
 import { poMatch, samplePoEmail } from '../../lib/poInsights';
 import { consumed, receivePo } from '../../lib/simulate';
 import { daysFromToday, needsG2, quoteExpired, quoteExpiry, requestValue, runReminder } from '../../lib/vr';
+import { examplePoNumber, tabFill } from '../../lib/tabFill';
 import { useCrm } from '../../state/CrmContext';
 import type { Contract, VariableRequest } from '../../types/crm';
 import { Chip, Mono } from '../ui';
@@ -363,8 +364,8 @@ export function PoTab({ r, contract, update, notify }: { r: VariableRequest; con
           <>
             {/* 1. The PO number and value, then 2. the PO document */}
             <div className={s.grid}>
-              <Field label="Client PO number" required><Input appearance="filled-darker" value={num} disabled={!canRecord || reading} placeholder="e.g. 4500771214" onChange={(_, d) => setNum(d.value)} /></Field>
-              <Field label={`PO value before VAT (${DIRHAM})`} required><Input appearance="filled-darker" value={val} disabled={!canRecord || reading} onChange={(_, d) => setVal(d.value)} /></Field>
+              <Field label="Client PO number" required><Input appearance="filled-darker" value={num} disabled={!canRecord || reading} placeholder={`e.g. ${examplePoNumber(r)}`} onChange={(_, d) => setNum(d.value)} onKeyDown={tabFill(setNum)} /></Field>
+              <Field label={`PO value before VAT (${DIRHAM})`} required><Input appearance="filled-darker" value={val} disabled={!canRecord || reading} placeholder={value ? `e.g. ${Math.round(value * 100) / 100}` : undefined} onChange={(_, d) => setVal(d.value)} onKeyDown={tabFill(setVal)} /></Field>
             </div>
             {file ? (
               <div className={s.file}>

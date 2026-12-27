@@ -16,20 +16,14 @@ import {
 } from '@fluentui/react-components';
 import { DateInput } from '../DateInput';
 import { ChevronDown, X } from 'lucide-react';
-import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { SITE_SUPERVISORS } from '../../data/mockM365Data';
 import { formatDate } from '../../lib/format';
 import { useCrm } from '../../state/CrmContext';
+import { tabFill } from '../../lib/tabFill';
 import { useNotify } from '../../lib/toast';
 import { VR_PRIORITIES, type SurveyPhoto, type VRPriority, type VRRequestType, type VariableRequest } from '../../types/crm';
 
-// Tab in an empty field fills in its example text (without "e.g."); a second Tab moves on.
-const tabFill = (set: (v: string) => void) => (e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-  const el = e.currentTarget;
-  if (e.key !== 'Tab' || e.shiftKey || el.value || !el.placeholder) return;
-  e.preventDefault();
-  set(el.placeholder.replace(/^e\.g\.\s*/, ''));
-};
 const priorityText = (p: VRPriority) => `${p} · ${VR_PRIORITIES.find((x) => x.id === p)?.hint ?? ''}`;
 import { SurveyPhotos } from './SurveyPhotos';
 import { ds } from '../../design/colors';
